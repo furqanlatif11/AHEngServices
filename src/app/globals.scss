@@ -1,0 +1,544 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@import "swiper/swiper-bundle.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Manrope:wght@200..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Space+Grotesk:wght@300..700&display=swap');
+
+html, body, :root {
+  height: 100%;
+  background-color: #ffffff;
+}
+
+body {
+  font-family: "Space Grotesk", serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.menu-item {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  line-height: normal;
+  color: #141414;
+  cursor: pointer;
+
+  &:hover {
+    color: #065a8d;
+  }
+}
+
+.menu-btnItem {
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  line-height: normal;
+  color: #ffffff;
+}
+
+p {
+  font-family: "Manrope", sans-serif;
+}
+
+
+.customWidth {
+  width: 100%; /* Default width for small devices (mobile-first approach) */
+  max-width: 1100px; /* Limit the width on large screens */
+  margin: 0 auto; /* Centers the content horizontally */
+ 
+}
+
+.navText{
+  font-size: 16px;
+  line-height: normal;
+}
+
+/* Tablet devices (min-width: 640px) */
+@media screen and (min-width: 640px) {
+  .customWidth {
+    padding: 0 15px; /* Optional: Add some padding for smaller devices */
+  }
+}
+
+
+/* Laptop devices (min-width: 1024px) */
+@media screen and (min-width: 1024px) {
+  .customWidth {
+    max-width: 1150px; /* Set width to 1100px on laptops */
+  }
+  // .navText {
+  //   font-size: 13px;
+  //   line-height: normal;
+  // }
+}
+
+/* Desktop devices (min-width: 1440px) */
+@media screen and (min-width: 1440px) {
+  .customWidth {
+    max-width: 1150px; /* Limit width to 1200px for large screens */
+  }
+
+  // .navText {
+  //   font-size: 15.36px;
+  //   line-height: normal;
+  // }
+}
+
+/* Extra large screens (min-width: 1920px) */
+@media screen and (min-width: 1920px) {
+  .customWidth {
+    max-width: 1300px; /* Expand width for larger screens */
+  }
+  // .navText {
+  //   font-size: 15.36px;
+  //   line-height: normal;
+  // }
+}
+
+/* Extra large screens (min-width: 2560px) */
+@media screen and (min-width: 2560px) {
+  .customWidth {
+    max-width: 1400px; /* Expand width for very large screens */
+  }
+  // .navText {
+  //   font-size: 15.36px;
+  //   line-height: normal;
+  // }
+}
+
+/* Ultra-wide screens (min-width: 3200px) */
+@media screen and (min-width: 3200px) {
+  .customWidth {
+    max-width: 1500px; /* Expand width for ultra-wide screens */
+  }
+  // .navText {
+  //   font-size: 15.36px;
+  //   line-height: normal;
+  // }
+}
+
+/* Super ultra-wide screens (min-width: 3840px) */
+@media screen and (min-width: 3840px) {
+  .customWidth {
+    max-width: 1600px; /* Expand width for super ultra-wide screens */
+  }
+  // .navText {
+  //   font-size: 15.36px;
+  //   line-height: normal;
+  // }
+
+
+}
+
+.navText{
+  font-size: 16px;
+  line-height: normal;
+}
+
+/* Tablet devices (min-width: 640px) */
+@media screen and (min-width: 640px) {
+  .customWidth {
+    padding: 0 15px; /* Optional: Add some padding for smaller devices */
+  }
+}
+
+
+/* Laptop devices (min-width: 1024px) */
+@media screen and (min-width: 1024px) {
+  .customWidth {
+    max-width: 1150px; /* Set width to 1100px on laptops */
+  }
+  // .navText {
+  //   font-size: 13px;
+  //   line-height: normal;
+  // }
+}
+
+/* Desktop devices (min-width: 1440px) */
+@media screen and (min-width: 1440px) {
+  .customWidth {
+    max-width: 1150px; /* Limit width to 1200px for large screens */
+  }
+
+  // .navText {
+  //   font-size: 15.36px;
+  //   line-height: normal;
+  // }
+}
+
+/* Extra large screens (min-width: 1920px) */
+@media screen and (min-width: 1920px) {
+  .customWidth {
+    max-width: 1300px; /* Expand width for larger screens */
+  }
+  // .navText {
+  //   font-size: 15.36px;
+  //   line-height: normal;
+  // }
+}
+
+/* Extra large screens (min-width: 2560px) */
+@media screen and (min-width: 2560px) {
+  .customWidth {
+    max-width: 1400px; /* Expand width for very large screens */
+  }
+  // .navText {
+  //   font-size: 15.36px;
+  //   line-height: normal;
+  // }
+}
+
+/* Ultra-wide screens (min-width: 3200px) */
+@media screen and (min-width: 3200px) {
+  .customWidth {
+    max-width: 1500px; /* Expand width for ultra-wide screens */
+  }
+  // .navText {
+  //   font-size: 15.36px;
+  //   line-height: normal;
+  // }
+}
+
+/* Super ultra-wide screens (min-width: 3840px) */
+@media screen and (min-width: 3840px) {
+  .customWidth {
+    max-width: 1600px; /* Expand width for super ultra-wide screens */
+  }
+  // .navText {
+  //   font-size: 15.36px;
+  //   line-height: normal;
+  // }
+
+
+}
+
+
+
+.paragraph18 {
+  font-size: 18px;
+  line-height: 1.35;
+
+  @media screen and (max-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+.paragraph {
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: justify;
+
+  @media screen and (max-width: 768px) {
+    font-size: 0.9rem;
+  }
+  
+  @media screen and (max-width: 640px) {
+    font-size: 0.9rem;
+  }
+  
+  @media screen and (max-width: 480px) {
+    font-size: 0.9rem;
+  }
+}
+
+.paragraph14 {
+  font-size: 14px;
+  line-height: 1.5;
+
+  @media screen and (max-width: 768px) {
+    font-size: 14px;
+  }
+  
+  @media screen and (max-width: 640px) {
+    font-size: 14px;
+  }
+  
+  @media screen and (max-width: 480px) {
+    font-size: 12px;
+  }
+  @media screen and (max-width: 320px) {
+    font-size: 12px;
+  }
+}
+
+.cardTitle18 {
+  font-size: 18px;
+
+  @media screen and (max-width: 1024px) {
+    font-size: 18px;
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 16px;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 16px;
+  }
+}
+
+.cardTitle20 {
+  font-size: 20px;
+
+  @media screen and (max-width: 1024px) {
+    font-size: 20px;
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 18px;
+  }
+  @media screen and (max-width: 480px) {
+    font-size: 14px;
+  }
+
+}
+
+.cardTitle22 {
+  font-size: 22px;
+  font-weight: bold;
+
+  @media screen and (max-width: 1024px) {
+    font-size: 22px;
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 18px;
+  }
+
+}
+
+.homeHeaderSpecialText {
+  font-size: 60px;
+  font-weight: bold;
+
+  @media screen and (max-width: 1024px) {
+    font-size: 52px;
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 44px;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 36px;
+  }
+}
+
+.sectionInnerHeading {
+  font-size: 28px;
+  font-weight: bold;
+  line-height: normal;
+
+  @media screen and (max-width: 1024px) {
+    font-size: 24px;
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 20px;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 20px;
+  }
+}
+
+.sectionHeadng30 {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: normal;
+
+  @media screen and (max-width: 1024px) {
+    font-size: 30px;
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 26px;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 24px;
+  }
+}
+.headerCategoryName36 {
+  font-size: 36px;
+  font-weight: bold;
+  line-height: normal;
+
+  @media screen and (max-width: 1024px) {
+    font-size: 30px;
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 30px;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 28px;
+  }
+  @media screen and (max-width: 480px) {
+    font-size: 24px;
+  }
+}
+
+.homeHeaderSliderText {
+  font-size: 2.5rem;
+  font-weight: bold;
+  line-height: normal;
+
+  @media screen and (max-width: 1024px) {
+    font-size: 2.2rem;
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 36px;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 21.6px;
+  }
+
+  @media screen and (max-width: 480px) {
+    font-size: 21.6px;
+  }
+
+  @media screen and (max-width: 320px) {
+    font-size: 21.6px;
+  }
+}
+
+
+.expertiseCountDowns {
+  font-size: 48px;
+  font-weight: bold;
+  line-height: normal;
+
+  @media screen and (max-width: 1024px) {
+    font-size: 46px;
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 36px;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 32px;
+  }
+}
+
+.sectionHeading {
+  font-size: 2.7rem;
+  font-weight: bold;
+  line-height: normal;
+
+  @media screen and (max-width: 1440px) {
+    font-size: 27.2px;
+  }
+
+  @media screen and (max-width: 1024px) {
+    font-size: 27.2px;
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 26px;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 21.6px;
+  }
+}
+
+.heading {
+  font-size: 24px;
+  font-weight: bold;
+
+  @media screen and (max-width: 768px) {
+    font-size: 20px;
+  }
+}
+
+.breadText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #065a8d;
+
+  > h6 {
+    text-transform: uppercase;
+  }
+
+  @media screen and (max-width: 640px) {
+    font-size: 14px;
+  }
+}
+
+.mySwiper {
+  .swiper-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  .swiper-slide {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.activeTab {
+  border-top: 1px solid #0594d1;
+  border-left: 1px solid #0594d1;
+  border-right: 1px solid #0594d1;
+  border-radius: 5px 5px 0 0;
+  background-color: #e3eeff;
+  color: black;
+}
+
+// Categories and Courses Card Heading & Paragraphs
+
+.c-heading {
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: normal;
+
+  @media screen and (max-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+.c-paragrph {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+
+  @media screen and (max-width: 768px) {
+    font-size: 14px;
+  }
+}
+
+
