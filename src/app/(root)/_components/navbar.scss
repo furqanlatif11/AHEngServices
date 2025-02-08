@@ -1,218 +1,230 @@
 /* Navbar.scss */
 
 .navbar {
-    position: sticky;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 2000;
-    padding: 4px 0;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-    background-color: white;
-  
-    &.scrolled {
-      background-color: #ffffff;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  
-      .nav-links .nav-menu li a {
-        color: #000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2000;
+  padding: 4px 0;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.108); /* Semi-transparent white background */
+  backdrop-filter: blur(10px); /* Adjust the blur level as needed */
+
+  &.scrolled {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+    .nav-links .nav-menu li a {
+      color: #000;
+    }
+  }
+
+
+  &.dropdown-hover {
+    background-color: #f8f9fa;
+
+    .nav-menu li a {
+      color: #000 !important;
+    }
+  }
+
+  .parentDiv {
+    position: relative;
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .logo {
+    color: #fff;
+    text-decoration: none;
+
+    img {
+      transition: width 0.3s ease;
+
+      &.small-logo {
+        width: 150px;
       }
     }
-  
-    &.dropdown-hover {
-      background-color: #f8f9fa;
-  
-      .nav-menu li a {
-        color: #000 !important;
-      }
-    }
-  
-    .parentDiv {
-      position: relative;
-    }
-  
-    .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-  
-    .logo {
-      color: #fff;
-      text-decoration: none;
-  
-      img {
-        transition: width 0.3s ease;
-  
-        &.small-logo {
-          width: 150px;
-        }
-      }
-    }
-  
-    .nav-links {
-      .nav-menu {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-  
-        li {
-          display: inline-block;
-          position: relative;
-          margin-left: 50px;
-  
-          a {
-            color: black;
-            text-decoration: none;
-            font-size: 16px;
-            transition: color 0.3s ease;
-  
-            &:hover {
-              color: #3399ff;
-            }
+  }
+
+  .nav-links {
+    .nav-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        display: inline-block;
+        position: relative;
+        margin-left: 50px;
+
+        a {
+          color: white;
+          text-decoration: none;
+          font-size: 16px;
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: #2563EB;
           }
-  
-          &.dropdown {
-            .mega-menu {
-              position: fixed;
-              left: 0;
-              width: 100vw;
-              background-color: white;
-              border: 1px solid #ddd;
-              box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-              opacity: 0;
-              visibility: hidden;
-              transition: opacity 0.3s ease, visibility 0.3s ease;
-              z-index: 1000;
-  
-              ul {
-                list-style: none;
+        }
+        &.scrolled {
+          .nav-links .nav-menu li a {
+            color: #000;
+          }
+        }
+
+        &.dropdown {
+          .mega-menu {
+            position: fixed;
+            left: 0;
+            width: 100vw;
+            background-color: white;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 1000;
+
+            ul {
+              list-style: none;
+              margin: 0;
+              padding: 1rem;
+
+              li {
                 margin: 0;
-                padding: 1rem;
-  
-                li {
-                  margin: 0;
-                  padding: 0;
-  
-                  a {
-                    display: block;
-                    padding: 0.5rem;
-                    color: black;
-                    text-decoration: none;
-  
-                    &:hover {
-                      background-color: #e3f3ff;
-                      border-radius: 10px;
-                    }
+                padding: 0;
+
+                a {
+                  display: block;
+                  padding: 0.5rem;
+                  color: black;
+                  text-decoration: none;
+
+                  &:hover {
+                    background-color: #e3f3ff;
+                    border-radius: 10px;
                   }
                 }
               }
             }
-  
-            &:hover .mega-menu,
-            .mega-menu:hover {
-              opacity: 1;
-              visibility: visible;
-            }
+          }
+
+          &:hover .mega-menu,
+          .mega-menu:hover {
+            opacity: 1;
+            visibility: visible;
           }
         }
       }
     }
-  
-    .mega-menu.open {
+  }
+
+  .mega-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    animation: floatDown 0.3s ease-out;
+  }
+
+  @keyframes floatDown {
+    from {
+      opacity: 0;
+      transform: translateY(-110px);
+    }
+    to {
       opacity: 1;
-      visibility: visible;
       transform: translateY(0);
-      animation: floatDown 0.3s ease-out;
     }
-  
-    @keyframes floatDown {
-      from {
-        opacity: 0;
-        transform: translateY(-110px);
-      }
-      to {
-        opacity: 1;
+  }
+
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: black;
+      padding: 10px 0;
+      transition: transform 0.3s ease;
+      transform: translateY(-100%);
+      z-index: -1;
+
+      &.mobile-menu {
         transform: translateY(0);
+        z-index: 1000;
+        height: 100vh;
       }
-    }
-  
-    /* Mobile Styles */
-    @media (max-width: 768px) {
-      .nav-links {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        background-color: black;
-        padding: 10px 0;
-        transition: transform 0.3s ease;
-        transform: translateY(-100%);
-        z-index: -1;
-  
-        &.mobile-menu {
-          transform: translateY(0);
-          z-index: 1000;
-          height: 100vh;
-        }
-  
-        .nav-menu {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          margin-top: 170px;
-          font-size: 80px;
-  
-          li {
-            margin: 10px 0;
-  
-            a {
-              font-size: 1.2rem;
-            }
+
+      .nav-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 170px;
+        font-size: 80px;
+
+        li {
+          margin: 10px 0;
+
+          a {
+            font-size: 1.2rem;
           }
         }
       }
-  
-      .menu-open .mobile-menu-toggle {
-        display: block;
-      }
-  
-      .container {
-        display: flex;
-        justify-content: space-between;
-      }
-  
-      .mobile-menu-toggle {
-        display: block;
-        color: white;
-        cursor: pointer;
-        position: absolute;
-        top: 15px;
-        right: 20px;
-        transition: 0.3s ease;
-      }
+    }
+
+    .menu-open .mobile-menu-toggle {
+      display: block;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .mobile-menu-toggle {
+      display: block;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      transition: 0.3s ease;
     }
   }
-  
-  .vertical-divider {
-    width: 1px;
-    height: 100%;
-    background-color: #ddd;
-    margin: 0 20px;
+}
+
+.vertical-divider {
+  width: 1px;
+  height: 100%;
+  background-color: #ddd;
+  margin: 0 20px;
+}
+
+body.no-scroll {
+  overflow: hidden;
+  transition: overflow 0.3s ease;
+}
+
+.dropdown-arrow {
+  margin-left: 6px;
+  transition: transform 0.3s ease;
+
+  .dropdown:hover & {
+    transform: rotate(180deg);
   }
-  
-  body.no-scroll {
-    overflow: hidden;
-    transition: overflow 0.3s ease;
-  }
-  
-  .dropdown-arrow {
-    margin-left: 6px;
-    transition: transform 0.3s ease;
-  
-    .dropdown:hover & {
-      transform: rotate(180deg);
-    }
-  }
+}
+
+
+.nav-buttons button {
+  margin-left: 10px;
+}

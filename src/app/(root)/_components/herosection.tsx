@@ -51,7 +51,7 @@ const HeroSection: React.FC = () => {
     <section className="relative w-full">
       <Slider {...settings}>
         {slides.map((slide, index) => (
-          <div key={index} className="relative h-[65vh]">
+          <div key={index} className="relative h-[75vh]">
             <img src={slide.image} alt={`Slide ${index + 1}`} className="object-cover w-full h-full border" />
             <div className="absolute inset-0 bg-black bg-opacity-50 z-0"></div>
             <div className="customWidth absolute inset-0 flex flex-col justify-center items-start  z-10 px-4">

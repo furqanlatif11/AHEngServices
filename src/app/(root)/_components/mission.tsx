@@ -3,9 +3,8 @@ import "./mission.scss";
 
 const Mission: React.FC = () => {
   return (
-    <section className="mainSection customWidth  mt-20">
-      <img src="/assets/images/pngegg.png" alt="" className="commaImg" />
-      <div className="mainDiv mt-20">
+    <section className="mainSection customWidth px-6 lg:px-0  py-20">
+      <div className="mainDiv py-20">
       <h1 className="sectionHeading text-center">Mission Statement</h1>
       <p className="mt-6 paragraph">
         "Our mission is to provide innovative and efficient automation solutions

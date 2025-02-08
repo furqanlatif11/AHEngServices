@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
         <div className="mx-autopx-4  sm:px-6 ">
           <div className="sm:flex sm:items-center sm:justify-between">
             <div className="text-teal-600 relative">
-              <img src="assets/images/logo.svg" alt="AHE Logo" width="250px" />
+              <img src="/assets/images/logo.svg" alt="AHE Logo" width="250px" />
             </div>
             <div className="mt-8 flex justify-start gap-6 sm:mt-0 sm:justify-end">
               <div className="flex justify-end">
@@ -33,7 +33,7 @@ const Footer: React.FC = () => {
               </h1>
               <div className="mt-6">
                 <img
-                  src="assets/images/pakistan-flag-icon.svg"
+                  src="/assets/images/pakistan-flag-icon.svg"
                   alt="Pak Flag"
                   width="60px"
                 />
