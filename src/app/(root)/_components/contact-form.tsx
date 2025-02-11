@@ -5,13 +5,13 @@ const stats = [
   {
     id: 1,
     icon: <FaSmile className="text-blue-600 text-4xl" />,
-    value: "98%",
+    value: "99.9%",
     label: "Client Satisfaction Rate",
   },
   {
     id: 2,
     icon: <FaCheckCircle className="text-green-600 text-4xl" />,
-    value: "5,000+",
+    value: "10,000+",
     label: "Orders Completed",
   },
   {

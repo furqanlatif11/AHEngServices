@@ -57,7 +57,7 @@ const ProductCard: React.FC<{
       <h3 className="cardTitle22 font-semibold ">{product.title}</h3>
       <p className="text-sm text-gray-600">{product.description}</p>
       <button
-        className="mt-4 bg-[#FF7F3E] text-white py-2 px-4 w-full rounded hover:bg-orange-600 transition"
+        className="mt-4 bg-primaryRed text-white py-2 px-4 w-full rounded hover:bg-hoverRed transition"
         onClick={onRequestQuote}
       >
         Request a Quote

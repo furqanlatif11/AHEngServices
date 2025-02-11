@@ -76,7 +76,7 @@ const Services: React.FC = () => {
         <div className="text-center mt-12">
           <button
             onClick={() => setIsModalOpen(true)}
-            className="bg-[#FF7F3E] text-white px-6 py-3 rounded-lg text-lg font-medium shadow-md hover:bg-orange-700 transition"
+            className="bg-primaryRed text-white px-6 py-3 rounded-lg text-lg font-medium shadow-md hover:bg-hoverRed transition"
           >
             Get a Free Consultation
           </button>

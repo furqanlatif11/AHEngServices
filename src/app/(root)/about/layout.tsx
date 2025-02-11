@@ -1,38 +1,51 @@
-import { Metadata } from "next";
-import RootLayout from "@/app/layout";
+import { Space_Grotesk } from "next/font/google";
+import type { Metadata } from "next";
+import Navbar from "../_components/navbar";
+import Footer from "../_components/footer";
 
+// Load Space Grotesk font
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-space-grotesk",
+});
+
+// Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "About Us | My Next.js App",
-  description: "Learn more about our company and mission.",
+  title: "About | AH Engineering Services",
+  description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
   openGraph: {
-    title: "About Us | My Next.js App",
-    description: "Discover more about our company.",
+    title: "About | AH Engineering Services",
+    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
     url: "https://yourdomain.com/about",
     images: [
       {
-        url: "https://yourdomain.com/og-about.jpg",
-        alt: "About Us Image",
+        url: "/assets/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "AH Engineering Services",
       },
     ],
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Us | My Next.js App",
-    description: "Learn more about our company and mission.",
-    images: ["https://yourdomain.com/twitter-about.jpg"],
+    title: "About | AH Engineering Services",
+    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
+    images: ["/assets/images/twitter-image.jpg"],
+  },
+  icons: {
+    icon: "/assets/images/Favicon_AHE.png",
   },
 };
 
-export default function AboutLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+// **Remove <html> and <body> here**
+export default function AboutLayout({ children }: { children: React.ReactNode }) {
   return (
-    <RootLayout>
-      <div className="about-page-layout">
-        {children}
-      </div>
-    </RootLayout>
+    <>
+      <Navbar />
+      <main>{children}</main>
+      <Footer />
+    </>
   );
 }
