@@ -53,7 +53,7 @@ const About: React.FC = () => {
                 className="rounded-lg shadow-lg"
               />
             </div>
-            <div className="absolute w-1/2 h-[200px] -bottom-10 -right-10">
+            <div className="absolute w-1/2 h-[200px] -bottom-10 -right-0 md:-right-10">
               <Image
                 src="/assets/images/Commisioning.png"
                 alt="Automation Process"
