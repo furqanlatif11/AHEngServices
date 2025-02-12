@@ -1,10 +1,10 @@
-import { NextConfig } from 'next';
+import { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   webpack(config) {
     config.module.rules.push({
       test: /\.css$/,
-      use: ["style-loader", "css-loader"],
+      use: ["css-loader"], // ❌ Remove "style-loader"
     });
     return config;
   },
