@@ -151,8 +151,9 @@ const ProductCard: React.FC<{ product: Product; onRequestQuote: () => void }> = 
 const ProductSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState(categories[0]);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const tabsRef = useRef<HTMLDivElement>(null);
-  const productsRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null!);
+  const productsRef = useRef<HTMLDivElement>(null!);
+  
 
   // Scroll function
   const scrollContainer = (ref: React.RefObject<HTMLDivElement>, direction: "left" | "right") => {
