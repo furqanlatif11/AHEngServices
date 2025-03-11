@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   webpack(config) {
     config.module.rules.push({
       test: /\.scss$/,
-      use: ["sass-loader"], // ✅ Add SCSS support
+      use: ["style-loader", "css-loader", "sass-loader"], // ✅ Ensure correct loaders
     });
 
     return config;
