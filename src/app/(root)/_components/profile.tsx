@@ -57,9 +57,9 @@ const ProfileSection: React.FC = () => {
               <p className="paragraph text-gray-600">
               We offer a wide range of solutions, including process automation for manufacturing, cutting-edge smart manufacturing systems, and energy optimization services. Our expertise in oil & gas, power & energy, and process automation industries enables us to design systems that ensure reliability, safety, and cost-efficiency.
               </p>
-              <p className="paragraph text-gray-600">
+              {/* <p className="paragraph text-gray-600">
               Our team takes pride in developing customized solutions for every client, taking into account their unique business challenges and objectives. Whether you're looking to implement predictive maintenance systems, automate complex operations, or enhance energy efficiency in your facility, AH Engineering Services is your trusted partner for transforming industrial operations.
-              </p>
+              </p> */}
               <Link href=''>
               <button className="border border-primaryBlue text-primaryBlue py-2 mt-4  px-4 rounded hover:bg-primaryBlue hover:text-white transition">
                 Learn More
