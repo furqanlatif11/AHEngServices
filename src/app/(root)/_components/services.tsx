@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCogs, faTools, faWrench } from "@fortawesome/free-solid-svg-icons";
 import ConsultationModal from "./consultation-modal";
 import { motion } from "framer-motion";
+import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 
 const Services: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -98,7 +99,7 @@ const ServiceCard = ({
   title,
   services,
 }: {
-  icon: any;
+  icon: IconDefinition;
   title: string;
   services: string[];
 }) => (

@@ -15,7 +15,7 @@ interface MegaMenuItemProps {
   imgSrc: string;
   title: string;
   description: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const MegaMenuItem: React.FC<MegaMenuItemProps> = ({
