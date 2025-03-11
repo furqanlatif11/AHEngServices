@@ -8,6 +8,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "./navbar.scss";
+import Image from "next/image";
 
 interface MegaMenuItemProps {
   href: string;
@@ -25,7 +26,7 @@ const MegaMenuItem: React.FC<MegaMenuItemProps> = ({
 }) => (
   <Link href={href} className="block group">
     <div className="flex items-center gap-4">
-      <img src={imgSrc} alt={title} className="w-12 h-12 object-contain" />
+      <Image src={imgSrc} alt={title} width={20} height={20} className="w-12 h-12 object-contain" />
       <div>
         <span className="font-medium text-gray-800 group-hover:text-blue-500 transition">
           {title}
@@ -81,9 +82,11 @@ const Navbar: React.FC = () => {
       <div className="parentDiv">
         <div className="container mx-auto px-2 md:px-6">
           <Link href="/" className="logo">
-            <img
+            <Image
               src="/assets/images/logo.svg"
               alt="AHE Logo"
+              width={80}
+              height={80}
               className={isScrolled ? "small-logo" : "w-[120px]"}
             />
           </Link>

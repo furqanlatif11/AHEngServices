@@ -2,9 +2,10 @@
 import React, { useRef } from "react";
 import Slider from "react-slick";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { motion } from "framer-motion";  // Import motion from framer-motion
+import { motion } from "framer-motion"; // Import motion from framer-motion
 // import "slick-carousel/slick/slick.css";
 // import "slick-carousel/slick/slick-theme.css";
+import Image from "next/image";
 
 const testimonials = [
   {
@@ -113,12 +114,15 @@ const TestimonialCarousel = () => {
                 transition={{ duration: 0.8, delay: 0.2 }}
               >
                 <div className="relative border bg-white p-8 rounded-lg shadow-lg mx-4 group-hover:shadow-2xl transition-all duration-500">
-                  <img
+                  <Image
                     src={testimonial.image}
                     alt={testimonial.name}
-                    className="w-20 h-20 mx-auto rounded-full mb-4 border-4 border-gray-300"
+                    width={80}
+                    height={80}
+                    className="w-20 h-20 mx-auto rounded-full mb-4 border-4 border-gray-300 object-cover"
                   />
-                  <p className="text-lg text-gray-600 italic">"{testimonial.quote}"</p>
+                  <p className="text-lg text-gray-600 italic">&ldquo;{testimonial.quote}&rdquo;</p>
+
                   <h3 className="mt-4 text-xl font-semibold text-blue-600">
                     {testimonial.name}
                   </h3>
