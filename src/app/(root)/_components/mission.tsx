@@ -21,13 +21,13 @@ const Mission: React.FC = () => {
           initial={{ opacity: 0, y: -30 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          "Our mission is to provide innovative and efficient automation solutions
+          Our mission is to provide innovative and efficient automation solutions
           that improve productivity, reduce costs, and increase safety for our
           clients in the industrial sector. We strive to be a trusted partner for
           our customers by delivering high-quality products and services that meet
           their specific needs. We are committed to staying at the forefront of
           technology, continuously improving our offerings and processes, and
-          providing exceptional customer service."
+          providing exceptional customer service.
         </motion.p>
       </div>
     </section>

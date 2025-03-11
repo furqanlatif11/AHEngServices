@@ -1,14 +1,14 @@
-import { Space_Grotesk } from "next/font/google";
+// import { Space_Grotesk } from "next/font/google";
 import type { Metadata } from "next";
 import Navbar from "../_components/navbar";
 import Footer from "../_components/footer";
 
-// Load Space Grotesk font
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-space-grotesk",
-});
+// // Load Space Grotesk font
+// const spaceGrotesk = Space_Grotesk({
+//   subsets: ["latin"],
+//   display: "swap",
+//   variable: "--font-space-grotesk",
+// });
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
