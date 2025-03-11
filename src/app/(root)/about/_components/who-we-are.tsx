@@ -1,17 +1,31 @@
+'use client';
+
 import React from "react";
+import { motion } from "framer-motion"; // Import framer motion
 
 const WhoWeAre: React.FC = () => {
   return (
     <section className="customWidth mx-auto px-4 py-12">
-      <div className=" py-10">
+      <div className="py-10">
         {/* Title Column */}
-        <div className="text-center md:text-left mb-10">
+        <motion.div
+          initial={{ opacity: 0, x: -50 }} // Start with 0 opacity and slide from the left
+          whileInView={{ opacity: 1, x: 0 }} // Fade in and slide to position
+          transition={{ duration: 0.8 }} // Transition duration
+          className="text-center md:text-left mb-10"
+        >
           <h2 className="sectionHeading font-bold text-gray-800 border-l-2 border-l-primaryBlue pl-2">
             Who We Are
           </h2>
-        </div>
+        </motion.div>
+
         {/* Text Column */}
-        <div className="space-y-4 text-gray-700">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }} // Start with 0 opacity and slide from the bottom
+          whileInView={{ opacity: 1, y: 0 }} // Fade in and slide to position
+          transition={{ duration: 0.8 }} // Transition duration
+          className="space-y-4 text-gray-700"
+        >
           <p>
             AH Engineering Services is a leading name in industrial automation,
             instrumentation, and digital transformation. With nearly 30 years of
@@ -29,7 +43,7 @@ const WhoWeAre: React.FC = () => {
           </p>
           <p>
             As industries evolve in the Industry 4.0 era, we are driving the
-            shift towards smart automation and digitalization.  Moving beyond conventional project-based services, we are
+            shift towards smart automation and digitalization. Moving beyond conventional project-based services, we are
             fostering long-term partnerships with our clients and technology
             providers to co-create cost-effective, scalable, and future-ready
             solutions.
@@ -38,7 +52,7 @@ const WhoWeAre: React.FC = () => {
             At AH Engineering Services, we don’t just deliver solutions—we build
             trust, innovation, and success for the industries of tomorrow. 🚀
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

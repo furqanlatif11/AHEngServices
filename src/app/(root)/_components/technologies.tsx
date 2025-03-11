@@ -1,5 +1,7 @@
+'use client';
 import React from "react";
 import "./technologies.scss";
+import { motion } from "framer-motion";
 
 const technologies = [
   { name: "Siemens", logo: "/assets/images/siemens.svg" },
@@ -13,30 +15,61 @@ const technologies = [
 
 const TechnologiesMarquee: React.FC = () => {
   return (
-    <section className="py-10 ">
-        <div className="text-center">
-  <h2 className="sectionHeading font-bold text-gray-800">Technologies We Use</h2>
-  <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
-    We leverage cutting-edge technologies to deliver innovative solutions and drive operational excellence.
-  </p>
-</div>
+    <section className="py-10">
+    <div className="text-center">
+      <motion.h2
+        className="sectionHeading font-bold text-gray-800"
+        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: -50 }}
+        transition={{ duration: 0.8 }}
+      >
+        Technologies We Use
+      </motion.h2>
+      <motion.p
+        className="mt-4 text-gray-600 max-w-2xl mx-auto"
+        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: -30 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+      >
+        We leverage cutting-edge technologies to deliver innovative solutions and drive operational excellence.
+      </motion.p>
+    </div>
 
-      <div className="marquee-container pt-12 ">
-        <div className="marquee">
-          {technologies.map((tech, index) => (
-            <div key={index} className="marquee-item">
-              <img src={tech.logo} alt={tech.name} className="h-16 w-auto" />
-            </div>
-          ))}
-          {/* Duplicate the list for a seamless loop */}
-          {technologies.map((tech, index) => (
-            <div key={`copy-${index}`} className="marquee-item">
-              <img src={tech.logo} alt={tech.name} className="h-16 w-auto" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <div className="marquee-container pt-12">
+      <motion.div
+        className="marquee"
+        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 50 }}
+        transition={{ duration: 1 }}
+      >
+        {technologies.map((tech, index) => (
+          <div key={index} className="marquee-item">
+            <motion.img
+              src={tech.logo}
+              alt={tech.name}
+              className="h-16 w-auto"
+              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              transition={{ duration: 1, delay: 0.3 + index * 0.1 }}
+            />
+          </div>
+        ))}
+        {/* Duplicate the list for a seamless loop */}
+        {technologies.map((tech, index) => (
+          <div key={`copy-${index}`} className="marquee-item">
+            <motion.img
+              src={tech.logo}
+              alt={tech.name}
+              className="h-16 w-auto"
+              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              transition={{ duration: 1, delay: 0.3 + index * 0.1 }}
+            />
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  </section>
   );
 };
 

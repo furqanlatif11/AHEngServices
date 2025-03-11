@@ -48,17 +48,19 @@ const workingModels = [
       "The Installation & Commissioning phase is a crucial step in bringing industrial automation systems to life. It involves the precise deployment of control systems, field instruments, and industrial networking components on-site. Skilled technicians and engineers oversee the installation of programmable logic controllers (PLCs), human-machine interfaces (HMIs), sensors, actuators, and communication modules to ensure seamless integration with existing infrastructure. Once the hardware is in place, field instrument calibration is performed to guarantee accurate readings from pressure sensors, temperature probes, flow meters, and other critical devices. Network & data integration follows, involving the configuration of industrial communication protocols (Modbus, Profibus, Ethernet/IP) to enable real-time monitoring and control.",
   },
   {
-    "title": "Monitoring & Maintenance",
-    "description": "Ensuring long-term efficiency with predictive maintenance, remote monitoring, and system upgrades.",
-    "img": "/assets/images/Maintenance.png",
-    "points": [
+    title: "Monitoring & Maintenance",
+    description:
+      "Ensuring long-term efficiency with predictive maintenance, remote monitoring, and system upgrades.",
+    img: "/assets/images/Maintenance.png",
+    points: [
       "Real-time Monitoring",
       "Remote Support",
       "Predictive Maintenance",
-      "Upgrades & Optimization"
+      "Upgrades & Optimization",
     ],
-    "details": "Industrial automation systems require continuous monitoring and proactive maintenance to ensure smooth and efficient operation. Real-time monitoring allows operators to track system performance, detect anomalies, and prevent failures before they escalate. With remote support capabilities, engineers can diagnose issues, implement software updates, and provide technical assistance without the need for on-site visits, reducing downtime and operational costs. Predictive maintenance leverages AI-driven analytics and IoT-based sensors to assess equipment health, forecast potential failures, and schedule maintenance activities before breakdowns occur. This approach minimizes unexpected downtime and extends the lifespan of critical assets. Additionally, regular upgrades and system optimization are essential to keep automation solutions up to date with the latest technology advancements, improving performance, energy efficiency, and compliance with industry standards."
-  },  
+    details:
+      "Industrial automation systems require continuous monitoring and proactive maintenance to ensure smooth and efficient operation. Real-time monitoring allows operators to track system performance, detect anomalies, and prevent failures before they escalate. With remote support capabilities, engineers can diagnose issues, implement software updates, and provide technical assistance without the need for on-site visits, reducing downtime and operational costs. Predictive maintenance leverages AI-driven analytics and IoT-based sensors to assess equipment health, forecast potential failures, and schedule maintenance activities before breakdowns occur. This approach minimizes unexpected downtime and extends the lifespan of critical assets. Additionally, regular upgrades and system optimization are essential to keep automation solutions up to date with the latest technology advancements, improving performance, energy efficiency, and compliance with industry standards.",
+  },
 ];
 
 const WorkingModel: React.FC = () => {

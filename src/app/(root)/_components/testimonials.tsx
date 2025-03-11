@@ -2,6 +2,7 @@
 import React, { useRef } from "react";
 import Slider from "react-slick";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { motion } from "framer-motion";  // Import motion from framer-motion
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -89,19 +90,27 @@ const TestimonialCarousel = () => {
   };
 
   return (
-    <section className="py-16 ">
-      <div className="customWidth  mx-auto text-center">
-        <h2 className="sectionHeading font-bold text-gray-800 mb-8">
+    <section className="py-16">
+      <div className="customWidth mx-auto text-center">
+        <motion.h2
+          className="sectionHeading font-bold text-gray-800 mb-8"
+          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: -50 }}
+          transition={{ duration: 0.8 }}
+        >
           What Our Clients Say
-        </h2>
+        </motion.h2>
 
         {/* Testimonial Slider */}
-        <div className="relative ">
+        <div className="relative">
           <Slider ref={sliderRef} {...settings}>
             {testimonials.map((testimonial, index) => (
-              <div
+              <motion.div
                 key={index}
                 className="transform transition-transform duration-500 ease-in-out group hover:scale-105"
+                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 50 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
               >
                 <div className="relative border bg-white p-8 rounded-lg shadow-lg mx-4 group-hover:shadow-2xl transition-all duration-500">
                   <img
@@ -115,7 +124,7 @@ const TestimonialCarousel = () => {
                   </h3>
                   <p className="text-orange-500">{testimonial.position}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </Slider>
 

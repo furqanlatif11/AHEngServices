@@ -40,6 +40,7 @@ export default function Home() {
   return (
       <>
       <HeroSection />
+      <ProfileSection/>
       <Mission />
       <FeaturedProducts/>
       <Services/>
@@ -47,8 +48,6 @@ export default function Home() {
       <TechnologiesMarquee/>
       <WorkingModel/>
       <Testimonial/>
-      <ProfileSection/>
-
       <SalesInquiryForm/>
       </>
   );

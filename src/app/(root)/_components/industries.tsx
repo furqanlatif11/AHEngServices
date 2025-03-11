@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -12,6 +13,7 @@ import {
   faCogs,
   faTools,
 } from "@fortawesome/free-solid-svg-icons";
+import { motion } from "framer-motion";
 
 const industries = [
   { name: "Sugar Industry", icon: faIndustry },
@@ -40,7 +42,13 @@ const industries = [
 
 const Industries: React.FC = () => {
   return (
-    <section className=" py-20">
+    <motion.section
+      className="py-20"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+    >
       <div className="container customWidth mx-auto px-6 lg:px-0">
         {/* Header Section */}
         <div className="text-center">
@@ -53,17 +61,21 @@ const Industries: React.FC = () => {
         {/* Industries Grid */}
         <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-8 pt-12">
           {industries.map((industry, index) => (
-            <div
+            <motion.div
               key={index}
               className="bg-white shadow-lg rounded-lg p-6 flex flex-col items-center transition-transform transform hover:scale-105 hover:shadow-xl"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
             >
               <FontAwesomeIcon icon={industry.icon} size="2x" className="text-blue-600 mb-4" />
               <h3 className="text-lg font-semibold text-gray-800 text-center">{industry.name}</h3>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 
