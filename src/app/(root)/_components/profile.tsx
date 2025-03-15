@@ -68,7 +68,7 @@ const ProfileSection: React.FC = () => {
             </div>
           </div>
           {/* Right Side - Achievement Stats (Blue Background) */}
-          <div className="bg-blue-600 p-6">
+          <div className="bg-primaryBlue p-6">
             <div className="w-full h-full flex  items-center">
               <div className="w-3/4">
                 <div className="flex justify-center items-center">

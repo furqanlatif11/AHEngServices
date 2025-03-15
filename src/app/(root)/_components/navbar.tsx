@@ -227,7 +227,7 @@ const Navbar: React.FC = () => {
                 type="button"
               >
                 <a href="mailto:sales@ahengineeringservices.com">
-                  <div className="bg-blue-600 rounded-md h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[166px] z-10 duration-500">
+                  <div className="bg-primaryBlue rounded-md h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[166px] z-10 duration-500">
                     <svg
                       fill="#FFFFFF"
                       height="25px"
@@ -237,11 +237,11 @@ const Navbar: React.FC = () => {
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 483.3 483.3"
                     >
-                      <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                      <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
                       <g
                         id="SVGRepo_tracerCarrier"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       ></g>
                       <g id="SVGRepo_iconCarrier">
                         {" "}
@@ -276,11 +276,11 @@ const Navbar: React.FC = () => {
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 473.806 473.806"
                     >
-                      <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                      <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
                       <g
                         id="SVGRepo_tracerCarrier"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       ></g>
                       <g id="SVGRepo_iconCarrier">
                         {" "}
