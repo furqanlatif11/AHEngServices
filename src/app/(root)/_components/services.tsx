@@ -14,7 +14,7 @@ type Service = {
 };
 
 const Services: React.FC = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Services Data
   const services: Service[] = [
@@ -23,33 +23,33 @@ const Services: React.FC = () => {
       image: "/assets/images/commisioning.png",
       number: 1,
       label: "Expert Setup",
-      link: '/services',
+      link: "/service/installation",
     },
     {
       title: "Commissioning",
       image: "/assets/images/commisioning.png",
       number: 2,
       label: "Seamless Integration",
-      link: '',
+      link: "/service/installation",
     },
     {
       title: "PLC Programming",
       image: "/assets/images/commisioning.png",
       number: 3,
       label: "Advanced Automation",
-      link: '',
+      link: "",
     },
     {
       title: "Technical Support",
       image: "/assets/images/commisioning.png",
       number: 4,
       label: "24/7 Assistance",
-      link: '',
+      link: "",
     },
   ];
 
   return (
-    <section className="py-20 bg-gray-100">
+    <section className="py-20 ">
       <div className="customWidth mx-auto px-6 lg:px-0">
         {/* Header Section */}
         <motion.div
@@ -83,9 +83,16 @@ const Services: React.FC = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
+          <h2 className="text-2xl font-bold">
+            Need a Custom Automation Solution?
+          </h2>
+          <p className="">
+            Our team of experienced engineers is ready to help you implement the
+            perfect automation system for your specific requirements.
+          </p>
           <button
-            onClick={() => setIsModalOpen(true)}
-            className="bg-red-600 text-white px-6 py-3 rounded-lg text-lg font-medium shadow-md hover:bg-red-700 transition"
+            // onClick={() => setIsModalOpen(true)}
+            className="bg-primaryBlue mt-6 text-white px-6 py-3 rounded-lg text-lg font-medium shadow-md hover:bg-blue-600 transition"
           >
             Get a Free Consultation
           </button>
@@ -125,7 +132,10 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
         <h3 className="text-white text-2xl font-bold mt-3">{service.title}</h3>
 
         {/* Learn More Button (Hidden Initially) */}
-        <Link href={service.link} className="absolute bottom-2 left-20 w-full transform translate-y-full group-hover:translate-y-0 transition-transform duration-500  bg-opacity-70 py-3 text-white text-center font-semibold">
+        <Link
+          href={service.link}
+          className="absolute bottom-2 left-20 w-full transform translate-y-full group-hover:translate-y-0 transition-transform duration-500  bg-opacity-70 py-3 text-white text-center font-semibold"
+        >
           Learn More
         </Link>
       </div>

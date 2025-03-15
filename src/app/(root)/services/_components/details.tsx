@@ -8,7 +8,7 @@ const Details: React.FC = () => {
   const isInView = useInView(ref, { once: true, amount: 0.3 }); // ✅ Use `once` instead of `triggerOnce`
 
   return (
-    <section ref={ref} className="py-16 bg-gray-100">
+    <section ref={ref} className="py-16 ">
       {/* Image and Text Section */}
       <div className="customWidth mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mt-12">
