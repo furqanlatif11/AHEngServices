@@ -38,9 +38,7 @@ const AutomationServices: React.FC = () => {
           Our Comprehensive Automation Services
         </h2>
         <p className="mt-4 text-lg text-gray-700">
-          We provide end-to-end industrial automation solutions tailored to your
-          specific industry needs, helping you stay competitive in today's
-          rapidly evolving manufacturing landscape.
+        We deliver comprehensive industrial automation solutions customized to meet your industry&apos;s unique needs, ensuring you stay ahead in today&apos;s fast-changing manufacturing landscape.
         </p>
       </div>
 
