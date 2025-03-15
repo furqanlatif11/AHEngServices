@@ -39,7 +39,7 @@ const AutomationServices: React.FC = () => {
         </h2>
         <p className="mt-4 text-lg text-gray-700">
           We provide end-to-end industrial automation solutions tailored to your
-          specific industry needs, helping you stay competitive in todays
+          specific industry needs helping you stay competitive in todays
           rapidly evolving manufacturing landscape.
         </p>
       </div>
