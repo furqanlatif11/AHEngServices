@@ -20,36 +20,36 @@ const Services: React.FC = () => {
   const services: Service[] = [
     {
       title: "Installation",
-      image: "/assets/images/commisioning.png",
+      image: "/assets/images/Installation.png",
       number: 1,
       label: "Expert Setup",
       link: "/service/installation",
     },
     {
       title: "Commissioning",
-      image: "/assets/images/commisioning.png",
+      image: "/assets/images/Commionisng.png",
       number: 2,
       label: "Seamless Integration",
-      link: "/service/installation",
+      link: "/service/commissioning",
     },
     {
       title: "PLC Programming",
-      image: "/assets/images/commisioning.png",
+      image: "/assets/images/PLC Programming.png",
       number: 3,
       label: "Advanced Automation",
       link: "",
     },
     {
-      title: "Technical Support",
-      image: "/assets/images/commisioning.png",
+      title: "Authentic Supplier",
+      image: "/assets/images/Support.png",
       number: 4,
-      label: "24/7 Assistance",
+      label: "Wide Products Range",
       link: "",
     },
   ];
 
   return (
-    <section className="py-20 ">
+    <section className="py-10 ">
       <div className="customWidth mx-auto px-6 lg:px-0">
         {/* Header Section */}
         <motion.div
@@ -74,29 +74,6 @@ const Services: React.FC = () => {
             <ServiceCard key={index} service={service} />
           ))}
         </div>
-
-        {/* CTA Button */}
-        <motion.div
-          className="text-center mt-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-2xl font-bold">
-            Need a Custom Automation Solution?
-          </h2>
-          <p className="">
-            Our team of experienced engineers is ready to help you implement the
-            perfect automation system for your specific requirements.
-          </p>
-          <button
-            // onClick={() => setIsModalOpen(true)}
-            className="bg-primaryBlue mt-6 text-white px-6 py-3 rounded-lg text-lg font-medium shadow-md hover:bg-blue-600 transition"
-          >
-            Get a Free Consultation
-          </button>
-        </motion.div>
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ export default function AboutPage() {
       <About />
       <History/>
       <WhoWeAre/>
-      <ConsultationBanner/>
+      <ConsultationBanner title="Optimize Your Industrial Processes with Expert Automation!" backgroundColor={true}/>
       <ProfileSection/>
       <IndustriesWeServe/>
       <TestimonialCarousel/>
