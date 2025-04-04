@@ -3,6 +3,7 @@ import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import Image from "next/image";
 
 interface Product {
   title: string;
@@ -122,10 +123,12 @@ const ProductCard: React.FC<{
       )}
 
       {/* Product Image */}
-      <img
+      <Image
         src={product.img}
         alt={product.title}
         className="w-full h-72 object-cover rounded-md mb-4"
+        width={500}
+        height={500}
       />
 
       {/* Product Details */}

@@ -5,6 +5,7 @@ import Slider from "react-slick";
 // import "slick-carousel/slick/slick.css";
 // import "slick-carousel/slick/slick-theme.css";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 
 const HeroSection: React.FC = () => {
   const sliderRef = useRef<Slider | null>(null);
@@ -56,10 +57,12 @@ const HeroSection: React.FC = () => {
             key={index}
             className="relative  h-[75vh]   flex flex-col justify-center items-center text-center"
           >
-            <img
+            <Image
               src={slide.image}
               alt={`Slide ${index + 1}`}
-              className=" object-cover w-full h-full  "
+              className=" object-cover w-full h-full"
+              width={500}
+              height={500}
             />
             <div className=" absolute inset-0 bg-black bg-opacity-50 z-0"></div>
             <div className="customWidth absolute inset-0 flex flex-col justify-center items-start z-10 px-4 text-start">

@@ -3,6 +3,7 @@
 import React from "react";
 import { FaSmile, FaCheckCircle, FaHandshake, FaUsers } from "react-icons/fa";
 import { motion } from "framer-motion"; // Import Framer Motion
+import Image from "next/image";
 
 const stats = [
   {
@@ -43,10 +44,12 @@ const ContactForm: React.FC = () => {
           whileInView={{ scale: 1 }} // Zoom out to the normal size when in view
           transition={{ duration: 1.2 }} // Duration for the zoom-out effect
         >
-          <img
+          <Image
             src="/assets/images/Maintenance.png"
             alt="Contact Us"
             className="w-full h-full object-cover rounded-lg shadow-lg"
+            width={500}
+            height={500}
           />
 
           {/* Stats Cards - Positioned Over Image */}
