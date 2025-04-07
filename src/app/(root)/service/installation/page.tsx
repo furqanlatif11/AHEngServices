@@ -3,11 +3,14 @@ import Header from "./_components/header";
 import InstallationProcess from "../installation/_components/process";
 import ConsultationBanner from "../../about/_components/consultation";
 import WhyChooseUs from "../../services/_components/why-us";
+import InstallationServices from "./_components/install-service";
+import ServiceFloatingNav from "../../_components/sercviefloatingnav";
 
 export default function AboutPage() {
   return (
     <div className="bg-blue-50">
       <Header />
+      <InstallationServices/>
       <InstallationProcess />
       <ConsultationBanner
         title="Need Expert Installation Services?"
@@ -15,6 +18,7 @@ export default function AboutPage() {
         backgroundColor={false}
       />
       <WhyChooseUs />
+      <ServiceFloatingNav/>
     </div>
   );
 }

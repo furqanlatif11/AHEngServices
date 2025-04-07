@@ -5,7 +5,7 @@ import Navbar from "../../_components/navbar";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Installation - AH Engineering Services",
+  title: "Commissioning - AH Engineering Services",
   description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
   openGraph: {
     title: "Services - AH Engineering Services",

@@ -12,7 +12,6 @@ type Service = {
   label: string;
   link: string;
 };
-
 const Services: React.FC = () => {
   // const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -37,7 +36,7 @@ const Services: React.FC = () => {
       image: "/assets/images/PLC Programming.png",
       number: 3,
       label: "Advanced Automation",
-      link: "",
+      link: "/service/plc-programming",
     },
     {
       title: "Authentic Supplier",

@@ -85,7 +85,7 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, onClose }
           </div>
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition"
+            className="w-full bg-primaryBlue text-white p-2 rounded-lg hover:bg-blue-700 transition"
           >
             Submit Request
           </button>

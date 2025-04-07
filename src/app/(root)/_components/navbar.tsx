@@ -162,9 +162,9 @@ const Navbar: React.FC = () => {
                       </div>
                       <div className="lg:col-span-2 flex gap-4 border-l pl-6">
                         <div>
-                          <h4 className="text-lg font-semibold text-black mb-4 mt-10">
+                          <p className="text-lg font-semibold text-black mb-4 mt-10">
                             Core Capabilities
-                          </h4>
+                          </p>
                           <ul className="space-y-2">
                             {[
                               "PLC",

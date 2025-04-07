@@ -38,11 +38,11 @@ const steps = [
 
 const InstallationProcess: React.FC = () => {
   return (
-    <section className="py-16 ">
+    <section className="py-16" style={{backgroundImage: "url('/assets/images/installationProcessImage.webp')", backgroundSize: 'cover'}}>
       <div className="customWidth mx-auto px-6">
         {/* Section Header */}
         <motion.h2
-          className="sectionHeading font-bold text-center text-gray-800 mb-12"
+          className="sectionHeading font-bold text-center text-white mb-12"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}

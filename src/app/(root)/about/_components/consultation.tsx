@@ -25,7 +25,7 @@ const ConsultationBanner: React.FC<ConsultationBannerProps> = ({ title, subtitle
         <p className="text-base text-[#222222] mb-4">{subtitle}</p>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300"
+          className="bg-primaryBlue hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300"
         >
           Book a Free Consultation
         </button>

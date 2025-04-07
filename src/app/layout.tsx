@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import "./globals.scss"; // Import global styles
 import Navbar from "./(root)/_components/navbar";
 import Footer from "./(root)/_components/footer";
+import BackToTopButton from "./(root)/_components/top-button";
+import WhatsappButton from "./(root)/_components/whatsapp-btn";
 
 // Load Space Grotesk font from Google Fonts
 const spaceGrotesk = Space_Grotesk({
@@ -51,6 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <BackToTopButton/>
+        <WhatsappButton/>
       </body>
     </html>
   );
