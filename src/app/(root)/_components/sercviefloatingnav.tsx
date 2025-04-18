@@ -29,7 +29,7 @@ const services = [
   {
     name: "Products",
     icon: <ShoppingCart className="h-5 w-5" />,
-    link: "/products",
+    link: "/service/products",
   },
 ];
 

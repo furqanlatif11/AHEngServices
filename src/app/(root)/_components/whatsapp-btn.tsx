@@ -5,17 +5,32 @@ import Image from 'next/image';
 const WhatsAppChat = () => {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
+  const [messageVisible, setMessageVisible] = useState(false);
+
+  const showTypingIndicator = () => {
+    setIsTyping(true);
+    setMessageVisible(false);
+    setTimeout(() => {
+      setIsTyping(false);
+      setMessageVisible(true);
+    }, 3000);
+  };
 
   useEffect(() => {
-    let autoOpenTimeout: NodeJS.Timeout;
-    if (!isChatOpen) {
-      autoOpenTimeout = setTimeout(() => {
-        setIsChatOpen(true);
-      }, 3000); // Auto-open chat after 3 seconds
-    }
+    if (typeof window === 'undefined') return;
 
-    return () => clearTimeout(autoOpenTimeout);
-  }, [isChatOpen]);
+    const alreadyOpened = localStorage.getItem('whatsappChatOpened');
+
+    if (!alreadyOpened) {
+      const timer = setTimeout(() => {
+        setIsChatOpen(true);
+        showTypingIndicator();
+        localStorage.setItem('whatsappChatOpened', 'true');
+      }, 10000); // 10 seconds delay
+
+      return () => clearTimeout(timer);
+    }
+  }, []);
 
   const handleCloseChat = () => {
     setIsChatOpen(false);
@@ -23,6 +38,7 @@ const WhatsAppChat = () => {
 
   const handleOpenChat = () => {
     setIsChatOpen(true);
+    showTypingIndicator();
   };
 
   const handleWhatsAppClick = () => {
@@ -32,48 +48,29 @@ const WhatsAppChat = () => {
     );
   };
 
-  const showTypingIndicator = () => {
-    setIsTyping(true);
-    setTimeout(() => {
-      setIsTyping(false);
-      showIncomingMessage();
-    }, 3000); // Show typing indicator for 3 seconds
-  };
-
-  const showIncomingMessage = () => {
-    // Show the incoming message after typing indicator disappears
-    const incomingMessage = 'Hi there, I\'m Marie Smith, and this is my sales pitch.';
-    // Add the incoming message dynamically if needed
-  };
-
   return (
     <div className="relative">
-      {/* Chat icon */}
-      {!isChatOpen && (
-        <div
-          onClick={handleOpenChat}
-          className="fixed bottom-4 right-4 w-16 h-16 bg-[#25d366] rounded-full flex items-center justify-center cursor-pointer shadow-lg animate-wave"
-        >
-          <Image
-            src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
-            alt="WhatsApp"
-            width={35}
-            height={35}
-          />
-        </div>
-      )}
+      {/* Floating Icon */}
+      <div
+        onClick={handleOpenChat}
+        className="fixed bottom-4 left-4 w-16 h-16 bg-[#25d366] rounded-full flex items-center justify-center cursor-pointer shadow-lg z-50"
+      >
+        <Image
+          src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+          alt="WhatsApp"
+          width={35}
+          height={35}
+        />
+      </div>
 
-      {/* Chat window */}
+      {/* Chat Window */}
       {isChatOpen && (
-        <div
-          className="fixed right-4 bottom-24 w-[300px] bg-[#e5ddd5] z-50 opacity-100 transition-all transform translate-y-0"
-        >
-          {/* Chat header */}
+        <div className="fixed left-4 bottom-24 w-[300px] bg-[#e5ddd5] z-40 transition-all transform translate-y-0 rounded-xl shadow-lg">
           <div className="flex items-center justify-between bg-[#075e54] text-white p-3 rounded-t-xl">
             <div className="flex items-center">
               <div className="relative w-10 h-10 mr-2">
                 <Image
-                  src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?q=80&w=2669&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?q=80&w=2669&auto=format&fit=crop"
                   alt="Avatar"
                   layout="fill"
                   className="rounded-full object-cover"
@@ -81,7 +78,7 @@ const WhatsAppChat = () => {
                 <div className="absolute bottom-0 right-0 w-3 h-3 bg-[#25d366] rounded-full border-2 border-[#075e54]" />
               </div>
               <div>
-                <h1 className="text-lg">Marie Smith</h1>
+                <h1 className="text-lg">Ahmad Faizan</h1>
                 <div className="text-sm text-gray-300">online</div>
               </div>
             </div>
@@ -93,8 +90,7 @@ const WhatsAppChat = () => {
             </button>
           </div>
 
-          {/* Chat content */}
-          <div className="h-72 overflow-y-auto p-3">
+          <div className="h-72 overflow-y-auto p-3 space-y-2">
             {isTyping && (
               <div className="flex items-center mb-3">
                 <div className="h-2 w-2 rounded-full bg-gray-400 animate-pulse mr-2" />
@@ -102,10 +98,13 @@ const WhatsAppChat = () => {
                 <div className="h-2 w-2 rounded-full bg-gray-400 animate-pulse" />
               </div>
             )}
-            {/* Add incoming message here */}
+            {messageVisible && (
+              <div className="bg-white px-3 py-2 rounded-lg shadow text-sm max-w-[80%]">
+                Hi there, I&apos;m Ahmad Faizan, and this is my sales pitch. How can I help you today?
+              </div>
+            )}
           </div>
 
-          {/* Message input */}
           <div className="flex items-center bg-[#f0f0f0] p-2 rounded-b-xl">
             <button
               onClick={handleWhatsAppClick}

@@ -9,7 +9,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "./navbar.scss";
 import Image from "next/image";
-
+import { ChevronDown } from 'lucide-react';
 interface MegaMenuItemProps {
   href: string;
   imgSrc: string;
@@ -113,13 +113,12 @@ const Navbar: React.FC = () => {
               >
                 <button
                   type="button"
-                  className="dropdown-toggle pt-2"
+                  className="dropdown-toggle pt-2 flex items-center"
                   aria-expanded={isMegaMenuOpen}
                 >
                   Products{" "}
-                  <FontAwesomeIcon
-                    icon={faCaretDown}
-                    className="dropdown-arrow"
+                  <ChevronDown
+                  size={20}
                   />
                 </button>
                 <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
@@ -256,7 +255,7 @@ const Navbar: React.FC = () => {
                       </g>
                     </svg>
                   </div>
-                  <p className="translate-x-2 text-base">Email Us</p>
+                  <p className="translate-x-2 text-base">Get Quote</p>
                 </a>
               </button>
               <button
