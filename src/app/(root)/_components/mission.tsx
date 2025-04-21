@@ -16,7 +16,7 @@ const Mission: React.FC = () => {
           Mission Statement
         </motion.h1>
         <motion.p
-          className="mt-6 paragraph"
+          className="mt-6 paragraph text-center"
           whileInView={{ opacity: 1, y: 0 }}
           initial={{ opacity: 0, y: -30 }}
           transition={{ duration: 0.8, delay: 0.2 }}

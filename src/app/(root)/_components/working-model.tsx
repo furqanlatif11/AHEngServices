@@ -110,7 +110,7 @@ const WorkingModel: React.FC = () => {
                 exit={{ opacity: 0, x: 50 }}
                 transition={{ duration: 0.5 }}
               >
-                <h3 className="sectionInnerHeading font-semibold text-blue-600">
+                <h3 className="sectionInnerHeading font-semibold text-primaryBlue">
                   {workingModels[currentIndex].title}
                 </h3>
                 <p className="paragraph text-gray-600 mt-4">
@@ -123,7 +123,7 @@ const WorkingModel: React.FC = () => {
                       key={index}
                       className="flex items-center space-x-3 text-gray-700"
                     >
-                      <span className="w-2.5 h-2.5 bg-blue-600 rounded-full"></span>
+                      <span className="w-2.5 h-2.5 bg-primaryBlue rounded-full "></span>
                       <span>{point}</span>
                     </li>
                   ))}

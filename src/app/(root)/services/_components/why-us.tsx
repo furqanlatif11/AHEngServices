@@ -1,88 +1,104 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaTools, FaIndustry, FaRobot, FaAward } from 'react-icons/fa';
+import React from "react";
+import { motion } from "framer-motion";
+import { FaTools, FaIndustry, FaRobot, FaAward } from "react-icons/fa";
 
 const stats = [
-  { id: 1, value: '1500+', label: 'Successful Projects' },
-  { id: 2, value: '99%', label: 'Client Satisfaction' },
-  { id: 3, value: '20+', label: 'Industries Served' },
-  { id: 4, value: '25+', label: 'Years of Experience' },
+  { id: 1, value: "1500+", label: "Projects Completed" },
+  { id: 2, value: "99%", label: "Client Retention" },
+  { id: 3, value: "20+", label: "Industries Covered" },
+  { id: 4, value: "25+", label: "Years in Business" },
 ];
 
 const features = [
-  { id: 1, icon: <FaTools size={40} />, title: 'Expert Engineers', text: 'Certified professionals delivering cutting-edge automation.' },
-  { id: 2, icon: <FaIndustry size={40} />, title: 'Industry Experience', text: 'Decades of experience across manufacturing, energy, and oil & gas.' },
-  { id: 3, icon: <FaRobot size={40} />, title: 'Innovative Solutions', text: 'Utilizing AI, IoT, and robotics for smart manufacturing.' },
-  { id: 4, icon: <FaAward size={40} />, title: 'Proven Success', text: 'Recognized for excellence in industrial automation.' },
+  {
+    id: 1,
+    icon: <FaTools size={24} />,
+    title: "Certified Experts",
+    description:
+      "Engineers with deep domain knowledge and hands-on field experience.",
+  },
+  {
+    id: 2,
+    icon: <FaIndustry size={24} />,
+    title: "Industrial Edge",
+    description:
+      "Built for industries with real-time automation and smart systems.",
+  },
+  {
+    id: 3,
+    icon: <FaRobot size={24} />,
+    title: "Future-Ready Tech",
+    description:
+      "We embrace AI, IoT, and ML for next-gen industrial intelligence.",
+  },
+  {
+    id: 4,
+    icon: <FaAward size={24} />,
+    title: "Award-Winning Legacy",
+    description:
+      "Recognized for quality, reliability, and impactful innovation.",
+  },
 ];
 
 const WhyChooseUs = () => {
   return (
-    <section className="customWidth ">
-      <div className="max-w-screen-xl mx-auto px-6 text-center py-10">
-        {/* Header Section */}
-        <motion.h2 
-          className="sectionHeading font-bold text-gray-800"
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+    <section className="py-20">
+      <div className="customWidth mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-end">
+        {/* Right: Feature Cards */}
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-2 gap-6"
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          Why Choose Us?
-        </motion.h2>
-        <p className="text-gray-600 mt-4 text-lg max-w-2xl mx-auto">
-          Trusted by top industries, we provide cutting-edge automation solutions tailored to your business needs.
-        </p>
-
-        {/* Stats Section */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
-          {stats.map((stat) => (
-            <motion.div 
-              key={stat.id} 
-              className="bg-white p-6 rounded-lg shadow-md text-center"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 * stat.id }}
-              viewport={{ once: true }}
-            >
-              <h3 className="text-3xl font-bold text-primaryRed">{stat.value}</h3>
-              <p className="text-gray-600 mt-2">{stat.label}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Features Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
           {features.map((feature) => (
-            <motion.div 
-              key={feature.id} 
-              className="bg-white p-6 rounded-lg shadow-lg flex flex-col items-center text-center"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 * feature.id }}
-              viewport={{ once: true }}
+            <motion.div
+              key={feature.id}
+              className="bg-white hover:bg-primaryBlue hover:text-white shadow-md hover:shadow-xl transition duration-300 rounded-xl p-6 flex flex-col gap-3 group"
+              whileHover={{ scale: 1.03 }}
             >
-              <div className="text-primaryBlue mb-4">{feature.icon}</div>
-              <h3 className="text-xl font-bold text-gray-800">{feature.title}</h3>
-              <p className="text-gray-600 mt-2">{feature.text}</p>
+              <div className="text-primaryBlue group-hover:text-white">
+                {feature.icon}
+              </div>
+              <h4 className="text-lg font-semibold">{feature.title}</h4>
+              <p className="text-sm text-gray-600 group-hover:text-white">
+                {feature.description}
+              </p>
             </motion.div>
           ))}
-        </div>
-
-        {/* Call to Action */}
-        {/* <motion.div 
-          className="mt-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+        </motion.div>
+        {/* Left: Text and Stats */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <a href="/contact" className="bg-primaryBlue text-white px-8 py-3 rounded-lg text-lg font-medium shadow-md hover:bg-blue-600 transition">
-            Get a Free Consultation
-          </a>
-        </motion.div> */}
+          <h2 className="sectionHeading  font-bold text-gray-800 leading-tight mb-6">
+            What Makes Us Different?
+          </h2>
+          <p className="text-gray-600 text-lg mb-10">
+            From custom-built automation to AI-powered solutions, our end-to-end
+            services help industries work smarter, safer, and faster.
+          </p>
+
+          <div className="grid grid-cols-2 gap-6">
+            {stats.map((stat) => (
+              <div
+                key={stat.id}
+                className="bg-white/80 backdrop-blur-md shadow-lg rounded-xl p-6 text-center border border-gray-200 hover:shadow-xl transition duration-300"
+              >
+                <h3 className="text-3xl font-extrabold text-primaryRed">
+                  {stat.value}
+                </h3>
+                <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

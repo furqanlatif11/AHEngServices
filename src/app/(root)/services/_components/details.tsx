@@ -8,7 +8,7 @@ const Details: React.FC = () => {
   const isInView = useInView(ref, { once: true, amount: 0.3 }); // ✅ Use `once` instead of `triggerOnce`
 
   return (
-    <section ref={ref} className="py-16 ">
+    <section ref={ref} className="py-2 ">
       {/* Image and Text Section */}
       <div className="customWidth mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mt-12">
@@ -23,15 +23,12 @@ const Details: React.FC = () => {
               Our Expertise in Action
             </motion.h3>
             <motion.p
-              className="text-lg sm:text-xl mb-6"
+              className="paragraph mb-6 text-justify"
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1, delay: 0.3 }}
             >
-              We specialize in offering innovative solutions for industries
-              ranging from manufacturing and aerospace to energy and
-              pharmaceuticals. Our team ensures each project is executed with
-              precision and reliability.
+            At A.H. Engineering Services, we take pride in offering innovative and highly customized automation solutions designed to meet the unique needs of various industries, including manufacturing, aerospace, energy, pharmaceuticals, and many more. With extensive experience and a commitment to excellence, we tackle the most complex challenges in each sector, from improving production efficiency to streamlining supply chain management. Our solutions are crafted to boost operational productivity, reduce downtime, and enhance workplace safety through the seamless integration of cutting-edge technologies like AI, IoT, and robotics. We understand the critical nature of regulatory compliance, and we ensure that each project is executed with precision, adhering to industry standards. Whether it's optimizing industrial processes, automating workflows, or providing end-to-end system integration, our team of experts is dedicated to delivering reliable, sustainable, and future-proof solutions that empower businesses to thrive in an ever-evolving market.
             </motion.p>
           </div>
 

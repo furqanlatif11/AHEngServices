@@ -11,10 +11,10 @@ export default function AboutPage() {
   return (
     <>
       <About />
-      <History/>
       <WhoWeAre/>
-      <ConsultationBanner title="Optimize Your Industrial Processes with Expert Automation!" backgroundColor={true}/>
+      <History/>
       <ProfileSection/>
+      <ConsultationBanner title="Optimize Your Industrial Processes with Expert Automation!" subtitle="" backgroundColor={true}/>
       <IndustriesWeServe/>
       <TestimonialCarousel/>
       <SalesInquiryForm/>

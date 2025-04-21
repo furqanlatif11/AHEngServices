@@ -5,9 +5,9 @@ import { motion } from "framer-motion";
 
 const ContactForm = () => {
   return (
-    <section className="customWidth py-20 px-6 ">
+    <section className="pb-20 px-6 ">
       <motion.div
-        className="bg-white  rounded-3xl p-10 max-w-5xl mb-20 mx-auto border border-gray-300 "
+        className=" rounded-3xl p-10 max-w-4xl mb-20 mx-auto border border-gray-300 "
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
@@ -108,16 +108,13 @@ const ContactForm = () => {
 
           {/* File Upload */}
           <div className="md:col-span-2">
-            <label
-              htmlFor="file"
-              className="block text-gray-600 text-sm mb-2"
-            >
+            <label htmlFor="file" className="block text-gray-600 text-sm mb-2">
               Upload File (optional)
             </label>
             <input
               type="file"
               id="file"
-              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold  file:text-primaryBlue file:bg-white hover:file:bg-blue-100"
               placeholder="Attach file related to your query"
             />
           </div>

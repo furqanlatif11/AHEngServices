@@ -44,7 +44,7 @@ const ProfileSection: React.FC = () => {
         <div className="mx-auto  px-6 md:px-0 grid grid-cols-1 md:grid-cols-2 ">
           {/* Left Side - Text Section (White Background) */}
           <div className="md:flex md:justify-end">
-            <div className="md:w-3/4 space-y-6   p-6 ">
+            <div className="md:w-3/4 space-y-6 p-6 ">
               <h4 className="text-lg font-bold text-primaryBlue">
                 Welcome to AH Engineering Services
               </h4>
@@ -60,8 +60,8 @@ const ProfileSection: React.FC = () => {
               {/* <p className="paragraph text-gray-600">
               Our team takes pride in developing customized solutions for every client, taking into account their unique business challenges and objectives. Whether you're looking to implement predictive maintenance systems, automate complex operations, or enhance energy efficiency in your facility, AH Engineering Services is your trusted partner for transforming industrial operations.
               </p> */}
-              <Link href=''>
-              <button className="border border-primaryBlue text-primaryBlue py-2 mt-4  px-4 rounded hover:bg-primaryBlue hover:text-white transition">
+              <Link href='/about'>
+              <button className="border border-primaryBlue text-primaryBlue py-2 mt-4  px-4 rounded-full hover:bg-primaryBlue hover:text-white transition">
                 Learn More
                 </button>
               </Link>

@@ -10,6 +10,7 @@ import FeaturedProducts from "./_components/featured-product";
 import ProfileSection from "./_components/profile";
 import SalesInquiryForm from "./_components/contact-form";
 import Testimonial from "./_components/testimonials";
+import TopClients from "./_components/clients";
 
 // Metadata for SEO
 export const metadata: Metadata = {
@@ -44,6 +45,7 @@ export default function Home() {
       <Services/>
       <Industries/>
       <TechnologiesMarquee/>
+      <TopClients/>
       <WorkingModel/>
       <Testimonial/>
       <SalesInquiryForm/>

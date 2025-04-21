@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+'use cleint';
+import React, { useState, useEffect } from "react";
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -11,12 +12,31 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, onClose }
     email: "",
     contact: "",
     query: "",
+    file: null as File | null,
   });
+
+  // Lock background scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden"; // Lock body scroll
+    } else {
+      document.body.style.overflow = "auto"; // Unlock body scroll
+    }
+    return () => {
+      document.body.style.overflow = "auto"; // Clean up to ensure scrolling is re-enabled on component unmount
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null; // Don't render if modal is not open
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setFormData({ ...formData, file: e.target.files[0] });
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -72,6 +92,18 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, onClose }
               placeholder="Enter your phone number"
             />
           </div>
+          {/* File Upload */}
+          <div className="md:col-span-2">
+            <label htmlFor="file" className="block text-gray-600 text-sm mb-2">
+              Upload File (optional)
+            </label>
+            <input
+              type="file"
+              id="file"
+              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold  file:text-primaryBlue file:bg-white hover:file:bg-blue-100"
+              placeholder="Attach file related to your query"
+            />
+          </div>
           <div>
             <label className="text-gray-700 block text-sm font-medium">Your Query</label>
             <textarea
@@ -83,6 +115,7 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({ isOpen, onClose }
               placeholder="Describe your requirements"
             ></textarea>
           </div>
+          
           <button
             type="submit"
             className="w-full bg-primaryBlue text-white p-2 rounded-lg hover:bg-blue-700 transition"

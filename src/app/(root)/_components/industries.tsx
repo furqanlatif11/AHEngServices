@@ -58,19 +58,19 @@ const Industries: React.FC = () => {
           </p>
         </div>
 
-        {/* Industries Grid */}
-        <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-8 pt-12">
+        {/* Tag Cloud */}
+        <div className="flex flex-wrap justify-center gap-3 mt-10">
           {industries.map((industry, index) => (
             <motion.div
               key={index}
-              className="bg-white shadow-lg rounded-lg p-6 flex flex-col items-center transition-transform transform hover:scale-105 hover:shadow-xl"
-              initial={{ opacity: 0, y: 30 }}
+              className="flex items-center gap-3 px-4 py-2 paragraph rounded-full bg-blue-50 hover:bg-primaryBlue hover:text-white text-gray-800 text-sm font-medium shadow-sm transition-all cursor-pointer"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
+              transition={{ duration: 0.3, delay: index * 0.03 }}
             >
-              <FontAwesomeIcon icon={industry.icon} size="2x" className="text-blue-600 mb-4" />
-              <h3 className="text-lg font-semibold text-gray-800 text-center">{industry.name}</h3>
+              <FontAwesomeIcon icon={industry.icon} className="text-primaryRed group-hover:text-white" />
+              {industry.name}
             </motion.div>
           ))}
         </div>

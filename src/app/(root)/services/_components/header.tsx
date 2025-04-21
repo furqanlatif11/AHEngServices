@@ -68,7 +68,7 @@ const Header: React.FC = () => {
             </motion.a> */}
 
             <motion.a
-              href=""
+              href="/contact"
               className="font-sans flex justify-center gap-2 items-center px-6 py-2 shadow-xl text-base text-gray-50  backdrop-blur-md lg:font-semibold border-gray-50 relative z-10 overflow-hidden border-2 rounded-full group before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-[#FFFFFF] hover:text-black before:-z-10 before:aspect-square before:hover:scale-200 before:hover:duration-500"
               type="button"
               initial={{ opacity: 0 }}

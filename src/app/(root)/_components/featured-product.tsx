@@ -161,7 +161,7 @@ const ProductCard: React.FC<{
           Request a Quote
         </button>
 
-        <Link href={product.url} className="relative inline-block">
+        {/* <Link href={product.url} className="relative inline-block">
           <button
             className="text-white bg-primaryBlue border border-primaryBlue rounded-full px-3 py-1 hover:bg-white hover:text-blue-600 absolute bottom-10 right-2 text-2xl transition-transform duration-300 hover:scale-110"
             onMouseEnter={() => setHovered(true)}
@@ -174,7 +174,7 @@ const ProductCard: React.FC<{
               Explore All
             </span>
           )}
-        </Link>
+        </Link> */}
       </div>
     </motion.div>
   );
@@ -225,10 +225,10 @@ const ProductSection: React.FC = () => {
           {categories.map((category) => (
             <button
               key={category}
-              className={`px-4 py-2 text-xl  border border-blue-600 rounded-full font-medium whitespace-nowrap transition ${
+              className={`px-4 py-2 text-xl  border border-primaryBlue hover:bg-blue-100 hover:text-primaryBlue rounded-full font-medium whitespace-nowrap transition ${
                 activeCategory === category
                   ? "border-b-2 border-primaryBlue text-white bg-primaryBlue"
-                  : "text-gray-600 hover:text-blue-600"
+                  : "text-primaryBlue "
               }`}
               onClick={() => setActiveCategory(category)}
             >

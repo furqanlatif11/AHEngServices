@@ -7,10 +7,11 @@ import ConsultationModal from "../../_components/consultation-modal";
 interface ConsultationBannerProps {
   title: string;
   subtitle: string;
+  btnText?: string; // Optional prop for button text
   backgroundColor?: boolean; // Optional prop to enable background color
 }
 
-const ConsultationBanner: React.FC<ConsultationBannerProps> = ({ title, subtitle, backgroundColor = false }) => {
+const ConsultationBanner: React.FC<ConsultationBannerProps> = ({ title, subtitle, backgroundColor, btnText = false }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
@@ -21,13 +22,13 @@ const ConsultationBanner: React.FC<ConsultationBannerProps> = ({ title, subtitle
       className={`px-6 py-12 my-12 ${backgroundColor ? "bg-blue-100" : "bg-transparent"}`}
     >
       <div className="customWidth mx-auto text-center">
-        <h2 className="sectionHeading font-bold text-black mb-4">{title}</h2>
+        <h2 className="sectionHeading font-bold text-primaryBlue mb-4">{title}</h2>
         <p className="text-base text-[#222222] mb-4">{subtitle}</p>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="bg-primaryBlue hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300"
+          className="bg-primaryBlue hover:bg-transparent border border-primaryBlue hover:border-primaryBlue hover:text-primaryBlue text-white font-semibold py-3 px-6 rounded-full transition duration-300"
         >
-          Book a Free Consultation
+          {btnText || "Get a Free Consultation"}
         </button>
       </div>
 
