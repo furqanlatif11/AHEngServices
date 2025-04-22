@@ -70,7 +70,7 @@ const WhatsAppChat = () => {
             <div className="flex items-center">
               <div className="relative w-10 h-10 mr-2">
                 <Image
-                  src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?q=80&w=2669&auto=format&fit=crop"
+                  src="/assets/images/faizan 1.png"
                   alt="Avatar"
                   layout="fill"
                   className="rounded-full object-cover"

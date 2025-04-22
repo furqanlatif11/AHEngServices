@@ -5,11 +5,11 @@ import Navbar from "../../_components/navbar";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Commissioning - AH Engineering Services",
-  description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
+  title: "Products - AH Engineering Services",
+  description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
   openGraph: {
-    title: "Services - AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
+    title: "Products - AH Engineering Services",
+    description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
     url: "https://yourdomain.com/about",
     images: [
       {
