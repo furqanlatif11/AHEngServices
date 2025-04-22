@@ -11,6 +11,7 @@ import ProfileSection from "./_components/profile";
 import SalesInquiryForm from "./_components/contact-form";
 import Testimonial from "./_components/testimonials";
 import TopClients from "./_components/clients";
+import Faq, {FAQItem} from "./_components/faq";
 
 // Metadata for SEO
 export const metadata: Metadata = {
@@ -34,6 +35,32 @@ export const metadata: Metadata = {
   },
 };
 
+const faqData: FAQItem[] = [
+  {
+    question: "What industries do you serve with your automation solutions?",
+    answer: "We serve a wide range of industries including oil & gas, pharmaceuticals, food & beverage, water treatment, power generation, and manufacturing. Our solutions are always customized to meet specific industry requirements.",
+  },
+  {
+    question: "Can automation really reduce operational costs?",
+    answer: "Absolutely! By automating repetitive and manual processes, companies can significantly reduce errors, improve efficiency, and cut labor and energy costs over time.",
+  },
+  {
+    question: "How long does it take to install a complete automation system?",
+    answer: "The installation time depends on the size and complexity of the project. A basic system may take a few days, while a large-scale industrial setup can take several weeks, including testing and commissioning.",
+  },
+  {
+    question: "Do you offer training for our staff after installation?",
+    answer: "Yes, we provide hands-on training sessions and user manuals to ensure your team is fully comfortable operating and maintaining the installed systems.",
+  },
+  {
+    question: "Is remote monitoring and control possible with your systems?",
+    answer: "Yes, our modern automation systems support remote access, real-time monitoring, and control through secure cloud-based dashboards or dedicated mobile apps.",
+  },
+  {
+    question: "What makes your company different from other automation service providers?",
+    answer: "We combine deep industry expertise with a passion for innovation. Our team doesn’t just install systems — we craft end-to-end smart solutions that grow with your business.",
+  },
+];
 // Homepage Component
 export default function Home() {
   return (
@@ -48,6 +75,7 @@ export default function Home() {
       <TopClients/>
       <WorkingModel/>
       <Testimonial/>
+      <Faq data={faqData} />
       <SalesInquiryForm/>
       </>
   );

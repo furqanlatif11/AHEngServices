@@ -8,6 +8,7 @@ import ContactForm from "../contact/_components/form";
 import SolutionByIndustry from "./_components/solution-by-industry";
 
 export default function AboutPage() {
+  
   return (
     <div className="bg-blue-50">
      <Header/>

@@ -34,8 +34,8 @@ const stats = [
 
 const ContactForm: React.FC = () => {
   return (
-    <section className="customWidth mx-auto p-6 md:p-0">
-      <div className="grid grid-cols-1 md:grid-cols-2 mb-10 items-stretch">
+    <section className="customWidth mx-auto p-6 md:p-0 ">
+      <div className="grid grid-cols-1 md:grid-cols-2 mb-10 items-stretch mt-20">
         
         {/* Left Side - Full Height Image with Overlay Stats */}
         <motion.div
@@ -77,7 +77,7 @@ const ContactForm: React.FC = () => {
 
         {/* Right Side - Form */}
         <div className="flex flex-col justify-center p-8 bg-white rounded-lg shadow-lg h-full">
-          <h2 className="text-2xl font-bold mb-6 text-gray-800">Get in Touch</h2>
+          <h2 className="sectionHeading font-bold mb-6 text-gray-800">Get in Touch</h2>
           <form className="space-y-4">
             <div>
               <label className="block text-gray-700 font-medium">Name</label>

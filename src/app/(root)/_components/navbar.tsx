@@ -49,7 +49,7 @@ const Navbar: React.FC = () => {
   const [isMobileView, setIsMobileView] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
-
+  const [isOpen, setIsOpen] = useState(false);
   // Handle Resize and Scroll Events
   useEffect(() => {
     const handleResize = () => setIsMobileView(window.innerWidth <= 768);
@@ -349,12 +349,74 @@ const Navbar: React.FC = () => {
               </button>
             </div>
           )}
+          {/* Modal */}
+      {isOpen && (
+        <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center px-4">
+          <div className="bg-white p-6 rounded-lg w-full max-w-4xl relative">
+            <button
+              onClick={() => setIsOpen(false)}
+              className="absolute top-2 right-4 text-gray-600 hover:text-red-500 text-2xl"
+            >
+              &times;
+            </button>
+
+            <h2 className="text-2xl font-bold mb-6">Request a Quote</h2>
+
+            <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="flex flex-col space-y-4">
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  className="border border-gray-300 rounded-md p-3"
+                />
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  className="border border-gray-300 rounded-md p-3"
+                />
+                <input
+                  type="text"
+                  placeholder="Phone Number"
+                  className="border border-gray-300 rounded-md p-3"
+                />
+                <input
+                  type="text"
+                  placeholder="Company Name"
+                  className="border border-gray-300 rounded-md p-3"
+                />
+                <input
+                  type="file"
+                  className="border border-gray-300 rounded-md p-3"
+                />
+              </div>
+
+              <div className="flex flex-col h-full">
+                <textarea
+                  placeholder="Your Query"
+                  className="border border-gray-300 rounded-md p-3 h-full resize-none"
+                  rows={8}
+                ></textarea>
+              </div>
+            </form>
+
+            <div className="mt-6 text-right">
+              <button
+                type="submit"
+                className="bg-primaryBlue text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
+              >
+                Submit
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
           {isMobileView && (
             <button className="mobile-menu-toggle" onClick={toggleMenu}>
-              <AlignRight size={30} className={`${
-                    isScrolled ? "text-black" : "text-white"
-                  }`}/>
+              <AlignRight
+                size={30}
+                className={`${isScrolled ? "text-black" : "text-white"}`}
+              />
             </button>
           )}
         </div>
@@ -374,7 +436,11 @@ const Navbar: React.FC = () => {
           </button>
           <ul className="nav-menu">
             <li>
-              <Link href="/about" className="block px-4 py-2"  onClick={toggleMenu}>
+              <Link
+                href="/about"
+                className="block px-4 py-2"
+                onClick={toggleMenu}
+              >
                 About Us
               </Link>
             </li>
@@ -415,7 +481,11 @@ const Navbar: React.FC = () => {
               <button className="email-button block px-4 py-2">Email Us</button>
             </li>
             <li>
-              <Link href="/contact" className="block px-4 py-2"  onClick={toggleMenu}>
+              <Link
+                href="/contact"
+                className="block px-4 py-2"
+                onClick={toggleMenu}
+              >
                 Contact Us
               </Link>
             </li>
