@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Footer from "../../_components/footer";
 import Navbar from "../../_components/navbar";
 
-
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
   title: "Products - AH Engineering Services",
-  description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
+  description:
+    "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
   openGraph: {
     title: "Products - AH Engineering Services",
-    description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
+    description:
+      "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
     url: "https://yourdomain.com/about",
     images: [
       {
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Services - AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
+    description:
+      "Discover AH Engineering Services - your trusted partner in industrial solutions.",
     images: ["/assets/images/twitter-image.jpg"],
   },
   icons: {
@@ -33,7 +35,11 @@ export const metadata: Metadata = {
 };
 
 // **Remove <html> and <body> here**
-export default function AboutLayout({ children }: { children: React.ReactNode }) {
+export default function AboutLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <>
       <main>{children}</main>

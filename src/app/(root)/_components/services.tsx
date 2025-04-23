@@ -43,7 +43,7 @@ const Services: React.FC = () => {
       image: "/assets/images/Support.png",
       number: 4,
       label: "Wide Products Range",
-      link: "/service/products",
+      link: "/products",
     },
   ];
 

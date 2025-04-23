@@ -1,15 +1,10 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import {
-  faCaretDown,
-  faBars,
-  faTimes,
-} from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { usePathname } from "next/navigation";
 import "./navbar.scss";
 import Image from "next/image";
-import { AlignRight, ChevronDown, Cross } from "lucide-react";
+import { AlignRight, ChevronDown, ChevronRight, Cross } from "lucide-react";
 import { CgClose } from "react-icons/cg";
 interface MegaMenuItemProps {
   href: string;
@@ -88,6 +83,7 @@ const Navbar: React.FC = () => {
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen((prev) => !prev);
   };
+  const pathname = usePathname();
   return (
     <nav
       className={`navbar ${isScrolled ? "scrolled" : ""} ${
@@ -108,161 +104,177 @@ const Navbar: React.FC = () => {
 
           <div className="nav-links">
             <ul className="nav-menu">
-              <li className={`relative group `}>
+              <li className="relative group">
+                <Link
+                  href="/"
+                  className={`inline-block px-4 py-2 ${
+                    pathname === "/"
+                      ? "text-blue-600"
+                      : isScrolled
+                      ? "text-black"
+                      : "text-white"
+                  }`}
+                >
+                  Home
+                </Link>
+                <span
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 transition-transform duration-300 ${
+                    pathname === "/"
+                      ? "scale-x-100 text-blue-600"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
+              </li>
+              <li className="relative group">
                 <Link
                   href="/about"
-                  className={`inline-block px-4 py-2 hover:text-blue-600 ${
-                    isScrolled ? "text-black" : "text-white"
+                  className={`inline-block px-4 py-2 ${
+                    pathname === "/about"
+                      ? "text-blue-600"
+                      : isScrolled
+                      ? "text-black"
+                      : "text-white"
                   }`}
                 >
                   About Us
                 </Link>
-                <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                <span
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 transition-transform duration-300 ${
+                    pathname === "/about"
+                      ? "scale-x-100 text-blue-600"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
               </li>
               <li
-                className={`dropdown nav-menu relative group  ${
+                className={`relative group ${
                   isScrolled ? "text-black" : "text-white"
                 }`}
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
               >
-                <button
+                <Link
+                  href="/products"
                   type="button"
-                  className="dropdown-toggle pt-2 flex items-center"
+                  className="pt-2 flex items-center gap-1"
                   aria-expanded={isMegaMenuOpen}
                 >
                   Products <ChevronDown size={20} />
-                </button>
+                </Link>
+
+                {/* Underline hover/active indicator */}
                 <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
 
+                {/* Dropdown */}
                 <div
-                  className={`mega-menu ${isMegaMenuOpen ? "open" : ""}`}
-                  style={{ top: isScrolled ? "67px" : "67px" }}
+                  className={`absolute -left-3/4 mt-2 bg-gray-100 shadow-xl border border-gray-200 rounded-md py-6 px-6 min-w-[500px] z-50 transition-all duration-300 ${
+                    isMegaMenuOpen
+                      ? "block opacity-100 translate-y-0"
+                      : "hidden opacity-0 -translate-y-2"
+                  }`}
                 >
-                  <div className="container mx-auto p-6">
-                    <div className="grid lg:grid-cols-12 md:grid-cols-1 gap-6">
-                      <div className="lg:col-span-10 grid md:grid-cols-2 gap-6">
-                        <div className="space-y-6 mt-10">
-                          <MegaMenuItem
-                            href="/products/pressure-instruments"
-                            imgSrc="/assets/images/pressureInst.svg"
-                            title="Pressure Instruments"
-                            description="Measure and monitor pressure levels to ensure system safety and efficiency."
-                          />
-                          <MegaMenuItem
-                            href="/products/temperature-instruments"
-                            imgSrc="/assets/images/tempInst.svg"
-                            title="Temperature Instruments"
-                            description="Track and regulate thermal conditions to maintain optimal process performance."
-                          />
-                        </div>
-                        <div className="space-y-6 mt-10">
-                          <MegaMenuItem
-                            href="/products/level-instruments"
-                            imgSrc="/assets/images/LevelInst.svg"
-                            title="Level Instruments"
-                            description="Measure and control material levels in tanks to prevent overflows and shortages."
-                          />
-                          <MegaMenuItem
-                            href="/products/flow-instruments"
-                            imgSrc="/assets/images/flowInst.svg"
-                            title="Flow Instruments"
-                            description="Measure and control the flow rate of fluids to ensure efficient process management."
-                          />
-                        </div>
-                      </div>
-                      <div className="lg:col-span-2 flex gap-4 border-l pl-6">
-                        <div>
-                          <p className="text-lg font-semibold text-black mb-4 mt-10">
-                            Core Capabilities
-                          </p>
-                          <ul className="space-y-2">
-                            {[
-                              "PLC",
-                              "SCADA",
-                              "HMI",
-                              "AC Servo Drives",
-                              "Field Instruments",
-                            ].map((capability) => (
-                              <li key={capability}>{capability}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    {/* Column 1 */}
+                    <div className="space-y-2">
+                      {[
+                        "Transmitters",
+                        "Gauges",
+                        "Valves",
+                        "Positioners",
+                        "RTDs",
+                        "Flow Meters",
+                        "Indicators",
+                      ].map((item) => (
+                        <p key={item} className="bg-white px-2 py-1 rounded-md text-black">
+                          <Link
+                            href={`/products/${item
+                              .toLowerCase()
+                              .replace(/\s+/g, "-")}`}
+                            className="hover:text-primaryBlue transition-colors duration-200 flex items-center justify-between gap-1"
+                          >
+                            {item}{" "}
+                            <ChevronRight
+                              size={15}
+                              className="text-primaryBlue"
+                            />
+                          </Link>
+                        </p>
+                      ))}
+                    </div>
+
+                    {/* Column 2 */}
+                    <div className="space-y-2">
+                      {[
+                        "Temperature Sensors",
+                        "Level Sensors",
+                        "Control Valves",
+                        "Pressure Switches",
+                        "Indicators & Controllers",
+                        "Signal Converters",
+                        "Thermocouples",
+                      ].map((item) => (
+                        <p key={item} className="bg-white px-2 py-1 rounded-md text-black">
+                          <Link
+                            href={`/products/${item
+                              .toLowerCase()
+                              .replace(/\s+/g, "-")}`}
+                            className="hover:text-primaryBlue transition-colors duration-200 flex items-center justify-between gap-1"
+                          >
+                            {item}{" "}
+                            <ChevronRight
+                              size={15}
+                              className="text-primaryBlue"
+                            />
+                          </Link>
+                        </p>
+                      ))}
                     </div>
                   </div>
                 </div>
               </li>
-              <li className="relative group">
-                <div className="inline-block px-4 py-2 cursor-pointer hover:text-blue-600 transition-colors duration-300">
-                  <a
-                    href="/services"
-                    className={`${isScrolled ? "text-black" : "text-white"}`}
-                  >
-                    Services
-                  </a>
-                  <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
-                </div>
-
-                {/* Dropdown menu */}
-                {/* Dropdown */}
-                <ul className="absolute dropdown-list left-1/2 w-auto transform -translate-x-1/2 top-full mt-2 bg-white rounded-xl shadow-xl opacity-0 group-hover:opacity-100 scale-y-0 group-hover:scale-y-100 origin-top transition-all duration-300 z-50 ">
-                  <li>
-                    <Link
-                      href="/services/installation"
-                      className="block px-5 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-t-xl"
-                    >
-                      Installation
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/services/commissioning"
-                      className="block px-5 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600"
-                    >
-                      Commissioning
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/services/plc-programming"
-                      className="block px-5 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600"
-                    >
-                      PLC Programming
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/products"
-                      className="block px-5 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-b-xl"
-                    >
-                      Buy Products
-                    </Link>
-                  </li>
-                </ul>
-              </li>
 
               <li className="relative group">
                 <Link
-                  href="/team"
-                  className={`inline-block px-4 py-2 hover:text-blue-600 ${
-                    isScrolled ? "text-black" : "text-white"
+                  href="/services"
+                  className={`inline-block px-4 py-2 ${
+                    pathname === "/services"
+                      ? "text-blue-600"
+                      : isScrolled
+                      ? "text-black"
+                      : "text-white"
                   }`}
                 >
-                  Team
+                  Services
                 </Link>
-                <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                <span
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 transition-transform duration-300 ${
+                    pathname === "/services"
+                      ? "scale-x-100 text-blue-600"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
               </li>
+
               <li className="relative group">
                 <Link
                   href="/contact"
-                  className={`inline-block px-4 py-2 hover:text-blue-600 ${
-                    isScrolled ? "text-black" : "text-white"
+                  className={`inline-block px-4 py-2 ${
+                    pathname === "/contact"
+                      ? "text-blue-600"
+                      : isScrolled
+                      ? "text-black"
+                      : "text-white"
                   }`}
                 >
                   Contact Us
                 </Link>
-                <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                <span
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 transition-transform duration-300 ${
+                    pathname === "/contact"
+                      ? "scale-x-100 text-blue-600"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
               </li>
             </ul>
           </div>
@@ -350,66 +362,66 @@ const Navbar: React.FC = () => {
             </div>
           )}
           {/* Modal */}
-      {isOpen && (
-        <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center px-4">
-          <div className="bg-white p-6 rounded-lg w-full max-w-4xl relative">
-            <button
-              onClick={() => setIsOpen(false)}
-              className="absolute top-2 right-4 text-gray-600 hover:text-red-500 text-2xl"
-            >
-              &times;
-            </button>
+          {isOpen && (
+            <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center px-4">
+              <div className="bg-white p-6 rounded-lg w-full max-w-4xl relative">
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="absolute top-2 right-4 text-gray-600 hover:text-red-500 text-2xl"
+                >
+                  &times;
+                </button>
 
-            <h2 className="text-2xl font-bold mb-6">Request a Quote</h2>
+                <h2 className="text-2xl font-bold mb-6">Request a Quote</h2>
 
-            <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="flex flex-col space-y-4">
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  className="border border-gray-300 rounded-md p-3"
-                />
-                <input
-                  type="email"
-                  placeholder="Email Address"
-                  className="border border-gray-300 rounded-md p-3"
-                />
-                <input
-                  type="text"
-                  placeholder="Phone Number"
-                  className="border border-gray-300 rounded-md p-3"
-                />
-                <input
-                  type="text"
-                  placeholder="Company Name"
-                  className="border border-gray-300 rounded-md p-3"
-                />
-                <input
-                  type="file"
-                  className="border border-gray-300 rounded-md p-3"
-                />
+                <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col space-y-4">
+                    <input
+                      type="text"
+                      placeholder="Your Name"
+                      className="border border-gray-300 rounded-md p-3"
+                    />
+                    <input
+                      type="email"
+                      placeholder="Email Address"
+                      className="border border-gray-300 rounded-md p-3"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Phone Number"
+                      className="border border-gray-300 rounded-md p-3"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Company Name"
+                      className="border border-gray-300 rounded-md p-3"
+                    />
+                    <input
+                      type="file"
+                      className="border border-gray-300 rounded-md p-3"
+                    />
+                  </div>
+
+                  <div className="flex flex-col h-full">
+                    <textarea
+                      placeholder="Your Query"
+                      className="border border-gray-300 rounded-md p-3 h-full resize-none"
+                      rows={8}
+                    ></textarea>
+                  </div>
+                </form>
+
+                <div className="mt-6 text-right">
+                  <button
+                    type="submit"
+                    className="bg-primaryBlue text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
+                  >
+                    Submit
+                  </button>
+                </div>
               </div>
-
-              <div className="flex flex-col h-full">
-                <textarea
-                  placeholder="Your Query"
-                  className="border border-gray-300 rounded-md p-3 h-full resize-none"
-                  rows={8}
-                ></textarea>
-              </div>
-            </form>
-
-            <div className="mt-6 text-right">
-              <button
-                type="submit"
-                className="bg-primaryBlue text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
-              >
-                Submit
-              </button>
             </div>
-          </div>
-        </div>
-      )}
+          )}
 
           {isMobileView && (
             <button className="mobile-menu-toggle" onClick={toggleMenu}>

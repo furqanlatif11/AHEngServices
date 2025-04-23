@@ -4,7 +4,7 @@ import { Product } from "@/app/(root)/_components/products"; // Adjust as needed
 
 interface QuoteRequestModalProps {
   showModal: boolean;
-  selectedProduct: Product | null;
+  selectedProduct?: Product | null;
   closeModal: () => void;
 }
 

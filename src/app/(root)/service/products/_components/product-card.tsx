@@ -65,11 +65,15 @@ const ProductCard: React.FC<ProductCardProps> = ({
         {product.brand && (
           <p className="text-gray-600 mb-2">Brand: {product.brand}</p>
         )}
+        {product.internationalDevlivery && (
+          <p className="text-gray-600 mb-2">
+            International Delivery: {product.internationalDevlivery}
+          </p>
+        )}
 
-        <div className="text-sm text-gray-500 mb-3">
-          <span className="font-medium text-gray-700">Industry:</span>{" "}
-          {product.industry}
-        </div>
+        {product.warranty && (
+          <p className="text-gray-600 mb-2">Warranty: {product.warranty}</p>
+        )}
 
         <div className="flex flex-wrap gap-2 mb-4">
           {product.deliveryStatus.map((status, idx) => (
