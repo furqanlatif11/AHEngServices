@@ -1,39 +1,52 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaIndustry, FaFlask, FaBolt, FaUtensils, FaGasPump, FaCogs } from 'react-icons/fa';
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  FaIndustry,
+  FaFlask,
+  FaBolt,
+  FaUtensils,
+  FaGasPump,
+  FaCogs,
+} from "react-icons/fa";
 
 const industries = [
   {
-    title: 'Food & Beverages',
+    title: "Food & Beverages",
     icon: <FaUtensils size={28} />,
-    description: 'Enhancing quality, efficiency, and traceability in food production processes.',
+    description:
+      "Enhancing quality, efficiency, and traceability in food production processes.",
   },
   {
-    title: 'Oil & Gas',
+    title: "Oil & Gas",
     icon: <FaGasPump size={28} />,
-    description: 'Reliable SCADA and control systems for safe and efficient operations.',
+    description:
+      "Reliable SCADA and control systems for safe and efficient operations.",
   },
   {
-    title: 'Pharmaceuticals',
+    title: "Pharmaceuticals",
     icon: <FaFlask size={28} />,
-    description: 'Precision control for compliance, safety, and high-speed production.',
+    description:
+      "Precision control for compliance, safety, and high-speed production.",
   },
   {
-    title: 'Energy & Utilities',
+    title: "Energy & Utilities",
     icon: <FaBolt size={28} />,
-    description: 'Smart grid solutions and power monitoring for optimized performance.',
+    description:
+      "Smart grid solutions and power monitoring for optimized performance.",
   },
   {
-    title: 'Textiles & Manufacturing',
+    title: "Textiles & Manufacturing",
     icon: <FaIndustry size={28} />,
-    description: 'Custom automation for assembly lines, packaging, and process control.',
+    description:
+      "Custom automation for assembly lines, packaging, and process control.",
   },
   {
-    title: 'HVAC & Building Automation',
+    title: "HVAC & Building Automation",
     icon: <FaCogs size={28} />,
-    description: 'Integrated systems for temperature, lighting, and energy savings.',
+    description:
+      "Integrated systems for temperature, lighting, and energy savings.",
   },
 ];
 
@@ -51,7 +64,8 @@ const SolutionByIndustry = () => {
           Solutions by Industry
         </motion.h2>
         <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
-          From oil fields to food factories, we deliver smart, scalable automation tailored to your industry's challenges.
+          From oil fields to food factories, we deliver smart, scalable
+          automation tailored to your industry&rsquo;s challenges.
         </p>
 
         <div className="grid md:grid-cols-3 gap-8 mt-16 text-left">
@@ -67,7 +81,9 @@ const SolutionByIndustry = () => {
               <div className="bg-primaryBlue text-white p-3 rounded-full w-fit mb-4">
                 {industry.icon}
               </div>
-              <h3 className="text-xl font-bold text-gray-800">{industry.title}</h3>
+              <h3 className="text-xl font-bold text-gray-800">
+                {industry.title}
+              </h3>
               <p className="text-gray-600 mt-2">{industry.description}</p>
             </motion.div>
           ))}

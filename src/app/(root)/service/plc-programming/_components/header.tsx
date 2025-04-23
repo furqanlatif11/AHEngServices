@@ -4,12 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const Header: React.FC = () => {
-  const services = [
-    { value: "98%", label: "Efficiency Increase" },
-    { value: "200+", label: "Projects Completed" },
-    { value: "15+", label: "Years Experience" },
-    { value: "24/7", label: "Support Available" },
-  ];
+
   return (
     <>
       <section

@@ -6,13 +6,13 @@ import "./navbar.scss";
 import Image from "next/image";
 import { AlignRight, ChevronDown, ChevronRight } from "lucide-react";
 import { CgClose } from "react-icons/cg";
-interface MegaMenuItemProps {
-  href: string;
-  imgSrc: string;
-  title: string;
-  description: string;
-  [key: string]: unknown;
-}
+// interface MegaMenuItemProps {
+//   href: string;
+//   imgSrc: string;
+//   title: string;
+//   description: string;
+//   [key: string]: unknown;
+// }
 
 // const MegaMenuItem: React.FC<MegaMenuItemProps> = ({
 //   href,

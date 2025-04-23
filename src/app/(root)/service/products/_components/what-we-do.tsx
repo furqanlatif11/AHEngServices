@@ -34,7 +34,7 @@ const WhatWeDoInCommissioning: React.FC = () => {
             <p className=" text-[#222222] mb-4">
               Our experienced team of technicians and engineers is dedicated to
               delivering the highest quality service. We begin by conducting a
-              thorough assessment of your system's design, installation, and
+              thorough assessment of your system&rsquo;s design, installation, and
               performance requirements. From there, we move into the
               verification and testing stages, where each component is checked
               for compliance with your specifications.

@@ -1,10 +1,9 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import { products, type Product } from "@/app/(root)/_components/products";
-import { getProductBySerial } from "@/app/(root)/_components/products";
 import ProductCard from "@/app/(root)/service/products/_components/product-card";
 import QuoteRequestModal from "./product-modal";
-import { ChevronDown, Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 
 //Products with these serials are featured in the UI
@@ -25,10 +24,6 @@ const badgeColors: Record<DeliveryStatus, string> = {
   "Urgent Delivery": "bg-red-100 text-red-700",
   "Limited Stock": "bg-yellow-100 text-yellow-700",
 };
-
-// Styles for the input fields in the modal
-const inputStyle =
-  "w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500";
 
   const FeaturedProduct = () => {
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);

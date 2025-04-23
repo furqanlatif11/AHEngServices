@@ -3,6 +3,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { products, type Product } from "@/app/(root)/_components/products";
 import ProductCard from "@/app/(root)/service/products/_components/product-card";
 import QuoteRequestModal from "../../_components/product-modal";
+import { ChevronDown } from "lucide-react";
 type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 
 //Products with these serials are featured in the UI
@@ -61,7 +62,16 @@ const badgeColors: Record<DeliveryStatus, string> = {
             />
           ))}
         </div>
-        
+        {featuredLimit < pressureGaugeSerials.length && (
+          <div className="text-center mt-4">
+            <button
+              onClick={() => setFeaturedLimit((prev) => prev + 6)}
+              className="px-6 py-2 bg-primaryBlue text-white rounded hover:bg-blue-700 disabled:bg-gray-400"
+            >
+              <span className="flex items-center gap-2">Show More <ChevronDown size={20}/></span>
+            </button>
+          </div>
+        )}
   
         {/* Modal */}
         {showModal && selectedProduct && (
