@@ -8,7 +8,6 @@ import {
   Cpu,
   ShoppingCart,
 } from "lucide-react";
-import { h3 } from "framer-motion/client";
 
 const services = [
   {

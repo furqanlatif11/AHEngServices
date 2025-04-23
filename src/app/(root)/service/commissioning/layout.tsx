@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import Footer from "../../_components/footer";
-import Navbar from "../../_components/navbar";
-
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {

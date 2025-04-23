@@ -22,7 +22,7 @@ const Faq: React.FC<FAQProps> = ({ data }) => {
 
   return (
     <div className="customWidth mx-auto ">
-        <h2 className="sectionHeading text-center">FAQ's</h2>
+        <h2 className="sectionHeading text-center">FAQ&rsquo;s</h2>
       {data.map((item, index) => (
         <div
           key={index}

@@ -11,9 +11,6 @@ type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 const pressureTransmitterSerials = ["PTY-03", "PTY-01", "PTY-02", "DPTY-04"];
 const levelTransmitterSerials = ["DPLTY-05"];
 const temperatureTransmittersSerials = ["TTY-06", "TTY-07", "TTR-08"];
-const urgentDeliverySerials = products
-  .filter((p) => p.deliveryStatus.includes("Urgent Delivery"))
-  .map((p) => p.serial);
 
 // Function to get products by serial numbers
 const getProductsBySerials = (serials: string[]): Product[] =>
@@ -26,10 +23,6 @@ const badgeColors: Record<DeliveryStatus, string> = {
   "Limited Stock": "bg-yellow-100 text-yellow-700",
 };
 
-// Styles for the input fields in the modal
-const inputStyle =
-  "w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500";
-
   const ProductsList = () => {
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
     const [showModal, setShowModal] = useState(false);
@@ -40,8 +33,6 @@ const inputStyle =
   
     // Limit states
     const [featuredLimit, setFeaturedLimit] = useState(6);
-    const [runningLimit, setRunningLimit] = useState(6);
-    const [urgentLimit, setUrgentLimit] = useState(6);
   
     const handleRequestQuote = (product: Product) => {
       setSelectedProduct(product);

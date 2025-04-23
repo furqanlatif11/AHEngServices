@@ -20,11 +20,6 @@ const badgeColors: Record<DeliveryStatus, string> = {
   "Urgent Delivery": "bg-red-100 text-red-700",
   "Limited Stock": "bg-yellow-100 text-yellow-700",
 };
-
-// Styles for the input fields in the modal
-const inputStyle =
-  "w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500";
-
   const ProductsList = () => {
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
     const [showModal, setShowModal] = useState(false);
@@ -34,8 +29,7 @@ const inputStyle =
   
     // Limit states
     const [featuredLimit, setFeaturedLimit] = useState(6);
-    const [runningLimit, setRunningLimit] = useState(6);
-    const [urgentLimit, setUrgentLimit] = useState(6);
+
   
     const handleRequestQuote = (product: Product) => {
       setSelectedProduct(product);
@@ -78,8 +72,6 @@ const inputStyle =
           </div>
         )}
 
-        
-  
         {/* Modal */}
         {showModal && selectedProduct && (
           <QuoteRequestModal

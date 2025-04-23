@@ -1,6 +1,5 @@
 "use client";
 import React, { useState, useRef } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
@@ -93,7 +92,7 @@ const ProductCard: React.FC<{
   product: Product;
   onRequestQuote: () => void;
 }> = ({ product, onRequestQuote }) => {
-  const [hovered, setHovered] = useState(false);
+  // const [hovered, setHovered] = useState(false);
 
   return (
     <motion.div

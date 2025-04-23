@@ -28,7 +28,23 @@ const Details: React.FC = () => {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1, delay: 0.3 }}
             >
-            At A.H. Engineering Services, we take pride in offering innovative and highly customized automation solutions designed to meet the unique needs of various industries, including manufacturing, aerospace, energy, pharmaceuticals, and many more. With extensive experience and a commitment to excellence, we tackle the most complex challenges in each sector, from improving production efficiency to streamlining supply chain management. Our solutions are crafted to boost operational productivity, reduce downtime, and enhance workplace safety through the seamless integration of cutting-edge technologies like AI, IoT, and robotics. We understand the critical nature of regulatory compliance, and we ensure that each project is executed with precision, adhering to industry standards. Whether it's optimizing industrial processes, automating workflows, or providing end-to-end system integration, our team of experts is dedicated to delivering reliable, sustainable, and future-proof solutions that empower businesses to thrive in an ever-evolving market.
+              At A.H. Engineering Services, we take pride in offering innovative
+              and highly customized automation solutions designed to meet the
+              unique needs of various industries, including manufacturing,
+              aerospace, energy, pharmaceuticals, and many more. With extensive
+              experience and a commitment to excellence, we tackle the most
+              complex challenges in each sector, from improving production
+              efficiency to streamlining supply chain management. Our solutions
+              are crafted to boost operational productivity, reduce downtime,
+              and enhance workplace safety through the seamless integration of
+              cutting-edge technologies like AI, IoT, and robotics. We
+              understand the critical nature of regulatory compliance, and we
+              ensure that each project is executed with precision, adhering to
+              industry standards. Whether it&rsquo;s optimizing industrial processes,
+              automating workflows, or providing end-to-end system integration,
+              our team of experts is dedicated to delivering reliable,
+              sustainable, and future-proof solutions that empower businesses to
+              thrive in an ever-evolving market.
             </motion.p>
           </div>
 

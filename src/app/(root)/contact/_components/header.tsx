@@ -63,7 +63,7 @@ const Header: React.FC = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 1.2, delay: 0.5 }}
           >
-            We're here to answer your questions and provide the support you
+            We&rsquo;re here to answer your questions and provide the support you
             need.
           </motion.p>
         </div>

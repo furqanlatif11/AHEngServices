@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import "./navbar.scss";
 import Image from "next/image";
-import { AlignRight, ChevronDown, ChevronRight, Cross } from "lucide-react";
+import { AlignRight, ChevronDown, ChevronRight } from "lucide-react";
 import { CgClose } from "react-icons/cg";
 interface MegaMenuItemProps {
   href: string;
@@ -14,30 +14,30 @@ interface MegaMenuItemProps {
   [key: string]: unknown;
 }
 
-const MegaMenuItem: React.FC<MegaMenuItemProps> = ({
-  href,
-  imgSrc,
-  title,
-  description,
-}) => (
-  <Link href={href} className="block group">
-    <div className="flex items-center gap-4">
-      <Image
-        src={imgSrc}
-        alt={title}
-        width={20}
-        height={20}
-        className="w-12 h-12 object-contain"
-      />
-      <div>
-        <span className="font-medium text-gray-800 group-hover:text-blue-500 transition">
-          {title}
-        </span>
-        <p className="text-sm text-gray-600">{description}</p>
-      </div>
-    </div>
-  </Link>
-);
+// const MegaMenuItem: React.FC<MegaMenuItemProps> = ({
+//   href,
+//   imgSrc,
+//   title,
+//   description,
+// }) => (
+//   <Link href={href} className="block group">
+//     <div className="flex items-center gap-4">
+//       <Image
+//         src={imgSrc}
+//         alt={title}
+//         width={20}
+//         height={20}
+//         className="w-12 h-12 object-contain"
+//       />
+//       <div>
+//         <span className="font-medium text-gray-800 group-hover:text-blue-500 transition">
+//           {title}
+//         </span>
+//         <p className="text-sm text-gray-600">{description}</p>
+//       </div>
+//     </div>
+//   </Link>
+// );
 
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -74,15 +74,15 @@ const Navbar: React.FC = () => {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const handleMouseEnter = () => setIsMegaMenuOpen(true);
   const handleMouseLeave = () => setIsMegaMenuOpen(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false); // For controlling mobile drawer
-  const linkStyle = (extra?: string) =>
-    `inline-block px-4 py-2 hover:text-blue-600 transition-colors duration-300 ${
-      isScrolled ? "text-black" : "text-white"
-    } ${extra || ""}`;
+  // const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false); // For controlling mobile drawer
+  // const linkStyle = (extra?: string) =>
+  //   `inline-block px-4 py-2 hover:text-blue-600 transition-colors duration-300 ${
+  //     isScrolled ? "text-black" : "text-white"
+  //   } ${extra || ""}`;
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen((prev) => !prev);
-  };
+  // const toggleMobileMenu = () => {
+  //   setIsMobileMenuOpen((prev) => !prev);
+  // };
   const pathname = usePathname();
   return (
     <nav
