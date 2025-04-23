@@ -195,9 +195,9 @@ export const products: Product[] = [
   },
   {
     serial: "SSCGW-19",
-    name: "Stainless Steel Compound Gauge",
+    name: "Compound Gauge",
     description:
-      "Range: As Per Requirements.\nDial Size: As Per Requirements.\nConnection: 1/2” NPT Male.\nConnection Location: Back.\nBody Material: 304 Stainless Steel.\nInternals: 304 Stainless Steel.\nAdd ons: Stainless Steel Internals.",
+      "Range: As Per Requirements.\nDial Size: As Per Requirements.\nConnection: 1/2” NPT Male Back.\nBody Material: 304 Stainless Steel.\nInternals: 304 Stainless Steel.",
     industry: "Multiple",
     deliveryStatus: ["In Stock", "Urgent Delivery"],
     imageUrl: "/assets/images/Transmitters.png",
@@ -280,6 +280,164 @@ export const products: Product[] = [
     deliveryStatus: ["In Stock", "Urgent Delivery"],
     imageUrl: "/assets/images/Transmitters.png",
     brand: "YTC",
+  },
+  {
+    serial: "CVY-28",
+          name: "Auto Control Valve",
+          description:
+            "Add ons: E/P Positioner.\nPositioner Model: YT-1000L.\nLine Size: As Per Requirements. \nPositioner Type: Linear.\nPositioner Supply: 24VDC.\nPositioner Output: 4-20 mA.\nPositioner Make: YTC.",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "Flowserve",
+  
+  
+  },  
+  {
+    serial: "ACVM-29",
+          name: " Auto Control Valve",
+          description:
+            "Size: customized.\nType: Globe.\n Class: 150.\n Class: 150 Body Material: MS\nTrim Material: SS.\nInput Signal: 4-20mA.Add ons: E/P Positioner & All Accessories.",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "MOTOYAMA",
+  
+  
+  }, 
+  {
+    serial: "LUVYT-30",
+          name: "  Lock Up Valve ",
+          description:
+            "Series: YT-400.\nType: Double Acting Air.\nConnection: 1/4 NPT.\nSignal Pressure: Customized.\nSet Pressure: customized.",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "YOUNG TECH",
+  },
+  {
+    serial: "BVKS-31",
+          name: "Butterfly Valve",
+          description:
+            "Size: Customized.\nSupply: 24VDC.\nStem Temperature: Customized.\nPressure: Customized.Add ons: Pneumatic Actuator Sov Metal to Metal ",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "KEYSTONE",
+  },
+  {
+    serial: "RGCVFS-32",
+          name: " Rotative Globe Control Valve ",
+          description:
+            "Media: Steam Condensate(Liquid).\nInlet Pressure: Customized.\nTemperature: Customized.\nSG: 965 KG/M.\n DN/PN: 25/10.\nFlanged Normally Close.\nAction: Liner Direct.\nPositioner Output : 4-20mA.Add ons: Positioner",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "FLOWSERVE",
+  },
+  {
+    serial: "SCSVS-33",
+          name: " Single Coil Solenoid Valve 5-Way",
+          description:
+            "Series:VF5220\nSupply: 220 VAC.",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "SMC",
+  },
+  {
+    serial: "SDVDH CL-34",
+          name: " Solenoid Directional Valve",
+          description:
+            "Series:: DSG-03-3C60-N-50",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "DEKEMA HYDRAULIC CO LTD",
+  },
+  {
+    serial: "SVA-35",
+          name: "Solenoid Valve",
+          description:
+            " Size: Customized.Add ons: 5-way with fitting.",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "AIRTEC",
+  },
+  {
+    serial: "ABVA-36",
+          name: "Auto Ball Valve",
+          description:
+            " Size: Customized.Add ons: Actuator.\nBall Body: Bolted Fitting SS.",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "",
+  },
+  {
+    serial: "PV-37",
+          name: "Pneumatic ON/OF Valve",
+          description:
+            " Size: Customized.\nType: Butterfly.",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "",
+  },
+  {
+    serial: "PVP-38",
+          name: " Ball Valve",
+          description:
+            " Size: Customized.",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "PARKER",
+  },
+  {
+    serial: "BV-39",
+          name: "Butterfly Valve",
+          description:
+            "Series: Positioner Model: YT1000L.\nSupply: 24VDC.\nSeat: Rubber.Add ons: E/P Positioner.",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "TOMO",
+  },
+  {
+    serial: "BVT-40",
+          name: "Butterfly Valve",
+          description:
+            "Supply: 24VDC.\nSize: Customized.Add ons: ON-OFF Status & SOV.",
+          industry: "Multiple",
+          deliveryStatus: ["In Stock", "Urgent Delivery"],
+          imageUrl: "/assets/images/Transmitters.png",
+          brand: "TOMO",
+  },  
+  {
+    serial: "EPPR-41",
+    name: "Electro Pneumatic Positioner",
+    description:
+      "Series: YT-1000.\nType: Rotary.\nModel: YT-1000R.",
+    industry: "Multiple",
+    deliveryStatus: ["In Stock", "Urgent Delivery"],
+    imageUrl: "/assets/images/YTC-1000R.webp",
+    brand: "YTC",
+    internationalDevlivery: "Available",
+    warranty: "1 Season",
+  },
+  {
+    serial: "EPPL-42",
+    name: "Electro Pneumatic Positioner",
+    description:
+      "Series: YT-1000.\nType: Linear.\nModel: YT-1000L.",
+    industry: "Multiple",
+    deliveryStatus: ["In Stock", "Urgent Delivery"],
+    imageUrl: "/assets/images/YTC-1000L.webp",
+    brand: "YTC",
+    internationalDevlivery: "Available",
+    warranty: "1 Season",
   },
 ];
 // Optional: Helper function to get product by serial
