@@ -5,7 +5,7 @@ import { motion } from "framer-motion"; // Import framer motion
 
 const History: React.FC = () => {
   return (
-    <section className="customWidth mx-auto px-4 py-12">
+    <section className="customWidth mx-auto px-6 py-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-10">
         {/* Title Column */}
         <motion.div

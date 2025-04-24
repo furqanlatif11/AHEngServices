@@ -36,6 +36,7 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
           Request a Quote – {selectedProduct.name}
         </h2>
         <form className="space-y-4">
+        <input type="hidden" name="formType" value="quote" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input
               type="text"

@@ -41,10 +41,10 @@ const ProfileSection: React.FC = () => {
       {/* Full-width Background Container */}
       <div className="relative w-full">
         {/* Content Wrapper with Custom Width */}
-        <div className="mx-auto  px-6 md:px-0 grid grid-cols-1 md:grid-cols-2 ">
+        <div className="mx-auto md:px-0 grid grid-cols-1 md:grid-cols-2 ">
           {/* Left Side - Text Section (White Background) */}
           <div className="md:flex md:justify-end">
-            <div className="md:w-3/4 space-y-6 p-6 ">
+            <div className="md:w-3/4 space-y-6 md:p-6">
               <h4 className="text-lg font-bold text-primaryBlue">
                 Welcome to AH Engineering Services
               </h4>
@@ -52,24 +52,33 @@ const ProfileSection: React.FC = () => {
                 Simplifying Automation and Industrial Solutions
               </h2>
               <p className="paragraph text-gray-600">
-              AH Engineering Services is dedicated to providing advanced automation and industrial solutions that drive efficiency and innovation. With a team of highly skilled engineers and a deep understanding of various industries, we specialize in offering tailored services that help businesses streamline their operations, enhance safety, and boost productivity.
+                AH Engineering Services is dedicated to providing advanced
+                automation and industrial solutions that drive efficiency and
+                innovation. With a team of highly skilled engineers and a deep
+                understanding of various industries, we specialize in offering
+                tailored services that help businesses streamline their
+                operations, enhance safety, and boost productivity.
               </p>
               <p className="paragraph text-gray-600">
-              We offer a wide range of solutions, including process automation for manufacturing, cutting-edge smart manufacturing systems, and energy optimization services. Our expertise in oil & gas, power & energy, and process automation industries enables us to design systems that ensure reliability, safety, and cost-efficiency.
+                We offer a wide range of solutions, including process automation
+                for manufacturing, cutting-edge smart manufacturing systems, and
+                energy optimization services. Our expertise in oil & gas, power
+                & energy, and process automation industries enables us to design
+                systems that ensure reliability, safety, and cost-efficiency.
               </p>
               {/* <p className="paragraph text-gray-600">
               Our team takes pride in developing customized solutions for every client, taking into account their unique business challenges and objectives. Whether you're looking to implement predictive maintenance systems, automate complex operations, or enhance energy efficiency in your facility, AH Engineering Services is your trusted partner for transforming industrial operations.
               </p> */}
-              <Link href='/about'>
-              <button className="border border-primaryBlue text-primaryBlue py-2 mt-4  px-4 rounded-full hover:bg-primaryBlue hover:text-white transition">
-                Learn More
+              <Link href="/about">
+                <button className="border border-primaryBlue text-primaryBlue py-2 mt-4  px-4 rounded-full hover:bg-primaryBlue hover:text-white transition">
+                  Learn More
                 </button>
               </Link>
             </div>
           </div>
           {/* Right Side - Achievement Stats (Blue Background) */}
-          <div className="bg-primaryBlue p-6">
-            <div className="w-full h-full flex  items-center">
+          <div className="bg-primaryBlue p-6 mt-4 md:mt-0">
+            <div className="w-full h-full flex justify-center  md:justify-start  items-center">
               <div className="w-3/4">
                 <div className="flex justify-center items-center">
                   <div className="grid grid-cols-2 gap-6">

@@ -22,6 +22,8 @@ const ContactForm = () => {
         </div>
 
         <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <input type="hidden" name="formType" value="contact" />
+
           {/* Full Name */}
           <div className="relative">
             <input

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { FaSmile, FaCheckCircle, FaHandshake, FaUsers } from "react-icons/fa";
 import { motion } from "framer-motion"; // Import Framer Motion
 import Image from "next/image";
@@ -32,11 +32,56 @@ const stats = [
   },
 ];
 
+
 const ContactForm: React.FC = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    contact: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [responseMessage, setResponseMessage] = useState("");
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    const formDataToSend = new FormData();
+    formDataToSend.append("formType", "home");
+    formDataToSend.append("name", formData.name);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("contact", formData.contact);
+    formDataToSend.append("message", formData.message);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        body: formDataToSend,
+      });
+
+      if (response.ok) {
+        setResponseMessage("Your message has been sent successfully!");
+      } else {
+        setResponseMessage("There was an error sending your message.");
+      }
+    } catch (error) {
+      setResponseMessage("An unexpected error occurred.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section className="customWidth mx-auto p-6 md:p-0 ">
       <div className="grid grid-cols-1 md:grid-cols-2 mb-10 items-stretch mt-20">
-        
         {/* Left Side - Full Height Image with Overlay Stats */}
         <motion.div
           className="relative w-full h-full"
@@ -45,7 +90,7 @@ const ContactForm: React.FC = () => {
           transition={{ duration: 1.2 }} // Duration for the zoom-out effect
         >
           <Image
-            src="/assets/images/Maintenance.png"
+            src="/assets/images/contact-form.svg"
             alt="Contact Us"
             className="w-full h-full object-cover rounded-lg shadow-lg"
             width={500}
@@ -67,7 +112,9 @@ const ContactForm: React.FC = () => {
               >
                 <div className="mr-4">{stat.icon}</div>
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-800">{stat.value}</h3>
+                  <h3 className="text-2xl font-bold text-gray-800">
+                    {stat.value}
+                  </h3>
                   <p className="text-gray-600">{stat.label}</p>
                 </div>
               </motion.div>
@@ -77,12 +124,18 @@ const ContactForm: React.FC = () => {
 
         {/* Right Side - Form */}
         <div className="flex flex-col justify-center p-8 bg-white rounded-lg shadow-lg h-full">
-          <h2 className="sectionHeading font-bold mb-6 text-gray-800">Get in Touch</h2>
-          <form className="space-y-4">
+          <h2 className="sectionHeading font-bold mb-6 text-gray-800">
+            Get in Touch
+          </h2>
+          <form className="space-y-4" onSubmit={handleSubmit} action="/api/contact" method="POST">
+            <input type="hidden" name="formType" value="home" />
             <div>
               <label className="block text-gray-700 font-medium">Name</label>
               <input
                 type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
                 className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Enter your name"
               />
@@ -91,6 +144,9 @@ const ContactForm: React.FC = () => {
               <label className="block text-gray-700 font-medium">Email</label>
               <input
                 type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
                 className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Enter your email"
               />
@@ -99,6 +155,9 @@ const ContactForm: React.FC = () => {
               <label className="block text-gray-700 font-medium">Contact</label>
               <input
                 type="text"
+                name="contact"
+                value={formData.contact}
+                onChange={handleChange}
                 className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Enter your phone number"
               />
@@ -106,15 +165,27 @@ const ContactForm: React.FC = () => {
             <div>
               <label className="block text-gray-700 font-medium">Message</label>
               <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
                 className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Enter your message"
                 rows={4}
               ></textarea>
             </div>
-            <button className="w-full bg-blue-600 text-white py-3 rounded-md font-semibold hover:bg-blue-700 transition">
-              Submit
+            <button
+              type="submit"
+              className="w-full bg-blue-600 text-white py-3 rounded-md font-semibold hover:bg-blue-700 transition"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Submitting..." : "Submit"}
             </button>
           </form>
+          {responseMessage && (
+            <div className="mt-4 text-center text-gray-700">
+              <p>{responseMessage}</p>
+            </div>
+          )}
         </div>
       </div>
     </section>

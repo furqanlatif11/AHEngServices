@@ -16,7 +16,7 @@ const About: React.FC = () => {
     >
       <div className="customWidth mx-auto px-6">
         {/* Grid Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-12 items-center mt-10 text-center md:text-start md:mt-0">
           {/* Left Side - About Text */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -49,7 +49,7 @@ const About: React.FC = () => {
                 className="rounded-lg shadow-lg"
               />
             </div>
-            <div className="absolute w-1/2 h-[200px] -bottom-10 -right-0 md:-right-10">
+            <div className="absolute w-1/2 h-[200px] -bottom-10 right-25 md:-right-10">
               <Image
                 src="/assets/images/Commisioning.png"
                 alt="Automation Process"

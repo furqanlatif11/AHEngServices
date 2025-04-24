@@ -39,8 +39,8 @@ const Services: React.FC = () => {
       link: "/service/plc-programming",
     },
     {
-      title: "Authentic Supplier",
-      image: "/assets/images/Support.png",
+      title: "Products Supplier",
+      image: "/assets/images/supplier.png",
       number: 4,
       label: "Wide Products Range",
       link: "/products",

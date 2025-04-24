@@ -29,29 +29,29 @@ const HeroSection: React.FC = () => {
       title: "Seamless Industrial Installation Solutions",
       description:
         "Our team provides end-to-end industrial automation installation services, ensuring precise integration of control panels, sensors, transmitters, actuators, and other field devices. Whether you're setting up a new plant or upgrading an existing system, we ensure minimal downtime, strict safety compliance, and smooth operational start-up tailored to your specific industry requirements.",
-        link: "/service/installation",
-      },
+      link: "/service/installation",
+    },
     {
       image: "/assets/images/905357.webp",
       title: "Customized PLC Programming for Automation",
       description:
         "Our engineers develop robust and scalable PLC programs that streamline industrial operations. We work with leading PLC brands such as Siemens, Allen-Bradley, Mitsubishi, and Delta to create solutions for machine automation, process control, and safety interlocks. From ladder logic to structured text, we deliver well-documented, maintainable code customized to meet your plant’s workflow, efficiency goals, and safety standards.",
-        link: "/service/plc-programming",
-      },
-      {
-        image: "/assets/images/225911.webp",
-        title: " Efficient & Reliable System Commissioning",
-        description:
+      link: "/service/plc-programming",
+    },
+    {
+      image: "/assets/images/225911.webp",
+      title: " Efficient & Reliable System Commissioning",
+      description:
         "We specialize in the commissioning of electrical and automation systems, verifying every component and logic sequence for accuracy and performance. Our experts conduct thorough testing, calibration, and validation to ensure the system operates exactly as intended. We support clients through FAT/SAT, documentation, troubleshooting, and on-site adjustments to guarantee long-term reliability and operational excellence.",
-        link: "/service/commissioning",
-      },
+      link: "/service/commissioning",
+    },
     {
       image: "/assets/images/1315612.webp",
       title: "A Complete Range of Industrial Automation Products",
       description:
         "AH Engineering Services offers a wide range of high-quality industrial automation products including PLCs, HMIs, VFDs, sensors, relays, SCADA systems, and control accessories. We partner with globally recognized brands to provide durable, efficient, and cost-effective products that ensure the reliability and scalability of your automation systems. Whether for new projects or replacements, we have the right components to power your processes.",
-        link: "/service/products",
-      },
+      link: "/service/products",
+    },
   ];
 
   return (
@@ -60,7 +60,7 @@ const HeroSection: React.FC = () => {
         {slides.map((slide, index) => (
           <div
             key={index}
-            className="relative  h-[80vh]   flex flex-col justify-center items-center text-center"
+            className="relative h-[70dvh]  md:h-[70dvh] flex flex-col justify-center items-center text-center"
           >
             <Image
               src={slide.image}
@@ -78,7 +78,8 @@ const HeroSection: React.FC = () => {
                 {slide.description}
               </p>
               <div className="flex justify-start mt-6">
-                <a href={slide.link}
+                <a
+                  href={slide.link}
                   className="font-sans flex justify-center gap-2 items-center mx-auto shadow-xl text-base text-gray-50 bg-primaryBlue backdrop-blur-md lg:font-semibold isolation-auto border-gray-50 before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-[#FFFFFF] hover:text-black before:-z-10 before:aspect-square before:hover:scale-200 before:hover:duration-500 relative z-10 px-4 py-2 overflow-hidden border-2 rounded-full group"
                   type="submit"
                 >

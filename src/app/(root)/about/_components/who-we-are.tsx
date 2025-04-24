@@ -5,7 +5,7 @@ import { motion } from "framer-motion"; // Import framer motion
 
 const WhoWeAre: React.FC = () => {
   return (
-    <section className="customWidth mx-auto py-12">
+    <section className="customWidth mx-auto py-12 px-6">
       <div className="py-10">
         {/* Title Column */}
         <motion.div
