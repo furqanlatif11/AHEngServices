@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { FaSmile, FaCheckCircle, FaHandshake, FaUsers } from "react-icons/fa";
 import { motion } from "framer-motion"; // Import Framer Motion
 import Image from "next/image";
+import toast from "react-hot-toast";
 
 const stats = [
   {
@@ -68,12 +69,12 @@ const ContactForm: React.FC = () => {
       });
 
       if (response.ok) {
-        setResponseMessage("Your message has been sent successfully!");
+        toast.success("Your message has been sent successfully!");
       } else {
-        setResponseMessage("There was an error sending your message.");
+        toast.error("There was an error sending your message.");
       }
     } catch (error) {
-      setResponseMessage("An unexpected error occurred.");
+      toast.error("An unexpected error occurred.");
     } finally {
       setIsSubmitting(false);
     }
@@ -182,7 +183,7 @@ const ContactForm: React.FC = () => {
             </button>
           </form>
           {responseMessage && (
-            <div className="mt-4 text-center text-gray-700">
+            <div className="mt-4 text-center text-green-500 bg-green-100 p-2 rounded-md ">
               <p>{responseMessage}</p>
             </div>
           )}

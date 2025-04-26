@@ -5,6 +5,7 @@ import Navbar from "./(root)/_components/navbar";
 import Footer from "./(root)/_components/footer";
 import BackToTopButton from "./(root)/_components/top-button";
 import WhatsappButton from "./(root)/_components/whatsapp-btn";
+import { Toaster } from 'react-hot-toast';
 
 // Load Space Grotesk font from Google Fonts
 const spaceGrotesk = Space_Grotesk({
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <BackToTopButton/>
         <WhatsappButton/>
+        <Toaster position="bottom-right" />
       </body>
     </html>
   );

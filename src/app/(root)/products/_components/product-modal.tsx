@@ -1,6 +1,6 @@
 "use client";
-import React from "react";
-import { Product } from "@/app/(root)/_components/products"; // Adjust as needed
+import React, { useState } from "react";
+import { Product } from "@/app/(root)/_components/products";
 
 interface QuoteRequestModalProps {
   showModal: boolean;
@@ -18,13 +18,75 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
 }) => {
   if (!showModal || !selectedProduct) return null;
 
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    quantity: "",
+    message: "",
+  });
+  const [attachment, setAttachment] = useState<File | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [responseMessage, setResponseMessage] = useState("");
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      setAttachment(e.target.files[0]);
+    }
+  };
+
+  const handleSubmit = async () => {
+    setIsSubmitting(true);
+
+    const formDataToSend = new FormData();
+    formDataToSend.append("formType", "quote");
+    formDataToSend.append("name", formData.name);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("phone", formData.phone);
+    formDataToSend.append("company", formData.company);
+    formDataToSend.append("product", selectedProduct?.name || "");
+    formDataToSend.append("quantity", formData.quantity);
+    formDataToSend.append("message", formData.message);
+    if (attachment) {
+      formDataToSend.append("attachment", attachment);
+    }
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        body: formDataToSend,
+      });
+
+      if (response.ok) {
+        setResponseMessage("Your message has been sent successfully!");
+      } else {
+        setResponseMessage("There was an error sending your message.");
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      setResponseMessage("An unexpected error occurred.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center px-4">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="quoteModalTitle"
-        className="bg-white w-full max-w-lg rounded-xl shadow-lg p-6 relative"
+        className="bg-white w-full max-w-3xl rounded-xl shadow-lg p-6 relative"
       >
         <button
           className="absolute top-2 right-3 text-gray-500 hover:text-black text-xl font-bold"
@@ -35,14 +97,18 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
         <h2 className="text-2xl font-semibold mb-4">
           Request a Quote – {selectedProduct.name}
         </h2>
-        <form className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        {/* ❌ REMOVE <form> */}
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <input
               type="text"
               name="name"
               placeholder="Your Name"
               required
               className={inputStyle}
+              onChange={handleChange}
+              value={formData.name}
             />
             <input
               type="tel"
@@ -50,62 +116,85 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
               placeholder="Phone Number"
               required
               className={inputStyle}
+              onChange={handleChange}
+              value={formData.phone}
             />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input
               type="email"
               name="email"
               placeholder="Email"
               required
               className={inputStyle}
+              onChange={handleChange}
+              value={formData.email}
             />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <input
               type="text"
               name="company"
               placeholder="Company Name (optional)"
               className={inputStyle}
+              onChange={handleChange}
+              value={formData.company}
+            />
+            <input
+              type="text"
+              name="product"
+              value={selectedProduct.name}
+              readOnly
+              className={`${inputStyle} bg-gray-100 cursor-not-allowed`}
+            />
+            <input
+              type="number"
+              name="quantity"
+              placeholder="Quantity"
+              required
+              className={inputStyle}
+              onChange={handleChange}
+              value={formData.quantity}
             />
           </div>
 
-          <input
-            type="text"
-            name="product"
-            value={selectedProduct.name}
-            readOnly
-            className={`${inputStyle} bg-gray-100 cursor-not-allowed`}
-          />
-
-          <input
-            type="number"
-            name="quantity"
-            placeholder="Quantity"
-            required
-            className={inputStyle}
-          />
-
-          <input
-            type="file"
-            name="attachment"
-            accept="image/*,application/pdf"
-            className={inputStyle}
-          />
+          <div>
+            <label htmlFor="attachment" className="text-gray-400">
+              Upload File (for multiple items)
+            </label>
+            <input
+              type="file"
+              name="attachment"
+              accept="image/*,application/pdf"
+              className={inputStyle}
+              onChange={handleFileChange}
+            />
+          </div>
 
           <textarea
             name="message"
             rows={4}
             placeholder="Your Inquiry"
             className={inputStyle}
+            onChange={handleChange}
+            value={formData.message}
           ></textarea>
 
+          {/* ✅ BUTTON */}
           <button
-            type="submit"
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition"
+            type="button"
+            className="w-full bg-blue-600 text-white py-3 rounded-md font-semibold hover:bg-blue-700 transition"
+            onClick={handleSubmit}
+            disabled={isSubmitting}
           >
-            Submit Quote Request
+            {isSubmitting ? "Submitting..." : "Submit"}
           </button>
-        </form>
+        </div>
+
+        {responseMessage && (
+          <div className="mt-4 text-center text-green-500 bg-green-100 p-2 rounded-md">
+            <p>{responseMessage}</p>
+          </div>
+        )}
       </div>
     </div>
   );

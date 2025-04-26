@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { config } from 'dotenv';
-import path from 'path';
-config({ path: path.resolve(process.cwd(), '.env') });
+
+config(); // make sure dotenv is loaded if you're using `.env`
+
+export const dynamic = 'force-dynamic'; // To allow formData streaming in App Router
+
 export async function POST(req: NextRequest): Promise<NextResponse> {
   try {
     const formData = await req.formData();
@@ -10,7 +13,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
     let subject = '';
     let html = '';
-    const attachments: { filename: string; content: any }[] = [];
+    const attachments: { filename: string; content: Buffer }[] = [];
 
     switch (formType) {
       case 'home':
@@ -25,9 +28,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         break;
 
       case 'quote':
-        subject = `Quote Request for ${formData.get('product')}`;
+        subject = `New Query Regarding ${formData.get('product')}`;
         html = `
-          <h3>Quote Request</h3>
+          <h3>New Query Submission</h3>
           <p><strong>Name:</strong> ${formData.get('name')}</p>
           <p><strong>Phone:</strong> ${formData.get('phone')}</p>
           <p><strong>Email:</strong> ${formData.get('email')}</p>
@@ -39,9 +42,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
         if (formData.has('attachment')) {
           const attachment = formData.get('attachment') as File;
+          const arrayBuffer = await attachment.arrayBuffer();
+          const buffer = Buffer.from(arrayBuffer);
+
           attachments.push({
             filename: attachment.name,
-            content: attachment.stream(),
+            content: buffer,
           });
         }
         break;
@@ -59,9 +65,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
         if (formData.has('file')) {
           const file = formData.get('file') as File;
+          const arrayBuffer = await file.arrayBuffer();
+          const buffer = Buffer.from(arrayBuffer);
+
           attachments.push({
             filename: file.name,
-            content: file.stream(),
+            content: buffer,
           });
         }
         break;
@@ -77,11 +86,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         pass: process.env.MAIL_PASS,
       },
     });
-    console.log("MAIL_USER:", process.env.MAIL_USER);
-    console.log("MAIL_PASS:", process.env.MAIL_PASS);
-    
+
     await transporter.sendMail({
-      from: `"Website Contact" <${process.env.MAIL_USER}>`,
+      from: `"Query From Website" <${process.env.MAIL_USER}>`,
       to: process.env.MAIL_USER,
       subject,
       html,

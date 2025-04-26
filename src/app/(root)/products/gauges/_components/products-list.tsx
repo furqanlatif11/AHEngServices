@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import { products, type Product } from "@/app/(root)/_components/products";
-import ProductCard from "@/app/(root)/service/products/_components/product-card";
+import ProductCard from "../../_components/product-card";
 import QuoteRequestModal from "../../_components/product-modal";
 import { ChevronDown } from "lucide-react";
 type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";

@@ -1,9 +1,10 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import { products, type Product } from "@/app/(root)/_components/products";
-import ProductCard from "@/app/(root)/service/products/_components/product-card";
+
 import QuoteRequestModal from "./product-modal";
 import { ChevronDown } from "lucide-react";
+import ProductCard from "./product-card";
 type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 
 //Products with these serials are featured in the UI
