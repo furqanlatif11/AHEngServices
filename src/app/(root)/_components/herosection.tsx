@@ -101,15 +101,15 @@ const HeroSection: React.FC = () => {
               <div className="flex items-center gap-4 mt-8">
                 <button
                   onClick={() => sliderRef.current?.slickPrev()}
-                  className="bg-transparent  p-3 border border-primaryRed hover:bg-hoverRed group rounded-full  transition-all"
+                  className="bg-transparent  p-3 border border-white hover:bg-blue-200 group rounded-full  transition-all"
                 >
-                  <ChevronLeft className="text-primaryRed w-6 h-6 group-hover:text-white transition-colors" />
+                  <ChevronLeft className="text-white w-6 h-6 group-hover:text-primaryBlue transition-colors" />
                 </button>
                 <button
                   onClick={() => sliderRef.current?.slickNext()}
-                  className="bg-primaryRed bg-opacity-100 p-3 rounded-full hover:bg-hoverRed transition-all"
+                  className="bg-white bg-opacity-100 p-3 rounded-full hover:bg-blue-200 transition-all"
                 >
-                  <ChevronRight className="text-white w-6 h-6" />
+                  <ChevronRight className="text-primaryBlue w-6 h-6" />
                 </button>
               </div>
             </div>
