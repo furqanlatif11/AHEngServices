@@ -15,7 +15,7 @@ const ContactForm = () => {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [responseMessage, setResponseMessage] = useState("");
+  // const [responseMessage, setResponseMessage] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -69,6 +69,8 @@ const ContactForm = () => {
         toast.error("There was an error sending your message.");
       }
     } catch (error) {
+      // Handle network errors or other unexpected errors
+      console.error("Error sending message:", error); // Log the error
       toast.error("An unexpected error occurred.");
     } finally {
       setIsSubmitting(false);
@@ -219,11 +221,11 @@ const ContactForm = () => {
           </div>
         </form>
 
-        {responseMessage && (
+        {/* {responseMessage && (
           <div className="text-center text-green-600 font-semibold mt-6">
             {responseMessage}
           </div>
-        )}
+        )} */}
       </motion.div>
     </section>
   );

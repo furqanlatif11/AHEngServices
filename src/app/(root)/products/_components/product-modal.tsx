@@ -16,8 +16,7 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
   selectedProduct,
   closeModal,
 }) => {
-  if (!showModal || !selectedProduct) return null;
-
+  // 🛠️ First declare all your states
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -29,6 +28,9 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
   const [attachment, setAttachment] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [responseMessage, setResponseMessage] = useState("");
+
+  // 🛠️ THEN early return
+  if (!showModal || !selectedProduct) return null;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>

@@ -6,7 +6,6 @@ import "./navbar.scss";
 import Image from "next/image";
 import { AlignRight, ChevronDown, ChevronRight } from "lucide-react";
 import { CgClose } from "react-icons/cg";
-import { div } from "framer-motion/client";
 // interface MegaMenuItemProps {
 //   href: string;
 //   imgSrc: string;

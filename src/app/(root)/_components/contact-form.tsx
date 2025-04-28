@@ -42,7 +42,7 @@ const ContactForm: React.FC = () => {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [responseMessage, setResponseMessage] = useState("");
+  // const [responseMessage, setResponseMessage] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -74,6 +74,8 @@ const ContactForm: React.FC = () => {
         toast.error("There was an error sending your message.");
       }
     } catch (error) {
+      // Handle network errors or unexpected issues
+      console.error("Error sending message:", error); // Log the error
       toast.error("An unexpected error occurred.");
     } finally {
       setIsSubmitting(false);
@@ -182,11 +184,11 @@ const ContactForm: React.FC = () => {
               {isSubmitting ? "Submitting..." : "Submit"}
             </button>
           </form>
-          {responseMessage && (
+          {/* {responseMessage && (
             <div className="mt-4 text-center text-green-500 bg-green-100 p-2 rounded-md ">
               <p>{responseMessage}</p>
             </div>
-          )}
+          )} */}
         </div>
       </div>
     </section>
