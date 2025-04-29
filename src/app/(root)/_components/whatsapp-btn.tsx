@@ -43,7 +43,7 @@ const WhatsAppChat = () => {
 
   const handleWhatsAppClick = () => {
     window.open(
-      'https://api.whatsapp.com/send/?phone=%2B12345678901&text&type=phone_number&app_absent=0',
+      'https://api.whatsapp.com/send/?phone=923218468477&text&type=phone_number&app_absent=0',
       '_blank'
     );
   };

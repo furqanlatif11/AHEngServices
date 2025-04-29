@@ -12,14 +12,14 @@ const Header: React.FC = () => {
       description:
         "Have a question? Send us an email and we'll respond shortly.",
       actionText: "Send Email",
-      actionLink: "mailto:info@ahengineering.com",
+      actionLink: "mailto:sales@ahengineeringservices.com",
     },
     {
       icon: "/assets/images/contactusIcon.svg",
       title: "Call Us",
       description: "Speak directly with our team for immediate assistance.",
       actionText: "Call Now",
-      actionLink: "tel:+923001234567",
+      actionLink: "tel:+923218468477",
     },
     {
       icon: "/assets/images/visitusIcon.svg",
@@ -33,7 +33,7 @@ const Header: React.FC = () => {
       title: "24/7 Support",
       description: "We’re here to help anytime, day or night.",
       actionText: "Live Support",
-      actionLink: "mailto:support@ahengineering.com",
+      actionLink: "mailto:faizan@ahengineeringservices.com",
     },
   ];
 

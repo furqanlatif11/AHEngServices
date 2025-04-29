@@ -8,7 +8,7 @@ type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 
 //Products with these serials are featured in the UI
 // You can add more serials to these arrays to feature more products
-const pressureGaugeSerials = ["PGW-14", "TGW-15", "TGW-16", "TGW-17", "SSCGW-19", "SSCGW-19", "VPGW-20"];
+const pressureGaugeSerials = ["PGW-14", "TGW-15", "SSCGW-19", "VPGW-20"];
 
 // Function to get products by serial numbers
 const getProductsBySerials = (serials: string[]): Product[] =>

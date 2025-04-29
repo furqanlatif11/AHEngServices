@@ -36,7 +36,7 @@ const features = [
   {
     id: 4,
     icon: <FaAward size={24} />,
-    title: "Award-Winning Legacy",
+    title: "Trust-Winning Legacy",
     description:
       "Recognized for quality, reliability, and impactful innovation.",
   },
