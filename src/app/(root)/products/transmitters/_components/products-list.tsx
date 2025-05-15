@@ -4,6 +4,8 @@ import { products, type Product } from "@/app/(root)/_components/products";
 import { ChevronDown } from "lucide-react";
 import QuoteRequestModal from "../../_components/product-modal";
 import ProductCard from "../../_components/product-card";
+import CustomQuoteForm from "@/app/(root)/_components/CustomQuoteForm";
+import CustomQuoteCard from "@/app/(root)/_components/CustomQuoteCard";
 type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 
 //Products with these serials are featured in the UI
@@ -23,116 +25,146 @@ const badgeColors: Record<DeliveryStatus, string> = {
   "Limited Stock": "bg-yellow-100 text-yellow-700",
 };
 
-  const ProductsList = () => {
-    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-    const [showModal, setShowModal] = useState(false);
-  
-    const pressureTransmitters = useMemo(() => getProductsBySerials(pressureTransmitterSerials), []);
-    const levelTransmitters = useMemo(() => getProductsBySerials(levelTransmitterSerials), []);
-    const temperatureTransmitters = useMemo(() => getProductsBySerials(temperatureTransmittersSerials), []);
-  
-    // Limit states
-    const [featuredLimit, setFeaturedLimit] = useState(6);
-  
-    const handleRequestQuote = (product: Product) => {
-      setSelectedProduct(product);
-      setShowModal(true);
-    };
-  
-    const closeModal = () => {
-      setShowModal(false);
-      setSelectedProduct(null);
-    };
-  
-    useEffect(() => {
-      document.body.classList.toggle("overflow-hidden", showModal);
-      return () => document.body.classList.remove("overflow-hidden");
-    }, [showModal]);
-  
-    return (
-      <section className="customWidth py-10 px-4 sm:px-6 lg:px-8 ">
-        {/* Featured Section */}
-        <h2 className="sectionHeading font-bold text-center mb-8 mt-20">Pressure Transmitters</h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {pressureTransmitters.slice(0, featuredLimit).map((product, index) => (
-            <ProductCard
-              key={product.serial}
-              product={product}
-              index={index}
-              badgeColors={badgeColors}
-              onRequestQuote={handleRequestQuote}
-            />
-          ))}
-        </div>
-        {featuredLimit < pressureTransmitters.length && (
-          <div className="text-center mt-4">
-            <button
-              onClick={() => setFeaturedLimit((prev) => prev + 6)}
-              className="px-6 py-2 bg-primaryBlue text-white rounded hover:bg-blue-700 disabled:bg-gray-400"
-            >
-              <span className="flex items-center gap-2">Show More <ChevronDown size={20}/></span>
-            </button>
-          </div>
-        )}
+const ProductsList = () => {
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [showModal, setShowModal] = useState(false);
+  const [showCustomForm, setShowCustomForm] = useState(false);
 
-        {/* LEvel Transmitter Section */}
-        <h2 className="sectionHeading font-bold text-center mb-8 mt-20">Level Transmitters</h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {levelTransmitters.slice(0, featuredLimit).map((product, index) => (
-            <ProductCard
-              key={product.serial}
-              product={product}
-              index={index}
-              badgeColors={badgeColors}
-              onRequestQuote={handleRequestQuote}
-            />
-          ))}
-        </div>
-        {featuredLimit < levelTransmitters.length && (
-          <div className="text-center mt-4">
-            <button
-              onClick={() => setFeaturedLimit((prev) => prev + 6)}
-              className="px-6 py-2 bg-primaryBlue text-white rounded hover:bg-blue-700 disabled:bg-gray-400"
-            >
-              <span className="flex items-center gap-2">Show More <ChevronDown size={20}/></span>
-            </button>
-          </div>
-        )}
+  const pressureTransmitters = useMemo(
+    () => getProductsBySerials(pressureTransmitterSerials),
+    []
+  );
+  const levelTransmitters = useMemo(
+    () => getProductsBySerials(levelTransmitterSerials),
+    []
+  );
+  const temperatureTransmitters = useMemo(
+    () => getProductsBySerials(temperatureTransmittersSerials),
+    []
+  );
 
-        {/* Temperature Transmitter Section */}
-        <h2 className="sectionHeading font-bold text-center mb-8 mt-20">Temperature Transmitters</h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {temperatureTransmitters.slice(0, featuredLimit).map((product, index) => (
-            <ProductCard
-              key={product.serial}
-              product={product}
-              index={index}
-              badgeColors={badgeColors}
-              onRequestQuote={handleRequestQuote}
-            />
-          ))}
-        </div>
-        {featuredLimit < temperatureTransmittersSerials.length && (
-          <div className="text-center mt-4">
-            <button
-              onClick={() => setFeaturedLimit((prev) => prev + 6)}
-              className="px-6 py-2 bg-primaryBlue text-white rounded hover:bg-blue-700 disabled:bg-gray-400"
-            >
-              <span className="flex items-center gap-2">Show More <ChevronDown size={20}/></span>
-            </button>
-          </div>
-        )}
-  
-        {/* Modal */}
-        {showModal && selectedProduct && (
-          <QuoteRequestModal
-            showModal={showModal}
-            selectedProduct={selectedProduct}
-            closeModal={closeModal}
-          />
-        )}
-      </section>
-    );
+  // Limit states
+  const [featuredLimit, setFeaturedLimit] = useState(6);
+
+  const handleRequestQuote = (product: Product) => {
+    setSelectedProduct(product);
+    setShowModal(true);
   };
-  
+
+  const closeModal = () => {
+    setShowModal(false);
+    setSelectedProduct(null);
+  };
+
+  useEffect(() => {
+    document.body.classList.toggle("overflow-hidden", showModal);
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [showModal]);
+
+  return (
+    <section className="customWidth py-10 px-4 sm:px-6 lg:px-8 ">
+      {/* Featured Section */}
+      <h2 className="sectionHeading font-bold text-center mb-8 mt-20">
+        Pressure Transmitters
+      </h2>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {pressureTransmitters.slice(0, featuredLimit).map((product, index) => (
+          <ProductCard
+            key={product.serial}
+            product={product}
+            index={index}
+            badgeColors={badgeColors}
+            onRequestQuote={handleRequestQuote}
+          />
+        ))}
+        <CustomQuoteCard onClick={() => setShowCustomForm(true)} />
+      </div>
+      {featuredLimit < pressureTransmitters.length && (
+        <div className="text-center mt-4">
+          <button
+            onClick={() => setFeaturedLimit((prev) => prev + 6)}
+            className="px-6 py-2 bg-primaryBlue text-white rounded hover:bg-blue-700 disabled:bg-gray-400"
+          >
+            <span className="flex items-center gap-2">
+              Show More <ChevronDown size={20} />
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* LEvel Transmitter Section */}
+      <h2 className="sectionHeading font-bold text-center mb-8 mt-20">
+        Level Transmitters
+      </h2>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {levelTransmitters.slice(0, featuredLimit).map((product, index) => (
+          <ProductCard
+            key={product.serial}
+            product={product}
+            index={index}
+            badgeColors={badgeColors}
+            onRequestQuote={handleRequestQuote}
+          />
+        ))}
+        <CustomQuoteCard onClick={() => setShowCustomForm(true)} />
+      </div>
+      {featuredLimit < levelTransmitters.length && (
+        <div className="text-center mt-4">
+          <button
+            onClick={() => setFeaturedLimit((prev) => prev + 6)}
+            className="px-6 py-2 bg-primaryBlue text-white rounded hover:bg-blue-700 disabled:bg-gray-400"
+          >
+            <span className="flex items-center gap-2">
+              Show More <ChevronDown size={20} />
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* Temperature Transmitter Section */}
+      <h2 className="sectionHeading font-bold text-center mb-8 mt-20">
+        Temperature Transmitters
+      </h2>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {temperatureTransmitters
+          .slice(0, featuredLimit)
+          .map((product, index) => (
+            <ProductCard
+              key={product.serial}
+              product={product}
+              index={index}
+              badgeColors={badgeColors}
+              onRequestQuote={handleRequestQuote}
+            />
+          ))}
+        <CustomQuoteCard onClick={() => setShowCustomForm(true)} />
+      </div>
+      {featuredLimit < temperatureTransmittersSerials.length && (
+        <div className="text-center mt-4">
+          <button
+            onClick={() => setFeaturedLimit((prev) => prev + 6)}
+            className="px-6 py-2 bg-primaryBlue text-white rounded hover:bg-blue-700 disabled:bg-gray-400"
+          >
+            <span className="flex items-center gap-2">
+              Show More <ChevronDown size={20} />
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* Modal */}
+      {showModal && selectedProduct && (
+        <QuoteRequestModal
+          showModal={showModal}
+          selectedProduct={selectedProduct}
+          closeModal={closeModal}
+        />
+      )}
+      {showCustomForm && (
+        <CustomQuoteForm onClose={() => setShowCustomForm(false)} />
+      )}
+    </section>
+  );
+};
+
 export default ProductsList;

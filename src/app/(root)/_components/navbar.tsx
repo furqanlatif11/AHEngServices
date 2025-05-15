@@ -181,9 +181,9 @@ const Navbar: React.FC = () => {
                         "Gauges",
                         "Valves",
                         "Positioners",
-                        "RTDs",
+                        "RTDs & Thermocouples",
                         "Flow Meters",
-                        "Indicators",
+                        "Indicators & Controllers",
                       ].map((item) => (
                         <p
                           key={item}
@@ -210,11 +210,8 @@ const Navbar: React.FC = () => {
                       {[
                         "Temperature Sensors",
                         "Level Sensors",
-                        "Control Valves",
                         "Pressure Switches",
-                        "Indicators & Controllers",
                         "Signal Converters",
-                        "Thermocouples",
                       ].map((item) => (
                         <p
                           key={item}

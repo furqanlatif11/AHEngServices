@@ -4,10 +4,11 @@ import { products, type Product } from "@/app/(root)/_components/products";
 import ProductCard from "../../_components/product-card";
 import { ChevronDown } from "lucide-react";
 import QuoteRequestModal from "../../_components/product-modal";
+import CustomQuoteCard from "@/app/(root)/_components/CustomQuoteCard";
+import CustomQuoteForm from "@/app/(root)/_components/CustomQuoteForm";
+
 type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 
-//Products with these serials are featured in the UI
-// You can add more serials to these arrays to feature more products
 const valvesSerials = [
   "SSBVK-25",
   "BVY-26",
@@ -28,11 +29,9 @@ const valvesSerials = [
   "BVT-40",
 ];
 
-// Function to get products by serial numbers
 const getProductsBySerials = (serials: string[]): Product[] =>
   products.filter((product) => serials.includes(product.serial));
 
-// Badge colors for different delivery statuses
 const badgeColors: Record<DeliveryStatus, string> = {
   "In Stock": "bg-green-100 text-green-700",
   "Urgent Delivery": "bg-red-100 text-red-700",
@@ -42,13 +41,12 @@ const badgeColors: Record<DeliveryStatus, string> = {
 const ProductsList = () => {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [showModal, setShowModal] = useState(false);
+  const [valvesLimit, setValvesLimit] = useState(6);
+  const [showCustomForm, setShowCustomForm] = useState(false);
 
   const valves = useMemo(() => getProductsBySerials(valvesSerials), []);
 
-  // Limit states
-  const [valvesLimit, setValvesLimit] = useState(6);
-
-  const handleRequestQuote = (product: Product) => {
+  const handleRequestQuote = (product: Product | null) => {
     setSelectedProduct(product);
     setShowModal(true);
   };
@@ -64,11 +62,11 @@ const ProductsList = () => {
   }, [showModal]);
 
   return (
-    <section className="customWidth py-10 px-4 sm:px-6 lg:px-8 ">
-      {/* Featured Section */}
+    <section className="customWidth py-10 px-4 sm:px-6 lg:px-8">
       <h2 className="sectionHeading font-bold text-center mb-8 mt-20">
         Wide Range of Valves
       </h2>
+
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {valves.slice(0, valvesLimit).map((product, index) => (
           <ProductCard
@@ -79,26 +77,34 @@ const ProductsList = () => {
             onRequestQuote={handleRequestQuote}
           />
         ))}
+
+        {/* Custom Quote Card */}
+        <CustomQuoteCard onClick={() => setShowCustomForm(true)} />
       </div>
+
       {valvesLimit < valves.length && (
         <div className="text-center mt-4">
           <button
             onClick={() => setValvesLimit((prev) => prev + 6)}
-            className="px-6 py-2 bg-primaryBlue text-white rounded-full hover:bg-blue-700 disabled:bg-gray-400 "
+            className="px-6 py-2 bg-primaryBlue text-white rounded-full hover:bg-blue-700 disabled:bg-gray-400"
           >
             <span className="flex items-center gap-2">
-              Show More <ChevronDown size={20} />
+              View More <ChevronDown size={20} />
             </span>
           </button>
         </div>
       )}
-      {/* Modal */}
-      {showModal && selectedProduct && (
+
+      {/* Quote Modal for both product and custom quote */}
+      {showModal && (
         <QuoteRequestModal
           showModal={showModal}
           selectedProduct={selectedProduct}
           closeModal={closeModal}
         />
+      )}
+      {showCustomForm && (
+        <CustomQuoteForm onClose={() => setShowCustomForm(false)} />
       )}
     </section>
   );
