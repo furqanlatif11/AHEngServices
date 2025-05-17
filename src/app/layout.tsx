@@ -6,7 +6,7 @@ import Footer from "./(root)/_components/footer";
 import BackToTopButton from "./(root)/_components/top-button";
 import WhatsappButton from "./(root)/_components/whatsapp-btn";
 import { Toaster } from 'react-hot-toast';
-
+import { SpeedInsights } from "@vercel/speed-insights/next"
 // Load Space Grotesk font from Google Fonts
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -57,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BackToTopButton/>
         <WhatsappButton/>
         <Toaster position="top-center" />
+        <SpeedInsights />
       </body>
     </html>
   );
