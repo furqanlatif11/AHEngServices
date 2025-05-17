@@ -136,7 +136,7 @@ const Navbar: React.FC = () => {
                       : "text-white"
                   }`}
                 >
-                  About Us
+                  About
                 </Link>
                 <span
                   className={`absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 transition-transform duration-300 ${
@@ -269,7 +269,7 @@ const Navbar: React.FC = () => {
                       : "text-white"
                   }`}
                 >
-                  Contact Us
+                  Contact
                 </Link>
                 <span
                   className={`absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 transition-transform duration-300 ${
@@ -498,7 +498,7 @@ const Navbar: React.FC = () => {
                 className="block px-4 py-2"
                 onClick={toggleMenu}
               >
-                About Us
+                About
               </Link>
             </li>
             <li>
