@@ -269,6 +269,21 @@ const Navbar: React.FC = () => {
                       : "text-white"
                   }`}
                 >
+                  FAQs
+                </Link>
+                </li>
+
+              <li className="relative group">
+                <Link
+                  href="/contact"
+                  className={`inline-block px-4 py-2 ${
+                    pathname === "/contact"
+                      ? "text-blue-600"
+                      : isScrolled
+                      ? "text-black"
+                      : "text-white"
+                  }`}
+                >
                   Contact
                 </Link>
                 <span
