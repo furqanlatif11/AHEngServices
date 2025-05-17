@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { products, type Product } from "@/app/(root)/_components/products";
 import ProductCard from "../../_components/product-card";
-import { ChevronDown, PlusCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import QuoteRequestModal from "../../_components/product-modal";
 import CustomQuoteCard from "@/app/(root)/_components/CustomQuoteCard";
 import CustomQuoteForm from "@/app/(root)/_components/CustomQuoteForm";
