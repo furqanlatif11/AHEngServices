@@ -30,7 +30,7 @@ export const products: Product[] = [
       "Series: EJA 530.\nVariant: 530A, 530E.\nRange: As Per Requirements.\nCapsule: Low/ Medium/ High.\nSupply: 24 VDC.\nOutput: 4-20 mA.\nConnection: ½”.\nProtocol: HART/Brain.",
     industry: "Multiple",
     deliveryStatus: ["In Stock"],
-    imageUrl: "/assets/images/PTY-02.webp",
+    imageUrl: "/assets/images/PTY-02.jpg",
     brand: "YOKOGAWA",
   },
   {
@@ -40,7 +40,7 @@ export const products: Product[] = [
       "Type: Flange Mounted.\n Series: EJA 210.\nVariant: 210A, 210E.\nRange: As Per Requirements.\nCapsule: Low/ Medium/ High.\nSupply: 24VDC.\nOutput: 4-20 mA.\nProtocol: HART/Brain.",
     industry: "Multiple",
     deliveryStatus: ["In Stock"],
-    imageUrl: "/assets/images/PTY-03.webp",
+    imageUrl: "/assets/images/PTY-03.png",
     brand: "YOKOGAWA",
   },
   {
@@ -258,8 +258,8 @@ export const products: Product[] = [
     description: "Size: As Per Requirements.",
     industry: "Multiple",
     deliveryStatus: ["In Stock", "Urgent Delivery"],
-    imageUrl: "/assets/images/Transmitters.png",
-    brand: "KITZ",
+    imageUrl: "/assets/images/SSBV.webp",
+    brand: "KITZ / As Per Requirements",
   },
   {
     serial: "BVY-26",
@@ -268,18 +268,18 @@ export const products: Product[] = [
       "Series: YT-1000R.\nSize: As Per Requirements.\nSeat: SS. Add ons: Actuator & E/p Positioner.",
     industry: "Multiple",
     deliveryStatus: ["In Stock", "Urgent Delivery"],
-    imageUrl: "/assets/images/Transmitters.png",
-    brand: "YTC",
+    imageUrl: "/assets/images/SSBV (2).webp",
+    brand: "Positioner: YTC / As Per Requirements",
   },
   {
     serial: "BVY-27",
     name: "Butterfly Valve",
     description:
-      "Series: YT-1000R.\nSize: As Per Requirements.\nSeat: SS. Add ons: Actuator & E/p Positioner.",
+      "Series: YT-1000L.\nSize: As Per Requirements.\nSeat: SS. Add ons: Actuator & E/p Positioner.",
     industry: "Multiple",
     deliveryStatus: ["In Stock", "Urgent Delivery"],
-    imageUrl: "/assets/images/Transmitters.png",
-    brand: "YTC",
+    imageUrl: "/assets/images/SSBV (2).webp",
+    brand: "Positioner: YTC",
   },
   {
     serial: "CVY-28",
@@ -288,7 +288,7 @@ export const products: Product[] = [
             "Add ons: E/P Positioner.\nPositioner Model: YT-1000L.\nLine Size: As Per Requirements. \nPositioner Type: Linear.\nPositioner Supply: 24VDC.\nPositioner Output: 4-20 mA.\nPositioner Make: YTC.",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/ACVFS.webp",
           brand: "Flowserve",
   
   
@@ -300,7 +300,7 @@ export const products: Product[] = [
             "Size: customized.\nType: Globe.\n Class: 150.\n Class: 150 Body Material: MS\nTrim Material: SS.\nInput Signal: 4-20mA.Add ons: E/P Positioner & All Accessories.",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/ACV.webp",
           brand: "MOTOYAMA",
   
   
@@ -312,7 +312,7 @@ export const products: Product[] = [
             "Series: YT-400.\nType: Double Acting Air.\nConnection: 1/4 NPT.\nSignal Pressure: Customized.\nSet Pressure: customized.",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/LCUV.webp",
           brand: "YOUNG TECH",
   },
   {
@@ -322,19 +322,19 @@ export const products: Product[] = [
             "Size: Customized.\nSupply: 24VDC.\nStem Temperature: Customized.\nPressure: Customized.Add ons: Pneumatic Actuator Sov Metal to Metal ",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/SSBV (2).webp",
           brand: "KEYSTONE",
   },
-  {
-    serial: "RGCVFS-32",
-          name: " Rotative Globe Control Valve ",
-          description:
-            "Media: Steam Condensate(Liquid).\nInlet Pressure: Customized.\nTemperature: Customized.\nSG: 965 KG/M.\n DN/PN: 25/10.\nFlanged Normally Close.\nAction: Liner Direct.\nPositioner Output : 4-20mA.Add ons: Positioner",
-          industry: "Multiple",
-          deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
-          brand: "FLOWSERVE",
-  },
+  // {
+  //   serial: "RGCVFS-32",
+  //         name: " Rotative Globe Control Valve ",
+  //         description:
+  //           "Media: Steam Condensate(Liquid).\nInlet Pressure: Customized.\nTemperature: Customized.\nSG: 965 KG/M.\n DN/PN: 25/10.\nFlanged Normally Close.\nAction: Liner Direct.\nPositioner Output : 4-20mA.Add ons: Positioner",
+  //         industry: "Multiple",
+  //         deliveryStatus: ["In Stock", "Urgent Delivery"],
+  //         imageUrl: "/assets/images/Transmitters.png",
+  //         brand: "FLOWSERVE",
+  // },
   {
     serial: "SCSVS-33",
           name: " Single Coil Solenoid Valve 5-Way",
@@ -342,7 +342,7 @@ export const products: Product[] = [
             "Series:VF5220\nSupply: 220 VAC.",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/SCSV5W.webp",
           brand: "SMC",
   },
   {
@@ -352,7 +352,7 @@ export const products: Product[] = [
             "Series:: DSG-03-3C60-N-50",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/SDV.webp",
           brand: "DEKEMA HYDRAULIC CO LTD",
   },
   {
@@ -362,7 +362,7 @@ export const products: Product[] = [
             " Size: Customized.Add ons: 5-way with fitting.",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/SCSV5W.webp",
           brand: "AIRTEC",
   },
   {
@@ -372,7 +372,7 @@ export const products: Product[] = [
             " Size: Customized.Add ons: Actuator.\nBall Body: Bolted Fitting SS.",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/ABV.webp",
           brand: "",
   },
   {
@@ -382,7 +382,7 @@ export const products: Product[] = [
             " Size: Customized.\nType: Butterfly.",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/POOV.webp",
           brand: "",
   },
   {
@@ -392,7 +392,7 @@ export const products: Product[] = [
             " Size: Customized.",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/BVPP.webp",
           brand: "PARKER",
   },
   {
@@ -402,7 +402,7 @@ export const products: Product[] = [
             "Series: Positioner Model: YT1000L.\nSupply: 24VDC.\nSeat: Rubber.Add ons: E/P Positioner.",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/BVT.webp",
           brand: "TOMO",
   },
   {
@@ -412,7 +412,7 @@ export const products: Product[] = [
             "Supply: 24VDC.\nSize: Customized.Add ons: ON-OFF Status & SOV.",
           industry: "Multiple",
           deliveryStatus: ["In Stock", "Urgent Delivery"],
-          imageUrl: "/assets/images/Transmitters.png",
+          imageUrl: "/assets/images/BVT.webp",
           brand: "TOMO",
   },  
   {
