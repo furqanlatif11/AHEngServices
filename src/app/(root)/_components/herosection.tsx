@@ -19,7 +19,7 @@ const HeroSection: React.FC = () => {
     autoplay: true,
     autoplaySpeed: 4000,
     pauseOnHover: true,
-    fade: false,
+    fade: true,
     arrows: false, // Disable default arrows
   };
 
@@ -60,7 +60,7 @@ const HeroSection: React.FC = () => {
         {slides.map((slide, index) => (
           <div
             key={index}
-            className="relative h-[70dvh]  md:h-[70dvh] flex flex-col justify-center items-center text-center"
+            className="relative h-[80dvh]  md:h-[90dvh] flex flex-col justify-center items-center text-center"
           >
             <Image
               src={slide.image}

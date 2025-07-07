@@ -109,7 +109,7 @@ const Navbar: React.FC = () => {
                   href="/"
                   className={`inline-block px-4 py-2 ${
                     pathname === "/"
-                      ? "text-blue-600"
+                      ? "text-primaryBlue"
                       : isScrolled
                       ? "text-black"
                       : "text-white"
@@ -118,9 +118,9 @@ const Navbar: React.FC = () => {
                   Home
                 </Link>
                 <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 transition-transform duration-300 ${
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] text-primaryBlue transition-transform duration-300 ${
                     pathname === "/"
-                      ? "scale-x-100 text-blue-600"
+                      ? "scale-x-100 text-primaryBlue"
                       : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 ></span>
@@ -139,9 +139,9 @@ const Navbar: React.FC = () => {
                   About
                 </Link>
                 <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 transition-transform duration-300 ${
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] text-primaryBlue transition-transform duration-300 ${
                     pathname === "/about"
-                      ? "scale-x-100 text-blue-600"
+                      ? "scale-x-100 text-primaryBlue"
                       : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 ></span>
@@ -163,7 +163,7 @@ const Navbar: React.FC = () => {
                 </Link>
 
                 {/* Underline hover/active indicator */}
-                <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                <span className="absolute left-0 -bottom-1 w-full h-[2px] text-primaryBlue scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
 
                 {/* Dropdown */}
                 <div
@@ -250,7 +250,7 @@ const Navbar: React.FC = () => {
                   Services
                 </Link>
                 <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 transition-transform duration-300 ${
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] text-primaryBlue transition-transform duration-300 ${
                     pathname === "/services"
                       ? "scale-x-100 text-blue-600"
                       : "scale-x-0 group-hover:scale-x-100"
@@ -258,7 +258,7 @@ const Navbar: React.FC = () => {
                 ></span>
               </li>
 
-              <li className="relative group">
+              {/* <li className="relative group">
                 <Link
                   href="/contact"
                   className={`inline-block px-4 py-2 ${
@@ -271,7 +271,7 @@ const Navbar: React.FC = () => {
                 >
                   FAQs
                 </Link>
-                </li>
+                </li> */}
 
               <li className="relative group">
                 <Link
@@ -287,7 +287,7 @@ const Navbar: React.FC = () => {
                   Contact
                 </Link>
                 <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-blue-600 transition-transform duration-300 ${
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] text-primaryBlue transition-transform duration-300 ${
                     pathname === "/contact"
                       ? "scale-x-100 text-blue-600"
                       : "scale-x-0 group-hover:scale-x-100"

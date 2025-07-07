@@ -11,8 +11,8 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        primaryBlue: "#004e98", // Equivalent to Tailwind's blue-600
-        primaryRed: "#fb8500",  // Equivalent to Tailwind's red-600
+        primaryBlue: "#0056D2", // Equivalent to Tailwind's blue-600
+        primaryRed: "#2B2D42	",  // Equivalent to Tailwind's red-600
         hoverRed: "#b91c1c",    // Equivalent to Tailwind's red-700
       },
     },

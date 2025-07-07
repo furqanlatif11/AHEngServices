@@ -63,7 +63,7 @@ const Industries: React.FC = () => {
           {industries.map((industry, index) => (
             <motion.div
               key={index}
-              className="flex items-center gap-3 px-4 py-2 paragraph rounded-full bg-blue-50 hover:bg-primaryBlue hover:text-white text-gray-800 text-sm font-medium shadow-sm transition-all cursor-pointer"
+              className="flex group items-center gap-3 px-4 py-4 paragraph rounded-full bg-blue-50 hover:bg-primaryBlue hover:text-white text-gray-800 text-sm font-medium shadow-sm transition-all cursor-pointer"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

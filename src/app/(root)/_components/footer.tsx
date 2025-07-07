@@ -23,9 +23,7 @@ const Footer: React.FC = () => {
               height={50}
             />
             <h2 className="text-xl font-bold mt-2">A.H. Engineering Services</h2>
-            <p className="mt-4 text-lg text-gray-400">
-              Driving Efficiency Through Automation Solutions.
-            </p>
+            
             <p className="text-lg mt-2">Lahore, Pakistan</p>
             <p className="text-gray-400">
               Suit#2, 2nd Floor, Liaqat Plaza, Liaqat Chowk, Sabzazar, Lahore
@@ -37,7 +35,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-xl font-semibold text-gray-100">Menu</h3>
             <ul className="mt-4 space-y-3">
-              {["About", "All Products", "Services", "Contact", "FAQs"].map(
+              {["About", "All Products", "Services", "Contact"].map(
                 (link) => (
                   <li key={link}>
                     <a

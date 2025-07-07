@@ -10,7 +10,7 @@ const Mission: React.FC = () => {
         <motion.h1
           className="sectionHeading text-center"
           whileInView={{ opacity: 1, y: 0 }}
-          initial={{ opacity: 0, y: -50 }}
+          initial={{ opacity: 0, y: 50 }}
           transition={{ duration: 0.8 }}
         >
           Mission Statement
@@ -18,7 +18,7 @@ const Mission: React.FC = () => {
         <motion.p
           className="mt-6 paragraph text-center"
           whileInView={{ opacity: 1, y: 0 }}
-          initial={{ opacity: 0, y: -30 }}
+          initial={{ opacity: 0, y: 50 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           Our mission is to provide innovative and efficient automation

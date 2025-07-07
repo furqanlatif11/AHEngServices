@@ -89,32 +89,33 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
       viewport={{ once: true }}
     >
       {/* Background Image */}
-      <Image
-        src={service.image}
-        alt={service.title}
-        width={500}
-        height={500}
-        className="w-full h-[500px] object-cover group-hover:scale-105 transition-transform duration-300"
-      />
+      <Link href={service.link}>
+        <Image
+          src={service.image}
+          alt={service.title}
+          width={500}
+          height={500}
+          className="w-full h-[500px] object-cover group-hover:scale-105 transition-transform duration-300"
+        />
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center p-6">
-        {/* Label Tag */}
-        <span className="text-white bg-primaryBlue px-3 py-1 rounded text-sm">
-          {service.label}
-        </span>
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center p-6">
+          {/* Label Tag */}
+          <span className="text-white bg-primaryBlue px-3 py-1 rounded text-sm">
+            {service.label}
+          </span>
 
-        {/* Title */}
-        <h3 className="text-white text-2xl font-bold mt-3">{service.title}</h3>
+          {/* Title */}
+          <h3 className="text-white text-2xl font-bold mt-3">
+            {service.title}
+          </h3>
 
-        {/* Learn More Button (Hidden Initially) */}
-        <Link
-          href={service.link}
-          className="absolute bottom-2 left-20 w-full transform translate-y-full group-hover:translate-y-0 transition-transform duration-500  bg-opacity-70 py-3 text-white text-center font-semibold"
-        >
-          Learn More
-        </Link>
-      </div>
+          {/* Learn More Button (Hidden Initially) */}
+          <p className="absolute bottom-2 left-20 w-full transform translate-y-full group-hover:translate-y-0 transition-transform duration-500  bg-opacity-70 py-3 text-white text-center font-semibold">
+            Learn More
+          </p>
+        </div>
+      </Link>
 
       {/* Numbering at Bottom Left */}
       <span className="absolute bottom-4 left-4 text-white text-6xl font-bold">
