@@ -8,7 +8,6 @@ import TechnologiesMarquee from "./_components/technologies";
 import WorkingModel from "./_components/working-model";
 import FeaturedProducts from "./_components/featured-product";
 import ProfileSection from "./_components/profile";
-import SalesInquiryForm from "./_components/contact-form";
 import Testimonial from "./_components/testimonials";
 import TopClients from "./_components/clients";
 import Faq, { FAQItem } from "./_components/faq";
