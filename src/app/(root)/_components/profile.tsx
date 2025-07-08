@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion"; // Import framer motion
-import Link from "next/link";
 import ButtonLink from "@/app/_components/ui/button";
 
 // Achievement Data

@@ -13,7 +13,6 @@ export default function ButtonLink({
   label,
   link,
   variant = "solid",
-  className = "",
 }: ButtonLinkProps) {
   const baseClasses =
     "font-sans flex justify-center gap-2 items-center shadow-xl text-base backdrop-blur-md px-4 py-2 overflow-hidden border-2 rounded-full relative z-10 group";
