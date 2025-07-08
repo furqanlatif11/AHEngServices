@@ -60,7 +60,7 @@ const CustomQuoteForm: React.FC<CustomQuoteFormProps> = ({ onClose }) => {
       <div className="bg-white rounded-xl shadow-lg w-full max-w-4xl h-[80%] overflow-auto p-8 relative">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl"
+          className="absolute top-4 right-4 text-gray-500 hover:text-primaryDark text-2xl"
         >
           ✕
         </button>

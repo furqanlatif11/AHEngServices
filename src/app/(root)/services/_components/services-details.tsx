@@ -44,7 +44,7 @@ const ServicesPage = () => {
     <section className="py-10 bg-white">
       <div className="customWidth mx-auto px-6 text-center">
         <h2 className="text-4xl font-extrabold text-gray-900">Our Services</h2>
-        <p className="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+        <p className="text-lg text-primaryDark mt-4 max-w-3xl mx-auto">
           We provide cutting-edge solutions tailored to industry-specific needs.
         </p>
       </div>
@@ -80,7 +80,7 @@ const ServicesPage = () => {
                 <h3 className="text-2xl font-bold mt-4 text-gray-900">
                   {service.title}
                 </h3>
-                <p className="text-gray-600 mt-2">{service.description}</p>
+                <p className="text-primaryDark mt-2">{service.description}</p>
               </motion.div>
             </SwiperSlide>
           ))}

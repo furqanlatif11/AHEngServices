@@ -199,7 +199,7 @@ const PLCProgrammingServices: React.FC = () => {
 
             {/* Close Button */}
             <button
-              className="absolute top-2 right-2 text-gray-600 font-bold"
+              className="absolute top-2 right-2 text-primaryDark font-bold"
               onClick={handleCloseModal}
             >
               X
@@ -251,7 +251,7 @@ const ServiceCard: React.FC<{
         {/* Get Quote Button */}
         <button
           onClick={() => onOpenModal(service)}
-          className="absolute z-10 bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full group-hover:translate-y-0 transition-all duration-500 bg-primaryRed text-white py-2 px-4 rounded font-semibold"
+          className="absolute z-10 bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full group-hover:translate-y-0 transition-all duration-500 bg-primaryDark text-white py-2 px-4 rounded font-semibold"
         >
           Share Inquiry
         </button>

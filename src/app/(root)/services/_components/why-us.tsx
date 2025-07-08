@@ -64,7 +64,7 @@ const WhyChooseUs = () => {
                 {feature.icon}
               </div>
               <h4 className="text-lg font-semibold">{feature.title}</h4>
-              <p className="text-sm text-gray-600 group-hover:text-white">
+              <p className="text-sm text-primaryDark group-hover:text-white">
                 {feature.description}
               </p>
             </motion.div>
@@ -77,10 +77,10 @@ const WhyChooseUs = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="sectionHeading  font-bold text-gray-800 leading-tight mb-6">
+          <h2 className="sectionHeading  font-bold text-primaryDark leading-tight mb-6">
             What Makes Us Different?
           </h2>
-          <p className="text-gray-600 text-lg mb-10">
+          <p className="text-primaryDark text-lg mb-10">
             From custom-built automation to AI-powered solutions, our end-to-end
             services help industries work smarter, safer, and faster.
           </p>
@@ -91,10 +91,10 @@ const WhyChooseUs = () => {
                 key={stat.id}
                 className="bg-white/80 backdrop-blur-md shadow-lg rounded-xl p-6 text-center border border-gray-200 hover:shadow-xl transition duration-300"
               >
-                <h3 className="text-3xl font-extrabold text-primaryRed">
+                <h3 className="text-3xl font-extrabold text-primaryDark">
                   {stat.value}
                 </h3>
-                <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
+                <p className="text-sm text-primaryDark mt-1">{stat.label}</p>
               </div>
             ))}
           </div>

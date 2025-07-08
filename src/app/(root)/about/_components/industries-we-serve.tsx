@@ -46,8 +46,8 @@ const IndustriesWeServe: React.FC = () => {
           {/* Right Side - Industry List */}
           <div className="space-y-8">
             <div className="text-center md:text-left">
-              <h2 className="text-4xl font-bold text-gray-800">Industries We Serve</h2>
-              <p className="text-lg text-gray-600 mt-4">
+              <h2 className="text-4xl font-bold text-primaryDark">Industries We Serve</h2>
+              <p className="text-lg text-primaryDark mt-4">
                 We provide automation solutions to a diverse range of industries. Explore the sectors we serve and the innovations we bring to each.
               </p>
             </div>
@@ -58,7 +58,7 @@ const IndustriesWeServe: React.FC = () => {
                 {firstColumnIndustries.map((industry, index) => (
                   <motion.li
                     key={industry.id}
-                    className="text-gray-800"
+                    className="text-primaryDark"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 * index }}
@@ -73,7 +73,7 @@ const IndustriesWeServe: React.FC = () => {
                 {secondColumnIndustries.map((industry, index) => (
                   <motion.li
                     key={industry.id}
-                    className="text-gray-800"
+                    className="text-primaryDark"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 * (index + 10) }}

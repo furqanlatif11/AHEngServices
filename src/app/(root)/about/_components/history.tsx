@@ -14,7 +14,7 @@ const History: React.FC = () => {
           transition={{ duration: 0.8 }} // Transition duration
           className="text-center md:text-left"
         >
-          <h2 className="sectionHeading font-bold text-gray-800 border-l-2 border-l-primaryBlue pl-2">
+          <h2 className="sectionHeading font-bold text-primaryDark border-l-2 border-l-primaryBlue pl-2">
             Our History
           </h2>
         </motion.div>

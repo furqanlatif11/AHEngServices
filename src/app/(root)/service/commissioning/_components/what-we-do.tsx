@@ -42,7 +42,7 @@ const WhatWeDoInCommissioning: React.FC = () => {
           </div>
         </div>
         <div>
-          <h3 className="sectionHeading font-semibold text-gray-800 mt-20 mb-4">
+          <h3 className="sectionHeading font-semibold text-primaryDark mt-20 mb-4">
             Our Commissioning Process
           </h3>
           <p className="text-gray-700 mb-6">
@@ -118,7 +118,7 @@ const WhatWeDoInCommissioning: React.FC = () => {
         </div>
 
         {/* <div className="text-start">
-          <h3 className="text-2xl font-semibold text-gray-800 mt-8 mb-4">
+          <h3 className="text-2xl font-semibold text-primaryDark mt-8 mb-4">
             Why Our Commissioning is Different
           </h3>
           <p className="text-gray-700 mb-6">

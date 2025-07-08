@@ -48,20 +48,22 @@ const testimonials = [
 // Custom Arrow Components
 const PrevArrow = ({ onClick }: { onClick?: () => void }) => (
   <button
-    onClick={onClick}
-    className="p-3 border border-gray-600 rounded-full hover:bg-gray-400 transition"
-  >
-    <FaChevronLeft className="text-gray-700 text-lg" />
-  </button>
+  onClick={onClick}
+  className="p-3 border border-primaryBlue text-primaryBlue rounded-full hover:bg-primaryBlue hover:text-white transition-colors duration-300"
+>
+  <FaChevronLeft className="text-inherit text-lg" />
+</button>
+
 );
 
 const NextArrow = ({ onClick }: { onClick?: () => void }) => (
   <button
-    onClick={onClick}
-    className="p-3 bg-gray-800 border border-gray-600 rounded-full hover:bg-gray-400 transition"
-  >
-    <FaChevronRight className="text-white hover:text-gray-800 text-lg" />
-  </button>
+  onClick={onClick}
+  className="p-3 bg-primaryBlue border group border-primaryBlue rounded-full hover:bg-secondaryBlue transition-colors duration-300"
+>
+  <FaChevronRight className="text-white text-lg group-hover:text-primaryBlue transition" />
+</button>
+
 );
 
 const TestimonialCarousel = () => {
@@ -94,12 +96,12 @@ const TestimonialCarousel = () => {
     <section className="py-16">
       <div className="customWidth mx-auto text-center">
         <motion.h2
-          className="sectionHeading font-bold text-gray-800 mb-8"
+          className="sectionHeading font-bold text-primaryDark mb-8"
           whileInView={{ opacity: 1, y: 0 }}
           initial={{ opacity: 0, y: -50 }}
           transition={{ duration: 0.8 }}
         >
-          What Our Clients Say
+          WHAT OUR CLIENTS SAY
         </motion.h2>
 
         {/* Testimonial Slider */}
@@ -121,7 +123,7 @@ const TestimonialCarousel = () => {
                     height={80}
                     className="w-20 h-20 mx-auto rounded-full mb-4 border-4 border-gray-300 object-cover"
                   />
-                  <p className="text-lg text-gray-600 italic">&ldquo;{testimonial.quote}&rdquo;</p>
+                  <p className="text-lg text-primaryDark italic">&ldquo;{testimonial.quote}&rdquo;</p>
 
                   <h3 className="mt-4 text-xl font-semibold text-blue-600">
                     {testimonial.name}

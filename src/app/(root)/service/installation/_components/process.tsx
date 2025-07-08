@@ -66,8 +66,8 @@ const InstallationProcess: React.FC = () => {
               
               {/* Step Details */}
               <div>
-                <h3 className="text-2xl font-semibold text-gray-800">{step.title}</h3>
-                <p className="mt-2 text-gray-600">{step.description}</p>
+                <h3 className="text-2xl font-semibold text-primaryDark">{step.title}</h3>
+                <p className="mt-2 text-primaryDark">{step.description}</p>
               </div>
             </motion.div>
           ))}

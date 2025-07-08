@@ -1,4 +1,3 @@
-// components/Faq.tsx
 "use client";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -21,42 +20,58 @@ const Faq: React.FC<FAQProps> = ({ data }) => {
   };
 
   return (
-    <div className="customWidth mx-auto p-6">
-        <h2 className="sectionHeading text-center">FAQ&rsquo;s</h2>
-      {data.map((item, index) => (
-        <div
-          key={index}
-          className="border-b border-gray-200 py-4 transition-all duration-300"
-        >
-          <button
-            onClick={() => toggle(index)}
-            className="w-full flex justify-between items-center text-left font-medium text-lg text-gray-800 hover:text-primaryBlue"
-          >
-            <span>{item.question}</span>
-            <motion.div
-              animate={{ rotate: activeIndex === index ? 180 : 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <ChevronDown />
-            </motion.div>
-          </button>
+    <div className="customWidth mx-auto py-20 px-4 sm:px-6 lg:px-8">
+      <h2 className="sectionHeading text-center mb-10 pt-14">FREQUENTLY ASKED QUESTIONS</h2>
 
-          <AnimatePresence>
-            {activeIndex === index && (
-              <motion.div
-                key="content"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.4 }}
-                className="overflow-hidden text-gray-600 mt-2"
+      <div className="space-y-4">
+        {data.map((item, index) => {
+          const isActive = activeIndex === index;
+
+          return (
+            <motion.div
+              key={index}
+              className={`rounded-xl border transition-all duration-300 ${
+                isActive
+                  ? "border-primaryBlue bg-blue-50 shadow-md"
+                  : "border-gray-200 bg-white hover:border-primaryBlue hover:bg-blue-50/20"
+              }`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05 }}
+            >
+              <button
+                onClick={() => toggle(index)}
+                className="w-full flex justify-between items-center p-5 text-left"
               >
-                <p className="px-1">{item.answer}</p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      ))}
+                <span className="text-base md:text-lg font-medium text-primaryDark">
+                  {item.question}
+                </span>
+                <motion.div
+                  animate={{ rotate: isActive ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <ChevronDown className="text-primaryBlue" />
+                </motion.div>
+              </button>
+
+              <AnimatePresence>
+                {isActive && (
+                  <motion.div
+                    key="content"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="px-5 pb-5 pt-0 text-primaryDark overflow-hidden"
+                  >
+                    <p className="text-sm md:text-base">{item.answer}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          );
+        })}
+      </div>
     </div>
   );
 };

@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion"; // Import framer motion
 import Link from "next/link";
+import ButtonLink from "@/app/_components/ui/button";
 
 // Achievement Data
 const stats = [
@@ -41,17 +42,17 @@ const ProfileSection: React.FC = () => {
       {/* Full-width Background Container */}
       <div className="relative w-full">
         {/* Content Wrapper with Custom Width */}
-        <div className="mx-auto md:px-0 grid grid-cols-1 md:grid-cols-2 ">
+        <div className="mx-auto md:px-0 grid grid-cols-1 md:grid-cols-2 max-md:mt-10">
           {/* Left Side - Text Section (White Background) */}
           <div className="md:flex md:justify-end">
             <div className="md:w-3/4 space-y-6 md:p-6">
-              <h4 className="text-lg font-bold text-primaryBlue">
-                Welcome to AH Engineering Services
+              <h4 className="text-lg md:text-2xl font-bold text-primaryBlue">
+                Greetings From A.H. Engineering Services
               </h4>
-              <h2 className="sectionHeading font-bold text-gray-800">
+              <h2 className="sectionHeading font-bold text-primaryDark">
                 Simplifying Automation and Industrial Solutions
               </h2>
-              <p className="paragraph text-gray-600">
+              <p className="paragraph ">
                 AH Engineering Services is dedicated to providing advanced
                 automation and industrial solutions that drive efficiency and
                 innovation. With a team of highly skilled engineers and a deep
@@ -59,21 +60,17 @@ const ProfileSection: React.FC = () => {
                 tailored services that help businesses streamline their
                 operations, enhance safety, and boost productivity.
               </p>
-              <p className="paragraph text-gray-600">
+              <p className="paragraph ">
                 We offer a wide range of solutions, including process automation
                 for manufacturing, cutting-edge smart manufacturing systems, and
                 energy optimization services. Our expertise in oil & gas, power
                 & energy, and process automation industries enables us to design
                 systems that ensure reliability, safety, and cost-efficiency.
               </p>
-              {/* <p className="paragraph text-gray-600">
+              {/* <p className="paragraph text-primaryDark">
               Our team takes pride in developing customized solutions for every client, taking into account their unique business challenges and objectives. Whether you're looking to implement predictive maintenance systems, automate complex operations, or enhance energy efficiency in your facility, AH Engineering Services is your trusted partner for transforming industrial operations.
               </p> */}
-              <Link href="/about">
-                <button className="border border-primaryBlue text-primaryBlue py-2 mt-4  px-4 rounded-full hover:bg-primaryBlue hover:text-white transition">
-                  Learn More
-                </button>
-              </Link>
+             <ButtonLink label="Know More" link="/about" variant="outline" />
             </div>
           </div>
           {/* Right Side - Achievement Stats (Blue Background) */}

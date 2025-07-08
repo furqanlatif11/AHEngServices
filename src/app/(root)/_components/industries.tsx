@@ -52,8 +52,8 @@ const Industries: React.FC = () => {
       <div className="container customWidth mx-auto px-6 lg:px-0">
         {/* Header Section */}
         <div className="text-center">
-          <h2 className="sectionHeading font-bold text-gray-800">Industries We Serve</h2>
-          <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
+          <h2 className="sectionHeading font-bold text-primaryDark">INDUSTRIES WE SERVE</h2>
+          <p className="mt-4 text-primaryDark max-w-2xl mx-auto">
             We provide industrial automation and engineering solutions across multiple industries.
           </p>
         </div>
@@ -63,14 +63,14 @@ const Industries: React.FC = () => {
           {industries.map((industry, index) => (
             <motion.div
               key={index}
-              className="flex group items-center gap-3 px-4 py-4 paragraph rounded-full bg-blue-50 hover:bg-primaryBlue hover:text-white text-gray-800 text-sm font-medium shadow-sm transition-all cursor-pointer"
+              className="flex group items-center gap-3 px-4 py-4 paragraph rounded-full bg-blue-50 hover:bg-primaryBlue hover:text-white text-primaryDark text-sm font-medium shadow-sm transition-all cursor-pointer"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: index * 0.03 }}
             >
-              <FontAwesomeIcon icon={industry.icon} className="text-primaryRed group-hover:text-white" />
-              {industry.name}
+              <FontAwesomeIcon icon={industry.icon} className="text-primaryDark group-hover:text-white" />
+              <p>{industry.name}</p>
             </motion.div>
           ))}
         </div>

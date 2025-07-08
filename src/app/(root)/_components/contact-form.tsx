@@ -115,10 +115,10 @@ const ContactForm: React.FC = () => {
               >
                 <div className="mr-4">{stat.icon}</div>
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-800">
+                  <h3 className="text-2xl font-bold text-primaryDark">
                     {stat.value}
                   </h3>
-                  <p className="text-gray-600">{stat.label}</p>
+                  <p className="text-primaryDark">{stat.label}</p>
                 </div>
               </motion.div>
             ))}
@@ -127,7 +127,7 @@ const ContactForm: React.FC = () => {
 
         {/* Right Side - Form */}
         <div className="flex flex-col justify-center p-8 bg-white rounded-lg shadow-lg h-full">
-          <h2 className="sectionHeading font-bold mb-6 text-gray-800">
+          <h2 className="sectionHeading font-bold mb-6 text-primaryDark">
             Get in Touch
           </h2>
           <form className="space-y-4" onSubmit={handleSubmit} action="/api/contact" method="POST">

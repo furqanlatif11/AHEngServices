@@ -59,7 +59,7 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({
         >
           &times;
         </button>
-        <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center">
+        <h3 className="text-2xl font-bold text-primaryDark mb-4 text-center">
           Request a Consultation
         </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -109,13 +109,13 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({
           </div>
           {/* File Upload */}
           <div className="md:col-span-2">
-            <label htmlFor="file" className="block text-gray-600 text-sm mb-2">
+            <label htmlFor="file" className="block text-primaryDark text-sm mb-2">
               Upload File (optional)
             </label>
             <input
               type="file"
               id="file"
-              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold  file:text-primaryBlue file:bg-white hover:file:bg-blue-100"
+              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm   file:text-primaryBlue file:bg-white hover:file:bg-blue-100"
               placeholder="Attach file related to your query"
             />
           </div>

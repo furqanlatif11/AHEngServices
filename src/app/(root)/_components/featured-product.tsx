@@ -132,7 +132,7 @@ const ProductCard: React.FC<{
 
       {/* Product Details */}
       <h3 className="font-semibold text-lg">{product.title}</h3>
-      <p className="text-sm text-gray-600">{product.description}</p>
+      <p className="text-sm text-primaryDark">{product.description}</p>
       <p className="text-sm text-gray-700 mt-1">
         Industry: <span className="font-medium">{product.industry}</span>
       </p>
@@ -154,7 +154,7 @@ const ProductCard: React.FC<{
       {/* Action Buttons */}
       <div className="mt-auto">
         <button
-          className="mt-4 bg-primaryRed text-white py-2 px-4 w-full rounded hover:bg-hoverRed transition"
+          className="mt-4 bg-primaryDark text-white py-2 border-2 border-transparent px-4 w-full rounded hover:bg-white hover:text-primaryDark hover:border-2 hover:border-primaryDark transition"
           onClick={onRequestQuote}
         >
           Request a Quote
@@ -205,7 +205,7 @@ const ProductSection: React.FC = () => {
       transition={{ duration: 0.6 }}
     >
       <h2 className="text-center sectionHeading font-bold mt-10">
-        Featured Products
+        FEATURED PRODUCTS
       </h2>
 
       {/* Tabs Section */}
@@ -224,7 +224,7 @@ const ProductSection: React.FC = () => {
           {categories.map((category) => (
             <button
               key={category}
-              className={`px-4 py-2 text-xl  border border-primaryBlue hover:bg-blue-100 hover:text-primaryBlue rounded-full font-medium whitespace-nowrap transition ${
+              className={`px-4 py-2 text-xl  border border-primaryBlue hover:bg-secondaryBlue hover:text-primaryBlue rounded-full font-medium whitespace-nowrap transition ${
                 activeCategory === category
                   ? "border-b-2 border-primaryBlue text-white bg-primaryBlue"
                   : "text-primaryBlue "
@@ -280,7 +280,7 @@ const ProductSection: React.FC = () => {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-6 rounded-lg shadow-lg w-96 relative">
             <button
-              className="absolute top-2 right-2 text-gray-600 hover:text-black"
+              className="absolute top-2 right-2 text-primaryDark hover:text-black"
               onClick={() => setSelectedProduct(null)}
             >
               <X className="w-6 h-6" />
@@ -307,7 +307,7 @@ const ProductSection: React.FC = () => {
               />
               <button
                 type="submit"
-                className="bg-primaryRed text-white py-2 px-4 w-full rounded hover:bg-hoverRed transition"
+                className="bg-primaryDark text-white py-2 px-4 w-full rounded hover:bg-hoverRed transition"
               >
                 Submit Request
               </button>

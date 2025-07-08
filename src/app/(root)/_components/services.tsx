@@ -8,7 +8,7 @@ import Image from "next/image";
 type Service = {
   title: string;
   image: string;
-  number: number;
+  number: string | number;
   label: string;
   link: string;
 };
@@ -18,30 +18,30 @@ const Services: React.FC = () => {
   // Services Data
   const services: Service[] = [
     {
-      title: "Installation",
+      title: "INSTALLATION",
       image: "/assets/images/Installation.png",
-      number: 1,
+      number: "1.",
       label: "Expert Setup",
       link: "/service/installation",
     },
     {
-      title: "Commissioning",
+      title: "COMMISSIONING",
       image: "/assets/images/Commionisng.png",
-      number: 2,
+      number: "2.",
       label: "Seamless Integration",
       link: "/service/commissioning",
     },
     {
-      title: "PLC Programming",
+      title: "PLC PROGRAMMING",
       image: "/assets/images/PLC Programming.png",
-      number: 3,
+      number: "3.",
       label: "Advanced Automation",
       link: "/service/plc-programming",
     },
     {
-      title: "Products Supplier",
+      title: "PRODUCTS SUPPLIER",
       image: "/assets/images/supplier.png",
-      number: 4,
+      number: "4.",
       label: "Wide Products Range",
       link: "/products",
     },
@@ -59,7 +59,7 @@ const Services: React.FC = () => {
           viewport={{ once: true }}
         >
           <h2 className="sectionHeading font-bold text-gray-900">
-            Industrial Automation Solutions
+            INDUSTRIAL AUTOMATION SERVICES
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-gray-700">
             Delivering cutting-edge industrial automation services to enhance
@@ -118,9 +118,9 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
       </Link>
 
       {/* Numbering at Bottom Left */}
-      <span className="absolute bottom-4 left-4 text-white text-6xl font-bold">
+      <h5 className="absolute bottom-4 left-4 text-white text-6xl font-bold">
         {service.number}
-      </span>
+      </h5>
     </motion.div>
   );
 };

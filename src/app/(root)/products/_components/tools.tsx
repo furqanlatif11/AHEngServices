@@ -57,14 +57,14 @@ const CommissioningTools: React.FC = () => {
     <section className="py-16 ">
       <div className="max-w-6xl mx-auto px-6 text-center">
         <motion.h2
-          className="text-4xl font-bold text-gray-800 mb-8"
+          className="text-4xl font-bold text-primaryDark mb-8"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
           Commissioning Tools & Instruments
         </motion.h2>
-        <p className="text-gray-600 mb-10">
+        <p className="text-primaryDark mb-10">
           Our commissioning process involves cutting-edge tools and instruments to ensure precision and efficiency.
         </p>
 
@@ -78,8 +78,8 @@ const CommissioningTools: React.FC = () => {
               transition={{ duration: 0.5, delay: index * 0.2 }}
             >
               <img src={tool.image} alt={tool.name} className="w-24 h-24 object-cover rounded-full" />
-              <h3 className="text-xl font-semibold text-gray-800">{tool.name}</h3>
-              <p className="text-gray-600">{tool.description}</p>
+              <h3 className="text-xl font-semibold text-primaryDark">{tool.name}</h3>
+              <p className="text-primaryDark">{tool.description}</p>
             </motion.div>
           ))}
         </div>

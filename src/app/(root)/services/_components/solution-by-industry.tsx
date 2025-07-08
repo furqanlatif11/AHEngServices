@@ -55,7 +55,7 @@ const SolutionByIndustry = () => {
     <section className="py-20">
       <div className=" customWidth mx-auto px-6 text-center">
         <motion.h2
-          className="sectionHeading font-bold text-gray-800"
+          className="sectionHeading font-bold text-primaryDark"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -63,7 +63,7 @@ const SolutionByIndustry = () => {
         >
           Solutions by Industry
         </motion.h2>
-        <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+        <p className="text-primaryDark mt-4 max-w-2xl mx-auto">
           From oil fields to food factories, we deliver smart, scalable
           automation tailored to your industry&rsquo;s challenges.
         </p>
@@ -81,10 +81,10 @@ const SolutionByIndustry = () => {
               <div className="bg-primaryBlue text-white p-3 rounded-full w-fit mb-4">
                 {industry.icon}
               </div>
-              <h3 className="text-xl font-bold text-gray-800">
+              <h3 className="text-xl font-bold text-primaryDark">
                 {industry.title}
               </h3>
-              <p className="text-gray-600 mt-2">{industry.description}</p>
+              <p className="text-primaryDark mt-2">{industry.description}</p>
             </motion.div>
           ))}
         </div>

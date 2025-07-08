@@ -19,14 +19,14 @@ const ConsultationBanner: React.FC<ConsultationBannerProps> = ({ title, subtitle
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
-      className={`px-6 py-12 my-12 ${backgroundColor ? "bg-blue-100" : "bg-transparent"}`}
+      className={`px-6 py-12 my-12 ${backgroundColor ? "bg-secondaryBlue" : "bg-transparent"}`}
     >
       <div className="customWidth mx-auto text-center">
         <h2 className="sectionHeading font-bold text-primaryBlue mb-4">{title}</h2>
         <p className="text-base text-[#222222] mb-4">{subtitle}</p>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="bg-primaryBlue hover:bg-transparent border border-primaryBlue hover:border-primaryBlue hover:text-primaryBlue text-white font-semibold py-3 px-6 rounded-full transition duration-300"
+          className="bg-primaryBlue hover:bg-transparent border border-primaryBlue hover:border-primaryBlue hover:text-primaryBlue text-white  py-3 px-6 rounded-full transition duration-300"
         >
           {btnText || "Get a Free Consultation"}
         </button>

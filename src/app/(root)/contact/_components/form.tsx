@@ -78,15 +78,15 @@ const ContactForm = () => {
   };
 
   return (
-    <section className="pb-20 px-6">
+    <section className="py-20 px-6">
       <motion.div
-        className="rounded-3xl p-10 max-w-4xl mb-20 mx-auto border border-gray-300"
+        className="rounded-3xl p-10 max-w-4xl mb-20 mx-auto border border-primaryBlue"
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
         <div className="text-center mb-10">
-          <h2 className="sectionHeading font-bold text-gray-800 mb-4">
+          <h2 className="sectionHeading font-bold text-primaryDark mb-4">
             Send Us a Message
           </h2>
           <p className="text-gray-500 text-lg">
@@ -105,7 +105,7 @@ const ContactForm = () => {
               value={formData.name}
               onChange={handleChange}
               required
-              className="peer w-full border border-gray-300 rounded-xl px-4 pt-6 pb-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-transparent"
+              className="peer w-full border border-gray-300 rounded-xl px-4 pt-6 pb-2 focus:outline-none focus:ring-2 focus:ring-primaryBlue focus:border-transparent placeholder-transparent"
               placeholder="Full Name *"
             />
             <label
@@ -125,7 +125,7 @@ const ContactForm = () => {
               value={formData.email}
               onChange={handleChange}
               required
-              className="peer w-full border border-gray-300 rounded-xl px-4 pt-6 pb-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-transparent"
+              className="peer w-full border border-gray-300 rounded-xl px-4 pt-6 pb-2 focus:outline-none focus:ring-2 focus:ring-primaryBlue focus:border-transparent placeholder-transparent"
               placeholder="Email Address *"
             />
             <label
@@ -144,7 +144,7 @@ const ContactForm = () => {
               name="contact"
               value={formData.contact}
               onChange={handleChange}
-              className="peer w-full border border-gray-300 rounded-xl px-4 pt-6 pb-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-transparent"
+              className="peer w-full border border-gray-300 rounded-xl px-4 pt-6 pb-2 focus:outline-none focus:ring-2 focus:ring-primaryBlue focus:border-transparent placeholder-transparent"
               placeholder="Phone Number"
             />
             <label
@@ -164,7 +164,7 @@ const ContactForm = () => {
               value={formData.subject}
               onChange={handleChange}
               required
-              className="peer w-full border border-gray-300 rounded-xl px-4 pt-6 pb-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-transparent"
+              className="peer w-full border border-gray-300 rounded-xl px-4 pt-6 pb-2 focus:outline-none focus:ring-2 focus:ring-primaryBlue focus:border-transparent placeholder-transparent"
               placeholder="Subject *"
             />
             <label
@@ -184,7 +184,7 @@ const ContactForm = () => {
               onChange={handleChange}
               rows={5}
               required
-              className="peer w-full border border-gray-300 rounded-xl px-4 pt-6 pb-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-transparent"
+              className="peer w-full border border-gray-300 rounded-xl px-4 pt-6 pb-2 focus:outline-none focus:ring-2 focus:ring-primaryBlue focus:border-transparent placeholder-transparent"
               placeholder="Message *"
             ></textarea>
             <label
@@ -197,7 +197,7 @@ const ContactForm = () => {
 
           {/* File Upload */}
           <div className="md:col-span-2">
-            <label htmlFor="file" className="block text-gray-600 text-sm mb-2">
+            <label htmlFor="file" className="block text-primaryDark text-sm mb-2">
               Upload File (optional)
             </label>
             <input

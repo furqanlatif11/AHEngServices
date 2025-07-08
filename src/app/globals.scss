@@ -3,28 +3,33 @@
 @tailwind utilities;
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Metropolis:wght@400;500;700&display=swap");
 
-
 @import "swiper/swiper-bundle.css";
 @import "slick-carousel/slick/slick.css";
 @import "slick-carousel/slick/slick-theme.css";
-
-// @import "swiper/css";
-// @import "swiper/css/navigation";
-// @import "swiper/css/pagination";
-
-// @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
-// @import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Manrope:wght@200..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Space+Grotesk:wght@300..700&display=swap');
-
-html, body, :root {
+@font-face {
+  font-family: "Metropolis";
+  src: url("/fonts/Metropolis-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+html,
+body,
+:root {
   height: 100%;
   background-color: #ffffff;
 }
 
-body {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: "Space Grotesk", serif;
 }
 
-p{
+p {
   font-family: "Metropolis", sans-serif;
 }
 
@@ -32,7 +37,6 @@ p{
   --background: #ffffff;
   --foreground: #171717;
 }
-
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -48,7 +52,6 @@ p{
 }
 
 .menu-item {
-  font-family: "Manrope", sans-serif;
   font-size: 16px;
   line-height: normal;
   color: #141414;
@@ -60,25 +63,18 @@ p{
 }
 
 .menu-btnItem {
-  font-family: "Manrope", sans-serif;
   font-size: 18px;
   line-height: normal;
   color: #ffffff;
 }
 
-p {
-  font-family: "Manrope", sans-serif;
-}
-
-
 .customWidth {
   width: 100%; /* Default width for small devices (mobile-first approach) */
   max-width: 1100px; /* Limit the width on large screens */
   margin: 0 auto; /* Centers the content horizontally */
- 
 }
 
-.navText{
+.navText {
   font-size: 16px;
   line-height: normal;
 }
@@ -89,7 +85,6 @@ p {
     padding: 0 15px; /* Optional: Add some padding for smaller devices */
   }
 }
-
 
 /* Laptop devices (min-width: 1024px) */
 @media screen and (min-width: 1024px) {
@@ -156,11 +151,9 @@ p {
   //   font-size: 15.36px;
   //   line-height: normal;
   // }
-
-
 }
 
-.navText{
+.navText {
   font-size: 16px;
   line-height: normal;
 }
@@ -171,7 +164,6 @@ p {
     padding: 0 15px; /* Optional: Add some padding for smaller devices */
   }
 }
-
 
 /* Laptop devices (min-width: 1024px) */
 @media screen and (min-width: 1024px) {
@@ -238,11 +230,7 @@ p {
   //   font-size: 15.36px;
   //   line-height: normal;
   // }
-
-
 }
-
-
 
 .paragraph18 {
   font-size: 18px;
@@ -254,18 +242,18 @@ p {
 }
 
 .paragraph {
-  font-size: 1rem;
-  line-height: 1.35;
-  color: #333333;
+  font-size: 1.1rem;
+  line-height: 1.85rem;
+  color: #2b2b2b;
 
   @media screen and (max-width: 768px) {
     font-size: 0.9rem;
   }
-  
+
   @media screen and (max-width: 640px) {
     font-size: 0.9rem;
   }
-  
+
   @media screen and (max-width: 480px) {
     font-size: 0.9rem;
   }
@@ -278,11 +266,11 @@ p {
   @media screen and (max-width: 768px) {
     font-size: 14px;
   }
-  
+
   @media screen and (max-width: 640px) {
     font-size: 14px;
   }
-  
+
   @media screen and (max-width: 480px) {
     font-size: 12px;
   }
@@ -324,7 +312,6 @@ p {
   @media screen and (max-width: 480px) {
     font-size: 14px;
   }
-
 }
 
 .cardTitle22 {
@@ -342,7 +329,6 @@ p {
   @media screen and (max-width: 640px) {
     font-size: 18px;
   }
-
 }
 
 .homeHeaderSpecialText {
@@ -444,7 +430,6 @@ p {
   }
 }
 
-
 .expertiseCountDowns {
   font-size: 48px;
   font-weight: bold;
@@ -532,7 +517,7 @@ p {
 // Categories and Courses Card Heading & Paragraphs
 
 .c-heading {
-  font-family: "Manrope", sans-serif;
+  font-family: "Metropolis", sans-serif;
   font-size: 20px;
   font-weight: bold;
   line-height: normal;
@@ -543,7 +528,7 @@ p {
 }
 
 .c-paragrph {
-  font-family: "Manrope", sans-serif;
+  font-family: "Metropolis", sans-serif;
   font-size: 16px;
   line-height: 1.5;
 
@@ -551,5 +536,3 @@ p {
     font-size: 14px;
   }
 }
-
-

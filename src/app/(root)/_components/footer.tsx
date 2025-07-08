@@ -147,7 +147,7 @@ const Footer: React.FC = () => {
       <div className="customWidth">
         {/* Copyright */}
         <div className=" text-gray-400 text-center p-4">
-          &copy; {currentYear} <span className="text-primaryRed">AH Engineering Services</span>. All rights reserved.
+          &copy; {currentYear} <span className="text-primaryDark">AH Engineering Services</span>. All rights reserved.
         </div>
       </div>
     </footer>

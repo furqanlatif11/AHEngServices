@@ -5,7 +5,7 @@ const PLCProgrammingSection = () => {
     <section className="py-16 bg-gray-50">
       <div className="customWidth mx-auto px-6">
         {/* Title */}
-        <h2 className="sectionHeading text-center font-semibold text-gray-800 mb-6">
+        <h2 className="sectionHeading text-center font-semibold text-primaryDark mb-6">
           What is PLC Programming?
         </h2>
 
@@ -30,7 +30,7 @@ const PLCProgrammingSection = () => {
 
         {/* Why PLC Programming is Important */}
         <div className="space-y-4">
-          <h3 className="text-2xl font-semibold text-gray-800">
+          <h3 className="text-2xl font-semibold text-primaryDark">
             Why is PLC Programming Important?
           </h3>
 

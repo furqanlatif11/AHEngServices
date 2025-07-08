@@ -89,7 +89,7 @@ const Header: React.FC = () => {
             <h2 className="text-xl font-semibold mb-2 text-gray-900">
               {service.title}
             </h2>
-            <p className="text-gray-600 mb-4">{service.description}</p>
+            <p className="text-primaryDark mb-4">{service.description}</p>
             <a
               href={service.actionLink}
               className="mt-auto bg-white border text-sm border-gray-400 rounded-full text-gray-400 px-4 py-2  hover:border-primaryBlue hover:text-primaryBlue transition"

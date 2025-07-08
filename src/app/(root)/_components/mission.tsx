@@ -5,15 +5,16 @@ import "./mission.scss";
 
 const Mission: React.FC = () => {
   return (
-    <section className="mainSection customWidth px-6 lg:px-0 py-20">
-      <div className="mainDiv py-20">
+    <section className="mainSection bg-secondaryBlue  px-6 lg:px-0 py-20">
+      <div className="customWidth">
+        <div className="mainDiv ">
         <motion.h1
           className="sectionHeading text-center"
           whileInView={{ opacity: 1, y: 0 }}
           initial={{ opacity: 0, y: 50 }}
           transition={{ duration: 0.8 }}
         >
-          Mission Statement
+          MISSION STATEMENT
         </motion.h1>
         <motion.p
           className="mt-6 paragraph text-center"
@@ -29,6 +30,7 @@ const Mission: React.FC = () => {
           at the forefront of technology, continuously improving our offerings
           and processes, and providing exceptional customer service.
         </motion.p>
+      </div>
       </div>
     </section>
   );

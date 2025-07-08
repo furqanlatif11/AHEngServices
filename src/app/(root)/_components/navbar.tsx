@@ -30,10 +30,10 @@ import { CgClose } from "react-icons/cg";
 //         className="w-12 h-12 object-contain"
 //       />
 //       <div>
-//         <span className="font-medium text-gray-800 group-hover:text-blue-500 transition">
+//         <span className="font-medium text-primaryDark group-hover:text-blue-500 transition">
 //           {title}
 //         </span>
-//         <p className="text-sm text-gray-600">{description}</p>
+//         <p className="text-sm text-primaryDark">{description}</p>
 //       </div>
 //     </div>
 //   </Link>
@@ -299,13 +299,13 @@ const Navbar: React.FC = () => {
           {!isMobileView && (
             <div className="nav-buttons ">
               <button
-                className={`bg-white text-center w-44 rounded-md h-12 relative text-black text-xl font-semibold group ${
+                className={`bg-white text-center w-44 rounded-full h-12 relative text-black text-xl font-semibold group ${
                   isScrolled ? "border border-blue-600" : ""
                 }`}
                 type="button"
               >
                 <a href="mailto:sales@ahengineeringservices.com">
-                  <div className="bg-primaryBlue rounded-md h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[166px] z-10 duration-500">
+                  <div className="bg-primaryBlue rounded-full h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[166px] z-10 duration-500">
                     <svg
                       fill="#FFFFFF"
                       height="25px"
@@ -338,17 +338,17 @@ const Navbar: React.FC = () => {
                 </a>
               </button>
               <button
-                className={`bg-white text-center w-48 rounded-md h-12 relative text-black text-xl font-semibold group ${
-                  isScrolled ? "border border-primaryRed" : ""
+                className={`bg-white text-center w-48 rounded-full h-12 relative text-black text-xl font-semibold group ${
+                  isScrolled ? "border border-primaryDark" : ""
                 }`}
                 type="button"
               >
                 <a href="tel:+923218468477">
-                  <div className="bg-primaryRed rounded-md h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[184px] z-10 duration-500">
+                  <div className="bg-primaryDark rounded-full h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[184px] z-10 duration-500">
                     <svg
                       fill="#FFFFFF"
-                      height="25px"
-                      width="25px"
+                      height="23px"
+                      width="23px"
                       version="1.1"
                       id="Capa_1"
                       xmlns="http://www.w3.org/2000/svg"
@@ -385,7 +385,7 @@ const Navbar: React.FC = () => {
               <div className="bg-white p-6 rounded-lg w-full max-w-4xl relative">
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="absolute top-2 right-4 text-gray-600 hover:text-red-500 text-2xl"
+                  className="absolute top-2 right-4 text-primaryDark hover:text-red-500 text-2xl"
                 >
                   &times;
                 </button>
@@ -445,12 +445,12 @@ const Navbar: React.FC = () => {
             <div className="flex justify-between ">
               <button
                 className={`bg-white text-center w-48 rounded-md h-12 relative text-black text-xl font-semibold mx-20 ${
-                  isScrolled ? "border border-primaryRed" : ""
+                  isScrolled ? "border border-primaryDark" : ""
                 }`}
                 type="button"
               >
                 <a href="tel:+923218468477">
-                  <div className="bg-primaryRed rounded-md h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[184px] z-10 duration-500">
+                  <div className="bg-primaryDark rounded-md h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[184px] z-10 duration-500">
                     <svg
                       fill="#FFFFFF"
                       height="25px"
