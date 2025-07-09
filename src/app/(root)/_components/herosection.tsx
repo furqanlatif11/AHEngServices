@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef } from "react";
-import dynamic from "next/dynamic";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import ButtonLink from "@/app/_components/ui/button";
