@@ -3,7 +3,6 @@ import React from "react";
 import HeroSection from "./_components/herosection"; // Import HeroSection
 import Mission from "./_components/mission";
 import Services from "./_components/services";
-import Industries from "./_components/industries";
 import TechnologiesMarquee from "./_components/technologies";
 import WorkingModel from "./_components/working-model";
 import FeaturedProducts from "./_components/featured-product";
