@@ -6,8 +6,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import ButtonLink from "@/app/_components/ui/button";
 import SlickSliderWrapper from "./SlickSliderWrapper";
-// Dynamically import react-slick (client-side only)
-const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 const HeroSection: React.FC = () => {
   // Ref for controlling the slider
