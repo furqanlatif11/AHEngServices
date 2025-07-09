@@ -1,81 +1,88 @@
 "use client";
 
 import React, { useRef } from "react";
-import Slider from "react-slick";
-// import "slick-carousel/slick/slick.css";
-// import "slick-carousel/slick/slick-theme.css";
+import dynamic from "next/dynamic";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import ButtonLink from "@/app/_components/ui/button";
 
-const HeroSection: React.FC = () => {
-  const sliderRef = useRef<Slider | null>(null);
+// Dynamically import react-slick (client-side only)
+const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
-  const settings = {
-    dots: false,
-    infinite: true,
-    speed: 2000,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 4000,
-    pauseOnHover: true,
-    fade: true,
-    arrows: false, // Disable default arrows
-  };
+const HeroSection: React.FC = () => {
+  // Ref for controlling the slider
+  const sliderRef = useRef<any>(null); // react-slick lacks solid TS types, 'any' is safe for sliderRef
 
   const slides = [
     {
       image: "/assets/images/1004589.webp",
       title: "Seamless Industrial Installation Solutions",
       description:
-        "Our team provides end-to-end industrial automation installation services, ensuring precise integration of control panels, sensors, transmitters, actuators, and other field devices. Whether you're setting up a new plant or upgrading an existing system, we ensure minimal downtime, strict safety compliance, and smooth operational start-up tailored to your specific industry requirements.",
+        "End-to-end industrial automation installation with minimal downtime and strict safety compliance.",
       link: "/service/installation",
     },
     {
       image: "/assets/images/905357.webp",
       title: "Customized PLC Programming for Automation",
       description:
-        "Our engineers develop robust and scalable PLC programs that streamline industrial operations. We work with leading PLC brands such as Siemens, Allen-Bradley, Mitsubishi, and Delta to create solutions for machine automation, process control, and safety interlocks. From ladder logic to structured text, we deliver well-documented, maintainable code customized to meet your plant’s workflow, efficiency goals, and safety standards.",
+        "Expert PLC development with Siemens, Allen-Bradley, Mitsubishi, and more.",
       link: "/service/plc-programming",
     },
     {
       image: "/assets/images/225911.webp",
-      title: " Efficient & Reliable System Commissioning",
+      title: "Efficient & Reliable System Commissioning",
       description:
-        "We specialize in the commissioning of electrical and automation systems, verifying every component and logic sequence for accuracy and performance. Our experts conduct thorough testing, calibration, and validation to ensure the system operates exactly as intended. We support clients through FAT/SAT, documentation, troubleshooting, and on-site adjustments to guarantee long-term reliability and operational excellence.",
+        "Full commissioning with validation, FAT/SAT, and operational excellence.",
       link: "/service/commissioning",
     },
     {
       image: "/assets/images/1315612.webp",
-      title: "A Complete Range of Industrial Automation Products",
+      title: "Industrial Automation Products",
       description:
-        "AH Engineering Services offers a wide range of high-quality industrial automation products including PLCs, HMIs, VFDs, sensors, relays, SCADA systems, and control accessories. We partner with globally recognized brands to provide durable, efficient, and cost-effective products that ensure the reliability and scalability of your automation systems. Whether for new projects or replacements, we have the right components to power your processes.",
+        "We offer PLCs, HMIs, VFDs, sensors, SCADA, and accessories from top global brands.",
       link: "/service/products",
     },
   ];
 
+  const settings = {
+    dots: false,
+    infinite: true,
+    speed: 1200,
+    autoplay: true,
+    autoplaySpeed: 4000,
+    pauseOnHover: true,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    fade: true,
+    arrows: false,
+  };
+
   return (
-    <section className="relative w-full">
+    <section className="relative w-full h-[90dvh] overflow-hidden">
       <Slider ref={sliderRef} {...settings}>
         {slides.map((slide, index) => (
           <div
             key={index}
-            className="relative h-[80dvh]  md:h-[90dvh] flex flex-col justify-center items-center text-center"
+            className="relative h-[90dvh] w-full flex items-center justify-center"
           >
             <Image
               src={slide.image}
-              alt={`Slide ${index + 1}`}
-              className=" object-cover w-full h-full"
-              width={500}
-              height={500}
+              alt={slide.title}
+              fill
+              sizes="100vw"
+              className="object-cover w-full h-full"
+              priority={index === 0}
             />
-            <div className=" absolute inset-0 bg-black bg-opacity-50 z-0"></div>
-            <div className="customWidth absolute inset-0 flex flex-col justify-center items-center z-10 px-4 text-start">
-              <h1 className="text-white  text-3xl md:text-5xl text-center font-bold mb-2">
+
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-black/50 z-0" />
+
+            {/* Content */}
+            <div className="customWidth absolute inset-0 flex flex-col justify-center items-center text-center z-10 px-4">
+              <h1 className="text-white text-3xl md:text-5xl font-bold mb-4 max-w-4xl">
                 {slide.title}
               </h1>
-              <p className="text-white text-center md:text-lg w-full">
+              <p className="text-white text-lg max-w-3xl mb-6">
                 {slide.description}
               </p>
               <ButtonLink
@@ -84,17 +91,19 @@ const HeroSection: React.FC = () => {
                 variant="solid"
               />
 
-              {/* Custom Navigation Arrows */}
-              <div className="flex items-center gap-4 mt-8">
+              {/* Navigation */}
+              <div className="flex gap-4 mt-8">
                 <button
                   onClick={() => sliderRef.current?.slickPrev()}
-                  className="bg-transparent  p-3 border border-white hover:bg-secondaryBlue group rounded-full  transition-all"
+                  className="bg-transparent border border-white hover:bg-white/10 p-3 rounded-full group transition"
+                  aria-label="Previous Slide"
                 >
-                  <ChevronLeft className="text-white w-6 h-6 group-hover:text-primaryBlue transition-colors" />
+                  <ChevronLeft className="text-white w-6 h-6 group-hover:text-primaryBlue transition" />
                 </button>
                 <button
                   onClick={() => sliderRef.current?.slickNext()}
-                  className="bg-white bg-opacity-100 p-3 rounded-full hover:bg-secondaryBlue transition-all"
+                  className="bg-white p-3 rounded-full hover:bg-secondaryBlue transition"
+                  aria-label="Next Slide"
                 >
                   <ChevronRight className="text-primaryBlue w-6 h-6" />
                 </button>
