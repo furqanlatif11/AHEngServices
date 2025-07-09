@@ -5,13 +5,13 @@ import dynamic from "next/dynamic";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import ButtonLink from "@/app/_components/ui/button";
-
+import SlickSliderWrapper from "./SlickSliderWrapper";
 // Dynamically import react-slick (client-side only)
 const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 const HeroSection: React.FC = () => {
   // Ref for controlling the slider
-  const sliderRef = useRef<any>(null); // react-slick lacks solid TS types, 'any' is safe for sliderRef
+  const sliderRef = useRef<any>(null);
 
   const slides = [
     {
@@ -59,7 +59,7 @@ const HeroSection: React.FC = () => {
 
   return (
     <section className="relative w-full h-[90dvh] overflow-hidden">
-      <Slider ref={sliderRef} {...settings}>
+      <SlickSliderWrapper  ref={sliderRef} settings={settings}>
         {slides.map((slide, index) => (
           <div
             key={index}
@@ -111,7 +111,7 @@ const HeroSection: React.FC = () => {
             </div>
           </div>
         ))}
-      </Slider>
+      </SlickSliderWrapper>
     </section>
   );
 };
