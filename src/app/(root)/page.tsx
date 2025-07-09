@@ -13,6 +13,7 @@ import TopClients from "./_components/clients";
 import Faq, { FAQItem } from "./_components/faq";
 import ConsultationBanner from "./about/_components/consultation";
 import ContactForm from "./contact/_components/form";
+import IndustriesWeServe from "./about/_components/industries-we-serve";
 
 // Metadata for SEO
 export const metadata: Metadata = {
@@ -78,8 +79,8 @@ export default function Home() {
       <Mission />
       <FeaturedProducts />
       <Services />
-      <Industries />
       <TechnologiesMarquee />
+      <IndustriesWeServe />
       <TopClients />
       <WorkingModel />
       <Testimonial />

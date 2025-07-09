@@ -45,9 +45,9 @@ const ProfileSection: React.FC = () => {
           {/* Left Side - Text Section (White Background) */}
           <div className="md:flex md:justify-end">
             <div className="md:w-3/4 space-y-6 md:p-6">
-              <h4 className="text-lg md:text-2xl font-bold text-primaryBlue">
+              {/* <h4 className="text-lg md:text-2xl font-bold text-primaryBlue">
                 Greetings From A.H. Engineering Services
-              </h4>
+              </h4> */}
               <h2 className="sectionHeading font-bold text-primaryDark">
                 Simplifying Automation and Industrial Solutions
               </h2>
