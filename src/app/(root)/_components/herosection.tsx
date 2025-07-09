@@ -1,3 +1,4 @@
+// HeroSection.tsx
 "use client";
 
 import React, { useRef } from "react";
@@ -5,13 +6,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import ButtonLink from "@/app/_components/ui/button";
 import SlickSliderWrapper from "./SlickSliderWrapper";
-import type Slider from "react-slick"; // make sure this import exists
-
-const sliderRef = useRef<Slider | null>(null);
+import type Slider from "react-slick";
 
 const HeroSection: React.FC = () => {
-  // Ref for controlling the slider
-  const sliderRef = useRef<any>(null);
+  const sliderRef = useRef<Slider | null>(null); // ✅ proper typed ref inside component
 
   const slides = [
     {
@@ -59,7 +57,7 @@ const HeroSection: React.FC = () => {
 
   return (
     <section className="relative w-full h-[90dvh] overflow-hidden">
-      <SlickSliderWrapper  ref={sliderRef} settings={settings}>
+      <SlickSliderWrapper ref={sliderRef} {...settings}>
         {slides.map((slide, index) => (
           <div
             key={index}
@@ -73,11 +71,8 @@ const HeroSection: React.FC = () => {
               className="object-cover w-full h-full"
               priority={index === 0}
             />
-
-            {/* Overlay */}
             <div className="absolute inset-0 bg-black/50 z-0" />
 
-            {/* Content */}
             <div className="customWidth absolute inset-0 flex flex-col justify-center items-center text-center z-10 px-4">
               <h1 className="text-white text-3xl md:text-5xl font-bold mb-4 max-w-4xl">
                 {slide.title}
@@ -90,8 +85,6 @@ const HeroSection: React.FC = () => {
                 link={slide.link}
                 variant="solid"
               />
-
-              {/* Navigation */}
               <div className="flex gap-4 mt-8">
                 <button
                   onClick={() => sliderRef.current?.slickPrev()}

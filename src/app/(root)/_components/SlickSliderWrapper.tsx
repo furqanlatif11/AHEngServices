@@ -1,27 +1,26 @@
+// components/SlickSliderWrapper.tsx
 "use client";
 
-import React, { forwardRef, useImperativeHandle, useRef } from "react";
-import Slider, { Settings } from "react-slick";
+import React, { forwardRef } from "react";
+import dynamic from "next/dynamic";
+import type { Settings } from "react-slick";
+import type Slider from "react-slick";
 
-interface SlickSliderWrapperProps {
-  settings: Settings;
-  children: React.ReactNode;
-}
+// Dynamically import Slider
+const DynamicSlider = dynamic(() => import("react-slick"), { ssr: false });
 
-// Create a forwardRef component to expose the Slick instance
-const SlickSliderWrapper = forwardRef<Slider, SlickSliderWrapperProps>(
-  ({ settings, children }, ref) => {
-    const sliderRef = useRef<Slider>(null);
+// Forward ref and extend props properly
+const SlickSliderWrapper = forwardRef<Slider, Settings & { children: React.ReactNode }>(
+  (props, ref) => {
+    // We must cast the dynamic component to accept ref
+    const SliderWithAny = DynamicSlider as unknown as React.ForwardRefExoticComponent<
+      React.PropsWithoutRef<Settings & { children: React.ReactNode }> & React.RefAttributes<Slider>
+    >;
 
-    useImperativeHandle(ref, () => sliderRef.current as Slider);
-
-    return (
-      <Slider ref={sliderRef} {...settings}>
-        {children}
-      </Slider>
-    );
+    return <SliderWithAny {...props} ref={ref} />;
   }
 );
 
 SlickSliderWrapper.displayName = "SlickSliderWrapper";
+
 export default SlickSliderWrapper;
