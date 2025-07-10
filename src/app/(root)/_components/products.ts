@@ -1,14 +1,19 @@
-export type Product = {
-  serial: string;
+export interface Product {
+  serial?: string;
   name: string;
   description?: string;
-  industry: string;
-  deliveryStatus: string[];
-  imageUrl: string;
-  brand: string;
+  img?: string;
+  url?: string;
+  category?: string;
+  badges?: string[];
+  industry?: string;
+  stars?: number;
+  deliveryStatus?: string[];
+  imageUrl?: string;
   internationalDelivery?: string;
-  warranty?: string;
-};
+  brand?: string;
+  warranty ?: string;
+}
 
 export const products: Product[] = [
   {

@@ -1,15 +1,16 @@
 "use client";
 import React, { useState } from "react";
 import { Product } from "@/app/(root)/_components/products";
+import { useEffect } from "react";
 
 interface QuoteRequestModalProps {
   showModal: boolean;
-  selectedProduct?: Product | null;
+  selectedProduct: Product;
   closeModal: () => void;
 }
 
 const inputStyle =
-  "w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500";
+  "w-full px-4 py-2 border border-gray-300 rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-blue-500";
 
 const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
   showModal,
@@ -64,7 +65,7 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
     }
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/quote", {
         method: "POST",
         body: formDataToSend,
       });
@@ -82,13 +83,25 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
     }
   };
 
+  useEffect(() => {
+    if (showModal) {
+      document.body.classList.add("modal-open");
+    } else {
+      document.body.classList.remove("modal-open");
+    }
+
+    return () => {
+      document.body.classList.remove("modal-open"); // Cleanup
+    };
+  }, [showModal]);
+
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center px-4">
+    <div className="fixed inset-0 backdrop-blur-sm bg-opacity-50 z-50 flex items-center justify-center px-4">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="quoteModalTitle"
-        className="bg-white w-full max-w-3xl rounded-xl shadow-lg p-6 relative"
+        className="bg-secondaryBlue w-full max-w-3xl rounded-xl shadow-lg p-6 relative"
       >
         <button
           className="absolute top-2 right-3 text-gray-500 hover:text-black text-xl font-bold"
@@ -96,11 +109,10 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
         >
           &times;
         </button>
-        <h2 className="text-2xl font-semibold mb-4">
+        <h2 className="text-2xl font-semibold mb-4 text-primaryBlue">
           Request a Quote – {selectedProduct.name}
         </h2>
 
-        {/* ❌ REMOVE <form> */}
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <input
@@ -146,8 +158,9 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
               name="product"
               value={selectedProduct.name}
               readOnly
-              className={`${inputStyle} bg-gray-100 cursor-not-allowed`}
+              className={`${inputStyle}  text-black cursor-not-allowed`}
             />
+
             <input
               type="number"
               name="quantity"

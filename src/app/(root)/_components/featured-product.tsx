@@ -1,31 +1,24 @@
 "use client";
 import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import QuoteRequestModal from "../products/_components/product-modal";
 
 interface Product {
-  title: string;
+  name: string;
   description: string;
   img: string;
-  url: string;
+  url?: string;
   category: string;
-}
-
-interface Product {
-  title: string;
-  description: string;
-  img: string;
-  url: string;
-  category: string;
-  badges?: string[]; // Optional array of badges
-  industry: string;
-  stars: number; // Number of stars (1-5)
+  badges?: string[];
+  industry?: string;
+  stars: number;
 }
 
 const products: Product[] = [
   {
-    title: "Auto Control Valves",
+    name: "Auto Control Valves",
     description: "High-precision control valves for industrial use.",
     img: "/assets/images/Valves.png",
     url: "/products/valves",
@@ -35,7 +28,7 @@ const products: Product[] = [
     stars: 5,
   },
   {
-    title: "Transmitters",
+    name: "Transmitters",
     description: "Advanced transmitters for automation.",
     img: "/assets/images/Transmitters.png",
     url: "/products/transmitters",
@@ -45,7 +38,7 @@ const products: Product[] = [
     stars: 4,
   },
   {
-    title: "Gauges",
+    name: "Gauges",
     description: "Reliable and accurate industrial gauges.",
     img: "/assets/images/Gauges.png",
     url: "/products/gauges",
@@ -55,7 +48,7 @@ const products: Product[] = [
     stars: 4,
   },
   {
-    title: "RTDs Sensors",
+    name: "RTDs Sensors",
     description: "Precision sensors for temperature monitoring.",
     img: "/assets/images/RTDs.png",
     url: "/products/sensors",
@@ -65,7 +58,7 @@ const products: Product[] = [
     stars: 5,
   },
   {
-    title: "RTDs Sensors PT 100",
+    name: "RTDs Sensors PT 100",
     description: "Precision sensors for temperature monitoring.",
     img: "/assets/images/RTDs.png",
     url: "/products/sensors",
@@ -75,7 +68,7 @@ const products: Product[] = [
     stars: 5,
   },
   {
-    title: "Indicators",
+    name: "Indicators",
     description: "Display meters for industrial applications.",
     img: "/assets/images/Controllers.png",
     url: "/products/indicators",
@@ -88,148 +81,53 @@ const products: Product[] = [
 
 const categories = [...new Set(products.map((p) => p.category))];
 
-const ProductCard: React.FC<{
-  product: Product;
-  onRequestQuote: () => void;
-}> = ({ product, onRequestQuote }) => {
-  // const [hovered, setHovered] = useState(false);
-
-  return (
-    <motion.div
-      className="border rounded-lg p-5 shadow-lg bg-white relative min-w-[250px] md:w-full flex flex-col"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      {/* Badges */}
-      {product.badges && product.badges.length > 0 && (
-        <div className="absolute top-2 left-2 flex space-x-2">
-          {product.badges.map((badge, index) => (
-            <span
-              key={index}
-              className={`text-xs font-semibold px-2 py-1 rounded ${
-                badge === "In Stock"
-                  ? "bg-green-500 text-white"
-                  : badge === "Urgent Delivery"
-                  ? "bg-yellow-500 text-white"
-                  : "bg-red-500 text-white"
-              }`}
-            >
-              {badge}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {/* Product Image */}
-      <Image
-        src={product.img}
-        alt={product.title}
-        className="w-full h-72 object-cover rounded-md mb-4"
-        width={500}
-        height={500}
-      />
-
-      {/* Product Details */}
-      <h3 className="font-semibold text-lg">{product.title}</h3>
-      <p className="text-sm text-primaryDark">{product.description}</p>
-      <p className="text-sm text-gray-700 mt-1">
-        Industry: <span className="font-medium">{product.industry}</span>
-      </p>
-
-      {/* Star Rating */}
-      <div className="flex items-center mt-2">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <span
-            key={i}
-            className={`text-yellow-400 ${
-              i < product.stars ? "fill-current" : "text-gray-300"
-            }`}
-          >
-            ★
-          </span>
-        ))}
-      </div>
-
-      {/* Action Buttons */}
-      <div className="mt-auto">
-        <button
-          className="mt-4 bg-primaryDark text-white py-2 border-2 border-transparent px-4 w-full rounded hover:bg-white hover:text-primaryDark hover:border-2 hover:border-primaryDark transition"
-          onClick={onRequestQuote}
-        >
-          Request a Quote
-        </button>
-
-        {/* <Link href={product.url} className="relative inline-block">
-          <button
-            className="text-white bg-primaryBlue border border-primaryBlue rounded-full px-3 py-1 hover:bg-white hover:text-blue-600 absolute bottom-10 right-2 text-2xl transition-transform duration-300 hover:scale-110"
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-          >
-            ↗
-          </button>
-          {hovered && (
-            <span className="absolute text-center w-24 bottom-20 -right-12 bg-blue-600 text-white text-xs px-2 py-1 rounded-md">
-              Explore All
-            </span>
-          )}
-        </Link> */}
-      </div>
-    </motion.div>
-  );
-};
-
 const ProductSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState(categories[0]);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const tabsRef = useRef<HTMLDivElement>(null!);
-  const productsRef = useRef<HTMLDivElement>(null!);
+  const [showModal, setShowModal] = useState(false);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const productsRef = useRef<HTMLDivElement>(null);
 
-  // Scroll function
   const scrollContainer = (
     ref: React.RefObject<HTMLDivElement>,
     direction: "left" | "right"
   ) => {
-    if (ref.current)
+    if (ref.current) {
       ref.current.scrollBy({
-        left: direction === "left" ? -150 : 150,
+        left: direction === "left" ? -200 : 200,
         behavior: "smooth",
       });
+    }
   };
 
   return (
-    <motion.section
-      className="container mx-auto px-6"
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-    >
-      <h2 className="text-center sectionHeading font-bold mt-10">
+    <section className="relative py-20 px-4 md:px-12 bg-gradient-to-tr bg-primaryDark text-white">
+      <h2 className="sectionHeading font-bold text-center tracking-tight  text-white">
         FEATURED PRODUCTS
       </h2>
 
-      {/* Tabs Section */}
-      <div className="relative mt-6">
+      {/* Tabs */}
+      <div className="relative mt-10">
         <button
-          className="absolute left-0 top-1/2 -translate-y-1/2 bg-gray-200 p-2 rounded-full shadow-md md:hidden"
+          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-2 bg-white/10 backdrop-blur-md rounded-full md:hidden"
           onClick={() => scrollContainer(tabsRef, "left")}
         >
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft />
         </button>
 
         <div
           ref={tabsRef}
-          className="flex space-x-4 overflow-x-auto scrollbar-hide px-10 md:justify-center"
+          className="flex gap-3 overflow-x-auto scrollbar-hide px-4 md:justify-center"
         >
           {categories.map((category) => (
             <button
               key={category}
-              className={`px-4 py-2 text-xl  border border-primaryBlue hover:bg-secondaryBlue hover:text-primaryBlue rounded-full font-medium whitespace-nowrap transition ${
-                activeCategory === category
-                  ? "border-b-2 border-primaryBlue text-white bg-primaryBlue"
-                  : "text-primaryBlue "
-              }`}
               onClick={() => setActiveCategory(category)}
+              className={`px-5 py-2 rounded-full font-semibold transition-all duration-300 ${
+                activeCategory === category
+                  ? "bg-gradient-to-r from-blue-500 to-primaryBlue text-white shadow-md"
+                  : "bg-white/10 text-white hover:bg-white/20"
+              }`}
             >
               {category}
             </button>
@@ -237,85 +135,104 @@ const ProductSection: React.FC = () => {
         </div>
 
         <button
-          className="absolute right-0 top-1/2 -translate-y-1/2 bg-gray-200 p-2 rounded-full shadow-md md:hidden"
+          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-2 bg-white/10 backdrop-blur-md rounded-full md:hidden"
           onClick={() => scrollContainer(tabsRef, "right")}
         >
-          <ChevronRight className="w-5 h-5" />
+          <ChevronRight />
         </button>
       </div>
 
-      {/* Products Grid */}
-      <div className="relative mt-8">
-        <button
-          className="absolute left-0 top-1/2 -translate-y-1/2 bg-gray-200 p-2 rounded-full shadow-md md:hidden"
-          onClick={() => scrollContainer(productsRef, "left")}
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-        <div
-          ref={productsRef}
-          className="flex space-x-4 overflow-x-auto scrollbar-hide px-10 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-6 py-10"
-        >
-          {products
-            .filter((p) => p.category === activeCategory)
-            .map((product, index) => (
-              <ProductCard
-                key={index}
-                product={product}
-                onRequestQuote={() => setSelectedProduct(product)}
-              />
-            ))}
-        </div>
+      {/* Products */}
+      <div
+        ref={productsRef}
+        className="mt-12 flex gap-8 overflow-x-auto md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-10 scrollbar-hide"
+      >
+        {products
+          .filter((p) => p.category === activeCategory)
+          .map((product, index) => (
+            <div
+              key={index}
+              className="group relative bg-white/5 border border-white/10 backdrop-blur-lg rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 flex flex-col"
+            >
+              {/* Badges */}
+              {product.badges && (
+                <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-2">
+                  {product.badges.map((badge, i) => (
+                    <span
+                      key={i}
+                      className="bg-gradient-to-br from-yellow-400 to-yellow-600 text-xs font-bold text-black px-2 py-1 rounded-full shadow"
+                    >
+                      {badge}
+                    </span>
+                  ))}
+                </div>
+              )}
 
-        <button
-          className="absolute right-0 top-1/2 -translate-y-1/2 bg-gray-200 p-2 rounded-full shadow-md md:hidden"
-          onClick={() => scrollContainer(productsRef, "right")}
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button>
+              {/* Product Image */}
+              <div className="relative w-full h-80 overflow-hidden">
+                <Image
+                  src={product.img}
+                  alt={product.name}
+                  layout="fill"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+              {/* Product Info */}
+              <div className="p-4 flex flex-col flex-grow">
+                <h3 className="text-xl font-semibold ">
+                  {product.name}
+                </h3>
+                <p className="text-sm text-white/70 mb-2">
+                  {product.description}
+                </p>
+
+                {/* {product.industry && (
+                  <p className="text-xs text-cyan-300 mt-auto">
+                    Industry: {product.industry}
+                  </p>
+                )} */}
+
+                {/* Stars */}
+                {/* <div className="flex mt-2 text-yellow-400">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <span
+                      key={i}
+                      className={i < product.stars! ? "" : "text-gray-600"}
+                    >
+                      ★
+                    </span>
+                  ))}
+                </div> */}
+
+                {/* Button */}
+                <button
+                  className="mt-4 bg-gradient-to-r from-primaryBlue to-blue-600 text-white text-sm font-semibold py-2 rounded shadow hover:from-primaryBlue hover:to-blue-700"
+                  onClick={() => {
+                    setSelectedProduct(product);
+                    setShowModal(true);
+                  }}
+                >
+                  Request a Quote
+                </button>
+              </div>
+            </div>
+          ))}
       </div>
 
       {/* Modal */}
-      {selectedProduct && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-96 relative">
-            <button
-              className="absolute top-2 right-2 text-primaryDark hover:text-black"
-              onClick={() => setSelectedProduct(null)}
-            >
-              <X className="w-6 h-6" />
-            </button>
-            <h3 className="text-lg font-bold">{selectedProduct.title}</h3>
-            <form className="mt-4">
-              <input
-                type="text"
-                className="w-full p-2 border rounded mb-3"
-                placeholder="Your Name"
-                required
-              />
-              <input
-                type="email"
-                className="w-full p-2 border rounded mb-3"
-                placeholder="Your Email"
-                required
-              />
-              <textarea
-                className="w-full p-2 border rounded mb-3"
-                placeholder="Your Message"
-                rows={3}
-                required
-              />
-              <button
-                type="submit"
-                className="bg-primaryDark text-white py-2 px-4 w-full rounded hover:bg-hoverRed transition"
-              >
-                Submit Request
-              </button>
-            </form>
-          </div>
-        </div>
+      {showModal && selectedProduct && (
+        
+        <QuoteRequestModal
+          showModal={showModal}
+          selectedProduct={selectedProduct}
+          closeModal={() => {
+            setShowModal(false);
+            setSelectedProduct(null);
+          }}
+        />
       )}
-    </motion.section>
+    </section>
   );
 };
 

@@ -5,7 +5,7 @@ import "./mission.scss";
 
 const Mission: React.FC = () => {
   return (
-    <section className="mainSection bg-secondaryBlue  px-6 lg:px-0 py-20">
+    <section className="mainSection   px-6 lg:px-0 py-20">
       <div className="customWidth">
         <div className="mainDiv ">
         <motion.h1

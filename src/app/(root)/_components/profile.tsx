@@ -33,7 +33,7 @@ const ProfileSection: React.FC = () => {
   return (
     <motion.section
       ref={ref}
-      className=" px-6 md:px-0"
+      className=" px-6 md:px-0 bg-secondaryBlue"
       initial={{ opacity: 0, y: 50 }} // Initial state (hidden and slightly moved down)
       whileInView={{ opacity: 1, y: 0 }} // Reveals the element when in view
       transition={{ duration: 0.8 }} // Duration of the animation

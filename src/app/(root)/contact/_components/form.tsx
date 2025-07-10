@@ -39,15 +39,14 @@ const ContactForm = () => {
     setIsSubmitting(true);
 
     const formDataToSend = new FormData();
-    formDataToSend.append("formType", "contact");
-    formDataToSend.append("name", formData.name);
-    formDataToSend.append("email", formData.email);
-    formDataToSend.append("contact", formData.contact);
-    formDataToSend.append("subject", formData.subject);
-    formDataToSend.append("message", formData.message);
-    if (formData.file) {
-      formDataToSend.append("file", formData.file);
-    }
+formDataToSend.append("name", formData.name);
+formDataToSend.append("email", formData.email);
+formDataToSend.append("contact", formData.contact);
+formDataToSend.append("subject", formData.subject);
+formDataToSend.append("message", formData.message);
+if (formData.file) {
+  formDataToSend.append("file", formData.file);
+}
 
     try {
       const response = await fetch("/api/contact", {
@@ -95,7 +94,6 @@ const ContactForm = () => {
         </div>
 
         <form className="grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={handleSubmit} action="/api/contact" method="POST" encType="multipart/form-data">
-        <input type="hidden" name="formType" value="contact" />
           {/* Full Name */}
           <div className="relative">
             <input
