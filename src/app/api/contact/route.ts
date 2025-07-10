@@ -51,11 +51,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     });
 
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    console.error("Error sending contact form:", error.message || error);
-    return NextResponse.json(
-      { error: error.message || "Internal Server Error" },
-      { status: 500 }
-    );
-  }
+  } catch (error: unknown) {
+  const message =
+    error instanceof Error ? error.message : "Internal Server Error";
+
+  console.error("Error sending contact form:", message);
+  return NextResponse.json({ error: message }, { status: 500 });
+}
 }
