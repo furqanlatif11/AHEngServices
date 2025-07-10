@@ -83,18 +83,6 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
     }
   };
 
-  useEffect(() => {
-    if (showModal) {
-      document.body.classList.add("modal-open");
-    } else {
-      document.body.classList.remove("modal-open");
-    }
-
-    return () => {
-      document.body.classList.remove("modal-open"); // Cleanup
-    };
-  }, [showModal]);
-
   return (
     <div className="fixed inset-0 backdrop-blur-sm bg-opacity-50 z-50 flex items-center justify-center px-4">
       <div

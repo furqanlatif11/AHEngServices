@@ -1,6 +1,5 @@
 "use client";
 import React, { useState, useRef } from "react";
-import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import QuoteRequestModal from "../products/_components/product-modal";
