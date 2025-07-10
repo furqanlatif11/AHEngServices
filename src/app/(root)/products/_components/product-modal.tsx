@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import { Product } from "@/app/(root)/_components/products";
-import { useEffect } from "react";
 
 interface QuoteRequestModalProps {
   showModal: boolean;
