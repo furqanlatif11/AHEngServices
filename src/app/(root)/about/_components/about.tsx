@@ -1,84 +1,100 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
-import { motion } from "framer-motion"; // Import framer motion
+import { motion } from "framer-motion";
+import { FaRegCompass, FaRegCheckCircle, FaRegLightbulb } from "react-icons/fa";
 
-const About: React.FC = () => {
+const AboutSection = () => {
   return (
-    <section
-      className="relative py-20 bg-gray-900 text-white rounded-br-[5rem]"
-      style={{
-        backgroundImage: `url('/assets/images/AHEAboutBackground.webp')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
-      <div className="absolute inset-0 bg-black/60 z-0 rounded-br-[5rem]" />
+    <section className="relative bg-white py-24 px-6 md:px-12 overflow-hidden">
+      {/* Decorative floating elements */}
+      <div className="absolute top-0 left-0 w-80 h-80 bg-blue-tertiary rounded-full blur-[120px] -z-10 translate-x-[-50%] translate-y-[-30%]" />
+      <div className="absolute top-[30%] right-0 w-96 h-96 bg-blue-tertiary/30 rounded-full blur-[160px] -z-10 translate-x-[40%]" />
+      <div className="absolute bottom-0 left-[15%] w-72 h-72 bg-blue-tertiary/10 rounded-full blur-[100px] -z-10 translate-y-[40%]" />
+      <div className="absolute bottom-[-80px] right-[20%] w-64 h-64 bg-blue-tertiary/20 rounded-full blur-[90px] -z-10" />
 
-      <div className="relative z-10 customWidth mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-          {/* Left - Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold leading-snug">
-              About{" "}
-              <span className="text-primaryBlue">AH Engineering Services</span>
-            </h2>
-            <p className="text-lg text-gray-200">
-              AH Engineering Services specializes in industrial automation,
-              commissioning, and field services. We deliver advanced solutions
-              tailored to your specific operational needs, driven by years of
-              hands-on industry expertise.
-            </p>
+      {/* Optional backdrop circle glow behind content */}
+      <div className="absolute top-10 left-0 w-60 h-60 bg-primaryBlue/10 rounded-full blur-[100px] -z-10" />
+      <div className="absolute bottom-0 right-0 w-40 h-40 bg-primaryBlue/10 rounded-full blur-[80px] -z-10" />
 
-            {/* Creative Floating Info Box */}
-            <div className="grid grid-cols-2 gap-4 text-sm text-gray-100">
-              <div className="bg-primaryBlue/20 p-4 rounded-xl border border-primaryBlue backdrop-blur-md">
-                <span className="block text-xl font-bold">10+</span>
-                <span className="text-sm">Years of Experience</span>
-              </div>
-              <div className="bg-primaryBlue/20 p-4 rounded-xl border border-primaryBlue backdrop-blur-md">
-                <span className="block text-xl font-bold">50+</span>
-                <span className="text-sm">Projects Completed</span>
-              </div>
-            </div>
-          </motion.div>
+      {/* Main content */}
+      <div className="customWidth mx-auto">
+        {/* Hero Title */}
+        <motion.h2
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl md:text-5xl font-extrabold text-primaryDark mt-10 mb-6 leading-tight"
+        >
+          We don't just automate <span className="text-primaryBlue">industries</span>,<br />
+          we engineer <span className="underline decoration-primaryBlue/50 underline-offset-4">possibilities</span>.
+        </motion.h2>
 
-          {/* Right - Image Stack */}
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative w-full h-[400px] flex justify-center"
-          >
-            <div className="relative w-4/5 h-[280px] rounded-xl overflow-hidden shadow-lg transform rotate-1">
-              <Image
-                src="/assets/images/Planning.png"
-                alt="Planning"
-                layout="fill"
-                objectFit="cover"
-                className="rounded-xl"
-              />
-            </div>
-            <div className="absolute w-2/3 h-[200px] -bottom-12 right-5 rounded-xl overflow-hidden shadow-xl border-4 border-white transform -rotate-2">
-              <Image
-                src="/assets/images/Commisioning.png"
-                alt="Commissioning"
-                layout="fill"
-                objectFit="cover"
-                className="rounded-xl"
-              />
-            </div>
-          </motion.div>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-lg md:text-xl text-gray-600 max-w-3xl mb-16"
+        >
+          With over 30 years of hands-on experience, AH Engineering Services stands at the crossroads of innovation and execution — bringing real-world solutions to life across Pakistan’s key industrial sectors.
+        </motion.p>
+
+        {/* Core Pillars */}
+        <div className="grid md:grid-cols-3 gap-8 mb-20">
+          {[
+            {
+              icon: <FaRegCompass size={26} />,
+              title: "Vision-Driven",
+              desc: "We lead with foresight, always building for what comes next.",
+            },
+            {
+              icon: <FaRegCheckCircle size={26} />,
+              title: "Proven Delivery",
+              desc: "From sugar mills to refineries — our track record speaks for itself.",
+            },
+            {
+              icon: <FaRegLightbulb size={26} />,
+              title: "Creative Engineering",
+              desc: "We solve the toughest problems with custom-built automation.",
+            },
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: i * 0.2 }}
+              className="p-6 border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition bg-white"
+            >
+              <div className="text-primaryBlue mb-3">{item.icon}</div>
+              <h4 className="text-xl font-semibold text-primaryDark mb-2">{item.title}</h4>
+              <p className="text-gray-600">{item.desc}</p>
+            </motion.div>
+          ))}
         </div>
+
+        {/* Floating Statement Block */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="relative bg-primaryDark text-white px-8 py-10 rounded-2xl shadow-lg overflow-hidden text-center"
+        >
+          <div className="absolute -top-6 -left-6 w-32 h-32 bg-primaryBlue/30 rounded-full blur-[60px] -z-10" />
+          <h3 className="text-2xl md:text-3xl font-semibold mb-4">
+            Our Mission is Clear
+          </h3>
+          <p className="text-lg md:text-xl text-white/90 leading-relaxed">
+            To empower industries through tailored automation, data-driven decisions, and the highest standards of safety, precision, and trust.
+          </p>
+          <a
+            href="/about"
+            className="inline-block mt-6 text-primaryBlue font-semibold underline underline-offset-4 hover:text-white transition"
+          >
+            Discover our journey →
+          </a>
+        </motion.div>
       </div>
     </section>
   );
 };
 
-export default About;
+export default AboutSection;
