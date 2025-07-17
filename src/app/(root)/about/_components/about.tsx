@@ -7,14 +7,14 @@ const AboutSection = () => {
   return (
     <section className="relative bg-white py-24 px-6 md:px-12 overflow-hidden">
       {/* Decorative floating elements */}
-      <div className="absolute top-0 left-0 w-80 h-80 bg-blue-tertiary rounded-full blur-[120px] -z-10 translate-x-[-50%] translate-y-[-30%]" />
-      <div className="absolute top-[30%] right-0 w-96 h-96 bg-blue-tertiary/30 rounded-full blur-[160px] -z-10 translate-x-[40%]" />
+      <div className="absolute top-0 left-0 w-80 h-80 bg-blue-tertiary rounded-full blur-[10px] z-10 translate-x-[-50%] translate-y-[-30%]" />
+      <div className="absolute top-[30%] right-0 w-96 h-96 bg-blue-tertiary rounded-full blur-[10px] z-10 translate-x-[40%]" />
       <div className="absolute bottom-0 left-[15%] w-72 h-72 bg-blue-tertiary/10 rounded-full blur-[100px] -z-10 translate-y-[40%]" />
       <div className="absolute bottom-[-80px] right-[20%] w-64 h-64 bg-blue-tertiary/20 rounded-full blur-[90px] -z-10" />
 
       {/* Optional backdrop circle glow behind content */}
-      <div className="absolute top-10 left-0 w-60 h-60 bg-primaryBlue/10 rounded-full blur-[100px] -z-10" />
-      <div className="absolute bottom-0 right-0 w-40 h-40 bg-primaryBlue/10 rounded-full blur-[80px] -z-10" />
+      <div className="absolute top-10 left-0 w-72 h-60 bg-primaryBlue/10 rounded-full blur-[20px] z-10" />
+      <div className="absolute bottom-0 right-0 w-40 h-40 bg-primaryBlue/10 rounded-full blur-[20px] z-10" />
 
       {/* Main content */}
       <div className="customWidth mx-auto">
@@ -78,7 +78,7 @@ const AboutSection = () => {
           transition={{ duration: 0.6 }}
           className="relative bg-primaryDark text-white px-8 py-10 rounded-2xl shadow-lg overflow-hidden text-center"
         >
-          <div className="absolute -top-6 -left-6 w-32 h-32 bg-primaryBlue/30 rounded-full blur-[60px] -z-10" />
+          <div className="absolute -top-6 -left-6 w-32 h-32 bg-primaryBlue/30 rounded-full blur-[30px] z-10" />
           <h3 className="text-2xl md:text-3xl font-semibold mb-4">
             Our Mission is Clear
           </h3>
