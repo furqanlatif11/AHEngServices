@@ -22,7 +22,7 @@ const items = [
   },
   {
     icon: <BadgeCheck className="w-6 h-6 text-primaryBlue" />,
-    title: "30+ Years of Trust",
+    title: "20+ Years of Trust",
     text: "Decades of proven excellence and long-term client partnerships across oil & gas, power & manufacturing.",
   },
 ];
