@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronUp, Star } from "lucide-react";
 
 const workingModels = [
   {
@@ -16,13 +16,12 @@ const workingModels = [
       "Budget & Resource Allocation",
     ],
     details:
-      "The consultation and planning phase is crucial for the success of any industrial automation project. This stage involves understanding client needs, conducting a detailed site survey, and analyzing existing infrastructure to determine the feasibility of automation solutions. A comprehensive risk assessment is carried out to identify potential challenges, ensuring that the project complies with industry regulations and safety standards. Budget and resource allocation are carefully planned to optimize costs while maximizing efficiency.",
+      "This phase involves understanding client needs, conducting a detailed site survey, and analyzing infrastructure. It ensures strategic alignment, regulatory compliance, and optimized resource planning.",
   },
-
   {
     title: "System Design & Development",
     description:
-      "Creating detailed schematics, selecting control systems (PLC, SCADA, DCS), and integrating industrial software & hardware.",
+      "Creating detailed schematics, selecting control systems (PLC, SCADA, DCS), and integrating software & hardware.",
     img: "/assets/images/SystemDesign.png",
     points: [
       "PLC & HMI Programming",
@@ -31,12 +30,12 @@ const workingModels = [
       "Safety & Compliance Checks",
     ],
     details:
-      "The system design and development phase is a critical step in industrial automation, ensuring that all components function seamlessly together. This involves creating detailed schematics, electrical diagrams, and control logic tailored to the specific requirements of the facility. Engineers work on selecting the most suitable automation systems, such as Programmable Logic Controllers (PLCs), Distributed Control Systems (DCS), and Supervisory Control and Data Acquisition (SCADA) systems, to enhance efficiency and reliability. Software development includes PLC & HMI programming, communication protocol setup (Modbus, Profibus, Ethernet/IP), and database integration for real-time monitoring and reporting.",
+      "Tailored control logic, hardware-software alignment, and secure, efficient system integration are built during this stage for maximum productivity and reliability.",
   },
   {
     title: "Installation & Commissioning",
     description:
-      "On-site deployment of automation systems, sensor calibration, and integrating machines with control systems.",
+      "On-site deployment, sensor calibration, and integrating machinery with real-time control systems.",
     img: "/assets/images/Commisioning.png",
     points: [
       "Hardware Installation",
@@ -45,12 +44,12 @@ const workingModels = [
       "Testing & Troubleshooting",
     ],
     details:
-      "The Installation & Commissioning phase is a crucial step in bringing industrial automation systems to life. It involves the precise deployment of control systems, field instruments, and industrial networking components on-site. Skilled technicians and engineers oversee the installation of programmable logic controllers (PLCs), human-machine interfaces (HMIs), sensors, actuators, and communication modules to ensure seamless integration with existing infrastructure.",
+      "Seamless on-site implementation and verification ensure the system is operational, reliable, and fine-tuned to run in a production environment.",
   },
   {
     title: "Monitoring & Maintenance",
     description:
-      "Ensuring long-term efficiency with predictive maintenance, remote monitoring, and system upgrades.",
+      "Ensure long-term performance with predictive analytics, support systems, and timely upgrades.",
     img: "/assets/images/Maintenance.png",
     points: [
       "Real-time Monitoring",
@@ -59,7 +58,7 @@ const workingModels = [
       "Upgrades & Optimization",
     ],
     details:
-      "Industrial automation systems require continuous monitoring and proactive maintenance to ensure smooth and efficient operation. Real-time monitoring allows operators to track system performance, detect anomalies, and prevent failures before they escalate. With remote support capabilities, engineers can diagnose issues, implement software updates, and provide technical assistance without the need for on-site visits, reducing downtime and operational costs.",
+      "Remote diagnostics and predictive maintenance keep systems healthy and efficient, with real-time data tracking and ongoing technical improvements.",
   },
 ];
 
@@ -67,93 +66,114 @@ const WorkingModel: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const nextSlide = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === workingModels.length - 1 ? 0 : prevIndex + 1
+    setCurrentIndex((prev) =>
+      prev === workingModels.length - 1 ? 0 : prev + 1
     );
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? workingModels.length - 1 : prevIndex - 1
+    setCurrentIndex((prev) =>
+      prev === 0 ? workingModels.length - 1 : prev - 1
     );
   };
 
   return (
-    <section className="relative w-full my-20 py-16 bg-secondaryBlue">
-      <div className="container customWidth mx-auto px-6">
-        <h2 className="sectionHeading font-bold text-center  mb-12">
-          OUR INDUSTRIAL AUTOMATION PROCESS
-        </h2>
-        <div className="flex justify-end mt-6 space-x-2 mb-6">
-          <button
-            onClick={prevSlide}
-            className="p-3 rounded-full bg-none border border-[#222222] hover:bg-gray-300 transition"
-          >
-            <ChevronLeft className="w-6 h-6 text-primaryDark" />
-          </button>
-          <button
-            onClick={nextSlide}
-            className="p-3 rounded-full bg-[#222222] border border-[#222222] hover:bg-gray-300 transition"
-          >
-            <ChevronRight className="w-6 h-6 text-white hover:text-[#222222]" />
-          </button>
+    <section className="relative w-full py-24 bg-white overflow-hidden">
+      {/* Decorative Glow */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-white opacity-70 pointer-events-none"></div>
+
+      <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row">
+        {/* Timeline Indicator */}
+        <div className="hidden md:flex flex-col items-center mr-12">
+          {workingModels.map((_, index) => (
+            <div key={index} className="flex flex-col items-center">
+              <div
+                className={`w-5 h-5 border-2 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  index === currentIndex
+                    ? "bg-blue-600 border-blue-600 text-white"
+                    : "bg-white border-gray-400 text-gray-500"
+                }`}
+              >
+                <Star size={10} />
+              </div>
+              {index !== workingModels.length - 1 && (
+                <div className="w-px h-16 bg-gradient-to-b from-gray-300 to-transparent"></div>
+              )}
+            </div>
+          ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-          {/* Left Side: Text Content */}
-          <div className="text-center md:text-left">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={workingModels[currentIndex].title}
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 50 }}
-                transition={{ duration: 0.5 }}
-              >
-                <h3 className="sectionInnerHeading font-semibold text-primaryBlue">
-                  {workingModels[currentIndex].title}
-                </h3>
-                <p className="paragraph text-primaryDark mt-4">
-                  {workingModels[currentIndex].description}
-                </p>
+        {/* Phase Card */}
+        <div className="flex-1">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={workingModels[currentIndex].title}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -40 }}
+              transition={{ duration: 0.6 }}
+              className="bg-white border border-blue-100 rounded-3xl shadow-2xl p-10 space-y-6 relative"
+            >
+              <h3 className="text-2xl md:text-3xl font-bold text-blue-800 tracking-tight">
+                <span className="text-sm text-gray-400 font-mono mr-2">
+                  {currentIndex + 1 < 10
+                    ? `0${currentIndex + 1}`
+                    : currentIndex + 1}
+                </span>
+                {workingModels[currentIndex].title}
+              </h3>
 
-                <ul className="mt-4 space-y-2 paragraph">
-                  {workingModels[currentIndex].points.map((point, index) => (
-                    <li
-                      key={index}
-                      className="flex items-center space-x-3 text-gray-700"
-                    >
-                      <span className="w-2.5 h-2.5 bg-primaryBlue rounded-full "></span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="paragraph text-primaryDark mt-4">
-                  {workingModels[currentIndex].details}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+              <p className="text-gray-700 text-lg leading-relaxed italic border-l-4 border-blue-200 pl-4">
+                {workingModels[currentIndex].description}
+              </p>
 
-          {/* Right Side: Image */}
-          <div className="flex justify-center">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={workingModels[currentIndex].img}
-                src={workingModels[currentIndex].img}
-                alt={workingModels[currentIndex].title}
-                className="w-full md:w-full h-auto object-cover rounded-lg shadow-lg"
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.5 }}
-              />
-            </AnimatePresence>
-          </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {workingModels[currentIndex].points.map((point, i) => (
+                  <li
+                    key={i}
+                    className="bg-gradient-to-r from-white to-blue-50 border border-blue-100 px-4 py-3 rounded-lg text-sm text-gray-800 flex items-center space-x-3 shadow-sm hover:shadow-md transition"
+                  >
+                    <span className="w-2.5 h-2.5 bg-blue-600 rounded-full"></span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="text-gray-600 text-sm leading-relaxed">
+                {workingModels[currentIndex].details}
+              </p>
+
+              <div className="absolute top-4 right-4 flex space-x-2">
+                <button
+                  onClick={prevSlide}
+                  className="p-2 bg-white border border-gray-300 hover:bg-blue-600 text-gray-700 hover:text-white rounded-full transition"
+                >
+                  <ChevronUp size={18} />
+                </button>
+                <button
+                  onClick={nextSlide}
+                  className="p-2 bg-white border border-gray-300 hover:bg-blue-600 text-gray-700 hover:text-white rounded-full transition"
+                >
+                  <ChevronDown size={18} />
+                </button>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* Navigation Arrows */}
+      {/* Step Indicators for Mobile */}
+      <div className="flex md:hidden justify-center mt-8 space-x-2">
+        {workingModels.map((_, index) => (
+          <div
+            key={index}
+            onClick={() => setCurrentIndex(index)}
+            className={`w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ${
+              index === currentIndex ? "bg-blue-600 scale-125" : "bg-gray-400"
+            }`}
+          />
+        ))}
+      </div>
     </section>
   );
 };

@@ -89,7 +89,7 @@ export default function Home() {
         backgroundColor={true}
       />
       <Faq data={faqData} />
-      <ContactForm/>
+      <ContactForm />
     </>
   );
 }

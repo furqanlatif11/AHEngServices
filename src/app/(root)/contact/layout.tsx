@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     images: ["/assets/images/twitter-image.jpg"],
   },
   icons: {
-    icon: "/assets/images/Favicon_AHE.png",
+    icon: "/assets/images/Favicon_AHE.svg",
   },
 };
 

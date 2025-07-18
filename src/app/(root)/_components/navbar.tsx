@@ -84,11 +84,25 @@ const Navbar: React.FC = () => {
   //   setIsMobileMenuOpen((prev) => !prev);
   // };
   const pathname = usePathname();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 0);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    // Initial scroll state check and cleanup
+    handleScroll();
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  const applyScrolled = isScrolled || pathname === "/about";
   return (
     <nav
-      className={`navbar ${isScrolled ? "scrolled" : ""} ${
+      className={`navbar ${applyScrolled ? "scrolled" : ""} ${
         isMenuOpen ? "menu-open" : ""
-      } `}
+      }`}
     >
       <div className="parentDiv">
         <div className="container mx-auto px-2 md:px-6">
@@ -110,27 +124,29 @@ const Navbar: React.FC = () => {
                   className={`inline-block px-4 py-2 ${
                     pathname === "/"
                       ? "text-primaryBlue"
-                      : isScrolled
+                      : isScrolled || pathname === "/about"
                       ? "text-black"
                       : "text-white"
                   }`}
                 >
                   Home
                 </Link>
+
                 <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] text-primaryBlue transition-transform duration-300 ${
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
                     pathname === "/"
-                      ? "scale-x-100 text-primaryBlue"
+                      ? "scale-x-100"
                       : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 ></span>
               </li>
+
               <li className="relative group">
                 <Link
                   href="/about"
                   className={`inline-block px-4 py-2 ${
                     pathname === "/about"
-                      ? "text-blue-600"
+                      ? "text-black"
                       : isScrolled
                       ? "text-black"
                       : "text-white"
@@ -139,23 +155,25 @@ const Navbar: React.FC = () => {
                   About
                 </Link>
                 <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] text-primaryBlue transition-transform duration-300 ${
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
                     pathname === "/about"
-                      ? "scale-x-100 text-primaryBlue"
+                      ? "scale-x-100"
                       : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 ></span>
               </li>
+
               <li
                 className={`relative group ${
-                  isScrolled ? "text-black" : "text-white"
+                  pathname === "/about" || isScrolled
+                    ? "text-black"
+                    : "text-white"
                 }`}
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
               >
                 <Link
                   href="/products"
-                  type="button"
                   className="pt-2 flex items-center gap-1"
                   aria-expanded={isMegaMenuOpen}
                 >
@@ -163,14 +181,20 @@ const Navbar: React.FC = () => {
                 </Link>
 
                 {/* Underline hover/active indicator */}
-                <span className="absolute left-0 -bottom-1 w-full h-[2px] text-primaryBlue scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                <span
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
+                    pathname.startsWith("/products")
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
 
-                {/* Dropdown */}
+                {/* Mega Menu Dropdown */}
                 <div
-                  className={`absolute -left-3/4 mt-2 bg-gray-100 shadow-xl border border-gray-200 rounded-md py-6 px-6 min-w-[500px] z-50 transition-all duration-300 ${
+                  className={`absolute -left-3/4 mt-2 bg-gray-100 shadow-xl border border-gray-200 rounded-md py-6 px-6 min-w-[500px] z-50 transform transition-all duration-300 ${
                     isMegaMenuOpen
-                      ? "block opacity-100 translate-y-0"
-                      : "hidden opacity-0 -translate-y-2"
+                      ? "opacity-100 translate-y-0 pointer-events-auto"
+                      : "opacity-0 -translate-y-2 pointer-events-none"
                   }`}
                 >
                   <div className="grid grid-cols-2 gap-4">
@@ -185,23 +209,19 @@ const Navbar: React.FC = () => {
                         "Flow Meters",
                         "Indicators & Controllers",
                       ].map((item) => (
-                        <p
+                        <Link
                           key={item}
-                          className="bg-white px-2 py-1 rounded-md text-black"
+                          href={`/products/${item
+                            .toLowerCase()
+                            .replace(/\s+/g, "-")}`}
+                          className="flex items-center justify-between gap-1 px-3 py-2 bg-white rounded-md text-black hover:text-primaryBlue transition-colors duration-200"
                         >
-                          <Link
-                            href={`/products/${item
-                              .toLowerCase()
-                              .replace(/\s+/g, "-")}`}
-                            className="hover:text-primaryBlue transition-colors duration-200 flex items-center justify-between gap-1"
-                          >
-                            {item}{" "}
-                            <ChevronRight
-                              size={15}
-                              className="text-primaryBlue"
-                            />
-                          </Link>
-                        </p>
+                          {item}
+                          <ChevronRight
+                            size={15}
+                            className="text-primaryBlue"
+                          />
+                        </Link>
                       ))}
                     </div>
 
@@ -213,23 +233,19 @@ const Navbar: React.FC = () => {
                         "Pressure Switches",
                         "Signal Converters",
                       ].map((item) => (
-                        <p
+                        <Link
                           key={item}
-                          className="bg-white px-2 py-1 rounded-md text-black"
+                          href={`/products/${item
+                            .toLowerCase()
+                            .replace(/\s+/g, "-")}`}
+                          className="flex items-center justify-between gap-1 px-3 py-2 bg-white rounded-md text-black hover:text-primaryBlue transition-colors duration-200"
                         >
-                          <Link
-                            href={`/products/${item
-                              .toLowerCase()
-                              .replace(/\s+/g, "-")}`}
-                            className="hover:text-primaryBlue transition-colors duration-200 flex items-center justify-between gap-1"
-                          >
-                            {item}{" "}
-                            <ChevronRight
-                              size={15}
-                              className="text-primaryBlue"
-                            />
-                          </Link>
-                        </p>
+                          {item}
+                          <ChevronRight
+                            size={15}
+                            className="text-primaryBlue"
+                          />
+                        </Link>
                       ))}
                     </div>
                   </div>
@@ -242,6 +258,8 @@ const Navbar: React.FC = () => {
                   className={`inline-block px-4 py-2 ${
                     pathname === "/services"
                       ? "text-blue-600"
+                      : pathname === "/about"
+                      ? "text-black"
                       : isScrolled
                       ? "text-black"
                       : "text-white"
@@ -250,9 +268,9 @@ const Navbar: React.FC = () => {
                   Services
                 </Link>
                 <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] text-primaryBlue transition-transform duration-300 ${
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
                     pathname === "/services"
-                      ? "scale-x-100 text-blue-600"
+                      ? "scale-x-100"
                       : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 ></span>
@@ -279,6 +297,8 @@ const Navbar: React.FC = () => {
                   className={`inline-block px-4 py-2 ${
                     pathname === "/contact"
                       ? "text-blue-600"
+                      : pathname === "/about"
+                      ? "text-black"
                       : isScrolled
                       ? "text-black"
                       : "text-white"
@@ -287,9 +307,9 @@ const Navbar: React.FC = () => {
                   Contact
                 </Link>
                 <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] text-primaryBlue transition-transform duration-300 ${
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
                     pathname === "/contact"
-                      ? "scale-x-100 text-blue-600"
+                      ? "scale-x-100"
                       : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 ></span>
