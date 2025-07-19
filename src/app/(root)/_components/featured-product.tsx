@@ -12,10 +12,19 @@ import { getProductsBySerials } from "./getProductsBySerials";
 
 // Define categories
 const categorySerials: { name: string; serials: string[] }[] = [
-  { name: "Transmitters", serials: ["PTY-01", "PTY-02"] },
-  { name: "Gauges", serials: ["PTY-03"] },
-  { name: "Valves", serials: [] },
+  { name: "Transmitters", serials: ["PTY-03", "PTY-01", "PTY-02", "DPTY-04", "DPLTY-05", "TTY-06", "TTY-07", "TTR-08"] },
+  { name: "Gauges", serials: ["PGW-14", "TGW-15", "SSCGW-19", "VPGW-20"] },
+  { name: "Valves", serials: ["SSBVK-25",
+  "BVY-26",
+  "BVY-27",
+  "BVY-27",
+  "CVY-28",
+  "ACVM-29",] },
   { name: "Controllers", serials: [] },
+  { name: "Positioners", serials: ["EPPR-41", "EPPL-42"] },
+  { name: "RTDs", serials: [] },
+
+
 ];
 
 const ProductSection: React.FC = () => {
@@ -160,7 +169,7 @@ const ProductCard: React.FC<{
     )}
 
     {/* Image */}
-    <div className="relative w-full h-56 overflow-hidden">
+    <div className="relative w-full h-64 overflow-hidden">
       <Image
         src={product.imageUrl}
         alt={product.name}
@@ -171,7 +180,7 @@ const ProductCard: React.FC<{
 
     {/* Content */}
     <div className="p-4 flex flex-col flex-grow">
-      <h3 className="text-xl font-semibold">{product.name}</h3>
+      <h3 className="text-xl h-20 font-semibold">{product.name}</h3>
       <p className="text-sm text-white/70 mb-2">{product.description}</p>
 
       <button
