@@ -97,25 +97,24 @@ export default function Testimonial() {
             reliable automation, instrumentation, and industrial excellence.
           </p>
           <div className="mt-6 flex items-center gap-2 text-sm text-white/80 font-medium">
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="w-5 h-5 text-green-400"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-    strokeWidth="2"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="M5 13l4 4L19 7"
-    />
-  </svg>
-  <span className="bg-green-500/20 text-green-200 px-2 py-1 rounded-full">
-    Verified by AH Engineering Services
-  </span>
-</div>
-
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-5 h-5 text-green-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span className="bg-green-500/20 text-green-200 px-2 py-1 rounded-full">
+              Verified by AH Engineering Services
+            </span>
+          </div>
         </div>
       </div>
     </section>
