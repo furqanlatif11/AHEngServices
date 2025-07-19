@@ -7,7 +7,7 @@ import QuoteRequestModal from "../products/_components/product-modal";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { products, Product } from "./products";
+import {  Product } from "./products";
 import { getProductsBySerials } from "./getProductsBySerials";
 
 // Define categories
