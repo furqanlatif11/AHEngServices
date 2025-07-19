@@ -1,128 +1,123 @@
 "use client";
-import React, { useRef } from "react";
-import Slider from "react-slick";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { motion } from "framer-motion";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+
+import React, { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const testimonials = [
   {
-    name: "Asif Jameel",
-    position: "Procurement Dept., Etihad Sugar Mills",
-    quote:
-      "This company transformed our industrial processes. Reliable, smart and futuristic solutions!",
-    image: "/assets/images/user1.jpg",
+    name: "Engr. Adeel Hassan",
+    role: "Plant Manager, Sunrise Textile Mills",
+    review:
+      "AH Engineering Services delivered an outstanding automation solution that increased our efficiency by 30%. Their professionalism and technical expertise are unmatched.",
   },
   {
-    name: "M. Hassan",
-    position: "CEO, Industrial Tech Autoamtion",
-    quote:
-      "Automation at its best! Our operations are smoother and smarter than ever.",
-    image: "/assets/images/user2.jpg",
+    name: "Zubair Ahmed",
+    role: "Maintenance Head, Zeenat Sugar Industries",
+    review:
+      "Their on-site PLC troubleshooting and SCADA integration was a game changer. We now experience minimum downtime and quicker diagnostics. Highly recommended!",
   },
   {
-    name: "Haji Ahmad",
-    position: "Procurement, Ramzan Sugar Mills",
-    quote:
-      "Their team is knowledgeable and professional. Great experience overall.",
-    image: "/assets/images/user3.jpg",
+    name: "Maria Bashir",
+    role: "Procurement Lead, National Foods Ltd.",
+    review:
+      "Reliable and quick service! AH Engineering’s team sourced and installed top-notch instrumentation within our deadline. Their post-installation support is truly impressive.",
   },
 ];
 
-const PrevArrow = ({ onClick }: { onClick?: () => void }) => (
-  <button
-    onClick={onClick}
-    className="p-3 text-white bg-blue-500 hover:bg-blue-700 rounded-full shadow transition"
-  >
-    <FaChevronLeft />
-  </button>
-);
+export default function Testimonial() {
+  const [index, setIndex] = useState(0);
+  const testimonial = testimonials[index];
 
-const NextArrow = ({ onClick }: { onClick?: () => void }) => (
-  <button
-    onClick={onClick}
-    className="p-3 text-white bg-blue-500 hover:bg-blue-700 rounded-full shadow transition"
-  >
-    <FaChevronRight />
-  </button>
-);
+  // Auto-play every 6 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % testimonials.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, []);
 
-const TestimonialCarousel = () => {
-  const sliderRef = useRef<Slider>(null);
-
-  const settings = {
-    infinite: true,
-    speed: 700,
-    autoplay: true,
-    autoplaySpeed: 4000,
-    slidesToShow: 3,
-    centerMode: true,
-    centerPadding: "0",
-    arrows: false,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: { slidesToShow: 2, centerMode: false },
-      },
-      {
-        breakpoint: 768,
-        settings: { slidesToShow: 1, centerMode: false },
-      },
-    ],
-  };
+  const next = () => setIndex((prev) => (prev + 1) % testimonials.length);
+  const prev = () =>
+    setIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <section className="relative py-20 bg-gradient-to-b from-[#0f172a] to-[#1e293b] overflow-hidden">
-      {/* Background Circles */}
-      <div className="absolute -top-24 -left-24 w-72 h-72 bg-blue-500/30 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-0 -right-24 w-96 h-96 bg-purple-500/20 rounded-full blur-2xl animate-pulse"></div>
+    <section className="w-full py-20 px-6 md:px-12 bg-white">
+      <h2 className="sectionHeading font-bold text-center text-primaryBlue mb-16">
+        What Our Clients Say
+      </h2>
 
-      <div className="container mx-auto px-6">
-        <motion.h2
-          className="text-center text-4xl font-bold text-white mb-12"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          VOICES OF TRUST
-        </motion.h2>
+      <div className="max-w-6xl mx-auto grid grid-cols-12 gap-8">
+        {/* Testimonial Card */}
+        <div className="col-span-12 md:col-span-8 min-h-[340px] bg-sky-900 rounded-3xl p-10 flex flex-col justify-center relative overflow-hidden text-white shadow-lg">
+          {/* Background Shapes */}
+          <div className="absolute -top-10 -left-10 w-40 h-40 bg-cyan-500/20 rounded-full blur-2xl z-0"></div>
+          <div className="absolute -bottom-12 -right-8 w-32 h-32 bg-blue-400/20 rotate-45 blur-xl rounded-xl z-0"></div>
 
-        <Slider ref={sliderRef} {...settings}>
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={index}
-              className="px-4"
-              transition={{ duration: 0.4 }}
+          {/* Slide Number */}
+          <div className="absolute top-5 right-5 text-sm text-white/60 font-semibold z-10">
+            {index + 1} / {testimonials.length}
+          </div>
+
+          {/* Review Text */}
+          <div className="z-10 text-center">
+            <p className="text-xl md:text-2xl font-medium leading-relaxed">
+              “{testimonial.review}”
+            </p>
+
+            <div className="mt-6 text-center">
+              <p className="text-lg font-semibold tracking-wide font-serif">
+                {testimonial.name}
+              </p>
+              <p className="text-sm text-white/80">{testimonial.role}</p>
+            </div>
+          </div>
+
+          {/* Arrows */}
+          <div className="absolute bottom-6 right-6 flex gap-3 z-10">
+            <button
+              onClick={prev}
+              className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition"
             >
-              <div className="bg-white/10 backdrop-blur-lg text-white p-8 rounded-xl shadow-lg min-h-[300px] flex flex-col items-center justify-center border border-white/20">
-                {/* <Image
-                  src={testimonial.image}
-                  alt={testimonial.name}
-                  width={80}
-                  height={80}
-                  className="rounded-full mb-4 border-4 border-white/30 object-cover"
-                /> */}
-                <p className="italic mb-4 text-center text-xl text-white/90">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </p>
-                <h3 className="font-semibold text-lg">{testimonial.name}</h3>
-                <span className="text-blue-300 text-sm">
-                  {testimonial.position}
-                </span>
-              </div>
-            </motion.div>
-          ))}
-        </Slider>
+              <ChevronLeft />
+            </button>
+            <button
+              onClick={next}
+              className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition"
+            >
+              <ChevronRight />
+            </button>
+          </div>
+        </div>
 
-        {/* Arrows */}
-        <div className="flex justify-center mt-8 space-x-4">
-          <PrevArrow onClick={() => sliderRef.current?.slickPrev()} />
-          <NextArrow onClick={() => sliderRef.current?.slickNext()} />
+        {/* Right Side Note */}
+        <div className="col-span-12 md:col-span-4 rounded-3xl bg-sky-800 text-white p-8 flex flex-col justify-center items-center shadow-xl">
+          <p className="text-center text-lg leading-relaxed font-light">
+            Businesses across Pakistan trust{" "}
+            <span className="font-semibold">AH Engineering Services</span> for
+            reliable automation, instrumentation, and industrial excellence.
+          </p>
+          <div className="mt-6 flex items-center gap-2 text-sm text-white/80 font-medium">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className="w-5 h-5 text-green-400"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M5 13l4 4L19 7"
+    />
+  </svg>
+  <span className="bg-green-500/20 text-green-200 px-2 py-1 rounded-full">
+    Verified by AH Engineering Services
+  </span>
+</div>
+
         </div>
       </div>
     </section>
   );
-};
-
-export default TestimonialCarousel;
+}
