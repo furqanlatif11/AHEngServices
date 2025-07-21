@@ -72,7 +72,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         <div className="flex flex-wrap gap-2 mb-4">
-          {product.deliveryStatus.map((status, idx) => (
+          {product.deliveryStatus?.map((status, idx) => (
             <span
               key={idx}
               className={`text-xs px-3 py-1 rounded-full font-medium ${
