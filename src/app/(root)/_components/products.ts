@@ -1,5 +1,5 @@
 export interface Product {
-  serial?: string;
+  serial: string;
   name: string;
   description?: string;
   img?: string;
