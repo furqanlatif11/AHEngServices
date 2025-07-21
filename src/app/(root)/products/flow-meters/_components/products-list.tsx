@@ -8,7 +8,7 @@ type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 
 //Products with these serials are featured in the UI
 // You can add more serials to these arrays to feature more products
-const pressureTransmitterSerials = ["PTY-03", "PTY-01", "PTY-02"];
+const pressureTransmitterSerials = [ "VFMF-57",  "EMFMS-63",];
 
 
 // Function to get products by serial numbers

@@ -7,24 +7,36 @@ import QuoteRequestModal from "../products/_components/product-modal";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import {  Product } from "./products";
+import { Product } from "./products";
 import { getProductsBySerials } from "./getProductsBySerials";
 
 // Define categories
 const categorySerials: { name: string; serials: string[] }[] = [
-  { name: "Transmitters", serials: ["PTY-03", "PTY-01", "PTY-02", "DPTY-04", "DPLTY-05", "TTY-06", "TTY-07", "TTR-08"] },
+  {
+    name: "Transmitters",
+    serials: [
+      "PTY-03",
+      "PTY-01",
+      "PTY-02",
+      "DPTY-04",
+      "DPLTY-05",
+      "TTY-06",
+      "TTY-07",
+      "TTR-08",
+    ],
+  },
   { name: "Gauges", serials: ["PGW-14", "TGW-15", "SSCGW-19", "VPGW-20"] },
-  { name: "Valves", serials: ["SSBVK-25",
-  "BVY-26",
-  "BVY-27",
-  "BVY-27",
-  "CVY-28",
-  "ACVM-29",] },
-  { name: "Controllers", serials: [] },
+  {
+    name: "Valves",
+    serials: ["SSBVK-25", "BVY-26", "BVY-27", "BVY-27", "CVY-28", "ACVM-29"],
+  },
+  {
+    name: "Controllers",
+    serials: ["PCY-43", "PCY-44", "UMIW-71", "IBWCS-47"],
+  },
   { name: "Positioners", serials: ["EPPR-41", "EPPL-42"] },
-  { name: "RTDs", serials: [] },
-
-
+  { name: "RTDs", serials: ["RDPR-54", "RTD-TR-55", "RTDPTW-56"] },
+  { name: "Flow Meters", serials: ["VFMF-57", "EMFMS-63"] },
 ];
 
 const ProductSection: React.FC = () => {

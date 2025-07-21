@@ -20,14 +20,14 @@ const HeroSection: React.FC = () => {
       link: "/service/installation",
     },
     {
-      image: "/assets/images/905357.webp",
+      image: "/assets/images/plcHeaderHeroImage.webp",
       title: "Customized PLC Programming for Automation",
       description:
         "Expert PLC development with Siemens, Allen-Bradley, Mitsubishi, and more.",
       link: "/service/plc-programming",
     },
     {
-      image: "/assets/images/225911.webp",
+      image: "/assets/images/commisioningNewImage.webp",
       title: "Efficient & Reliable System Commissioning",
       description:
         "Full commissioning with validation, FAT/SAT, and operational excellence.",

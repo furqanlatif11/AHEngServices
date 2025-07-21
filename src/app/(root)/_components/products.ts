@@ -601,7 +601,7 @@ export const products: Product[] = [
     warranty: "1 Season",
   },
   {
-    serial: "RTD TR-55",
+    serial: "RTD-TR-55",
     name: "RTD PT-100",
     description:
       "Range: Customized.\n Stem Length : Customized.\nThread Size: 1/2 inches NPT.\nProtocol: HART.Add ons: Transmitter & Thermowell.",
