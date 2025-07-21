@@ -90,7 +90,7 @@ export default function BlueprintReveal() {
             </h3>
             <p className="text-base md:text-lg mb-6 max-w-2xl mx-auto">
               Our experts are ready to help you implement automation solutions
-              that deliver real-time efficiency, safety, and control. Let's
+              that deliver real-time efficiency, safety, and control. Let&apos;s
               shape the future of your industry together.
             </p>
             <ButtonLink

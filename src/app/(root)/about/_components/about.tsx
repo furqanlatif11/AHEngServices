@@ -25,7 +25,7 @@ const AboutSection = () => {
           transition={{ duration: 0.6 }}
           className="text-4xl md:text-5xl font-extrabold text-primaryDark mt-10 mb-6 leading-tight"
         >
-          We don't just automate <span className="text-primaryBlue">industries</span>,<br />
+          We don&apos;t just automate <span className="text-primaryBlue">industries</span>,<br />
           we engineer <span className="underline decoration-primaryBlue/50 underline-offset-4">possibilities</span>.
         </motion.h2>
 

@@ -48,7 +48,7 @@ const WhoWeAre: React.FC = () => {
             <span className="text-primaryBlue">AH Engineering</span> — Pioneering Industrial Transformation
           </h2>
           <p className="mt-6 text-gray-700 text-lg max-w-md">
-            We're more than engineers — we’re partners in building the future. From automation to digital strategy,
+            We&apos;re more than engineers — we’re partners in building the future. From automation to digital strategy,
             we deliver innovation with unmatched precision.
           </p>
           <a
