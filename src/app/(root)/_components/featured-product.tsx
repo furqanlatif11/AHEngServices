@@ -183,7 +183,7 @@ const ProductCard: React.FC<{
     {/* Image */}
     <div className="relative w-full h-64 overflow-hidden">
       <Image
-        src={product.imageUrl}
+          src={product.imageUrl ?? "/placeholder.jpg"}
         alt={product.name}
         layout="fill"
         className="object-cover group-hover:scale-105 transition-transform duration-500"
