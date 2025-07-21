@@ -11,13 +11,18 @@ type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 // You can add more serials to these arrays to feature more products
 const featuredSerials = ["BVY-26", "PTY-01", "TGW-17"];
 const mostRunningSerials = ["BVY-26", "SVC-21", "PTY-01", "TGW-17"];
-const urgentDeliverySerials = products
-  .filter((p) => p.deliveryStatus.includes("Urgent Delivery"))
-  .map((p) => p.serial);
+const urgentDeliverySerials: string[] = products
+  .filter((p) => p.deliveryStatus?.includes("Urgent Delivery"))
+  .map((p) => p.serial)
+  .filter((serial): serial is string => typeof serial === "string");
+
 
 // Function to get products by serial numbers
 const getProductsBySerials = (serials: string[]): Product[] =>
-  products.filter((product) => serials.includes(product.serial));
+  products.filter((product): product is Product & { serial: string } =>
+    typeof product.serial === "string" && serials.includes(product.serial)
+  );
+
 
 // Badge colors for different delivery statuses
 const badgeColors: Record<DeliveryStatus, string> = {
