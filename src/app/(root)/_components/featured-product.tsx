@@ -233,7 +233,7 @@ const ProductCard: React.FC<{
     )}
 
     {/* Image */}
-    <div className="relative w-full h-48 sm:h-56 md:h-64 overflow-hidden">
+    <div className="relative w-full h-80 sm:h-80 md:h-80 overflow-hidden">
       <Image
         src={product.imageUrl ?? "/placeholder.jpg"}
         alt={product.name}
