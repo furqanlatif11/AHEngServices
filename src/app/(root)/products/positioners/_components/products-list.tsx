@@ -87,13 +87,13 @@ const ProductsList = () => {
       )}
 
       {/* Modal */}
-      {showModal && (
-        <QuoteRequestModal
-          showModal={showModal}
-          selectedProduct={selectedProduct}
-          closeModal={closeModal}
-        />
-      )}
+      {showModal && selectedProduct && (
+  <QuoteRequestModal
+    showModal={showModal}
+    selectedProduct={selectedProduct}
+    closeModal={closeModal}
+  />
+)}
 
       {showCustomForm && (
         <CustomQuoteForm onClose={() => setShowCustomForm(false)} />
