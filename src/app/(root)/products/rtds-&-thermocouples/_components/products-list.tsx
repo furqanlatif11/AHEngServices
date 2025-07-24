@@ -87,7 +87,7 @@ const ProductsList = () => {
       )}
 
       {/* Modal */}
-      {showModal && (
+      {showModal && selectedProduct &&(
         <QuoteRequestModal
           showModal={showModal}
           selectedProduct={selectedProduct}
