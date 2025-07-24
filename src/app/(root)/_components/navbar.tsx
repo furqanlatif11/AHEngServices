@@ -98,6 +98,33 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
   const applyScrolled = isScrolled || pathname === "/about";
+  const navItems = [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
+    { label: "Contact", href: "/contact" },
+  ];
+
+  const getLinkClasses = (href: string) => {
+    const isActive = pathname === href;
+    const isDark = !isScrolled && pathname !== "/about";
+
+    return `inline-block px-4 py-2 rounded-full transition-colors duration-300 ${
+      isActive
+        ? "bg-primaryBlue text-white"
+        : isScrolled || pathname === "/about"
+        ? "text-black"
+        : "text-white"
+    }`;
+  };
+
+  const getUnderlineClasses = (href: string) => {
+    const isActive = pathname === href;
+    return `absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
+      isActive ? "scale-x-100 opacity-0" : "scale-x-0 group-hover:scale-x-100"
+    }`;
+  };
+
   return (
     <nav
       className={`navbar ${applyScrolled ? "scrolled" : ""} ${
@@ -118,54 +145,19 @@ const Navbar: React.FC = () => {
 
           <div className="nav-links">
             <ul className="nav-menu">
-              <li className="relative group">
-                <Link
-                  href="/"
-                  className={`inline-block px-4 py-2 ${
-                    pathname === "/"
-                      ? "text-primaryBlue"
-                      : isScrolled || pathname === "/about"
-                      ? "text-black"
-                      : "text-white"
-                  }`}
-                >
-                  Home
-                </Link>
+              {navItems.map(({ label, href }) => (
+                <li key={label} className="relative group">
+                  <Link href={href} className={getLinkClasses(href)}>
+                    {label}
+                  </Link>
+                  <span className={getUnderlineClasses(href)}></span>
+                </li>
+              ))}
 
-                <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
-                    pathname === "/"
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                ></span>
-              </li>
-
-              <li className="relative group">
-                <Link
-                  href="/about"
-                  className={`inline-block px-4 py-2 ${
-                    pathname === "/about"
-                      ? "text-black"
-                      : isScrolled
-                      ? "text-black"
-                      : "text-white"
-                  }`}
-                >
-                  About
-                </Link>
-                <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
-                    pathname === "/about"
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                ></span>
-              </li>
-
+              {/* Products Mega Menu */}
               <li
                 className={`relative group ${
-                  pathname === "/about" || isScrolled
+                  isScrolled || pathname === "/about"
                     ? "text-black"
                     : "text-white"
                 }`}
@@ -180,7 +172,6 @@ const Navbar: React.FC = () => {
                   Products <ChevronDown size={20} />
                 </Link>
 
-                {/* Underline hover/active indicator */}
                 <span
                   className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
                     pathname.startsWith("/products")
@@ -198,7 +189,6 @@ const Navbar: React.FC = () => {
                   }`}
                 >
                   <div className="grid grid-cols-2 gap-4">
-                    {/* Column 1 */}
                     <div className="space-y-2">
                       {[
                         "Transmitters",
@@ -225,7 +215,6 @@ const Navbar: React.FC = () => {
                       ))}
                     </div>
 
-                    {/* Column 2 */}
                     <div className="space-y-2">
                       {[
                         "Temperature Sensors",
@@ -251,71 +240,9 @@ const Navbar: React.FC = () => {
                   </div>
                 </div>
               </li>
-
-              <li className="relative group">
-                <Link
-                  href="/services"
-                  className={`inline-block px-4 py-2 ${
-                    pathname === "/services"
-                      ? "text-blue-600"
-                      : pathname === "/about"
-                      ? "text-black"
-                      : isScrolled
-                      ? "text-black"
-                      : "text-white"
-                  }`}
-                >
-                  Services
-                </Link>
-                <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
-                    pathname === "/services"
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                ></span>
-              </li>
-
-              {/* <li className="relative group">
-                <Link
-                  href="/contact"
-                  className={`inline-block px-4 py-2 ${
-                    pathname === "/contact"
-                      ? "text-blue-600"
-                      : isScrolled
-                      ? "text-black"
-                      : "text-white"
-                  }`}
-                >
-                  FAQs
-                </Link>
-                </li> */}
-
-              <li className="relative group">
-                <Link
-                  href="/contact"
-                  className={`inline-block px-4 py-2 ${
-                    pathname === "/contact"
-                      ? "text-blue-600"
-                      : pathname === "/about"
-                      ? "text-black"
-                      : isScrolled
-                      ? "text-black"
-                      : "text-white"
-                  }`}
-                >
-                  Contact
-                </Link>
-                <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
-                    pathname === "/contact"
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                ></span>
-              </li>
             </ul>
           </div>
+
           {!isMobileView && (
             <div className="nav-buttons ">
               <button

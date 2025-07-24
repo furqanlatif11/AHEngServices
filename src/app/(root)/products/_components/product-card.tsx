@@ -85,7 +85,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         <button
-          className="mt-auto px-5 py-2 bg-primaryBlue hover:bg-blue-600 text-white text-sm font-semibold rounded-md transition-all"
+          className="mt-auto px-5 py-2 bg-primaryBlue hover:bg-blue-600 text-white text-sm font-semibold rounded-full transition-all"
           onClick={() => onRequestQuote(product)}
         >
           Request a Quote
