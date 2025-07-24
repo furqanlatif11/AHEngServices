@@ -96,7 +96,7 @@ const ProductsList = () => {
       )}
 
       {/* Quote Modal for both product and custom quote */}
-      {showModal && (
+      {showModal && selectedProduct && (
         <QuoteRequestModal
           showModal={showModal}
           selectedProduct={selectedProduct}
