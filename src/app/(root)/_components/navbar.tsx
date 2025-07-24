@@ -107,7 +107,6 @@ const Navbar: React.FC = () => {
 
   const getLinkClasses = (href: string) => {
     const isActive = pathname === href;
-    const isDark = !isScrolled && pathname !== "/about";
 
     return `inline-block px-4 py-2 rounded-full transition-colors duration-300 ${
       isActive
