@@ -1,128 +1,492 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import "./navbar.scss";
 import Image from "next/image";
-import { AlignRight, ChevronDown, ChevronRight } from "lucide-react";
+import { AlignLeft, ChevronDown, ChevronRight } from "lucide-react";
 import { CgClose } from "react-icons/cg";
-// interface MegaMenuItemProps {
-//   href: string;
-//   imgSrc: string;
-//   title: string;
-//   description: string;
-//   [key: string]: unknown;
-// }
+import "./navbar.scss";
 
-// const MegaMenuItem: React.FC<MegaMenuItemProps> = ({
-//   href,
-//   imgSrc,
-//   title,
-//   description,
-// }) => (
-//   <Link href={href} className="block group">
-//     <div className="flex items-center gap-4">
-//       <Image
-//         src={imgSrc}
-//         alt={title}
-//         width={20}
-//         height={20}
-//         className="w-12 h-12 object-contain"
-//       />
-//       <div>
-//         <span className="font-medium text-primaryDark group-hover:text-blue-500 transition">
-//           {title}
-//         </span>
-//         <p className="text-sm text-primaryDark">{description}</p>
-//       </div>
-//     </div>
-//   </Link>
-// );
+// Types
+interface NavItem {
+  label: string;
+  href: string;
+}
 
-const Navbar: React.FC = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isMobileView, setIsMobileView] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  // Handle Resize and Scroll Events
+interface ProductCategory {
+  name: string;
+  href: string;
+}
+
+interface ActionButtonProps {
+  href: string;
+  text: string;
+  icon: React.ReactNode;
+  bgColor: string;
+  isScrolled: boolean;
+  compact?: boolean;
+}
+
+// Constants
+const NAV_ITEMS: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
+];
+
+const PRODUCT_CATEGORIES: ProductCategory[] = [
+  { name: "Transmitters", href: "/products/transmitters" },
+  { name: "Gauges", href: "/products/gauges" },
+  { name: "Valves", href: "/products/valves" },
+  { name: "Positioners", href: "/products/positioners" },
+  { name: "RTDs & Thermocouples", href: "/products/rtds-thermocouples" },
+  { name: "Flow Meters", href: "/products/flow-meters" },
+  { name: "Indicators & Controllers", href: "/products/indicators-controllers" },
+  { name: "Temperature Sensors", href: "/products/temperature-sensors" },
+  { name: "Level Sensors", href: "/products/level-sensors" },
+  { name: "Pressure Switches", href: "/products/pressure-switches" },
+  { name: "Signal Converters", href: "/products/signal-converters" },
+];
+
+const BREAKPOINTS = {
+  mobile: 768,
+  tablet: 1024,
+  desktop: 1200,
+  large: 1400,
+} as const;
+
+// Custom Hooks
+const useResponsive = () => {
+  const [screenSize, setScreenSize] = useState({
+    width: typeof window !== 'undefined' ? window.innerWidth : 0,
+    isMobile: false,
+    isTablet: false,
+    isDesktop: false,
+    isLarge: false,
+  });
+
   useEffect(() => {
-    const handleResize = () => setIsMobileView(window.innerWidth <= 768);
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("scroll", handleScroll);
-
-    handleResize(); // Set initial state
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("scroll", handleScroll);
+    const handleResize = () => {
+      const width = window.innerWidth;
+      setScreenSize({
+        width,
+        isMobile: width <= BREAKPOINTS.mobile,
+        isTablet: width > BREAKPOINTS.mobile && width <= BREAKPOINTS.tablet,
+        isDesktop: width > BREAKPOINTS.tablet && width <= BREAKPOINTS.desktop,
+        isLarge: width > BREAKPOINTS.desktop,
+      });
     };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Manage Body Scroll Lock
-  useEffect(() => {
-    document.body.classList.toggle("no-scroll", isMenuOpen);
+  return screenSize;
+};
 
-    return () => {
-      document.body.classList.remove("no-scroll");
-    };
-  }, [isMenuOpen]);
-
-  // Menu Toggles
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const handleMouseEnter = () => setIsMegaMenuOpen(true);
-  const handleMouseLeave = () => setIsMegaMenuOpen(false);
-  // const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false); // For controlling mobile drawer
-  // const linkStyle = (extra?: string) =>
-  //   `inline-block px-4 py-2 hover:text-blue-600 transition-colors duration-300 ${
-  //     isScrolled ? "text-black" : "text-white"
-  //   } ${extra || ""}`;
-
-  // const toggleMobileMenu = () => {
-  //   setIsMobileMenuOpen((prev) => !prev);
-  // };
-  const pathname = usePathname();
+const useScrollPosition = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
+      setIsScrolled(window.scrollY > 50);
     };
 
-    window.addEventListener("scroll", handleScroll);
-
-    // Initial scroll state check and cleanup
     handleScroll();
-
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  const applyScrolled = isScrolled || pathname === "/about";
-  const navItems = [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Services", href: "/services" },
-    { label: "Contact", href: "/contact" },
-  ];
 
-  const getLinkClasses = (href: string) => {
+  return { isScrolled };
+};
+
+// Icon Components
+const PhoneIcon: React.FC<{ size?: number }> = ({ size = 23 }) => (
+  <svg
+    fill="currentColor"
+    height={size}
+    width={size}
+    viewBox="0 0 473.806 473.806"
+    className="shrink-0"
+  >
+    <path d="M374.456,293.506c-9.7-10.1-21.4-15.5-33.8-15.5c-12.3,0-24.1,5.3-34.2,15.4l-31.6,31.5c-2.6-1.4-5.2-2.7-7.7-4 c-3.6-1.8-7-3.5-9.9-5.3c-29.6-18.8-56.5-43.3-82.3-75c-12.5-15.8-20.9-29.1-27-42.6c8.2-7.5,15.8-15.3,23.2-22.8 c2.8-2.8,5.6-5.7,8.4-8.5c21-21,21-48.2,0-69.2l-27.3-27.3c-3.1-3.1-6.3-6.3-9.3-9.5c-6-6.2-12.3-12.6-18.8-18.6 c-9.7-9.6-21.3-14.7-33.5-14.7s-24,5.1-34,14.7c-0.1,0.1-0.1,0.1-0.2,0.2l-34,34.3c-12.8,12.8-20.1,28.4-21.7,46.5 c-2.4,29.2,6.2,56.4,12.8,74.2c16.2,43.7,40.4,84.2,76.5,127.6c43.8,52.3,96.5,93.6,156.7,122.7c23,10.9,53.7,23.8,88,26 c2.1,0.1,4.3,0.2,6.3,0.2c23.1,0,42.5-8.3,57.7-24.8c0.1-0.2,0.3-0.3,0.4-0.5c5.2-6.3,11.2-12,17.5-18.1c4.3-4.1,8.7-8.4,13-12.9 c9.9-10.3,15.1-22.3,15.1-34.6c0-12.4-5.3-24.3-15.4-34.3L374.456,293.506z" />
+  </svg>
+);
+
+const EmailIcon: React.FC<{ size?: number }> = ({ size = 25 }) => (
+  <svg
+    fill="currentColor"
+    height={size}
+    width={size}
+    viewBox="0 0 483.3 483.3"
+    className="shrink-0"
+  >
+    <path d="M424.3,57.75H59.1c-32.6,0-59.1,26.5-59.1,59.1v249.6c0,32.6,26.5,59.1,59.1,59.1h365.1c32.6,0,59.1-26.5,59.1-59.1 v-249.5C483.4,84.35,456.9,57.75,424.3,57.75z M456.4,366.45c0,17.7-14.4,32.1-32.1,32.1H59.1c-17.7,0-32.1-14.4-32.1-32.1v-249.5 c0-17.7,14.4-32.1,32.1-32.1h365.1c17.7,0,32.1,14.4,32.1,32.1v249.5H456.4z" />
+    <path d="M304.8,238.55l118.2-106c5.5-5,6-13.5,1-19.1c-5-5.5-13.5-6-19.1-1l-163,146.3l-31.8-28.4c-0.1-0.1-0.2-0.2-0.2-0.3 c-0.7-0.7-1.4-1.3-2.2-1.9L78.3,112.35c-5.6-5-14.1-4.5-19.1,1.1c-5,5.6-4.5,14.1,1.1,19.1l119.6,106.9L60.8,350.95 c-5.4,5.1-5.7,13.6-0.6,19.1c2.7,2.8,6.3,4.3,9.9,4.3c3.3,0,6.6-1.2,9.2-3.6l120.9-113.1l32.8,29.3c2.6,2.3,5.8,3.4,9,3.4 c3.2,0,6.5-1.2,9-3.5l33.7-30.2l120.2,114.2c2.6,2.5,6,3.7,9.3,3.7c3.6,0,7.1-1.4,9.8-4.2c5.1-5.4,4.9-14-0.5-19.1L304.8,238.55z" />
+  </svg>
+);
+
+// Action Button Component with Responsive Design
+const ActionButton: React.FC<ActionButtonProps> = ({ 
+  href, 
+  text, 
+  icon, 
+  bgColor, 
+  isScrolled, 
+  compact = false 
+}) => {
+  const buttonClasses = useMemo(() => {
+    const baseClasses = "bg-white text-center rounded-full h-12 relative text-black font-semibold group transition-all duration-300 hover:shadow-lg";
+    const borderClass = isScrolled ? "border border-gray-300" : "";
+    const sizeClasses = compact 
+      ? "w-32 text-sm" 
+      : "w-36 xl:w-44 text-base";
+    
+    return `${baseClasses} ${borderClass} ${sizeClasses}`;
+  }, [isScrolled, compact]);
+
+  const iconContainerClasses = useMemo(() => {
+    const baseClasses = `${bgColor} rounded-full h-10 flex items-center justify-center absolute left-1 top-[4px] z-10 transition-all duration-500 text-white`;
+    const sizeClasses = compact 
+      ? "w-10 group-hover:w-[120px]" 
+      : "w-10 group-hover:w-[136px] xl:group-hover:w-[166px]";
+    
+    return `${baseClasses} ${sizeClasses}`;
+  }, [bgColor, compact]);
+
+  const textClasses = useMemo(() => {
+    return compact ? "translate-x-1 text-xs" : "translate-x-2";
+  }, [compact]);
+
+  return (
+    <a href={href} className="block shrink-0 text-sm">
+      <button className={buttonClasses} type="button">
+        <div className={iconContainerClasses}>
+          {icon}
+        </div>
+        <p className={textClasses}>{text}</p>
+      </button>
+    </a>
+  );
+};
+
+// Mega Menu Component
+const MegaMenu: React.FC<{
+  isOpen: boolean;
+  products: ProductCategory[];
+}> = ({ isOpen, products }) => {
+  const { leftColumn, rightColumn } = useMemo(() => {
+    const midPoint = Math.ceil(products.length / 2);
+    return {
+      leftColumn: products.slice(0, midPoint),
+      rightColumn: products.slice(midPoint),
+    };
+  }, [products]);
+
+  return (
+    <div
+      className={`absolute -left-3/4 mt-2 bg-gray-100 shadow-xl border border-gray-200 rounded-md py-6 px-6 min-w-[500px] z-50 transform transition-all duration-300 ${
+        isOpen
+          ? "opacity-100 translate-y-0 pointer-events-auto"
+          : "opacity-0 -translate-y-2 pointer-events-none"
+      }`}
+    >
+      <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-2">
+          {leftColumn.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className="flex items-center justify-between gap-1 px-3 py-2 bg-white rounded-md text-black hover:text-primaryBlue transition-colors duration-200"
+            >
+              <span className="truncate">{item.name}</span>
+              <ChevronRight size={15} className="text-primaryBlue shrink-0" />
+            </Link>
+          ))}
+        </div>
+        <div className="space-y-2">
+          {rightColumn.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className="flex items-center justify-between gap-1 px-3 py-2 bg-white rounded-md text-black hover:text-primaryBlue transition-colors duration-200"
+            >
+              <span className="truncate">{item.name}</span>
+              <ChevronRight size={15} className="text-primaryBlue shrink-0" />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Desktop Navigation Component
+const DesktopNav: React.FC<{
+  navItems: NavItem[];
+  pathname: string;
+  isScrolled: boolean;
+  isMegaMenuOpen: boolean;
+  onMegaMenuEnter: () => void;
+  onMegaMenuLeave: () => void;
+}> = ({
+  navItems,
+  pathname,
+  isScrolled,
+  isMegaMenuOpen,
+  onMegaMenuEnter,
+  onMegaMenuLeave,
+}) => {
+  const getLinkClasses = useCallback((href: string) => {
     const isActive = pathname === href;
-
     return `inline-block px-4 py-2 rounded-full transition-colors duration-300 ${
       isActive
         ? "bg-primaryBlue text-white"
         : isScrolled || pathname === "/about"
-        ? "text-black"
-        : "text-white"
+        ? "text-black hover:text-primaryBlue"
+        : "text-white hover:text-gray-200"
     }`;
-  };
+  }, [pathname, isScrolled]);
 
-  const getUnderlineClasses = (href: string) => {
+  const getUnderlineClasses = useCallback((href: string) => {
     const isActive = pathname === href;
     return `absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
       isActive ? "scale-x-100 opacity-0" : "scale-x-0 group-hover:scale-x-100"
     }`;
-  };
+  }, [pathname]);
+
+  return (
+    <div className="nav-links">
+      <ul className="nav-menu">
+        {navItems.map(({ label, href }) => (
+          <li key={label} className="relative group">
+            <Link href={href} className={getLinkClasses(href)}>
+              {label}
+            </Link>
+            <span className={getUnderlineClasses(href)}></span>
+          </li>
+        ))}
+
+        <li
+          className={`relative group ${
+            isScrolled || pathname === "/about" ? "text-black" : "text-white"
+          }`}
+          onMouseEnter={onMegaMenuEnter}
+          onMouseLeave={onMegaMenuLeave}
+        >
+          <Link
+            href="/products"
+            className="pt-2 flex items-center gap-1 hover:text-primaryBlue transition-colors"
+            aria-expanded={isMegaMenuOpen}
+          >
+            Products <ChevronDown size={20} />
+          </Link>
+
+          <span
+            className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
+              pathname.startsWith("/products")
+                ? "scale-x-100"
+                : "scale-x-0 group-hover:scale-x-100"
+            }`}
+          ></span>
+
+          <MegaMenu isOpen={isMegaMenuOpen} products={PRODUCT_CATEGORIES} />
+        </li>
+      </ul>
+    </div>
+  );
+};
+
+// Mobile Header Component
+const MobileHeader: React.FC<{
+  onMenuToggle: () => void;
+}> = ({ onMenuToggle }) => (
+  <div className="flex items-center justify-between py-2 px-2 bg-white shadow-md fixed top-0 left-0 w-full z-50">
+    <button
+      className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+      onClick={onMenuToggle}
+      aria-label="Open menu"
+    >
+      <AlignLeft size={28} className="text-primaryBlue" />
+    </button>
+
+    <Link href="/" className="flex-1 flex justify-center">
+      <Image
+        src="/assets/images/logo.svg"
+        alt="AHE Logo"
+        width={60}
+        height={60}
+        className="h-12 w-auto"
+        priority
+      />
+    </Link>
+
+    <a 
+      href="tel:+923218468477" 
+      className="p-2 hover:scale-105 transition-transform" 
+      aria-label="Call us"
+    >
+      <div className="bg-primaryBlue rounded-full h-10 w-10 flex items-center justify-center shadow-md">
+        <PhoneIcon size={20} />
+      </div>
+    </a>
+  </div>
+);
+
+// Mobile Drawer Component
+const MobileDrawer: React.FC<{
+  isOpen: boolean;
+  onClose: () => void;
+  navItems: NavItem[];
+  products: ProductCategory[];
+}> = ({ isOpen, onClose, navItems, products }) => {
+  const [isProductsOpen, setIsProductsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setIsProductsOpen(false);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
+
+  return (
+    <>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black bg-opacity-40 backdrop-blur-sm"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
+
+      <div
+        className={`fixed top-0 left-0 z-[150] transition-transform duration-300 ease-out ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        } bg-white w-80 max-w-[90vw] h-screen shadow-xl overflow-y-auto`}
+      >
+        <div className="p-6 pt-16">
+          <button
+            className="absolute top-4 right-4 text-2xl text-primaryBlue hover:text-red-500 hover:scale-110 transition-all p-1"
+            onClick={onClose}
+            aria-label="Close menu"
+          >
+            <CgClose />
+          </button>
+
+          <nav>
+            <ul className="space-y-1 text-lg">
+              {navItems.map(({ label, href }) => (
+                <li key={label}>
+                  <Link
+                    href={href}
+                    className="block py-3 px-2 hover:text-primaryBlue hover:bg-gray-50 rounded-lg transition-all"
+                    onClick={onClose}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="my-6 border-t border-gray-200" />
+
+            <div>
+              <button
+                className="w-full flex items-center justify-between font-bold text-primaryBlue py-3 px-2 hover:bg-gray-50 rounded-lg transition-colors"
+                onClick={() => setIsProductsOpen(prev => !prev)}
+                aria-expanded={isProductsOpen}
+                type="button"
+              >
+                Products
+                <ChevronDown
+                  className={`transition-transform duration-200 ${
+                    isProductsOpen ? "rotate-180" : ""
+                  }`}
+                  size={20}
+                />
+              </button>
+
+              <ul
+                className={`transition-all duration-300 ease-out overflow-hidden ${
+                  isProductsOpen
+                    ? "max-h-96 opacity-100 mt-2"
+                    : "max-h-0 opacity-0"
+                }`}
+              >
+                {products.map((item) => (
+                  <li key={item.name}>
+                    <Link
+                      href={item.href}
+                      className="block py-2 px-4 text-gray-700 hover:text-primaryBlue hover:bg-gray-50 rounded-lg transition-all text-sm"
+                      onClick={onClose}
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="my-6 border-t border-gray-200" />
+
+            <div className="space-y-3">
+              <a
+                href="mailto:sales@ahengineeringservices.com"
+                className="block bg-primaryBlue text-white rounded-full py-3 text-center font-semibold hover:bg-blue-700 active:scale-95 transition-all"
+              >
+                Get Quote
+              </a>
+              <a
+                href="tel:+923218468477"
+                className="block bg-primaryDark text-white rounded-full py-3 text-center font-semibold hover:bg-gray-800 active:scale-95 transition-all"
+              >
+                Call Us
+              </a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </>
+  );
+};
+
+// Main Navbar Component
+const Navbar: React.FC = () => {
+  const { isMobile, isTablet, width } = useResponsive();
+  const { isScrolled } = useScrollPosition();
+  const pathname = usePathname();
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
+
+  const toggleMenu = useCallback(() => {
+    setIsMenuOpen(prev => !prev);
+  }, []);
+
+  const handleMegaMenuEnter = useCallback(() => {
+    if (!isMobile) {
+      setIsMegaMenuOpen(true);
+    }
+  }, [isMobile]);
+
+  const handleMegaMenuLeave = useCallback(() => {
+    setIsMegaMenuOpen(false);
+  }, []);
+
+  // Determine if buttons should be compact based on screen size
+  const shouldUseCompactButtons = useMemo(() => {
+    return isTablet || (width > BREAKPOINTS.mobile && width < 1200);
+  }, [isTablet, width]);
+
+  const applyScrolled = isScrolled || pathname === "/about";
 
   return (
     <nav
@@ -131,385 +495,68 @@ const Navbar: React.FC = () => {
       }`}
     >
       <div className="parentDiv">
-        <div className="container mx-auto px-2 md:px-6">
+        <div className="container mx-auto px-2 md:px-4 lg:px-6">
+          {/* Logo */}
           <Link href="/" className="logo">
             <Image
               src="/assets/images/logo.svg"
               alt="AHE Logo"
               width={80}
               height={80}
-              className={isScrolled ? "small-logo" : "w-[120px]"}
+              className={
+                isScrolled ? "small-logo" : "min-w-[120px] flex-shrink-0"
+              }
+              priority
             />
           </Link>
 
-          <div className="nav-links">
-            <ul className="nav-menu">
-              {navItems.map(({ label, href }) => (
-                <li key={label} className="relative group">
-                  <Link href={href} className={getLinkClasses(href)}>
-                    {label}
-                  </Link>
-                  <span className={getUnderlineClasses(href)}></span>
-                </li>
-              ))}
+          {/* Desktop Navigation */}
+          {!isMobile && (
+            <>
+              <DesktopNav
+                navItems={NAV_ITEMS}
+                pathname={pathname}
+                isScrolled={isScrolled}
+                isMegaMenuOpen={isMegaMenuOpen}
+                onMegaMenuEnter={handleMegaMenuEnter}
+                onMegaMenuLeave={handleMegaMenuLeave}
+              />
 
-              {/* Products Mega Menu */}
-              <li
-                className={`relative group ${
-                  isScrolled || pathname === "/about"
-                    ? "text-black"
-                    : "text-white"
-                }`}
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
-              >
-                <Link
-                  href="/products"
-                  className="pt-2 flex items-center gap-1"
-                  aria-expanded={isMegaMenuOpen}
-                >
-                  Products <ChevronDown size={20} />
-                </Link>
-
-                <span
-                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
-                    pathname.startsWith("/products")
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                ></span>
-
-                {/* Mega Menu Dropdown */}
-                <div
-                  className={`absolute -left-3/4 mt-2 bg-gray-100 shadow-xl border border-gray-200 rounded-md py-6 px-6 min-w-[500px] z-50 transform transition-all duration-300 ${
-                    isMegaMenuOpen
-                      ? "opacity-100 translate-y-0 pointer-events-auto"
-                      : "opacity-0 -translate-y-2 pointer-events-none"
-                  }`}
-                >
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      {[
-                        "Transmitters",
-                        "Gauges",
-                        "Valves",
-                        "Positioners",
-                        "RTDs & Thermocouples",
-                        "Flow Meters",
-                        "Indicators & Controllers",
-                      ].map((item) => (
-                        <Link
-                          key={item}
-                          href={`/products/${item
-                            .toLowerCase()
-                            .replace(/\s+/g, "-")}`}
-                          className="flex items-center justify-between gap-1 px-3 py-2 bg-white rounded-md text-black hover:text-primaryBlue transition-colors duration-200"
-                        >
-                          {item}
-                          <ChevronRight
-                            size={15}
-                            className="text-primaryBlue"
-                          />
-                        </Link>
-                      ))}
-                    </div>
-
-                    <div className="space-y-2">
-                      {[
-                        "Temperature Sensors",
-                        "Level Sensors",
-                        "Pressure Switches",
-                        "Signal Converters",
-                      ].map((item) => (
-                        <Link
-                          key={item}
-                          href={`/products/${item
-                            .toLowerCase()
-                            .replace(/\s+/g, "-")}`}
-                          className="flex items-center justify-between gap-1 px-3 py-2 bg-white rounded-md text-black hover:text-primaryBlue transition-colors duration-200"
-                        >
-                          {item}
-                          <ChevronRight
-                            size={15}
-                            className="text-primaryBlue"
-                          />
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          {!isMobileView && (
-            <div className="nav-buttons ">
-              <button
-                className={`bg-white text-center w-44 rounded-full h-12 relative text-black text-xl font-semibold group ${
-                  isScrolled ? "border border-blue-600" : ""
-                }`}
-                type="button"
-              >
-                <a href="mailto:sales@ahengineeringservices.com">
-                  <div className="bg-primaryBlue rounded-full h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[166px] z-10 duration-500">
-                    <svg
-                      fill="#FFFFFF"
-                      height="25px"
-                      width="25px"
-                      version="1.1"
-                      id="Capa_1"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 483.3 483.3"
-                    >
-                      <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
-                      <g
-                        id="SVGRepo_tracerCarrier"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      ></g>
-                      <g id="SVGRepo_iconCarrier">
-                        {" "}
-                        <g>
-                          {" "}
-                          <g>
-                            {" "}
-                            <path d="M424.3,57.75H59.1c-32.6,0-59.1,26.5-59.1,59.1v249.6c0,32.6,26.5,59.1,59.1,59.1h365.1c32.6,0,59.1-26.5,59.1-59.1 v-249.5C483.4,84.35,456.9,57.75,424.3,57.75z M456.4,366.45c0,17.7-14.4,32.1-32.1,32.1H59.1c-17.7,0-32.1-14.4-32.1-32.1v-249.5 c0-17.7,14.4-32.1,32.1-32.1h365.1c17.7,0,32.1,14.4,32.1,32.1v249.5H456.4z"></path>{" "}
-                            <path d="M304.8,238.55l118.2-106c5.5-5,6-13.5,1-19.1c-5-5.5-13.5-6-19.1-1l-163,146.3l-31.8-28.4c-0.1-0.1-0.2-0.2-0.2-0.3 c-0.7-0.7-1.4-1.3-2.2-1.9L78.3,112.35c-5.6-5-14.1-4.5-19.1,1.1c-5,5.6-4.5,14.1,1.1,19.1l119.6,106.9L60.8,350.95 c-5.4,5.1-5.7,13.6-0.6,19.1c2.7,2.8,6.3,4.3,9.9,4.3c3.3,0,6.6-1.2,9.2-3.6l120.9-113.1l32.8,29.3c2.6,2.3,5.8,3.4,9,3.4 c3.2,0,6.5-1.2,9-3.5l33.7-30.2l120.2,114.2c2.6,2.5,6,3.7,9.3,3.7c3.6,0,7.1-1.4,9.8-4.2c5.1-5.4,4.9-14-0.5-19.1L304.8,238.55z"></path>{" "}
-                          </g>{" "}
-                        </g>{" "}
-                      </g>
-                    </svg>
-                  </div>
-                  <p className="translate-x-2 text-base">Get Quote</p>
-                </a>
-              </button>
-              <button
-                className={`bg-white text-center w-48 rounded-full h-12 relative text-black text-xl font-semibold group ${
-                  isScrolled ? "border border-primaryDark" : ""
-                }`}
-                type="button"
-              >
-                <a href="tel:+923218468477">
-                  <div className="bg-primaryDark rounded-full h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[184px] z-10 duration-500">
-                    <svg
-                      fill="#FFFFFF"
-                      height="23px"
-                      width="23px"
-                      version="1.1"
-                      id="Capa_1"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 473.806 473.806"
-                    >
-                      <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
-                      <g
-                        id="SVGRepo_tracerCarrier"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      ></g>
-                      <g id="SVGRepo_iconCarrier">
-                        {" "}
-                        <g>
-                          {" "}
-                          <g>
-                            {" "}
-                            <path d="M374.456,293.506c-9.7-10.1-21.4-15.5-33.8-15.5c-12.3,0-24.1,5.3-34.2,15.4l-31.6,31.5c-2.6-1.4-5.2-2.7-7.7-4 c-3.6-1.8-7-3.5-9.9-5.3c-29.6-18.8-56.5-43.3-82.3-75c-12.5-15.8-20.9-29.1-27-42.6c8.2-7.5,15.8-15.3,23.2-22.8 c2.8-2.8,5.6-5.7,8.4-8.5c21-21,21-48.2,0-69.2l-27.3-27.3c-3.1-3.1-6.3-6.3-9.3-9.5c-6-6.2-12.3-12.6-18.8-18.6 c-9.7-9.6-21.3-14.7-33.5-14.7s-24,5.1-34,14.7c-0.1,0.1-0.1,0.1-0.2,0.2l-34,34.3c-12.8,12.8-20.1,28.4-21.7,46.5 c-2.4,29.2,6.2,56.4,12.8,74.2c16.2,43.7,40.4,84.2,76.5,127.6c43.8,52.3,96.5,93.6,156.7,122.7c23,10.9,53.7,23.8,88,26 c2.1,0.1,4.3,0.2,6.3,0.2c23.1,0,42.5-8.3,57.7-24.8c0.1-0.2,0.3-0.3,0.4-0.5c5.2-6.3,11.2-12,17.5-18.1c4.3-4.1,8.7-8.4,13-12.9 c9.9-10.3,15.1-22.3,15.1-34.6c0-12.4-5.3-24.3-15.4-34.3L374.456,293.506z M410.256,398.806 C410.156,398.806,410.156,398.906,410.256,398.806c-3.9,4.2-7.9,8-12.2,12.2c-6.5,6.2-13.1,12.7-19.3,20 c-10.1,10.8-22,15.9-37.6,15.9c-1.5,0-3.1,0-4.6-0.1c-29.7-1.9-57.3-13.5-78-23.4c-56.6-27.4-106.3-66.3-147.6-115.6 c-34.1-41.1-56.9-79.1-72-119.9c-9.3-24.9-12.7-44.3-11.2-62.6c1-11.7,5.5-21.4,13.8-29.7l34.1-34.1c4.9-4.6,10.1-7.1,15.2-7.1 c6.3,0,11.4,3.8,14.6,7c0.1,0.1,0.2,0.2,0.3,0.3c6.1,5.7,11.9,11.6,18,17.9c3.1,3.2,6.3,6.4,9.5,9.7l27.3,27.3 c10.6,10.6,10.6,20.4,0,31c-2.9,2.9-5.7,5.8-8.6,8.6c-8.4,8.6-16.4,16.6-25.1,24.4c-0.2,0.2-0.4,0.3-0.5,0.5 c-8.6,8.6-7,17-5.2,22.7c0.1,0.3,0.2,0.6,0.3,0.9c7.1,17.2,17.1,33.4,32.3,52.7l0.1,0.1c27.6,34,56.7,60.5,88.8,80.8 c4.1,2.6,8.3,4.7,12.3,6.7c3.6,1.8,7,3.5,9.9,5.3c0.4,0.2,0.8,0.5,1.2,0.7c3.4,1.7,6.6,2.5,9.9,2.5c8.3,0,13.5-5.2,15.2-6.9 l34.2-34.2c3.4-3.4,8.8-7.5,15.1-7.5c6.2,0,11.3,3.9,14.4,7.3c0.1,0.1,0.1,0.1,0.2,0.2l55.1,55.1 C420.456,377.706,420.456,388.206,410.256,398.806z"></path>{" "}
-                            <path d="M256.056,112.706c26.2,4.4,50,16.8,69,35.8s31.3,42.8,35.8,69c1.1,6.6,6.8,11.2,13.3,11.2c0.8,0,1.5-0.1,2.3-0.2 c7.4-1.2,12.3-8.2,11.1-15.6c-5.4-31.7-20.4-60.6-43.3-83.5s-51.8-37.9-83.5-43.3c-7.4-1.2-14.3,3.7-15.6,11 S248.656,111.506,256.056,112.706z"></path>{" "}
-                            <path d="M473.256,209.006c-8.9-52.2-33.5-99.7-71.3-137.5s-85.3-62.4-137.5-71.3c-7.3-1.3-14.2,3.7-15.5,11 c-1.2,7.4,3.7,14.3,11.1,15.6c46.6,7.9,89.1,30,122.9,63.7c33.8,33.8,55.8,76.3,63.7,122.9c1.1,6.6,6.8,11.2,13.3,11.2 c0.8,0,1.5-0.1,2.3-0.2C469.556,223.306,474.556,216.306,473.256,209.006z"></path>{" "}
-                          </g>{" "}
-                        </g>{" "}
-                      </g>
-                    </svg>
-                  </div>
-                  <p className="translate-x-2 text-base ms-2">Give Us A Call</p>
-                </a>
-              </button>
-            </div>
-          )}
-          {/* Modal */}
-          {isOpen && (
-            <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center px-4">
-              <div className="bg-white p-6 rounded-lg w-full max-w-4xl relative">
-                <button
-                  onClick={() => setIsOpen(false)}
-                  className="absolute top-2 right-4 text-primaryDark hover:text-red-500 text-2xl"
-                >
-                  &times;
-                </button>
-
-                <h2 className="text-2xl font-bold mb-6">Request a Quote</h2>
-
-                <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="flex flex-col space-y-4">
-                    <input
-                      type="text"
-                      placeholder="Your Name"
-                      className="border border-gray-300 rounded-md p-3"
-                    />
-                    <input
-                      type="email"
-                      placeholder="Email Address"
-                      className="border border-gray-300 rounded-md p-3"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Phone Number"
-                      className="border border-gray-300 rounded-md p-3"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Company Name"
-                      className="border border-gray-300 rounded-md p-3"
-                    />
-                    <input
-                      type="file"
-                      className="border border-gray-300 rounded-md p-3"
-                    />
-                  </div>
-
-                  <div className="flex flex-col h-full">
-                    <textarea
-                      placeholder="Your Query"
-                      className="border border-gray-300 rounded-md p-3 h-full resize-none"
-                      rows={8}
-                    ></textarea>
-                  </div>
-                </form>
-
-                <div className="mt-6 text-right">
-                  <button
-                    type="submit"
-                    className="bg-primaryBlue text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
-                  >
-                    Submit
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {isMobileView && (
-            <div className="flex justify-between ">
-              <button
-                className={`bg-white text-center w-48 rounded-md h-12 relative text-black text-xl font-semibold mx-20 ${
-                  isScrolled ? "border border-primaryDark" : ""
-                }`}
-                type="button"
-              >
-                <a href="tel:+923218468477">
-                  <div className="bg-primaryDark rounded-md h-10 w-1/4 flex items-center justify-center absolute left-1 top-[4px] group-hover:w-[184px] z-10 duration-500">
-                    <svg
-                      fill="#FFFFFF"
-                      height="25px"
-                      width="25px"
-                      version="1.1"
-                      id="Capa_1"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 473.806 473.806"
-                    >
-                      <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
-                      <g
-                        id="SVGRepo_tracerCarrier"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      ></g>
-                      <g id="SVGRepo_iconCarrier">
-                        {" "}
-                        <g>
-                          {" "}
-                          <g>
-                            {" "}
-                            <path d="M374.456,293.506c-9.7-10.1-21.4-15.5-33.8-15.5c-12.3,0-24.1,5.3-34.2,15.4l-31.6,31.5c-2.6-1.4-5.2-2.7-7.7-4 c-3.6-1.8-7-3.5-9.9-5.3c-29.6-18.8-56.5-43.3-82.3-75c-12.5-15.8-20.9-29.1-27-42.6c8.2-7.5,15.8-15.3,23.2-22.8 c2.8-2.8,5.6-5.7,8.4-8.5c21-21,21-48.2,0-69.2l-27.3-27.3c-3.1-3.1-6.3-6.3-9.3-9.5c-6-6.2-12.3-12.6-18.8-18.6 c-9.7-9.6-21.3-14.7-33.5-14.7s-24,5.1-34,14.7c-0.1,0.1-0.1,0.1-0.2,0.2l-34,34.3c-12.8,12.8-20.1,28.4-21.7,46.5 c-2.4,29.2,6.2,56.4,12.8,74.2c16.2,43.7,40.4,84.2,76.5,127.6c43.8,52.3,96.5,93.6,156.7,122.7c23,10.9,53.7,23.8,88,26 c2.1,0.1,4.3,0.2,6.3,0.2c23.1,0,42.5-8.3,57.7-24.8c0.1-0.2,0.3-0.3,0.4-0.5c5.2-6.3,11.2-12,17.5-18.1c4.3-4.1,8.7-8.4,13-12.9 c9.9-10.3,15.1-22.3,15.1-34.6c0-12.4-5.3-24.3-15.4-34.3L374.456,293.506z M410.256,398.806 C410.156,398.806,410.156,398.906,410.256,398.806c-3.9,4.2-7.9,8-12.2,12.2c-6.5,6.2-13.1,12.7-19.3,20 c-10.1,10.8-22,15.9-37.6,15.9c-1.5,0-3.1,0-4.6-0.1c-29.7-1.9-57.3-13.5-78-23.4c-56.6-27.4-106.3-66.3-147.6-115.6 c-34.1-41.1-56.9-79.1-72-119.9c-9.3-24.9-12.7-44.3-11.2-62.6c1-11.7,5.5-21.4,13.8-29.7l34.1-34.1c4.9-4.6,10.1-7.1,15.2-7.1 c6.3,0,11.4,3.8,14.6,7c0.1,0.1,0.2,0.2,0.3,0.3c6.1,5.7,11.9,11.6,18,17.9c3.1,3.2,6.3,6.4,9.5,9.7l27.3,27.3 c10.6,10.6,10.6,20.4,0,31c-2.9,2.9-5.7,5.8-8.6,8.6c-8.4,8.6-16.4,16.6-25.1,24.4c-0.2,0.2-0.4,0.3-0.5,0.5 c-8.6,8.6-7,17-5.2,22.7c0.1,0.3,0.2,0.6,0.3,0.9c7.1,17.2,17.1,33.4,32.3,52.7l0.1,0.1c27.6,34,56.7,60.5,88.8,80.8 c4.1,2.6,8.3,4.7,12.3,6.7c3.6,1.8,7,3.5,9.9,5.3c0.4,0.2,0.8,0.5,1.2,0.7c3.4,1.7,6.6,2.5,9.9,2.5c8.3,0,13.5-5.2,15.2-6.9 l34.2-34.2c3.4-3.4,8.8-7.5,15.1-7.5c6.2,0,11.3,3.9,14.4,7.3c0.1,0.1,0.1,0.1,0.2,0.2l55.1,55.1 C420.456,377.706,420.456,388.206,410.256,398.806z"></path>{" "}
-                            <path d="M256.056,112.706c26.2,4.4,50,16.8,69,35.8s31.3,42.8,35.8,69c1.1,6.6,6.8,11.2,13.3,11.2c0.8,0,1.5-0.1,2.3-0.2 c7.4-1.2,12.3-8.2,11.1-15.6c-5.4-31.7-20.4-60.6-43.3-83.5s-51.8-37.9-83.5-43.3c-7.4-1.2-14.3,3.7-15.6,11 S248.656,111.506,256.056,112.706z"></path>{" "}
-                            <path d="M473.256,209.006c-8.9-52.2-33.5-99.7-71.3-137.5s-85.3-62.4-137.5-71.3c-7.3-1.3-14.2,3.7-15.5,11 c-1.2,7.4,3.7,14.3,11.1,15.6c46.6,7.9,89.1,30,122.9,63.7c33.8,33.8,55.8,76.3,63.7,122.9c1.1,6.6,6.8,11.2,13.3,11.2 c0.8,0,1.5-0.1,2.3-0.2C469.556,223.306,474.556,216.306,473.256,209.006z"></path>{" "}
-                          </g>{" "}
-                        </g>{" "}
-                      </g>
-                    </svg>
-                  </div>
-                  <p className="translate-x-2 text-base ms-2">Give Us A Call</p>
-                </a>
-              </button>
-              <button className="mobile-menu-toggle" onClick={toggleMenu}>
-                <AlignRight
-                  size={30}
-                  className={`${isScrolled ? "text-black" : "text-white"}`}
+              <div className="nav-buttons flex items-center gap-2 lg:gap-3 shrink-0">
+                <ActionButton
+                  href="mailto:sales@ahengineeringservices.com"
+                  text="Get Quote"
+                  icon={<EmailIcon size={shouldUseCompactButtons ? 20 : 25} />}
+                  bgColor="bg-primaryBlue"
+                  isScrolled={isScrolled}
+                  compact={shouldUseCompactButtons}
                 />
-              </button>
-            </div>
+                <ActionButton
+                  href="tel:+923218468477"
+                  text={shouldUseCompactButtons ? "Call Us" : "Give Us A Call"}
+                  icon={<PhoneIcon size={shouldUseCompactButtons ? 20 : 23} />}
+                  bgColor="bg-primaryDark"
+                  isScrolled={isScrolled}
+                  compact={shouldUseCompactButtons}
+                />
+              </div>
+            </>
+          )}
+
+          {/* Mobile Navigation */}
+          {isMobile && (
+            <>
+              <MobileHeader onMenuToggle={toggleMenu} />
+              <MobileDrawer
+                isOpen={isMenuOpen}
+                onClose={toggleMenu}
+                navItems={NAV_ITEMS}
+                products={PRODUCT_CATEGORIES}
+              />
+            </>
           )}
         </div>
       </div>
-
-      {isMobileView && (
-        <div className={`mobile-menu ${isMenuOpen ? "open" : ""}`}>
-          <button
-            className="close-button absolute right-10 top-6"
-            onClick={toggleMenu}
-          >
-            <CgClose
-              color="#222222"
-              size={20}
-              className="bg-white rounded-full"
-            />
-          </button>
-          <ul className="nav-menu">
-            <li>
-              <Link
-                href="/about"
-                className="block px-4 py-2"
-                onClick={toggleMenu}
-              >
-                About
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/products/pressure-instruments"
-                className="block px-4 py-2"
-                onClick={toggleMenu}
-              >
-                Pressure Instruments
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/products/temperature-instruments"
-                className="block px-4 py-2"
-              >
-                Temperature Instruments
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/products/level-instruments"
-                className="block px-4 py-2"
-              >
-                Level Instruments
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/products/flow-instruments"
-                className="block px-4 py-2"
-              >
-                Flow Instruments
-              </Link>
-            </li>
-            <li>
-              <button className="email-button block px-4 py-2">Email Us</button>
-            </li>
-            <li>
-              <Link
-                href="/contact"
-                className="block px-4 py-2"
-                onClick={toggleMenu}
-              >
-                Contact Us
-              </Link>
-            </li>
-          </ul>
-        </div>
-      )}
     </nav>
   );
 };

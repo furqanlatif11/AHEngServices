@@ -116,60 +116,75 @@ const IndustriesWeServe: React.FC = () => {
 
         {/* Inquiry Modal */}
         {open && (
-          <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center">
-            <div className="bg-white p-6 rounded-lg max-w-lg w-full relative">
+          <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4">
+            <div className="bg-white p-8 rounded-lg w-full max-w-4xl relative">
               <button
-                className="absolute top-3 right-3 text-gray-500 hover:text-gray-800"
+                className="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-xl"
                 onClick={() => setOpen(false)}
               >
                 ×
               </button>
-              <h3 className="text-xl font-bold mb-4 text-primaryDark">
+
+              <h3 className="text-2xl font-bold mb-6 text-primaryDark">
                 Share Inquiry
               </h3>
-              <form className="space-y-4">
-                <input
-                  className="w-full border p-2 rounded"
-                  placeholder="Full Name"
-                  required
-                />
-                <input
-                  className="w-full border p-2 rounded"
-                  placeholder="Email Address"
-                  type="email"
-                  required
-                />
-                <input
-                  className="w-full border p-2 rounded"
-                  placeholder="Phone Number"
-                  type="tel"
-                  required
-                />
-                <div>
-                  <label className="text-sm text-primaryDark block mb-1">
-                    Selected Industry
-                  </label>
+
+              <form className="space-y-6">
+                {/* First row: Name, Email, Phone */}
+                <div className="flex flex-col md:flex-row gap-4">
                   <input
-                    className="w-full border p-2 rounded bg-gray-100"
-                    value={selectedIndustry || ""}
-                    readOnly
+                    className="flex-1 border p-2 rounded"
+                    placeholder="Full Name"
+                    required
+                  />
+                  <input
+                    className="flex-1 border p-2 rounded"
+                    placeholder="Email Address"
+                    type="email"
+                    required
+                  />
+                  <input
+                    className="flex-1 border p-2 rounded"
+                    placeholder="Phone Number"
+                    type="tel"
+                    required
                   />
                 </div>
-                <textarea
-                  className="w-full border p-2 rounded"
-                  placeholder="Your message..."
-                  rows={4}
-                  required
-                ></textarea>
-                <div>
-                  <label className="text-sm text-primaryDark block mb-1">
-                    Upload File
-                  </label>
-                  <input className="w-full" type="file" />
+
+                {/* Second row: Industry & File Upload */}
+                <div className="flex flex-col md:flex-row gap-4">
+                  <div className="flex-1">
+                    <label className="text-sm text-primaryDark block mb-1">
+                      Selected Industry
+                    </label>
+                    <input
+                      className="w-full border p-2 rounded bg-blue-500"
+                      value={selectedIndustry || ""}
+                      readOnly
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="text-sm text-primaryDark block mb-1">
+                      Upload File
+                    </label>
+                    <input className="w-full" type="file" />
+                  </div>
                 </div>
+
+                {/* Third row: Message textarea */}
+                <div>
+                  <textarea
+                    className="w-full border p-2 rounded"
+                    placeholder="Your message..."
+                    rows={4}
+                    required
+                  ></textarea>
+                </div>
+
+                {/* Submit button */}
                 <button
                   type="submit"
-                  className="bg-primaryBlue text-white px-4 py-2 w-full rounded hover:bg-primaryDark transition"
+                  className="bg-primaryBlue text-white px-6 py-2 w-full rounded hover:bg-primaryDark transition"
                 >
                   Submit Inquiry
                 </button>

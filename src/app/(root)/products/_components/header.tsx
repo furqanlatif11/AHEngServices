@@ -7,7 +7,7 @@ const Header: React.FC = () => {
   return (
     <>
       <section
-        className="relative  h-[60dvh] md:h-[80dvh] flex flex-col items-center justify-center bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white rounded-b-3xl"
+        className="relative  h-[80dvh] md:h-[80dvh] flex flex-col items-center justify-center bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white rounded-b-3xl"
         style={{
           backgroundImage: `url('/assets/images/ProductHeader.webp')`,
           backgroundSize: "cover",
@@ -35,9 +35,7 @@ const Header: React.FC = () => {
           >
             At AH Engineering Services, we provide comprehensive commissioning
             services to ensure your industrial automation systems are installed,
-            tested, and fully operational. Our expert engineers oversee the
-            commissioning process from start to finish, ensuring your equipment
-            meets operational, safety, and performance standards.
+            tested, and fully operational.
           </motion.p>
 
           {/* Action Buttons */}

@@ -1,4 +1,4 @@
-import { Space_Grotesk } from "next/font/google";
+import { Space_Grotesk, Exo_2, Urbanist } from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.scss"; // Import global styles
 import Navbar from "./(root)/_components/navbar";
@@ -12,6 +12,12 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-space-grotesk",
+});
+
+const exo2 = Urbanist({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-exo-2",
 });
 
 // Metadata for SEO & Social Sharing
@@ -57,7 +63,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/assets/images/Favicon_AHE.png" sizes="32x32" />
       </head>
-      <body className={`${spaceGrotesk.variable} antialiased`}>
+      <body className={`${exo2.variable} antialiased`}>
         <Navbar />
         <main>{children}</main>
         <Footer />
