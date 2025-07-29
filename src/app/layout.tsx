@@ -25,14 +25,22 @@ export const metadata: Metadata = {
   title: "AH Engineering Services | Industrial Solutions",
   description:
     "Providing top-notch industrial solutions with automation and expertise.",
+  keywords: [
+    "Industrial Solutions",
+    "Automation",
+    "Engineering Services",
+    "AH Engineering",
+    "SCADA",
+    "PLC",
+  ],
   openGraph: {
     title: "AH Engineering Services | Industrial Solutions",
     description:
       "Providing top-notch industrial solutions with automation and expertise.",
-    url: "https://ahengineeringserviecs.com",
+    url: "https://ahengineeringservices.com/",
     images: [
       {
-        url: "/assets/images/ahEngineeringServicesOGImage.png",
+        url: "/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
         alt: "AH Engineering Services",
@@ -45,10 +53,13 @@ export const metadata: Metadata = {
     title: "AH Engineering Services | Industrial Solutions",
     description:
       "Providing top-notch industrial solutions with automation and expertise.",
-    images: "/assets/images/ahEngineeringServicesOGImage.png",
+    images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
     icon: "/assets/images/Favicon_AHE.svg",
+  },
+  alternates: {
+    canonical: "https://ahengineeringservices.com/",
   },
 };
 

@@ -3,15 +3,17 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "About | AH Engineering Services",
-  description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
+  title: "About Us | AH Engineering Services",
+  description:
+    "Learn more about AH Engineering Services – our mission, vision, and commitment to delivering excellence in industrial automation and engineering solutions.",
   openGraph: {
-    title: "About | AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
-    url: "https://yourdomain.com/about",
+    title: "About Us | AH Engineering Services",
+    description:
+      "Get to know AH Engineering Services – your reliable partner in industrial innovation, automation, and engineering expertise.",
+    url: "https://ahengineeringservices.com/about",
     images: [
       {
-        url: "/assets/images/og-image.jpg",
+        url: "/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
         alt: "AH Engineering Services",
@@ -21,12 +23,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About | AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
-    images: ["/assets/images/twitter-image.jpg"],
+    title: "About Us | AH Engineering Services",
+    description:
+      "Explore the story and strengths of AH Engineering Services – experts in industrial automation and control solutions.",
+    images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
     icon: "/assets/images/Favicon_AHE.svg",
+  },
+  alternates: {
+    canonical: "https://ahengineeringservices.com/about",
   },
 };
 

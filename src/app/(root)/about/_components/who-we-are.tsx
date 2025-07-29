@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Wrench, BrainCircuit, Settings, BadgeCheck } from "lucide-react";
+import Link from "next/link";
 
 const items = [
   {
@@ -45,18 +46,20 @@ const WhoWeAre: React.FC = () => {
             Who We Are
           </span>
           <h2 className="text-4xl md:text-5xl font-extrabold text-primaryDark mt-6 leading-tight">
-            <span className="text-primaryBlue">AH Engineering</span> — Pioneering Industrial Transformation
+            <span className="text-primaryBlue">AH Engineering</span> —
+            Pioneering Industrial Transformation
           </h2>
           <p className="mt-6 text-gray-700 text-lg max-w-md">
-            We&apos;re more than engineers — we’re partners in building the future. From automation to digital strategy,
-            we deliver innovation with unmatched precision.
+            We&apos;re more than engineers — we’re partners in building the
+            future. From automation to digital strategy, we deliver innovation
+            with unmatched precision.
           </p>
-          <a
-            href="/about"
+          <Link
+            href="/service/installation"
             className="inline-block mt-8 bg-primaryBlue hover:bg-primaryDark text-white px-6 py-3 rounded-lg font-semibold shadow-md hover:scale-105 transition-all"
           >
-            Learn More About Us
-          </a>
+            Learn More About Our Services
+          </Link>
         </motion.div>
 
         {/* Right side: info cards */}
@@ -70,7 +73,9 @@ const WhoWeAre: React.FC = () => {
               className="bg-white border border-gray-200 hover:border-primaryBlue p-6 rounded-xl shadow-sm hover:shadow-md transition-all group relative"
             >
               <div className="flex items-center gap-4 mb-3">
-                <div className="bg-secondaryBlue p-2 rounded-md">{item.icon}</div>
+                <div className="bg-secondaryBlue p-2 rounded-md">
+                  {item.icon}
+                </div>
                 <h4 className="text-lg font-semibold text-primaryDark group-hover:text-primaryBlue transition">
                   {item.title}
                 </h4>

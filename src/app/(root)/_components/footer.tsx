@@ -16,7 +16,7 @@ const Footer = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="relative bg-gradient-to-br from-black via-[#1e293b] to-black text-gray-300 pt-16 pb-8 overflow-hidden z-10">
+    <footer className="relative bg-gradient-to-br from-black via-[#1e293b] to-black text-gray-300 pt-16 pb-8 overflow-hidden">
       {/* Glass Blobs */}
       <div className="pointer-events-none absolute -top-40 -left-32 w-[400px] h-[400px] bg-primaryBlue opacity-20 rounded-full blur-[150px]"></div>
       <div className="pointer-events-none absolute -bottom-32 -right-20 w-[300px] h-[300px] bg-primaryBlue opacity-10 rounded-full blur-[120px]"></div>

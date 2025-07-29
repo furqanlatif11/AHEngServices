@@ -2,32 +2,36 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Buy Gauges - AH Engineering Services",
-  description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
+  title: "Industrial Gauges for Precision Monitoring – AH Engineering Services",
+  description: "Request a quote for high-quality pressure and temperature gauges. Delivered across industries with precision and reliability.",
   openGraph: {
-    title: "Products - AH Engineering Services",
-    description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
-    url: "https://yourdomain.com/about",
+    title: "Industrial Gauges for Precision Monitoring – AH Engineering Services",
+    description: "Request a quote for high-quality pressure and temperature gauges. Delivered across industries with precision and reliability.",
+    url: "https://ahengineeringservices.com/products/gauges",
     images: [
       {
-        url: "/assets/images/og-image.jpg",
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "AH Engineering Services",
+        alt: "Industrial Gauges by AH Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services - AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
-    images: ["/assets/images/twitter-image.jpg"],
+    title: "Industrial Gauges for Precision Monitoring – AH Engineering Services",
+    description: "Precision-engineered pressure and temperature gauges for your industrial needs.",
+    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
+  },
+  alternates: {
+    canonical: "https://ahengineeringservices.com/products/gauges",
   },
   icons: {
     icon: "/assets/images/Favicon_AHE.svg",
   },
 };
+
 
 // **Remove <html> and <body> here**
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

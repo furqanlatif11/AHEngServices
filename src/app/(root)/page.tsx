@@ -16,25 +16,40 @@ import IndustriesWeServe from "./about/_components/industries-we-serve";
 
 // Metadata for SEO
 export const metadata: Metadata = {
-  keywords: ["Home", "Next.js", "SEO"],
+  title: "AH Engineering Services | Industrial Solutions",
+  description:
+    "Providing top-notch industrial solutions with automation and expertise.",
+  keywords: ["Industrial Solutions", "Automation", "Engineering Services", "AH Engineering", "SCADA", "PLC"],
   openGraph: {
-    title: "Home | My Next.js App",
-    description: "Discover the homepage of My Next.js App.",
-    url: "https://yourdomain.com",
+    title: "AH Engineering Services | Industrial Solutions",
+    description:
+      "Providing top-notch industrial solutions with automation and expertise.",
+    url: "https://ahengineeringservices.com",
     images: [
       {
-        url: "https://yourdomain.com/og-home.jpg",
-        alt: "Home page image",
+        url: "/assets/images/ahEngineeringServicesOGImage.webp",
+        width: 1200,
+        height: 630,
+        alt: "AH Engineering Services",
       },
     ],
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Home | My Next.js App",
-    description: "Welcome to the homepage of My Next.js App.",
-    images: ["https://yourdomain.com/twitter-home.jpg"],
+    title: "AH Engineering Services | Industrial Solutions",
+    description:
+      "Providing top-notch industrial solutions with automation and expertise.",
+    images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
+  },
+  icons: {
+    icon: "/assets/images/Favicon_AHE.svg",
+  },
+  alternates: {
+    canonical: "https://ahengineeringservices.com/",
   },
 };
+
 
 const faqData: FAQItem[] = [
   {

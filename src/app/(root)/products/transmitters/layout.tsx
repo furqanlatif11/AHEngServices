@@ -2,35 +2,45 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Buy Transmitters - AH Engineering Services",
-  description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
+  title: "Industrial Transmitters for Automation – AH Engineering Services",
+  description:
+    "Request a quote for high-quality industrial transmitters. Trusted by leading industries for automation, process control, and reliability.",
   openGraph: {
-    title: "Products - AH Engineering Services",
-    description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
-    url: "https://yourdomain.com/about",
+    title: "Industrial Transmitters for Automation – AH Engineering Services",
+    description:
+      "Request a quote for high-quality industrial transmitters. Trusted by leading industries for automation, process control, and reliability.",
+    url: "https://ahengineeringservices.com/products/transmitters", // adjust to real product URL
+    type: "website",
     images: [
       {
-        url: "/assets/images/og-image.jpg",
+        url: "/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "AH Engineering Services",
+        alt: "Industrial Transmitters by AH Engineering Services",
       },
     ],
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services - AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
-    images: ["/assets/images/twitter-image.jpg"],
+    title: "Industrial Transmitters for Automation – AH Engineering Services",
+    description:
+      "Explore reliable industrial transmitters for your process automation needs. Quick quotations & expert support available.",
+    images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
     icon: "/assets/images/Favicon_AHE.svg",
   },
+  alternates: {
+    canonical: "https://ahengineeringservices.com/products/transmitters", // adjust if needed
+  },
 };
 
 // **Remove <html> and <body> here**
-export default function AboutLayout({ children }: { children: React.ReactNode }) {
+export default function AboutLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <>
       <main>{children}</main>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { FaRegCompass, FaRegCheckCircle, FaRegLightbulb } from "react-icons/fa";
 
 const AboutSection = () => {
@@ -19,7 +20,7 @@ const AboutSection = () => {
       {/* Main content */}
       <div className="customWidth mx-auto">
         {/* Hero Title */}
-        <motion.h2
+        <motion.h1
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -27,7 +28,7 @@ const AboutSection = () => {
         >
           We don&apos;t just automate <span className="text-primaryBlue">industries</span>,<br />
           we engineer <span className="underline decoration-primaryBlue/50 underline-offset-4">possibilities</span>.
-        </motion.h2>
+        </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -85,12 +86,12 @@ const AboutSection = () => {
           <p className="text-lg md:text-xl text-white/90 leading-relaxed">
             To empower industries through tailored automation, data-driven decisions, and the highest standards of safety, precision, and trust.
           </p>
-          <a
-            href="/about"
-            className="inline-block mt-6 text-primaryBlue font-semibold underline underline-offset-4 hover:text-white transition"
+          <Link
+            href="/products"
+            className="inline-block mt-6 text-secondaryBlue font-semibold underline underline-offset-4 hover:text-primaryBlue transition"
           >
-            Discover our journey →
-          </a>
+            Discover Products We Offers →
+          </Link>
         </motion.div>
       </div>
     </section>

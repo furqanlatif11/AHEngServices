@@ -42,7 +42,10 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
   { name: "Positioners", href: "/products/positioners" },
   { name: "RTDs & Thermocouples", href: "/products/rtds-&-thermocouples" },
   { name: "Flow Meters", href: "/products/flow-meters" },
-  { name: "Indicators & Controllers", href: "/products/indicators-&-controllers" },
+  {
+    name: "Indicators & Controllers",
+    href: "/products/indicators-&-controllers",
+  },
   // { name: "Temperature Sensors", href: "/products/temperature-sensors" },
   // { name: "Level Sensors", href: "/products/level-sensors" },
   // { name: "Pressure Switches", href: "/products/pressure-switches" },
@@ -59,7 +62,7 @@ const BREAKPOINTS = {
 // Custom Hooks
 const useResponsive = () => {
   const [screenSize, setScreenSize] = useState({
-    width: typeof window !== 'undefined' ? window.innerWidth : 0,
+    width: 0,
     isMobile: false,
     isTablet: false,
     isDesktop: false,
@@ -85,7 +88,6 @@ const useResponsive = () => {
 
   return screenSize;
 };
-
 const useScrollPosition = () => {
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -129,30 +131,29 @@ const EmailIcon: React.FC<{ size?: number }> = ({ size = 25 }) => (
 );
 
 // Action Button Component with Responsive Design
-const ActionButton: React.FC<ActionButtonProps> = ({ 
-  href, 
-  text, 
-  icon, 
-  bgColor, 
-  isScrolled, 
-  compact = false 
+const ActionButton: React.FC<ActionButtonProps> = ({
+  href,
+  text,
+  icon,
+  bgColor,
+  isScrolled,
+  compact = false,
 }) => {
   const buttonClasses = useMemo(() => {
-    const baseClasses = "bg-white text-center rounded-full h-12 relative text-black font-semibold group transition-all duration-300 hover:shadow-lg";
+    const baseClasses =
+      "bg-white text-center rounded-full h-12 relative text-black font-semibold group transition-all duration-300 hover:shadow-lg";
     const borderClass = isScrolled ? "border border-gray-300" : "";
-    const sizeClasses = compact 
-      ? "w-32 text-sm" 
-      : "w-36 xl:w-44 text-base";
-    
+    const sizeClasses = compact ? "w-32 text-sm" : "w-36 xl:w-44 text-base";
+
     return `${baseClasses} ${borderClass} ${sizeClasses}`;
   }, [isScrolled, compact]);
 
   const iconContainerClasses = useMemo(() => {
     const baseClasses = `${bgColor} rounded-full h-10 flex items-center justify-center absolute left-1 top-[4px] z-10 transition-all duration-500 text-white`;
-    const sizeClasses = compact 
-      ? "w-10 group-hover:w-[120px]" 
+    const sizeClasses = compact
+      ? "w-10 group-hover:w-[120px]"
       : "w-10 group-hover:w-[136px] xl:group-hover:w-[166px]";
-    
+
     return `${baseClasses} ${sizeClasses}`;
   }, [bgColor, compact]);
 
@@ -163,9 +164,7 @@ const ActionButton: React.FC<ActionButtonProps> = ({
   return (
     <a href={href} className="block shrink-0 text-sm">
       <button className={buttonClasses} type="button">
-        <div className={iconContainerClasses}>
-          {icon}
-        </div>
+        <div className={iconContainerClasses}>{icon}</div>
         <p className={textClasses}>{text}</p>
       </button>
     </a>
@@ -239,8 +238,14 @@ const DesktopNav: React.FC<{
   onMegaMenuEnter,
   onMegaMenuLeave,
 }) => {
-  const getLinkClasses = useCallback((href: string) => {
-    const isActive = pathname === href;
+const getLinkClasses = useCallback(
+  (href: string) => {
+    // Make "Services" active for any /service or /services or their subpages
+    const isActive =
+      href === "/services"
+        ? pathname === "/services" ||
+          pathname.startsWith("/service/")
+        : pathname === href;
     return `inline-block px-4 py-2 rounded-full transition-colors duration-300 ${
       isActive
         ? "bg-primaryBlue text-white"
@@ -248,14 +253,19 @@ const DesktopNav: React.FC<{
         ? "text-black hover:text-primaryBlue"
         : "text-white hover:text-gray-200"
     }`;
-  }, [pathname, isScrolled]);
+  },
+  [pathname, isScrolled]
+);
 
-  const getUnderlineClasses = useCallback((href: string) => {
-    const isActive = pathname === href;
-    return `absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
-      isActive ? "scale-x-100 opacity-0" : "scale-x-0 group-hover:scale-x-100"
-    }`;
-  }, [pathname]);
+  const getUnderlineClasses = useCallback(
+    (href: string) => {
+      const isActive = pathname === href;
+      return `absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
+        isActive ? "scale-x-100 opacity-0" : "scale-x-0 group-hover:scale-x-100"
+      }`;
+    },
+    [pathname]
+  );
 
   return (
     <div className="nav-links">
@@ -323,9 +333,9 @@ const MobileHeader: React.FC<{
       />
     </Link>
 
-    <a 
-      href="tel:+923218468477" 
-      className="p-2 hover:scale-105 transition-transform" 
+    <a
+      href="tel:+923218468477"
+      className="p-2 hover:scale-105 transition-transform"
       aria-label="Call us"
     >
       <div className="bg-primaryBlue rounded-full h-10 w-10 flex items-center justify-center shadow-md">
@@ -351,9 +361,9 @@ const MobileDrawer: React.FC<{
   }, [isOpen]);
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+    document.body.style.overflow = isOpen ? "hidden" : "unset";
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [isOpen]);
 
@@ -401,7 +411,7 @@ const MobileDrawer: React.FC<{
             <div>
               <button
                 className="w-full flex items-center justify-between font-bold text-primaryBlue py-3 px-2 hover:bg-gray-50 rounded-lg transition-colors"
-                onClick={() => setIsProductsOpen(prev => !prev)}
+                onClick={() => setIsProductsOpen((prev) => !prev)}
                 aria-expanded={isProductsOpen}
                 type="button"
               >
@@ -468,7 +478,7 @@ const Navbar: React.FC = () => {
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
 
   const toggleMenu = useCallback(() => {
-    setIsMenuOpen(prev => !prev);
+    setIsMenuOpen((prev) => !prev);
   }, []);
 
   const handleMegaMenuEnter = useCallback(() => {
