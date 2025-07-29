@@ -543,7 +543,7 @@ const Navbar: React.FC = () => {
                 />
                 <ActionButton
                   href="tel:+923218468477"
-                  text={shouldUseCompactButtons ? "Call Us" : "Give Us A Call"}
+                  text={shouldUseCompactButtons ? "Call Us" : "Call Us"}
                   icon={<PhoneIcon size={shouldUseCompactButtons ? 20 : 23} />}
                   bgColor="bg-primaryDark"
                   isScrolled={isScrolled}
