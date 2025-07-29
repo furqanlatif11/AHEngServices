@@ -2,32 +2,36 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Positioners - AH Engineering Services",
-  description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
+  title: "RTDs & Thermocouples - AH Engineering Services",
+  description: "Explore high-accuracy RTDs and thermocouples for industrial temperature measurement. Get quotations within 24 hours.",
   openGraph: {
-    title: "Products - AH Engineering Services",
-    description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
-    url: "https://yourdomain.com/about",
+    title: "RTDs & Thermocouples - AH Engineering Services",
+    description: "Reliable temperature sensors including RTDs and thermocouples for your industrial needs. Request a quote today.",
+    url: "https://ahengineeringservices.com/products/rtds-&-thermocouples",
     images: [
       {
-        url: "/assets/images/og-image.jpg",
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webpp", // Use .webp if possible for better performance
         width: 1200,
         height: 630,
-        alt: "AH Engineering Services",
+        alt: "RTDs and Thermocouples - AH Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services - AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
-    images: ["/assets/images/twitter-image.jpg"],
+    title: "RTDs & Thermocouples - AH Engineering Services",
+    description: "Browse industrial-grade RTDs and thermocouples. Trusted temperature sensing solutions. Get a quote now.",
+    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
     icon: "/assets/images/Favicon_AHE.svg",
   },
+  alternates: {
+    canonical: "https://ahengineeringservices.com/products/rtds-&-thermocouples",
+  },
 };
+
 
 // **Remove <html> and <body> here**
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

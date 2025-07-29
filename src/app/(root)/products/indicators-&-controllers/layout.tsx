@@ -2,32 +2,36 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Buy Gauges - AH Engineering Services",
-  description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
+  title: "Indicators & Controllers - AH Engineering Services",
+  description: "High-performance industrial indicators and controllers for precise monitoring and control. Get a quotation within 24 hours.",
   openGraph: {
-    title: "Products - AH Engineering Services",
-    description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
-    url: "https://yourdomain.com/about",
+    title: "Indicators & Controllers - AH Engineering Services",
+    description: "Explore durable and accurate indicators and controllers for industrial use. Request your quote today.",
+    url: "https://ahengineeringservices.com/products/indicators-&-controllers",
     images: [
       {
-        url: "/assets/images/og-image.jpg",
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "AH Engineering Services",
+        alt: "Indicators and Controllers by AH Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services - AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
-    images: ["/assets/images/twitter-image.jpg"],
+    title: "Indicators & Controllers - AH Engineering Services",
+    description: "Reliable indicators and controllers tailored for industrial automation. Get a quick quotation now.",
+    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
     icon: "/assets/images/Favicon_AHE.svg",
   },
+  alternates: {
+    canonical: "https://ahengineeringservices.com/products/indicators-&-controllers",
+  },
 };
+
 
 // **Remove <html> and <body> here**
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

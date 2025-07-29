@@ -2,32 +2,36 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Buy Gauges - AH Engineering Services",
-  description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
+  title: "Buy Industrial Valves - AH Engineering Services",
+  description: "Request a quotation for high-quality control and isolation valves. Fast delivery and expert support within 24 hours.",
   openGraph: {
-    title: "Products - AH Engineering Services",
-    description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
-    url: "https://yourdomain.com/about",
+    title: "Industrial Valves - AH Engineering Services",
+    description: "Explore durable and precision-engineered valves for industrial applications. Get a fast quotation from AH Engineering Services.",
+    url: "https://ahengineeringservices.com/products/valves",
     images: [
       {
-        url: "/assets/images/og-image.jpg",
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "AH Engineering Services",
+        alt: "Industrial Valves by AH Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services - AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
-    images: ["/assets/images/twitter-image.jpg"],
+    title: "Buy Industrial Valves - AH Engineering Services",
+    description: "Precision control and isolation valves for your industry. Get a quote within 24 hours.",
+    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
     icon: "/assets/images/Favicon_AHE.svg",
   },
+  alternates: {
+    canonical: "https://ahengineeringservices.com/products/valves",
+  },
 };
+
 
 // **Remove <html> and <body> here**
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

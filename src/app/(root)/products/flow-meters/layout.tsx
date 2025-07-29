@@ -2,32 +2,36 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Buy Gauges - AH Engineering Services",
-  description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
+  title: "Flow Meters - AH Engineering Services",
+  description: "Accurate and reliable flow meters for industrial automation. Get a quotation within 24 hours from AH Engineering Services.",
   openGraph: {
-    title: "Products - AH Engineering Services",
-    description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
-    url: "https://yourdomain.com/about",
+    title: "Flow Meters - AH Engineering Services",
+    description: "Explore precision flow meters for your industrial applications. Request a quote within 24 hours.",
+    url: "https://ahengineeringservices.com/products/flow-meters",
     images: [
       {
-        url: "/assets/images/og-image.jpg",
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "AH Engineering Services",
+        alt: "Flow Meters by AH Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services - AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
-    images: ["/assets/images/twitter-image.jpg"],
+    title: "Flow Meters - AH Engineering Services",
+    description: "Browse industrial flow meters designed for performance and reliability. Get your quote fast.",
+    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
     icon: "/assets/images/Favicon_AHE.svg",
   },
+  alternates: {
+    canonical: "https://ahengineeringservices.com/products/flow-meters",
+  },
 };
+
 
 // **Remove <html> and <body> here**
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
