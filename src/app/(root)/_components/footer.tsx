@@ -14,7 +14,7 @@ import Link from "next/link";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  // const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
     <footer className="relative bg-gradient-to-br from-black via-[#1e293b] to-black text-gray-300 pt-16 pb-8 overflow-hidden">

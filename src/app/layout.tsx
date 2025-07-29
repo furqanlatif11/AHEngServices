@@ -1,4 +1,4 @@
-import { Space_Grotesk, Exo_2, Urbanist } from "next/font/google";
+import { Space_Grotesk,  Urbanist } from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.scss"; // Import global styles
 import Navbar from "./(root)/_components/navbar";
@@ -8,11 +8,11 @@ import WhatsappButton from "./(root)/_components/whatsapp-btn";
 import { Toaster } from "react-hot-toast";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 // Load Space Grotesk font from Google Fonts
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-space-grotesk",
-});
+// const spaceGrotesk = Space_Grotesk({
+//   subsets: ["latin"],
+//   display: "swap",
+//   variable: "--font-space-grotesk",
+// });
 
 const exo2 = Urbanist({
   subsets: ["latin"],
