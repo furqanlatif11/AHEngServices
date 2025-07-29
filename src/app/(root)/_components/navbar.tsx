@@ -338,7 +338,7 @@ const MobileHeader: React.FC<{
       className="p-2 hover:scale-105 transition-transform"
       aria-label="Call us"
     >
-      <div className="bg-primaryBlue rounded-full h-10 w-10 flex items-center justify-center shadow-md">
+      <div className="bg-primaryBlue text-white rounded-full h-10 w-10 flex items-center justify-center shadow-md">
         <PhoneIcon size={20} />
       </div>
     </a>

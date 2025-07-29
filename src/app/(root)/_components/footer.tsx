@@ -156,14 +156,14 @@ const Footer = () => {
         <p>&copy; {currentYear} A.H. Engineering Services. All rights reserved.</p>
         <div className="flex gap-3">
           <a
-            href="#"
+            href="https://www.facebook.com/ahengineeringservices"
             aria-label="Facebook"
             className="bg-primaryBlue hover:bg-white hover:text-primaryBlue text-white rounded-full p-2 transition duration-300 shadow-lg hover:scale-110"
           >
             <FaFacebookF />
           </a>
           <a
-            href="#"
+            href="https://www.linkedin.com/company/ah-engineering-services/"
             aria-label="LinkedIn"
             className="bg-primaryBlue hover:bg-white hover:text-primaryBlue text-white rounded-full p-2 transition duration-300 shadow-lg hover:scale-110"
           >
