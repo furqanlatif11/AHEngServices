@@ -45,7 +45,7 @@ const BackToTopButton: React.FC = () => {
           width: 50px;
           height: 50px;
           border-radius: 50%;
-          background-color: rgb(20, 20, 20);
+          background-color: #0056d2;
           border: none;
           font-weight: 600;
           display: flex;
@@ -74,7 +74,7 @@ const BackToTopButton: React.FC = () => {
           width: 140px;
           border-radius: 50px;
           transition-duration: 0.3s;
-          background-color: rgb(181, 160, 255);
+          background-color: white;
           align-items: center;
         }
 
@@ -87,7 +87,7 @@ const BackToTopButton: React.FC = () => {
           position: absolute;
           bottom: -20px;
           content: "Back to Top";
-          color: white;
+          color: #0056d2;
           font-size: 0px;
           transition-duration: 0.3s;
         }

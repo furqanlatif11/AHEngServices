@@ -511,7 +511,7 @@ const Navbar: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          {!isMobile && (
+          {width > BREAKPOINTS.tablet && (
             <>
               <DesktopNav
                 navItems={NAV_ITEMS}
@@ -544,7 +544,7 @@ const Navbar: React.FC = () => {
           )}
 
           {/* Mobile Navigation */}
-          {isMobile && (
+          {width <= BREAKPOINTS.tablet && (
             <>
               <MobileHeader onMenuToggle={toggleMenu} />
               <MobileDrawer
