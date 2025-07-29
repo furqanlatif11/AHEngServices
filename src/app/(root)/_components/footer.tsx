@@ -83,7 +83,7 @@ const Footer = () => {
               "Industrial Installation",
               "By Industry",
             ],
-            baseHref: "#",
+            baseHref: "/",
           },
         ].map((section) => (
           <div
