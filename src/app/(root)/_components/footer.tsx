@@ -65,25 +65,23 @@ const Footer = () => {
         {[
           {
             title: "Company",
-            items: ["About", "Services", "All Products", "Contact"],
+            items: ["About", "Services", "Products", "Contact"],
             baseHref: "/",
           },
           {
             title: "Top Products",
-            items: ["PLC", "Valves", "SCADA", "Transmitters", "Positioners", "Gauges"],
+            items: ["Transmitters", "Valves", "Gauges", "Positioners", "Indicators & Controllers"],
             baseHref: "/products/",
           },
           {
             title: "Services",
             items: [
-              "Consultation",
               "Commissioning",
               "PLC Programming",
-              "SCADA Programming",
-              "Industrial Installation",
-              "By Industry",
+              "Installation",
+              "Products",
             ],
-            baseHref: "/",
+            baseHref: "/service/",
           },
         ].map((section) => (
           <div
