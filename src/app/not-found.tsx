@@ -17,7 +17,7 @@ export default function NotFound() {
       <h1 className="text-5xl font-bold text-red-600 mb-4">404 - Page Not Found</h1>
 
       <p className="text-lg max-w-xl mb-6">
-        The page you’re looking for doesn't exist or has been moved.<br />
+        The page you&apos;re looking for doesn&apos;t exist or has been moved.<br />
         AH Engineering Services is your trusted partner in industrial solutions—let's get you back on track.
       </p>
 
