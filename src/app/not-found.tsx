@@ -18,7 +18,7 @@ export default function NotFound() {
 
       <p className="text-lg max-w-xl mb-6">
         The page you&apos;re looking for doesn&apos;t exist or has been moved.<br />
-        AH Engineering Services is your trusted partner in industrial solutions—let's get you back on track.
+        AH Engineering Services is your trusted partner in industrial solutions—let&apos;s get you back on track.
       </p>
 
       <Link
