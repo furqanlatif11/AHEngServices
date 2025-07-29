@@ -162,12 +162,12 @@ const ActionButton: React.FC<ActionButtonProps> = ({
   }, [compact]);
 
   return (
-    <a href={href} className="block shrink-0 text-sm">
+    <Link href={href} className="block shrink-0 text-sm">
       <button className={buttonClasses} type="button">
         <div className={iconContainerClasses}>{icon}</div>
         <p className={textClasses}>{text}</p>
       </button>
-    </a>
+    </Link>
   );
 };
 

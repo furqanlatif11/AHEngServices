@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FaMicrochip, FaCogs, FaRobot, FaNetworkWired } from "react-icons/fa"; // Example icons
+import Link from "next/link";
 
 const services = [
   {
@@ -66,12 +67,12 @@ const AutomationServices: React.FC = () => {
             <p className="text-primaryDark text-lg mt-2">{service.description}</p>
 
             {/* Learn More Button */}
-            <a
-              href="#"
+            <Link
+              href="/about"
               className="mt-4 px-5 py-2 bg-primaryBlue text-center text-white font-medium rounded-full shadow-md hover:bg-blue-500 transition duration-300"
             >
               Learn More
-            </a>
+            </Link>
           </motion.div>
         ))}
       </div>

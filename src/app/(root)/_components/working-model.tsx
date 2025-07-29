@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 const workingModels = [
   {
@@ -148,12 +149,12 @@ const WorkingModel = () => {
               <p className="text-sm text-blue-100 mb-4">
                 From planning to optimization, we’re with you at every step.
               </p>
-              <a
+              <Link
                 href="/contact"
                 className="inline-block px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 transition text-white font-medium shadow-lg"
               >
                 Contact Us Now
-              </a>
+              </Link>
             </div>
           </motion.div>
         </AnimatePresence>

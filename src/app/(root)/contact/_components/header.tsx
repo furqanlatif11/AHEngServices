@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 
 const Header: React.FC = () => {
   const services = [
@@ -90,14 +91,14 @@ const Header: React.FC = () => {
               {service.title}
             </h2>
             <p className="text-primaryDark mb-4">{service.description}</p>
-            <a
+            <Link
               href={service.actionLink}
               className="mt-auto bg-white border text-sm border-gray-400 rounded-full text-gray-400 px-4 py-2  hover:border-primaryBlue hover:text-primaryBlue transition"
               target="_blank"
               rel="noopener noreferrer"
             >
               {service.actionText}
-            </a>
+            </Link>
           </motion.div>
         ))}
       </section>

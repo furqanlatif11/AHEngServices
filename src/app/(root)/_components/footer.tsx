@@ -9,6 +9,7 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa";
 import { FiArrowUpRight } from "react-icons/fi";
+import Link from "next/link";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -50,12 +51,12 @@ const Footer = () => {
             Ready to upgrade your industrial systems? Reach out for a quote or
             consultation.
           </p>
-          <a
+          <Link
             href="/contact"
             className="inline-block bg-primaryBlue text-white py-3 px-8 rounded-full font-semibold shadow-md hover:bg-white hover:text-primaryBlue transition duration-300 border border-transparent hover:border-primaryBlue"
           >
             Request a Quote
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -95,7 +96,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm">
               {section.items.map((item) => (
                 <li key={item}>
-                  <a
+                  <Link
                     href={`${section.baseHref}${item
                       .toLowerCase()
                       .replace(/\s+/g, "-")}`}
@@ -104,7 +105,7 @@ const Footer = () => {
                     {item}
                     <FiArrowUpRight className="ml-2 opacity-0 group-hover:opacity-100 translate-y-[-2px] transition-opacity duration-300 text-white" />
                     <span className="absolute left-0 -bottom-1 w-0 group-hover:w-full h-0.5 bg-primaryBlue transition-all duration-300"></span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -139,12 +140,12 @@ const Footer = () => {
             ].map(({ icon, text, href }) => (
               <li className="flex items-center gap-3 flex-shrink-0" key={href}>
                 <p className="flex-shrink-0">{icon}</p>
-                <a
+                <Link
                   href={href}
                   className="hover:text-primaryBlue hover:underline transition-colors"
                 >
                   {text}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -155,20 +156,20 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
         <p>&copy; {currentYear} A.H. Engineering Services. All rights reserved.</p>
         <div className="flex gap-3">
-          <a
+          <Link
             href="https://www.facebook.com/ahengineeringservices"
             aria-label="Facebook"
             className="bg-primaryBlue hover:bg-white hover:text-primaryBlue text-white rounded-full p-2 transition duration-300 shadow-lg hover:scale-110"
           >
             <FaFacebookF />
-          </a>
-          <a
+          </Link>
+          <Link
             href="https://www.linkedin.com/company/ah-engineering-services/"
             aria-label="LinkedIn"
             className="bg-primaryBlue hover:bg-white hover:text-primaryBlue text-white rounded-full p-2 transition duration-300 shadow-lg hover:scale-110"
           >
             <FaLinkedinIn />
-          </a>
+          </Link>
         </div>
       </div>
 
