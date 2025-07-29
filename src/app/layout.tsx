@@ -1,4 +1,4 @@
-import { Space_Grotesk,  Urbanist } from "next/font/google";
+import { Urbanist } from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.scss"; // Import global styles
 import Navbar from "./(root)/_components/navbar";
