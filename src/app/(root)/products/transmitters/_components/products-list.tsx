@@ -65,7 +65,7 @@ const ProductsList = () => {
     <section className="customWidth py-10 px-4 sm:px-6 lg:px-8 ">
       {/* Featured Section */}
       <h2 className="sectionHeading font-bold text-center mb-8 mt-20">
-        Pressure Transmitters
+        PRESSURE TRANSMITTERS
       </h2>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {pressureTransmitters.slice(0, featuredLimit).map((product, index) => (
@@ -94,7 +94,7 @@ const ProductsList = () => {
 
       {/* LEvel Transmitter Section */}
       <h2 className="sectionHeading font-bold text-center mb-8 mt-20">
-        Level Transmitters
+        LEVEL TRANSMITTERS
       </h2>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {levelTransmitters.slice(0, featuredLimit).map((product, index) => (
@@ -123,7 +123,7 @@ const ProductsList = () => {
 
       {/* Temperature Transmitter Section */}
       <h2 className="sectionHeading font-bold text-center mb-8 mt-20">
-        Temperature Transmitters
+        TEMPERATURE TRANSMITTERS
       </h2>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {temperatureTransmitters

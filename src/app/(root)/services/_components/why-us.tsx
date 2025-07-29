@@ -59,11 +59,11 @@ const sliderSettings = {
 
 const WhyChooseUs = () => {
   return (
-    <section className="py-20 bg-primaryDark">
-      <div className="customWidth mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+    <section className="py-20 bg-primaryDark my-20">
+      <div className="customWidth  mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center ">
         {/* Right: Heading and Stats */}
         <motion.div
-          className="space-y-10"
+          className="space-y-10 "
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}

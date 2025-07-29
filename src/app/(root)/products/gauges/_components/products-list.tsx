@@ -50,7 +50,7 @@ const badgeColors: Record<DeliveryStatus, string> = {
     return (
       <section className="customWidth py-10 px-4 sm:px-6 lg:px-8 ">
         {/* Featured Section */}
-        <h2 className="sectionHeading font-bold text-center mb-8 mt-20">Most Used Gauges</h2>
+        <h2 className="sectionHeading font-bold text-center mb-8 mt-20">MOST USED GAUGES</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {pressureGauges.slice(0, featuredLimit).map((product, index) => (
             <ProductCard

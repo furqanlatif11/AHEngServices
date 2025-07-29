@@ -53,7 +53,7 @@ const ProductsList = () => {
     <section className="customWidth py-10 px-4 sm:px-6 lg:px-8">
       {/* Featured Section */}
       <h2 className="sectionHeading font-bold text-center mb-8 mt-20">
-        Positioners
+        POSITIONERS
       </h2>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

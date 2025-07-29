@@ -40,13 +40,13 @@ const PRODUCT_CATEGORIES: ProductCategory[] = [
   { name: "Gauges", href: "/products/gauges" },
   { name: "Valves", href: "/products/valves" },
   { name: "Positioners", href: "/products/positioners" },
-  { name: "RTDs & Thermocouples", href: "/products/rtds-thermocouples" },
+  { name: "RTDs & Thermocouples", href: "/products/rtds-&-thermocouples" },
   { name: "Flow Meters", href: "/products/flow-meters" },
-  { name: "Indicators & Controllers", href: "/products/indicators-controllers" },
-  { name: "Temperature Sensors", href: "/products/temperature-sensors" },
-  { name: "Level Sensors", href: "/products/level-sensors" },
-  { name: "Pressure Switches", href: "/products/pressure-switches" },
-  { name: "Signal Converters", href: "/products/signal-converters" },
+  { name: "Indicators & Controllers", href: "/products/indicators-&-controllers" },
+  // { name: "Temperature Sensors", href: "/products/temperature-sensors" },
+  // { name: "Level Sensors", href: "/products/level-sensors" },
+  // { name: "Pressure Switches", href: "/products/pressure-switches" },
+  // { name: "Signal Converters", href: "/products/signal-converters" },
 ];
 
 const BREAKPOINTS = {
