@@ -1,36 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 
-// Animations
-const parentVariants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.25,
-    },
-  },
-};
-
-const fadeLeft = {
-  hidden: { opacity: 0, x: 60 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
-
-const fadeRight = {
-  hidden: { opacity: 0, x: -60 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
-
-const lineAnim = {
-  hidden: { opacity: 0, scaleY: 0 },
-  show: {
-    opacity: 1,
-    scaleY: 1,
-    transition: { duration: 0.5, delay: 0.3, ease: "easeOut" },
-  },
-};
 
 const MissionVision = () => {
   return (
