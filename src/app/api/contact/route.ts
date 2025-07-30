@@ -35,7 +35,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     `;
 
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: process.env.SMTP_HOST,
+      port: Number(process.env.SMTP_PORT),
+      secure: process.env.SMTP_SECURE === "true",
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
@@ -45,17 +47,17 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     await transporter.sendMail({
       from: `"Website Inquiry" <${process.env.SMTP_USER}>`,
       to: process.env.ADMIN_EMAIL!,
-      subject: `New Contact Form: ${subject}`,
+      subject: `New Contact Form: ${subject || "No Subject"}`,
       html,
       attachments,
     });
 
     return NextResponse.json({ success: true });
   } catch (error: unknown) {
-  const message =
-    error instanceof Error ? error.message : "Internal Server Error";
+    const message =
+      error instanceof Error ? error.message : "Internal Server Error";
 
-  console.error("Error sending contact form:", message);
-  return NextResponse.json({ error: message }, { status: 500 });
-}
+    console.error("Error sending contact form:", message);
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }
