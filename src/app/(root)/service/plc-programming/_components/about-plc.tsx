@@ -73,7 +73,7 @@ const PLCProgrammingSection = () => {
   {/* Code Content */}
   <pre className="px-6 py-4 text-gray-100">
     <code>
-      <span className="text-gray-500">// Sample PLC logic pseudo-code</span>
+      <span className="text-gray-500">Sample PLC logic pseudo-code</span>
       {"\n"}
       <span className="text-purple-400">IF</span>{" "}
       <span className="text-green-400">sensor_input</span>{" "}
