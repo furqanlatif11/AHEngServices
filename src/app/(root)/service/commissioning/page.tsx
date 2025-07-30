@@ -4,6 +4,7 @@ import WhyChooseUs from "../../services/_components/why-us";
 import Header from "./_components/header";
 import ServiceFloatingNav from "../../_components/sercviefloatingnav";
 import WhatWeDoInCommissioning from "./_components/what-we-do";
+import CommissioningProcess from "./_components/process";
 
 
 export default function AboutPage() {
