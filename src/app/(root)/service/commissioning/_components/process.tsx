@@ -63,7 +63,7 @@ const CommissioningProcess: React.FC = () => {
         </h2>
 
         <ol className="relative border-l-4 border-primaryDark">
-          {steps.map((step, i) => (
+          {steps.map((step) => (
             <li key={step.id} className="mb-14 ml-6">
               <div className="absolute -left-4 flex items-center justify-center w-10 h-10 bg-primaryDark rounded-full shadow-lg ring-4 ring-white">
                 {step.icon}
