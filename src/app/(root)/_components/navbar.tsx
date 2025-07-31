@@ -269,7 +269,7 @@ const DesktopNav: React.FC<{
   return (
     <div className="nav-links">
       <ul className="nav-menu">
-        {navItems.map(({ label, href }, idx) => (
+        {navItems.map(({ label, href }, ) => (
           <React.Fragment key={label}>
             <li className="relative group">
               <Link href={href} className={getLinkClasses(href)}>
