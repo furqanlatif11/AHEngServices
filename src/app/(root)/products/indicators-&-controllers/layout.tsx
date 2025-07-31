@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Indicators & Controllers - AH Engineering Services",
+  title: "Indicators & Controllers - A. H. Engineering Services",
   description: "High-performance industrial indicators and controllers for precise monitoring and control. Get a quotation within 24 hours.",
   openGraph: {
-    title: "Indicators & Controllers - AH Engineering Services",
+    title: "Indicators & Controllers - A. H. Engineering Services",
     description: "Explore durable and accurate indicators and controllers for industrial use. Request your quote today.",
     url: "https://ahengineeringservices.com/products/indicators-&-controllers",
     images: [
@@ -13,14 +13,14 @@ export const metadata: Metadata = {
         url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "Indicators and Controllers by AH Engineering Services",
+        alt: "Indicators and Controllers by A. H. Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Indicators & Controllers - AH Engineering Services",
+    title: "Indicators & Controllers - A. H. Engineering Services",
     description: "Reliable indicators and controllers tailored for industrial automation. Get a quick quotation now.",
     images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
   },

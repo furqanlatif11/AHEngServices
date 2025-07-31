@@ -15,7 +15,8 @@ const urbanist = Urbanist({
 });
 
 export const metadata: Metadata = {
-  title: "AH Engineering Services | Industrial Solutions",
+  title:
+    "A.H. Engineering Services | Reliable Industrial Solutions Providing Company",
   description:
     "Providing top-notch industrial solutions with automation and expertise.",
   keywords: [
@@ -27,7 +28,8 @@ export const metadata: Metadata = {
     "PLC",
   ],
   openGraph: {
-    title: "AH Engineering Services | Industrial Solutions",
+    title:
+      "A.H. Engineering Services | Reliable Industrial Solutions Providing Company",
     description:
       "Providing top-notch industrial solutions with automation and expertise.",
     url: "https://ahengineeringservices.com/",
@@ -36,14 +38,15 @@ export const metadata: Metadata = {
         url: "/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "AH Engineering Services",
+        alt: "A. H. Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AH Engineering Services | Industrial Solutions",
+    title:
+      "A. H. Engineering Services | Reliable Industrial Solutions Providing Company",
     description:
       "Providing top-notch industrial solutions with automation and expertise.",
     images: ["/assets/images/ahEngineeringServicesOGImage.webp"],

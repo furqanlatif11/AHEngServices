@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Flow Meters - AH Engineering Services",
-  description: "Accurate and reliable flow meters for industrial automation. Get a quotation within 24 hours from AH Engineering Services.",
+  title: "Flow Meters - A. H. Engineering Services",
+  description: "Accurate and reliable flow meters for industrial automation. Get a quotation within 24 hours from A. H. Engineering Services.",
   openGraph: {
-    title: "Flow Meters - AH Engineering Services",
+    title: "Flow Meters - A. H. Engineering Services",
     description: "Explore precision flow meters for your industrial applications. Request a quote within 24 hours.",
     url: "https://ahengineeringservices.com/products/flow-meters",
     images: [
@@ -13,14 +13,14 @@ export const metadata: Metadata = {
         url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "Flow Meters by AH Engineering Services",
+        alt: "Flow Meters by A. H. Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Flow Meters - AH Engineering Services",
+    title: "Flow Meters - A. H. Engineering Services",
     description: "Browse industrial flow meters designed for performance and reliability. Get your quote fast.",
     images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
   },

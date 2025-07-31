@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "RTDs & Thermocouples - AH Engineering Services",
+  title: "RTDs & Thermocouples - A. H. Engineering Services",
   description: "Explore high-accuracy RTDs and thermocouples for industrial temperature measurement. Get quotations within 24 hours.",
   openGraph: {
-    title: "RTDs & Thermocouples - AH Engineering Services",
+    title: "RTDs & Thermocouples - A. H. Engineering Services",
     description: "Reliable temperature sensors including RTDs and thermocouples for your industrial needs. Request a quote today.",
     url: "https://ahengineeringservices.com/products/rtds-&-thermocouples",
     images: [
@@ -13,14 +13,14 @@ export const metadata: Metadata = {
         url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webpp", // Use .webp if possible for better performance
         width: 1200,
         height: 630,
-        alt: "RTDs and Thermocouples - AH Engineering Services",
+        alt: "RTDs and Thermocouples - A. H. Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "RTDs & Thermocouples - AH Engineering Services",
+    title: "RTDs & Thermocouples - A. H. Engineering Services",
     description: "Browse industrial-grade RTDs and thermocouples. Trusted temperature sensing solutions. Get a quote now.",
     images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
   },

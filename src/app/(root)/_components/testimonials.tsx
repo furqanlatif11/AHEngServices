@@ -8,7 +8,7 @@ const testimonials = [
     name: "Engr. Adeel Hassan",
     role: "Plant Manager, Sunrise Textile Mills",
     review:
-      "AH Engineering Services delivered an outstanding automation solution that increased our efficiency by 30%. Their professionalism and technical expertise are unmatched.",
+      "A. H. Engineering Services delivered an outstanding automation solution that increased our efficiency by 30%. Their professionalism and technical expertise are unmatched.",
   },
   {
     name: "Zubair Ahmed",
@@ -93,7 +93,7 @@ export default function Testimonial() {
         <div className="col-span-12 md:col-span-4 rounded-3xl bg-sky-800 text-white p-8 flex flex-col justify-center items-center shadow-xl">
           <p className="text-center text-lg leading-relaxed font-light">
             Businesses across Pakistan trust{" "}
-            <span className="font-semibold">AH Engineering Services</span> for
+            <span className="font-semibold">A. H. Engineering Services</span> for
             reliable automation, instrumentation, and industrial excellence.
           </p>
           <div className="mt-6 flex items-center gap-2 text-sm text-white/80 font-medium">
@@ -112,7 +112,7 @@ export default function Testimonial() {
               />
             </svg>
             <span className="bg-green-500/20 text-green-200 px-2 py-1 rounded-full">
-              Verified by AH Engineering Services
+              Verified by A. H. Engineering Services
             </span>
           </div>
         </div>

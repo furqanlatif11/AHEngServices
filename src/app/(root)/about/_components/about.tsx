@@ -36,7 +36,7 @@ const AboutSection = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg md:text-xl text-gray-600 max-w-3xl mb-16"
         >
-          With over 20 years of hands-on experience, AH Engineering Services stands at the crossroads of innovation and execution — bringing real-world solutions to life across Pakistan’s key industrial sectors.
+          With over 20 years of hands-on experience, A. H. Engineering Services stands at the crossroads of innovation and execution — bringing real-world solutions to life across Pakistan’s key industrial sectors.
         </motion.p>
 
         {/* Core Pillars */}

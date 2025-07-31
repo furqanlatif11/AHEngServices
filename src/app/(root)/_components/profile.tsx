@@ -52,7 +52,7 @@ const ProfileSection: React.FC = () => {
                 Simplifying Automation and Industrial Solutions
               </h2>
               <p className="paragraph ">
-                AH Engineering Services is dedicated to providing advanced
+                A. H. Engineering Services is dedicated to providing advanced
                 automation and industrial solutions that drive efficiency and
                 innovation. With a team of highly skilled engineers and a deep
                 understanding of various industries, we specialize in offering
@@ -67,7 +67,7 @@ const ProfileSection: React.FC = () => {
                 systems that ensure reliability, safety, and cost-efficiency.
               </p>
               {/* <p className="paragraph text-primaryDark">
-              Our team takes pride in developing customized solutions for every client, taking into account their unique business challenges and objectives. Whether you're looking to implement predictive maintenance systems, automate complex operations, or enhance energy efficiency in your facility, AH Engineering Services is your trusted partner for transforming industrial operations.
+              Our team takes pride in developing customized solutions for every client, taking into account their unique business challenges and objectives. Whether you're looking to implement predictive maintenance systems, automate complex operations, or enhance energy efficiency in your facility, A. H. Engineering Services is your trusted partner for transforming industrial operations.
               </p> */}
              <ButtonLink label="Know More" link="/about" variant="outline" />
             </div>

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Products - AH Engineering Services",
+  title: "Products - A. H. Engineering Services",
   description:
     "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
   keywords: ["Industrial Products", "Automation Components", "Transmitters", "Valves", "Engineering Solutions"],
   openGraph: {
-    title: "Products - AH Engineering Services",
+    title: "Products - A. H. Engineering Services",
     description:
       "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
     url: "https://ahengineeringservices.com/products",
@@ -16,14 +16,14 @@ export const metadata: Metadata = {
         url: "/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "AH Engineering Services",
+        alt: "A. H. Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Products - AH Engineering Services",
+    title: "Products - A. H. Engineering Services",
     description:
       "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
     images: ["/assets/images/ahEngineeringServicesOGImage.webp"],

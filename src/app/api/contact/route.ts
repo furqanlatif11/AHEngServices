@@ -43,7 +43,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     });
 
     const info = await transporter.sendMail({
-      from: `"AH Engineering Services" <${process.env.SMTP_USER}>`,
+      from: `"A. H. Engineering Services" <${process.env.SMTP_USER}>`,
       to: process.env.ADMIN_EMAIL!,
       subject: `New Contact Form: ${subject}`,
       html,

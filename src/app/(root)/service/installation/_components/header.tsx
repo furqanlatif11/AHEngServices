@@ -33,7 +33,7 @@ const Header: React.FC = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 1.2, delay: 0.5 }}
           >
-            At AH Engineering Services, we provide expert industrial automation
+            At A. H. Engineering Services, we provide expert industrial automation
             installation services tailored to ensure smooth integration, maximum
             efficiency, and long-term reliability. From PLC systems to robotic
             automation, our team ensures precise execution with minimal

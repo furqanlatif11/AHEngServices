@@ -39,7 +39,7 @@ const Header: React.FC = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 1.2, delay: 0.5 }}
           >
-            AH Engineering Services provides cutting-edge solutions for
+            A. H. Engineering Services provides cutting-edge solutions for
             industrial automation, commissioning, and field automation, tailored
             to your business needs.
           </motion.p>

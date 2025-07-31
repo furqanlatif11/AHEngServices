@@ -33,7 +33,7 @@ const Header: React.FC = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 1.2, delay: 0.5 }}
           >
-            At AH Engineering Services, we provide comprehensive commissioning
+            At A. H. Engineering Services, we provide comprehensive commissioning
             services to ensure your industrial automation systems are installed,
             tested, and fully operational. Our expert engineers oversee the
             commissioning process from start to finish, ensuring your equipment

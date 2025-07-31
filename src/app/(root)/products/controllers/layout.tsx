@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Buy Gauges - AH Engineering Services",
+  title: "Buy Gauges - A. H. Engineering Services",
   description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
   openGraph: {
-    title: "Products - AH Engineering Services",
+    title: "Products - A. H. Engineering Services",
     description: "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
     url: "https://yourdomain.com/about",
     images: [
@@ -13,15 +13,15 @@ export const metadata: Metadata = {
         url: "/assets/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "AH Engineering Services",
+        alt: "A. H. Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services - AH Engineering Services",
-    description: "Discover AH Engineering Services - your trusted partner in industrial solutions.",
+    title: "Services - A. H. Engineering Services",
+    description: "Discover A. H. Engineering Services - your trusted partner in industrial solutions.",
     images: ["/assets/images/twitter-image.jpg"],
   },
   icons: {

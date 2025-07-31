@@ -8,7 +8,7 @@ export default function NotFound() {
     <main className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-6 text-center">
       <Image
         src="/assets/images/Favicon_AHE.svg"
-        alt="AH Engineering Services"
+        alt="A. H. Engineering Services"
         width={64}
         height={64}
         className="mb-6"
@@ -18,7 +18,7 @@ export default function NotFound() {
 
       <p className="text-lg max-w-xl mb-6">
         The page you&apos;re looking for doesn&apos;t exist or has been moved.<br />
-        AH Engineering Services is your trusted partner in industrial solutions—let&apos;s get you back on track.
+        A. H. Engineering Services is your trusted partner in industrial solutions—let&apos;s get you back on track.
       </p>
 
       <Link

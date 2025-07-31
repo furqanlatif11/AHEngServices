@@ -15,7 +15,7 @@ const MissionVision = () => {
           <p className="text-base md:text-lg text-gray-600 leading-relaxed max-w-md ml-auto">
             At{" "}
             <span className="text-blue-600 font-semibold">
-              AH Engineering Services
+              A. H. Engineering Services
             </span>
             , our mission is to deliver innovative, reliable, and efficient
             automation and instrumentation solutions that empower industries to

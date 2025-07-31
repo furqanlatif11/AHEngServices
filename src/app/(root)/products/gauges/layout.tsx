@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Industrial Gauges for Precision Monitoring – AH Engineering Services",
+  title: "Industrial Gauges for Precision Monitoring – A. H. Engineering Services",
   description: "Request a quote for high-quality pressure and temperature gauges. Delivered across industries with precision and reliability.",
   openGraph: {
-    title: "Industrial Gauges for Precision Monitoring – AH Engineering Services",
+    title: "Industrial Gauges for Precision Monitoring – A. H. Engineering Services",
     description: "Request a quote for high-quality pressure and temperature gauges. Delivered across industries with precision and reliability.",
     url: "https://ahengineeringservices.com/products/gauges",
     images: [
@@ -13,14 +13,14 @@ export const metadata: Metadata = {
         url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "Industrial Gauges by AH Engineering Services",
+        alt: "Industrial Gauges by A. H. Engineering Services",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Industrial Gauges for Precision Monitoring – AH Engineering Services",
+    title: "Industrial Gauges for Precision Monitoring – A. H. Engineering Services",
     description: "Precision-engineered pressure and temperature gauges for your industrial needs.",
     images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
   },
