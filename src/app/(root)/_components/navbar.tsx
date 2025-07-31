@@ -269,46 +269,53 @@ const DesktopNav: React.FC<{
   return (
     <div className="nav-links">
       <ul className="nav-menu">
-        {navItems.map(({ label, href }) => (
-          <li key={label} className="relative group">
-            <Link href={href} className={getLinkClasses(href)}>
-              {label}
-            </Link>
-            <span className={getUnderlineClasses(href)}></span>
-          </li>
+        {navItems.map(({ label, href }, idx) => (
+          <React.Fragment key={label}>
+            <li className="relative group">
+              <Link href={href} className={getLinkClasses(href)}>
+                {label}
+              </Link>
+              <span className={getUnderlineClasses(href)}></span>
+            </li>
+            {/* Insert Products link after Services */}
+            {label === "Services" && (
+              <li
+                className={`relative group ${
+                  isScrolled || pathname === "/about"
+                    ? "text-black"
+                    : "text-white"
+                }`}
+                onMouseEnter={onMegaMenuEnter}
+                onMouseLeave={onMegaMenuLeave}
+              >
+                <Link
+                  href="/products"
+                  className={`pt-2 flex items-center gap-1 rounded-full transition-colors px-4 py-2 ${
+                    pathname.startsWith("/products")
+                      ? "bg-primaryBlue text-white"
+                      : isScrolled || pathname === "/about"
+                      ? "text-black hover:text-primaryBlue"
+                      : "text-white hover:text-gray-200"
+                  }`}
+                  aria-expanded={isMegaMenuOpen}
+                >
+                  Products <ChevronDown size={20} />
+                </Link>
+                <span
+                  className={`absolute left-0 -bottom-1 w-full h-[2px] bg-transparent transition-transform duration-300 ${
+                    pathname.startsWith("/products")
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
+                <MegaMenu
+                  isOpen={isMegaMenuOpen}
+                  products={PRODUCT_CATEGORIES}
+                />
+              </li>
+            )}
+          </React.Fragment>
         ))}
-
-        <li
-          className={`relative group ${
-            isScrolled || pathname === "/about" ? "text-black" : "text-white"
-          }`}
-          onMouseEnter={onMegaMenuEnter}
-          onMouseLeave={onMegaMenuLeave}
-        >
-          <Link
-            href="/products"
-            className={`pt-2 flex items-center gap-1 rounded-full transition-colors px-4 py-2 ${
-              pathname.startsWith("/products")
-                ? "bg-primaryBlue text-white"
-                : isScrolled || pathname === "/about"
-                ? "text-black hover:text-primaryBlue"
-                : "text-white hover:text-gray-200"
-            }`}
-            aria-expanded={isMegaMenuOpen}
-          >
-            Products <ChevronDown size={20} />
-          </Link>
-
-          <span
-            className={`absolute left-0 -bottom-1 w-full h-[2px] bg-transparent transition-transform duration-300 ${
-              pathname.startsWith("/products")
-                ? "scale-x-100"
-                : "scale-x-0 group-hover:scale-x-100"
-            }`}
-          ></span>
-
-          <MegaMenu isOpen={isMegaMenuOpen} products={PRODUCT_CATEGORIES} />
-        </li>
       </ul>
     </div>
   );
