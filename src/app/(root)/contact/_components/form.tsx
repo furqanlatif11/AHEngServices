@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import toast from 'react-hot-toast';
+import toast from "react-hot-toast";
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -17,7 +17,9 @@ const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   // const [responseMessage, setResponseMessage] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -39,14 +41,14 @@ const ContactForm = () => {
     setIsSubmitting(true);
 
     const formDataToSend = new FormData();
-formDataToSend.append("name", formData.name);
-formDataToSend.append("email", formData.email);
-formDataToSend.append("contact", formData.contact);
-formDataToSend.append("subject", formData.subject);
-formDataToSend.append("message", formData.message);
-if (formData.file) {
-  formDataToSend.append("file", formData.file);
-}
+    formDataToSend.append("name", formData.name);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("contact", formData.contact);
+    formDataToSend.append("subject", formData.subject);
+    formDataToSend.append("message", formData.message);
+    if (formData.file) {
+      formDataToSend.append("file", formData.file);
+    }
 
     try {
       const response = await fetch("/api/contact", {
@@ -55,7 +57,7 @@ if (formData.file) {
       });
 
       if (response.ok) {
-        toast.success('Your message has been sent successfully!');
+        toast.success("Your message has been sent successfully!");
         setFormData({
           name: "",
           email: "",
@@ -93,7 +95,13 @@ if (formData.file) {
           </p>
         </div>
 
-        <form className="grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={handleSubmit} action="/api/contact" method="POST" encType="multipart/form-data">
+        <form
+          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          onSubmit={handleSubmit}
+          action="/api/contact"
+          method="POST"
+          encType="multipart/form-data"
+        >
           {/* Full Name */}
           <div className="relative">
             <input
@@ -195,7 +203,10 @@ if (formData.file) {
 
           {/* File Upload */}
           <div className="md:col-span-2">
-            <label htmlFor="file" className="block text-primaryDark text-sm mb-2">
+            <label
+              htmlFor="file"
+              className="block text-primaryDark text-sm mb-2"
+            >
               Upload File (optional)
             </label>
             <input

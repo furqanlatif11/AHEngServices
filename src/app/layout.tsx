@@ -1,26 +1,19 @@
 import { Urbanist } from "next/font/google";
 import type { Metadata } from "next";
-import "./globals.scss"; // Import global styles
+import "./globals.scss";
 import Navbar from "./(root)/_components/navbar";
 import Footer from "./(root)/_components/footer";
 import BackToTopButton from "./(root)/_components/top-button";
 import WhatsappButton from "./(root)/_components/whatsapp-btn";
 import { Toaster } from "react-hot-toast";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-// Load Space Grotesk font from Google Fonts
-// const spaceGrotesk = Space_Grotesk({
-//   subsets: ["latin"],
-//   display: "swap",
-//   variable: "--font-space-grotesk",
-// });
 
-const exo2 = Urbanist({
+const urbanist = Urbanist({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-exo-2",
 });
 
-// Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
   title: "AH Engineering Services | Industrial Solutions",
   description:
@@ -63,18 +56,37 @@ export const metadata: Metadata = {
   },
 };
 
-// RootLayout component
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={urbanist.variable}>
       <head>
         <link rel="icon" href="/assets/images/Favicon_AHE.png" sizes="32x32" />
+        {/* Google Tag Manager Script */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-T37ZMWZX');`,
+          }}
+        />
       </head>
-      <body className={`${exo2.variable} antialiased`}>
+      <body className="antialiased">
+        {/* Google Tag Manager (noscript fallback) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-T37ZMWZX"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          ></iframe>
+        </noscript>
+
         <Navbar />
         <main>{children}</main>
         <Footer />
