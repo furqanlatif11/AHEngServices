@@ -46,7 +46,7 @@ const WhoWeAre: React.FC = () => {
             Who We Are
           </span>
           <h2 className="text-4xl md:text-5xl font-extrabold text-primaryDark mt-6 leading-tight">
-            <span className="text-primaryBlue">AH Engineering</span> —
+            <span className="text-primaryBlue">A. H. Engineering</span> —
             Pioneering Industrial Transformation
           </h2>
           <p className="mt-6 text-gray-700 text-lg max-w-md">
@@ -55,7 +55,7 @@ const WhoWeAre: React.FC = () => {
             with unmatched precision.
           </p>
           <Link
-            href="/service/installation"
+            href="/services"
             className="inline-block mt-8 bg-primaryBlue hover:bg-primaryDark text-white px-6 py-3 rounded-lg font-semibold shadow-md hover:scale-105 transition-all"
           >
             Learn More About Our Services

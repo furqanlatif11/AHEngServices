@@ -71,37 +71,7 @@ export default function BlueprintReveal() {
           })}
         </div>
       </div>
-      <section className="relative z-10 px-6 sm:px-12 pt-10 md:pt-16 pb-10">
-        <div className="customWidth mx-auto bg-gradient-to-br from-primaryBlue/90 to-primaryBlue/60 text-white rounded-3xl shadow-2xl p-8 md:p-16 relative overflow-hidden">
-          {/* Decorative graphics */}
-          <div className="absolute top-0 right-0 opacity-10 rotate-45 text-[120px] md:text-[180px] font-bold tracking-wider leading-none select-none pointer-events-none">
-            AH
-          </div>
-
-          {/* Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center relative z-10"
-          >
-            <h3 className="sectionHeading  font-semibold mb-3">
-              Ready to Elevate Your Operations?
-            </h3>
-            <p className="text-base md:text-lg mb-6 max-w-2xl mx-auto">
-              Our experts are ready to help you implement automation solutions
-              that deliver real-time efficiency, safety, and control. Let&apos;s
-              shape the future of your industry together.
-            </p>
-            <ButtonLink
-              variant="solid"
-              link="/services"
-              label="Know More About Our Services"
-              className="bg-white w-48  text-primaryBlue hover:bg-gray-100 font-semibold px-8 py-6 text-base md:text-lg rounded-full transition-all"
-            />
-          </motion.div>
-        </div>
-      </section>
+  
     </section>
   );
 }

@@ -33,17 +33,17 @@ const Footer = () => {
             className="mb-5 drop-shadow-lg"
           />
           <h2 className="text-2xl font-bold text-white mb-2">
-            A.H. Engineering Services
+            A.H. ENGINEERING SERVICES
           </h2>
           <p className="text-base text-gray-400 leading-relaxed max-w-md">
             Your trusted partner in industrial automation, control systems, and
             instrumentation. Based in Lahore, Pakistan.
           </p>
-          <p className="mt-4 text-sm text-gray-500">
+          <p className="mt-4 text-sm text-white">
             Suit#2, 2nd Floor, Liaqat Plaza, Liaqat Chowk, Sabzazar, Lahore
           </p>
         </div>
-        <div className="glass-card rounded-2xl p-8 bg-white/5 backdrop-blur-md shadow-lg border border-white/10">
+        <div className="glass-card rounded-2xl p-8 bg-white/5 backdrop-blur-md shadow-lg border border-white/10 hover:border-primaryBlue">
           <h3 className="text-2xl text-white font-semibold mb-3">
             Let’s work together
           </h3>
@@ -86,7 +86,7 @@ const Footer = () => {
         ].map((section) => (
           <div
             key={section.title}
-            className="glass-card rounded-2xl p-6 bg-white/5 backdrop-blur-md border border-white/10"
+            className="glass-card rounded-2xl p-6 bg-white/5 backdrop-blur-md border border-white/10 hover:border-primaryBlue transition-colors"
           >
             <h4 className="text-white font-semibold text-lg mb-4">
               {section.title}
@@ -111,7 +111,7 @@ const Footer = () => {
         ))}
 
         {/* Contact */}
-        <div className="glass-card rounded-2xl p-6 bg-white/5 backdrop-blur-md border border-white/10">
+        <div className="glass-card rounded-2xl p-6 bg-white/5 backdrop-blur-md border border-white/10 hover:border-primaryBlue transition-colors">
           <h4 className="text-white font-semibold text-lg mb-4">Get in Touch</h4>
           <ul className="space-y-3 text-sm text-white">
             {[
@@ -152,7 +152,7 @@ const Footer = () => {
 
       {/* Bottom Bar */}
       <div className="max-w-7xl mx-auto px-6 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
-        <p>&copy; {currentYear} A.H. Engineering Services. All rights reserved.</p>
+        <p>&copy; {currentYear} <span className="text-white">A.H. Engineering Services</span>. All rights reserved.</p>
         <div className="flex gap-3">
           <Link
             href="https://www.facebook.com/ahengineeringservices"

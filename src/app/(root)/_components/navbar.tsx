@@ -238,24 +238,23 @@ const DesktopNav: React.FC<{
   onMegaMenuEnter,
   onMegaMenuLeave,
 }) => {
-const getLinkClasses = useCallback(
-  (href: string) => {
-    // Make "Services" active for any /service or /services or their subpages
-    const isActive =
-      href === "/services"
-        ? pathname === "/services" ||
-          pathname.startsWith("/service/")
-        : pathname === href;
-    return `inline-block px-4 py-2 rounded-full transition-colors duration-300 ${
-      isActive
-        ? "bg-primaryBlue text-white"
-        : isScrolled || pathname === "/about"
-        ? "text-black hover:text-primaryBlue"
-        : "text-white hover:text-gray-200"
-    }`;
-  },
-  [pathname, isScrolled]
-);
+  const getLinkClasses = useCallback(
+    (href: string) => {
+      // Make "Services" active for any /service or /services or their subpages
+      const isActive =
+        href === "/services"
+          ? pathname === "/services" || pathname.startsWith("/service/")
+          : pathname === href;
+      return `inline-block px-4 py-2 rounded-full transition-colors duration-300 ${
+        isActive
+          ? "bg-primaryBlue text-white"
+          : isScrolled || pathname === "/about"
+          ? "text-black hover:text-primaryBlue"
+          : "text-white hover:text-gray-200"
+      }`;
+    },
+    [pathname, isScrolled]
+  );
 
   const getUnderlineClasses = useCallback(
     (href: string) => {
@@ -288,14 +287,20 @@ const getLinkClasses = useCallback(
         >
           <Link
             href="/products"
-            className="pt-2 flex items-center gap-1 hover:text-primaryBlue transition-colors"
+            className={`pt-2 flex items-center gap-1 rounded-full transition-colors px-4 py-2 ${
+              pathname.startsWith("/products")
+                ? "bg-primaryBlue text-white"
+                : isScrolled || pathname === "/about"
+                ? "text-black hover:text-primaryBlue"
+                : "text-white hover:text-gray-200"
+            }`}
             aria-expanded={isMegaMenuOpen}
           >
             Products <ChevronDown size={20} />
           </Link>
 
           <span
-            className={`absolute left-0 -bottom-1 w-full h-[2px] bg-primaryBlue transition-transform duration-300 ${
+            className={`absolute left-0 -bottom-1 w-full h-[2px] bg-transparent transition-transform duration-300 ${
               pathname.startsWith("/products")
                 ? "scale-x-100"
                 : "scale-x-0 group-hover:scale-x-100"
