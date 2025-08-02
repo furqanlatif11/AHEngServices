@@ -13,7 +13,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const subject = formData.get("subject")?.toString() || "Contact Inquiry";
     const message = formData.get("message")?.toString() || "";
 
-    // Attachment support
+    // Handle file attachment
     const attachments = [];
     const file = formData.get("file") as File | null;
     if (file && file.size > 0) {
@@ -32,9 +32,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       <p><strong>Message:</strong><br/>${message}</p>
     `;
 
+    // Brevo SMTP Transport
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || "465", 10),
+      port: parseInt(process.env.SMTP_PORT || "587"),
       secure: process.env.SMTP_SECURE === "true",
       auth: {
         user: process.env.SMTP_USER,
