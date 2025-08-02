@@ -7,6 +7,7 @@ import BackToTopButton from "./(root)/_components/top-button";
 import WhatsappButton from "./(root)/_components/whatsapp-btn";
 import { Toaster } from "react-hot-toast";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Script from "next/script";
 
 const urbanist = Urbanist({
   subsets: ["latin"],
@@ -67,34 +68,55 @@ export default function RootLayout({
   return (
     <html lang="en" className={urbanist.variable}>
       <head>
-        <link rel="icon" href="/assets/images/Favicon_AHE.png" sizes="32x32" />
+        <>
+          <link
+            rel="icon"
+            href="/assets/images/Favicon_AHE.png"
+            sizes="32x32"
+          />
 
-        {/* Google Analytics (gtag.js) */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-QM66QKG5RQ"
-        ></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-QM66QKG5RQ');
-      `,
-          }}
-        />
+          {/* Google Analytics */}
+          <Script
+            src="https://www.googletagmanager.com/gtag/js?id=G-QM66QKG5RQ"
+            strategy="afterInteractive"
+          />
+          <Script id="google-analytics" strategy="afterInteractive">
+            {`
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-QM66QKG5RQ');
+    `}
+          </Script>
 
-        {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-T37ZMWZX');`,
-          }}
-        />
+          {/* Google Tag Manager */}
+          <Script id="google-tag-manager" strategy="afterInteractive">
+            {`
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-T37ZMWZX');
+    `}
+          </Script>
+
+          {/* Brevo SDK */}
+          <Script
+            src="https://cdn.brevo.com/js/sdk-loader.js"
+            strategy="afterInteractive"
+          />
+          <Script id="brevo-init" strategy="afterInteractive">
+            {`
+      window.Brevo = window.Brevo || [];
+      Brevo.push([
+        "init",
+        {
+          client_key: "kvnyfx1iswjgsy7qfxkibmf2"
+        }
+      ]);
+    `}
+          </Script>
+        </>
       </head>
 
       <body className="antialiased">
