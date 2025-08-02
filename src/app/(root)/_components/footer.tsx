@@ -155,7 +155,7 @@ const Footer = () => {
         <p>&copy; {currentYear} <span className="text-white">A.H. Engineering Services</span>. All rights reserved.</p>
         <div className="flex gap-3">
           <Link
-            href="https://www.facebook.com/ahengineeringservices"
+            href="https://www.facebook.com/profile.php?id=61579167981223"
             aria-label="Facebook"
             className="bg-primaryBlue hover:bg-white hover:text-primaryBlue text-white rounded-full p-2 transition duration-300 shadow-lg hover:scale-110"
           >
