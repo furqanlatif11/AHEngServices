@@ -156,6 +156,8 @@ const Footer = () => {
         <div className="flex gap-3">
           <Link
             href="https://www.facebook.com/profile.php?id=61579167981223"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Facebook"
             className="bg-primaryBlue hover:bg-white hover:text-primaryBlue text-white rounded-full p-2 transition duration-300 shadow-lg hover:scale-110"
           >

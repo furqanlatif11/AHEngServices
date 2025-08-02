@@ -185,7 +185,7 @@ export const products: Product[] = [
       "Range: As Per Requirements.\nDial Size: As Per Requirements.\nConnection: 1/2” NPT Male.\nAdd ons: Glycerine Filled.",
     industry: "Multiple",
     deliveryStatus: ["In Stock", "Urgent Delivery"],
-    imageUrl: "/assets/images/Transmitters.png",
+    imageUrl: "/assets/images/SSCGW-19.webp",
     brand: "WIKA",
   },
   {
@@ -195,7 +195,7 @@ export const products: Product[] = [
       "Range: As Per Requirements.\nDial Size: As Per Requirements.\nConnection: 1/2” NPT Male.\nConnection Location: Back.\nBody Material: 304 Stainless Steel.\nInternals: 304 Stainless Steel.",
     industry: "Multiple",
     deliveryStatus: ["In Stock", "Urgent Delivery"],
-    imageUrl: "/assets/images/Transmitters.png",
+    imageUrl: "/assets/images/SSCGW-19.webp",
     brand: "WIKA",
   },
   {
@@ -225,7 +225,7 @@ export const products: Product[] = [
       "Series: 2w-250-25.\nPipe Size: As Per Requirements.\nOperating Pressure: As Per Requirements.\nSupply: 220VAC.",
     industry: "Multiple",
     deliveryStatus: ["In Stock", "Urgent Delivery"],
-    imageUrl: "/assets/images/Transmitters.png",
+    imageUrl: "/assets/images/SCSV5W.webp",
     brand: "CHINA",
   },
   {

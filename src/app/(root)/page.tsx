@@ -16,12 +16,12 @@ import IndustriesWeServe from "./about/_components/industries-we-serve";
 
 // Metadata for SEO
 export const metadata: Metadata = {
-  title: "A. H. Engineering Services | Industrial Solutions",
+  title: "A.H. Engineering Services | Reliable Industrial Solutions Providing Company",
   description:
     "Providing top-notch industrial solutions with automation and expertise.",
   keywords: ["Industrial Solutions", "Automation", "Engineering Services", "AH Engineering", "SCADA", "PLC"],
   openGraph: {
-    title: "A. H. Engineering Services | Industrial Solutions",
+    title: "A.H. Engineering Services | Reliable Industrial Solutions Providing Company",
     description:
       "Providing top-notch industrial solutions with automation and expertise.",
     url: "https://ahengineeringservices.com",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "A. H. Engineering Services | Industrial Solutions",
+    title: "A.H. Engineering Services | Reliable Industrial Solutions Providing Company",
     description:
       "Providing top-notch industrial solutions with automation and expertise.",
     images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
