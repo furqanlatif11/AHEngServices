@@ -72,7 +72,7 @@ const WhatsAppChat = () => {
 
       {/* Chat Window */}
       {isChatOpen && (
-        <div className="fixed left-4 bottom-24 w-[300px] bg-[#e5ddd5] z-40 transition-all transform translate-y-0 rounded-xl shadow-lg">
+        <div className="fixed left-4 bottom-16 sm:bottom-24 w-[300px] bg-[#e5ddd5] z-40 transition-all transform translate-y-0 rounded-xl shadow-lg">
           <div className="flex items-center justify-between bg-[#075e54] text-white p-3 rounded-t-xl">
             <div className="flex items-center">
               <div className="relative w-10 h-10 mr-2">
