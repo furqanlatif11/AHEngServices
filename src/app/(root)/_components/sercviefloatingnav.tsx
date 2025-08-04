@@ -2,12 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Wrench,
-  Loader2,
-  Cpu,
-  ShoppingCart,
-} from "lucide-react";
+import { Wrench, Loader2, Cpu, ShoppingCart } from "lucide-react";
 
 const services = [
   {
@@ -38,16 +33,25 @@ const ServiceFloatingNav: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setShowBar(window.scrollY > 50);
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const fullHeight = document.body.scrollHeight;
+
+      // Only show bar if user has scrolled down but not too close to bottom
+      const nearBottom = scrollY + windowHeight >= fullHeight - 300;
+      const shouldShow = scrollY > 50 && !nearBottom;
+
+      setShowBar(shouldShow);
     };
 
+    handleScroll(); // run once on mount in case already scrolled
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <div
-      className={`fixed bottom-0 left-1/2 transform -translate-x-1/2 transition-all duration-500 z-10 ${
+      className={`fixed bottom-0 left-1/2 transform -translate-x-1/2 transition-all duration-500 z-40 ${
         showBar ? "translate-y-[-20px] opacity-100" : "translate-y-full opacity-0"
       }`}
     >
@@ -56,7 +60,6 @@ const ServiceFloatingNav: React.FC = () => {
           const isActive = pathname === service.link;
 
           return (
-            
             <Link
               key={idx}
               href={service.link}
@@ -67,11 +70,9 @@ const ServiceFloatingNav: React.FC = () => {
               }`}
             >
               {React.cloneElement(service.icon, {
-                className: `h-5 w-5 ${
-                  isActive ? "text-white " : "text-gray-500"
-                }`,
+                className: `h-5 w-5 ${isActive ? "text-white" : "text-gray-500"}`,
               })}
-              <span className="mt-1">{service.name}</span>
+              <span className="mt-1 text-center">{service.name}</span>
             </Link>
           );
         })}

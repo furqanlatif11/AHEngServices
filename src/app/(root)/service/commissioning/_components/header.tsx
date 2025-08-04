@@ -7,7 +7,7 @@ const Header: React.FC = () => {
   return (
     <>
       <section
-        className="relative h-[60dvh] md:h-[80dvh] flex flex-col items-center justify-center bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white rounded-b-3xl"
+        className="relative h-[80dvh] md:h-[80dvh] flex flex-col items-center justify-center bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white rounded-b-3xl"
         style={{
           backgroundImage: `url('/assets/images/commissioningCoverImage.png')`,
           backgroundSize: "cover",

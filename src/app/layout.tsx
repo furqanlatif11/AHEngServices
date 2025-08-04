@@ -17,7 +17,7 @@ const urbanist = Urbanist({
 
 export const metadata: Metadata = {
   title:
-    "A.H. Engineering Services | Reliable Industrial Solutions Providing Company",
+    "A.H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
   description:
     "Providing top-notch industrial solutions with automation and expertise.",
   keywords: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title:
-      "A.H. Engineering Services | Reliable Industrial Solutions Providing Company",
+      "A.H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
     description:
       "Providing top-notch industrial solutions with automation and expertise.",
     url: "https://ahengineeringservices.com/",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "A. H. Engineering Services | Reliable Industrial Solutions Providing Company",
+      "A. H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
     description:
       "Providing top-notch industrial solutions with automation and expertise.",
     images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
@@ -114,7 +114,7 @@ export default function RootLayout({
           client_key: "kvnyfx1iswjgsy7qfxkibmf2"
         }
       ]);
-    `}
+    `}  
           </Script>
         </>
       </head>

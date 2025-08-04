@@ -4,24 +4,14 @@ import React, { useState, useEffect } from 'react';
 const BackToTopButton: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
 
-  // Handle scroll event to show/hide button
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 300);
     };
-
     window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Scroll to the top of the page
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -42,8 +32,8 @@ const BackToTopButton: React.FC = () => {
       )}
       <style jsx>{`
         .button {
-          width: 50px;
-          height: 50px;
+          width: 35px;
+          height: 35px;
           border-radius: 50%;
           background-color: #0056d2;
           border: none;
@@ -59,6 +49,13 @@ const BackToTopButton: React.FC = () => {
           bottom: 20px;
           right: 20px;
           z-index: 1000;
+        }
+
+        @media (min-width: 640px) {
+          .button {
+            width: 50px;
+            height: 50px;
+          }
         }
 
         .svgIcon {

@@ -53,7 +53,7 @@ const WhatsAppChat = () => {
       {/* Floating Icon */}
       <div
         onClick={handleOpenChat}
-        className="fixed bottom-4 left-4 w-16 h-16 bg-[#25d366] rounded-full flex items-center justify-center cursor-pointer shadow-lg z-50"
+        className="fixed bottom-4 left-4 w-10 h-10 sm:w-16 sm:h-16 bg-[#25d366] rounded-full flex items-center justify-center cursor-pointer shadow-lg z-50"
       >
         <Image
           src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
