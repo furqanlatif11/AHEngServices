@@ -1,6 +1,6 @@
-'use client';
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+"use client";
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
 
 const WhatsAppChat = () => {
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -17,15 +17,15 @@ const WhatsAppChat = () => {
   };
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
 
-    const alreadyOpened = localStorage.getItem('whatsappChatOpened');
+    const alreadyOpened = localStorage.getItem("whatsappChatOpened");
 
     if (!alreadyOpened) {
       const timer = setTimeout(() => {
         setIsChatOpen(true);
         showTypingIndicator();
-        localStorage.setItem('whatsappChatOpened', 'true');
+        localStorage.setItem("whatsappChatOpened", "true");
       }, 10000); // 10 seconds delay
 
       return () => clearTimeout(timer);
@@ -42,9 +42,13 @@ const WhatsAppChat = () => {
   };
 
   const handleWhatsAppClick = () => {
+    const phoneNumber = "923218468477";
+    const message = "Hi, I'm interested in your services. Can you assist me?";
+    const encodedMessage = encodeURIComponent(message);
+
     window.open(
-      'https://api.whatsapp.com/send/?phone=923218468477&text&type=phone_number&app_absent=0',
-      '_blank'
+      `https://api.whatsapp.com/send/?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0`,
+      "_blank"
     );
   };
 
@@ -60,6 +64,7 @@ const WhatsAppChat = () => {
           alt="WhatsApp"
           width={35}
           height={35}
+          className=""
         />
       </div>
 
@@ -100,7 +105,8 @@ const WhatsAppChat = () => {
             )}
             {messageVisible && (
               <div className="bg-white px-3 py-2 rounded-lg shadow text-sm max-w-[80%]">
-                Hi there, I&apos;m Ahmad Faizan, and this is my sales pitch. How can I help you today?
+                Hi there, I&apos;m Ahmad Faizan, and this is my sales pitch. How
+                can I help you today?
               </div>
             )}
           </div>
