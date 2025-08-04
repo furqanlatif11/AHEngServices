@@ -41,16 +41,18 @@ const WhatsAppChat = () => {
     showTypingIndicator();
   };
 
-  const handleWhatsAppClick = () => {
-    const phoneNumber = "923218468477";
-    const message = "Hi, I'm interested in your services. Can you assist me?";
-    const encodedMessage = encodeURIComponent(message);
+ const handleWhatsAppClick = () => {
+  const phoneNumber = "923218468477";
+  const pageUrl = window.location.href;
 
-    window.open(
-      `https://api.whatsapp.com/send/?phone=${phoneNumber}&text=${encodedMessage}&type=phone_number&app_absent=0`,
-      "_blank"
-    );
-  };
+  const message = `Hi, I'm interested in your services. Can you assist me?:\n\n${pageUrl}`;
+  const encodedMessage = encodeURIComponent(message);
+
+  window.open(
+    `https://api.whatsapp.com/send/?phone=${phoneNumber}&text=${encodedMessage}`,
+    '_blank'
+  );
+};
 
   return (
     <div className="relative">
