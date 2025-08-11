@@ -7,20 +7,22 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   try {
     const formData = await req.formData();
 
-    const name = formData.get("name")?.toString() || "N/A";
-    const email = formData.get("email")?.toString() || "N/A";
-    const contact = formData.get("contact")?.toString() || "N/A";
-    const subject = formData.get("subject")?.toString() || "Contact Inquiry";
-    const message = formData.get("message")?.toString() || "";
+    const name = formData.get("name");
+    const email = formData.get("email");
+    const contact = formData.get("contact");
+    const subject = formData.get("subject");
+    const message = formData.get("message");
 
-    // Handle file attachment
     const attachments = [];
-    const file = formData.get("file") as File | null;
-    if (file && file.size > 0) {
-      attachments.push({
-        filename: file.name,
-        content: Buffer.from(await file.arrayBuffer()),
-      });
+
+    if (formData.has("file")) {
+      const file = formData.get("file") as File;
+      if (file && file.size > 0) {
+        attachments.push({
+          filename: file.name,
+          content: Buffer.from(await file.arrayBuffer()),
+        });
+      }
     }
 
     const html = `
@@ -32,31 +34,28 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       <p><strong>Message:</strong><br/>${message}</p>
     `;
 
-    // Brevo SMTP Transport
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || "587"),
-      secure: process.env.SMTP_SECURE === "true",
+      service: "gmail",
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
       },
     });
 
-    const info = await transporter.sendMail({
-      from: `"A. H. Engineering Services" <${process.env.SMTP_USER}>`,
+    await transporter.sendMail({
+      from: `"Website Inquiry" <${process.env.SMTP_USER}>`,
       to: process.env.ADMIN_EMAIL!,
       subject: `New Contact Form: ${subject}`,
       html,
       attachments,
     });
 
-    return NextResponse.json({ success: true, messageId: info.messageId });
+    return NextResponse.json({ success: true });
   } catch (error: unknown) {
-    console.error("Contact API Error:", error);
-    return NextResponse.json(
-      { success: false, error: (error as Error).message || "Internal Server Error" },
-      { status: 500 }
-    );
-  }
+  const message =
+    error instanceof Error ? error.message : "Internal Server Error";
+
+  console.error("Error sending contact form:", message);
+  return NextResponse.json({ error: message }, { status: 500 });
+}
 }

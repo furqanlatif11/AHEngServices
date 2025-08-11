@@ -1,5 +1,6 @@
-"use cleint";
+"use client";
 import React, { useState, useEffect } from "react";
+import toast from "react-hot-toast";
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -14,23 +15,22 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({
     name: "",
     email: "",
     contact: "",
+    subject: "",
     query: "",
     file: null as File | null,
   });
 
-  // Lock background scroll when modal is open
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden"; // Lock body scroll
-    } else {
-      document.body.style.overflow = "auto"; // Unlock body scroll
-    }
+    document.body.style.overflow = isOpen ? "hidden" : "auto";
     return () => {
-      document.body.style.overflow = "auto"; // Clean up to ensure scrolling is re-enabled on component unmount
+      document.body.style.overflow = "auto";
     };
   }, [isOpen]);
 
-  if (!isOpen) return null; // Don't render if modal is not open
+  if (!isOpen) return null;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -38,16 +38,53 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  //   if (e.target.files) {
-  //     setFormData({ ...formData, file: e.target.files[0] });
-  //   }
-  // };
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setFormData({ ...formData, file: e.target.files[0] });
+    }
+  };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form Data Submitted:", formData);
-    onClose(); // Close modal after submission
+    setLoading(true); // Start loading
+
+    const formDataToSend = new FormData();
+    formDataToSend.append("name", formData.name);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("contact", formData.contact);
+    formDataToSend.append(
+      "subject",
+      formData.subject || "Consultation Request"
+    ); // optional default
+    formDataToSend.append("message", formData.query); // mapping query -> message
+    if (formData.file) {
+      formDataToSend.append("file", formData.file);
+    }
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        body: formDataToSend,
+      });
+
+      if (response.ok) {
+        toast.success("Your consultation request has been sent successfully!");
+        setFormData({
+          name: "",
+          email: "",
+          contact: "",
+          subject: "",
+          query: "",
+          file: null,
+        });
+        onClose(); // Close modal after submission
+      } else {
+        toast.error("There was an error sending your request.");
+      }
+    } catch (error) {
+      console.error("Error sending request:", error);
+      toast.error("An unexpected error occurred.");
+    }
   };
 
   return (
@@ -107,16 +144,18 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({
               placeholder="Enter your phone number"
             />
           </div>
-          {/* File Upload */}
           <div className="md:col-span-2">
-            <label htmlFor="file" className="block text-primaryDark text-sm mb-2">
+            <label
+              htmlFor="file"
+              className="block text-primaryDark text-sm mb-2"
+            >
               Upload File (optional)
             </label>
             <input
               type="file"
               id="file"
-              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm   file:text-primaryBlue file:bg-white hover:file:bg-blue-100"
-              placeholder="Attach file related to your query"
+              onChange={handleFileChange}
+              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:text-primaryBlue file:bg-white hover:file:bg-blue-100"
             />
           </div>
           <div>
@@ -133,11 +172,14 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({
             ></textarea>
           </div>
 
+          {message && <p className="text-center text-sm mt-2">{message}</p>}
+
           <button
             type="submit"
+            disabled={loading}
             className="w-full bg-primaryBlue text-white p-2 rounded-lg hover:bg-blue-700 transition"
           >
-            Submit Request
+            {loading ? "Sending..." : "Submit Request"}
           </button>
         </form>
       </div>

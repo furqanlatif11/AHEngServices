@@ -15,16 +15,25 @@ export async function POST(request: Request) {
     const attachment = formData.get("attachment") as File | null;
 
     // 🔁 Flexible SMTP config
-    const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST!,
-  port: Number(process.env.SMTP_PORT!) || 587,
-  secure: false,
-  auth: {
-    user: process.env.SMTP_USER!,
-    pass: process.env.SMTP_PASS!,
-  },
-});
-
+    const transporter = nodemailer.createTransport(
+      process.env.SMTP_SERVICE === "gmail"
+        ? {
+            service: "gmail",
+            auth: {
+              user: process.env.SMTP_USER!,
+              pass: process.env.SMTP_PASS!,
+            },
+          }
+        : {
+            host: process.env.SMTP_HOST!,
+            port: Number(process.env.SMTP_PORT!) || 587,
+            secure: false,
+            auth: {
+              user: process.env.SMTP_USER!,
+              pass: process.env.SMTP_PASS!,
+            },
+          }
+    );
 
     const htmlContent = `
       <h2>Quote Request</h2>
@@ -48,13 +57,12 @@ export async function POST(request: Request) {
         : [];
 
     await transporter.sendMail({
-  from: `"Quote Request" <${process.env.SMTP_USER}>`,
-  to: process.env.ADMIN_EMAIL!,
-  subject: `Quote Request – ${product}`,
-  html: htmlContent,
-  attachments,
-});
-
+      from: `"Quote Request" <${process.env.SMTP_USER}>`,
+      to: process.env.ADMIN_EMAIL!,
+      subject: `Quote Request – ${product}`,
+      html: htmlContent,
+      attachments,
+    });
 
     return NextResponse.json({ success: true, message: "Quote request sent!" });
   } catch (error) {
