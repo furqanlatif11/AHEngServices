@@ -27,7 +27,10 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
   });
   const [attachment, setAttachment] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [feedback, setFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   if (!showModal || !selectedProduct) return null;
 
@@ -73,11 +76,24 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Failed to submit request");
 
-      setFeedback({ type: "success", message: data.message || "Quote request sent successfully!" });
-      setFormData({ name: "", email: "", phone: "", company: "", quantity: "", message: "" });
+      setFeedback({
+        type: "success",
+        message: data.message || "Quote request sent successfully!",
+      });
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        quantity: "",
+        message: "",
+      });
       setAttachment(null);
     } catch (err: any) {
-      setFeedback({ type: "error", message: err.message || "Something went wrong" });
+      setFeedback({
+        type: "error",
+        message: err.message || "Something went wrong",
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -91,15 +107,10 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
         aria-labelledby="quoteModalTitle"
         className="bg-white w-full max-w-3xl rounded-xl shadow-lg p-6 relative"
       >
-        <button
-          className="absolute top-2 right-3 text-gray-500 hover:text-black text-2xl font-bold"
-          onClick={closeModal}
-          aria-label="Close modal"
+        <h2
+          id="quoteModalTitle"
+          className="text-2xl font-semibold mb-4 text-white bg-primaryBlue p-2 rounded-md"
         >
-          &times;
-        </button>
-
-        <h2 id="quoteModalTitle" className="text-2xl font-semibold mb-4 text-primaryBlue">
           Request a Quote – {selectedProduct.name}
         </h2>
 
@@ -190,13 +201,22 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
           ></textarea>
 
           {/* Submit */}
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full bg-blue-600 text-white py-3 rounded-md font-semibold hover:bg-blue-700 transition disabled:opacity-50"
-          >
-            {isSubmitting ? "Submitting..." : "Submit"}
-          </button>
+          <div className="flex gap-4">
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full bg-blue-600 text-white py-3 rounded-full  hover:bg-blue-700 transition disabled:opacity-50"
+            >
+              {isSubmitting ? "Submitting..." : "Submit Inquiry"}
+            </button>
+            <button
+              type="button"
+              onClick={closeModal}
+              className="w-1/4 bg-red-600 text-white py-3 rounded-full hover:bg-red-700 transition"
+            >
+              Close
+            </button>
+          </div>
         </form>
 
         {/* Feedback */}
