@@ -1,6 +1,17 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import toast from "react-hot-toast";
+import {
+  X,
+  Upload,
+  Send,
+  User,
+  Mail,
+  Phone,
+  MessageSquare,
+  Building2,
+  Trash2,
+} from "lucide-react";
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -16,12 +27,11 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({
     email: "",
     contact: "",
     subject: "",
-    query: "",
+    message: "",
     file: null as File | null,
   });
-
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "auto";
@@ -35,18 +45,23 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      setFormData({ ...formData, file: e.target.files[0] });
+    if (e.target.files?.length) {
+      setFormData((prev) => ({ ...prev, file: e.target.files![0] }));
     }
+  };
+
+  const removeFile = () => {
+    setFormData((prev) => ({ ...prev, file: null }));
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true); // Start loading
+    setLoading(true);
 
     const formDataToSend = new FormData();
     formDataToSend.append("name", formData.name);
@@ -55,8 +70,8 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({
     formDataToSend.append(
       "subject",
       formData.subject || "Consultation Request"
-    ); // optional default
-    formDataToSend.append("message", formData.query); // mapping query -> message
+    );
+    formDataToSend.append("message", formData.message);
     if (formData.file) {
       formDataToSend.append("file", formData.file);
     }
@@ -74,114 +89,192 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({
           email: "",
           contact: "",
           subject: "",
-          query: "",
+          message: "",
           file: null,
         });
-        onClose(); // Close modal after submission
+        onClose();
       } else {
         toast.error("There was an error sending your request.");
       }
     } catch (error) {
       console.error("Error sending request:", error);
       toast.error("An unexpected error occurred.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center p-4 z-50">
-      <div className="bg-white rounded-lg shadow-lg p-6 max-w-2xl w-full relative">
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-4 text-gray-500 hover:text-gray-700 text-lg"
-        >
-          &times;
-        </button>
-        <h3 className="text-2xl font-bold text-primaryDark mb-4 text-center">
-          Request a Consultation
-        </h3>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex flex-col md:flex-row gap-2 w-full">
-            <div className="w-full">
-              <label className="text-gray-700 block text-sm font-medium">
-                Full Name
-              </label>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* Overlay */}
+      <div
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      {/* Modal */}
+      <div
+        className="relative w-full max-w-4xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden
+               max-h-[65vh] flex flex-col"
+      >
+        {/* Header */}
+        <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 relative flex-shrink-0">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
+            className="absolute top-4 right-4 p-1.5 rounded-full bg-white/20 hover:bg-white/30"
+          >
+            <X className="w-4 h-4 text-white" />
+          </button>
+
+          <div className="flex items-center gap-3">
+            <Building2 className="w-6 h-6 text-white" />
+            <div>
+              <h3 className="text-xl font-semibold text-white">
+                Request Consultation
+              </h3>
+              <p className="text-blue-100 text-sm">
+                Get expert advice for your automation needs
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Scrollable Form */}
+        <div className="overflow-y-auto p-6 flex-1">
+          <form
+            onSubmit={handleSubmit}
+            className="grid grid-cols-1 lg:grid-cols-3 gap-6"
+          >
+            {/* Left Column */}
+            <div className="space-y-4">
+              {/* Name */}
+              <div className="relative">
+                <User className="absolute left-3 top-1/4  text-primaryBlue" />
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  placeholder="Full Name"
+                  className="w-full pl-10 pr-4 py-3 border rounded-lg"
+                />
+              </div>
+
+              {/* Email */}
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/4  text-primaryBlue" />
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  placeholder="Email Address"
+                  className="w-full pl-10 pr-4 py-3 border rounded-lg"
+                />
+              </div>
+
+              {/* Contact */}
+              <div className="relative">
+                <Phone className="absolute left-3 top-1/4 text-primaryBlue" />
+                <input
+                  type="text"
+                  name="contact"
+                  value={formData.contact}
+                  onChange={handleChange}
+                  required
+                  placeholder="Contact Number"
+                  className="w-full pl-10 pr-4 py-3 border rounded-lg"
+                />
+              </div>
+
+              {/* Subject */}
               <input
                 type="text"
-                name="name"
-                value={formData.name}
+                name="subject"
+                value={formData.subject}
                 onChange={handleChange}
-                required
-                className="w-full p-2 border rounded mt-1"
-                placeholder="Enter your name"
+                placeholder="Subject (Optional)"
+                className="w-full px-4 py-3 border rounded-lg"
               />
             </div>
-            <div className="w-full">
-              <label className="text-gray-700 block text-sm font-medium">
-                Email
-              </label>
+
+            {/* Middle Column */}
+            <div className="relative">
+              <MessageSquare className="absolute left-3 top-4 text-primaryBlue" />
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                required
+                rows={8}
+                placeholder="Describe your automation requirements..."
+                className="w-full pl-10 pr-4 py-3 border rounded-lg resize-none"
+              />
+            </div>
+
+            {/* Right Column */}
+            <div className="space-y-4">
+              {/* Upload Button */}
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full border-2 border-dashed rounded-lg p-4 text-center hover:border-primaryBlue"
+              >
+                <Upload className="w-6 h-6 mx-auto mb-2 text-primaryBlue" />
+                <p className="text-sm text-gray-600 mb-1">
+                  {formData.file ? formData.file.name : "Upload specifications"}
+                </p>
+                <p className="text-xs text-gray-400">PDF, DOC up to 10MB</p>
+              </button>
+
+              {/* Hidden File Input */}
               <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="w-full p-2 border rounded mt-1"
-                placeholder="Enter your email"
+                ref={fileInputRef}
+                type="file"
+                accept=".pdf,.doc,.docx,image/*"
+                onChange={handleFileChange}
+                className="hidden"
               />
+
+              {/* Remove File Button */}
+              {formData.file && (
+                <button
+                  type="button"
+                  onClick={removeFile}
+                  className="flex items-center gap-1 text-red-600 hover:text-red-800 text-sm font-medium"
+                >
+                  <Trash2 className="w-4 h-4" /> Remove file
+                </button>
+              )}
+              <p className="text-xs text-gray-500 text-center mt-1">
+                We&apos;ll respond within 24 hours with a detailed consultation plan.
+              </p>
+              {/* Submit */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg flex items-center justify-center gap-2"
+              >
+                {loading ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    Send Request
+                  </>
+                )}
+              </button>
             </div>
-          </div>
-          <div>
-            <label className="text-gray-700 block text-sm font-medium">
-              Contact Number
-            </label>
-            <input
-              type="text"
-              name="contact"
-              value={formData.contact}
-              onChange={handleChange}
-              required
-              className="w-full p-2 border rounded mt-1"
-              placeholder="Enter your phone number"
-            />
-          </div>
-          <div className="md:col-span-2">
-            <label
-              htmlFor="file"
-              className="block text-primaryDark text-sm mb-2"
-            >
-              Upload File (optional)
-            </label>
-            <input
-              type="file"
-              id="file"
-              onChange={handleFileChange}
-              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:text-primaryBlue file:bg-white hover:file:bg-blue-100"
-            />
-          </div>
-          <div>
-            <label className="text-gray-700 block text-sm font-medium">
-              Your Query
-            </label>
-            <textarea
-              name="query"
-              value={formData.query}
-              onChange={handleChange}
-              required
-              className="w-full p-2 border rounded mt-1 h-24"
-              placeholder="Describe your requirements"
-            ></textarea>
-          </div>
-
-          {message && <p className="text-center text-sm mt-2">{message}</p>}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-primaryBlue text-white p-2 rounded-lg hover:bg-blue-700 transition"
-          >
-            {loading ? "Sending..." : "Submit Request"}
-          </button>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   );
