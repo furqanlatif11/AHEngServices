@@ -89,10 +89,14 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
         message: "",
       });
       setAttachment(null);
-    } catch (err: any) {
+    } catch (err: unknown) {
+      let errorMessage = "Something went wrong";
+      if (err instanceof Error) {
+        errorMessage = err.message;
+      }
       setFeedback({
         type: "error",
-        message: err.message || "Something went wrong",
+        message: errorMessage,
       });
     } finally {
       setIsSubmitting(false);
