@@ -5,7 +5,6 @@ import { Plus, Edit, Trash2, Eye } from "lucide-react";
 import AddProductModal from "./components/product-modal";
 import ViewProductModal from "./components/view-product-modal";
 import DeleteProductModal from "./components/delete-product-modal";
-import { authOptions } from "@/app/lib/authOptions";
 
 interface Product {
   id: string;
