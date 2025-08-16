@@ -6,7 +6,7 @@ import {
   LayoutDashboard,
   Package,
   FileText,
-  Settings,
+  Settings, 
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -41,11 +41,9 @@ export default function Sidebar() {
 
       {/* Sidebar content */}
       <div className="flex flex-col h-full p-4">
-        <h1 className={cn("mb-8 font-bold text-xl", collapsed && "hidden")}>
-          AH Engineering
-        </h1>
+       <img src="/assets/images/logo.svg" alt="Logo" className="w-32" />
 
-        <nav className="flex-1 space-y-2">
+        <nav className="flex-1 space-y-2 mt-10">
           {menuItems.map((item) => {
             const isActive = pathname === item.href;
             return (
