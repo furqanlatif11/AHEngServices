@@ -1,16 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
-interface Params {
-  id: string;
-}
-
+// DELETE handler
 export async function DELETE(
   req: Request,
-  context: { params: Params }
+  context: { params: { id: string } }
 ) {
   try {
-    const { id } = context.params;
+    const id = context.params.id;
     await prisma.product.delete({ where: { id } });
     return NextResponse.json({ message: "Deleted successfully" });
   } catch (err: unknown) {
@@ -22,24 +19,34 @@ export async function DELETE(
   }
 }
 
+// PUT handler
 export async function PUT(
   req: Request,
-  context: { params: Params }
+  context: { params: { id: string } }
 ) {
   try {
-    const { id } = context.params;
-    const body = await req.json();
+    const id = context.params.id;
+    const body: {
+      name: string;
+      description?: string;
+      category?: string;
+      price: number;
+      supplier?: string;
+      location?: string;
+      condition?: string;
+      inStock: boolean;
+    } = await req.json();
 
     const updatedProduct = await prisma.product.update({
       where: { id },
       data: {
         name: body.name,
-        description: body.description || null,
-        category: body.category || null,
+        description: body.description ?? null,
+        category: body.category ?? null,
         price: body.price,
-        supplier: body.supplier || null,
-        location: body.location || null,
-        condition: body.condition || null,
+        supplier: body.supplier ?? null,
+        location: body.location ?? null,
+        condition: body.condition ?? null,
         inStock: body.inStock,
       },
     });
