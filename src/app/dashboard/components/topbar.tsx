@@ -28,7 +28,7 @@ export default function Topbar() {
   return (
     <header className="h-16 bg-white border-b flex items-center justify-between px-6 shadow-md relative">
       {/* Left - Page title */}
-      <h2 className="text-lg font-semibold text-gray-800">Welcome Back!</h2>
+      <h2 className="text-lg font-semibold text-white bg-primaryBlue p-3 rounded-md">Welcome Back!</h2>
 
       {/* Right - Notifications and User */}
       <div className="flex items-center gap-4">

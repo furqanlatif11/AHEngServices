@@ -1,10 +1,21 @@
 "use client";
 
-import { useState } from "react";
 import { X } from "lucide-react";
 
+export interface Product {
+  id: string;
+  name: string;
+  category?: string | null;
+  price: number;
+  description?: string;
+  supplier?: string;
+  location?: string;
+  condition?: string;
+  inStock: boolean;
+}
+
 interface Props {
-  product: any;
+  product: Product;
   onClose: () => void;
 }
 
@@ -22,38 +33,30 @@ export default function ViewProductModal({ product, onClose }: Props) {
 
         {/* Content */}
         <div className="p-6 space-y-4">
-          <div className=" border-2 border-gray-200 p-4 rounded-lg ">
+          <div className="border-2 border-gray-200 p-4 rounded-lg">
             <span className="font-semibold">Name:</span> {product.name}
           </div>
-          <div className=" border-2 border-gray-200 p-4 rounded-lg ">
-            <span className="font-semibold">Category:</span>{" "}
-            {product.category || "-"}
+          <div className="border-2 border-gray-200 p-4 rounded-lg">
+            <span className="font-semibold">Category:</span> {product.category || "-"}
           </div>
-          <div className=" border-2 border-gray-200 p-4 rounded-lg ">
-            <span className="font-semibold">Price:</span> $
-            {product.price.toFixed(2)}
+          <div className="border-2 border-gray-200 p-4 rounded-lg">
+            <span className="font-semibold">Price:</span> ${product.price.toFixed(2)}
           </div>
-          <div className=" border-2 border-gray-200 p-4 rounded-lg ">
-            <span className="font-semibold">Supplier:</span>{" "}
-            {product.supplier || "-"}
+          <div className="border-2 border-gray-200 p-4 rounded-lg">
+            <span className="font-semibold">Supplier:</span> {product.supplier || "-"}
           </div>
-          <div className=" border-2 border-gray-200 p-4 rounded-lg ">
-            <span className="font-semibold">Location:</span>{" "}
-            {product.location || "-"}
+          <div className="border-2 border-gray-200 p-4 rounded-lg">
+            <span className="font-semibold">Location:</span> {product.location || "-"}
           </div>
-          <div className=" border-2 border-gray-200 p-4 rounded-lg ">
-            <span className="font-semibold">Condition:</span>{" "}
-            {product.condition || "-"}
+          <div className="border-2 border-gray-200 p-4 rounded-lg">
+            <span className="font-semibold">Condition:</span> {product.condition || "-"}
           </div>
-          <div className=" border-2 border-gray-200 p-4 rounded-lg ">
-            <span className="font-semibold">In Stock:</span>{" "}
-            {product.inStock ? "Yes" : "No"}
+          <div className="border-2 border-gray-200 p-4 rounded-lg">
+            <span className="font-semibold">In Stock:</span> {product.inStock ? "Yes" : "No"}
           </div>
-          <div className=" border-2 border-gray-200 p-4 rounded-lg ">
+          <div className="border-2 border-gray-200 p-4 rounded-lg">
             <span className="font-semibold">Description:</span>
-            <p className="mt-1 whitespace-pre-wrap">
-              {product.description || "-"}
-            </p>
+            <p className="mt-1 whitespace-pre-wrap">{product.description || "-"}</p>
           </div>
         </div>
 

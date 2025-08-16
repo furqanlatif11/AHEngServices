@@ -30,11 +30,18 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json(product);
-  } catch (err: any) {
-    console.error("Failed to create product", err);
-    return NextResponse.json(
-      { error: "Failed to create product", details: err.message },
-      { status: 500 }
-    );
+  } catch (err: unknown) {
+  let errorMessage = "Unknown error";
+
+  if (err instanceof Error) {
+    errorMessage = err.message;
   }
+
+  console.error("Failed to create product", errorMessage);
+
+  return NextResponse.json(
+    { error: "Failed to create product", details: errorMessage },
+    { status: 500 }
+  );
+}
 }
