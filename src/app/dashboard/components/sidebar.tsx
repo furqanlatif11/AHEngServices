@@ -1,0 +1,77 @@
+"use client";
+
+import { useState } from "react";
+import { cn } from "@/app/lib/utils"; // fixed to lib/utils
+import {
+  LayoutDashboard,
+  Package,
+  FileText,
+  Settings,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const menuItems = [
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Products", href: "/dashboard/products", icon: Package },
+  { name: "Quotations", href: "/dashboard/quotations", icon: FileText },
+  { name: "Settings", href: "/dashboard/settings", icon: Settings },
+];
+
+export default function Sidebar() {
+  const [collapsed, setCollapsed] = useState(false);
+  const pathname = usePathname();
+
+  return (
+    <div
+      className={cn(
+        "relative h-screen border-r bg-white shadow-sm transition-all duration-300",
+        collapsed ? "w-16" : "w-64"
+      )}
+    >
+      {/* Collapse/Expand button */}
+      <button
+        onClick={() => setCollapsed(!collapsed)}
+        className="absolute -right-3 top-5 z-10 flex h-6 w-6 items-center justify-center rounded-full border bg-white shadow"
+      >
+        {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+      </button>
+
+      {/* Sidebar content */}
+      <div className="flex flex-col h-full p-4">
+        <h1 className={cn("mb-8 font-bold text-xl", collapsed && "hidden")}>
+          AH Engineering
+        </h1>
+
+        <nav className="flex-1 space-y-2">
+          {menuItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "flex items-center rounded-md px-3 py-2 text-gray-700 transition-colors",
+                  collapsed ? "justify-center" : "space-x-2",
+                  isActive
+                    ? "bg-blue-100 text-blue-700 font-semibold"
+                    : "hover:bg-gray-100 hover:text-black"
+                )}
+              >
+                <item.icon
+                  className={cn(
+                    "shrink-0 transition-all",
+                    collapsed ? "h-7 w-7" : "h-5 w-5"
+                  )}
+                />
+                {!collapsed && <span>{item.name}</span>}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+    </div>
+  );
+}
