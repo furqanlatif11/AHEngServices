@@ -1,8 +1,7 @@
-import NextAuth, { AuthOptions } from "next-auth";
+import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
-// Define your AuthOptions
-export const authOptions: AuthOptions = {
+const handler = NextAuth({
   providers: [
     CredentialsProvider({
       name: "Credentials",
@@ -11,28 +10,24 @@ export const authOptions: AuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        // Simple admin authentication example
         if (
           credentials?.email === "admin@ahengineeringservices.com" &&
           credentials?.password === "dashboard@ahengservices"
         ) {
           return { id: "1", name: "Admin", email: credentials.email };
         }
-        return null; // authentication failed
+        return null;
       },
     }),
   ],
   session: {
-    strategy: "jwt", // App Router expects JWT for API routes
+    strategy: "jwt",
   },
   pages: {
-    signIn: "/auth/signin", // Custom sign-in page
+    signIn: "/auth/signin",
   },
-  secret: process.env.NEXTAUTH_SECRET, // Required for JWT encryption
-};
+  secret: process.env.NEXTAUTH_SECRET,
+});
 
-// Create NextAuth handler
-const handler = NextAuth(authOptions);
-
-// Export for App Router
+// Only export GET and POST for App Router
 export { handler as GET, handler as POST };
