@@ -1,22 +1,33 @@
-// app/api/products/[id]/route.ts
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
-export async function DELETE(req: Request, { params }: { params: { id: string } }) {
+interface Params {
+  id: string;
+}
+
+export async function DELETE(
+  req: Request,
+  context: { params: Params }
+) {
   try {
-    const id = params.id;
+    const { id } = context.params;
     await prisma.product.delete({ where: { id } });
     return NextResponse.json({ message: "Deleted successfully" });
-  } catch (err) {
+  } catch (err: unknown) {
     console.error(err);
-    return NextResponse.json({ error: "Failed to delete product" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to delete product" },
+      { status: 500 }
+    );
   }
 }
 
-// app/api/products/[id]/route.ts
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(
+  req: Request,
+  context: { params: Params }
+) {
   try {
-    const id = params.id;
+    const { id } = context.params;
     const body = await req.json();
 
     const updatedProduct = await prisma.product.update({
@@ -34,8 +45,11 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     });
 
     return NextResponse.json(updatedProduct);
-  } catch (err) {
+  } catch (err: unknown) {
     console.error(err);
-    return NextResponse.json({ error: "Failed to update product" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to update product" },
+      { status: 500 }
+    );
   }
 }
