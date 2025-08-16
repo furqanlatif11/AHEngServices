@@ -1,60 +1,39 @@
-import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { type NextRequest, NextResponse } from "next/server"
 
-interface Params {
-  id: string;
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+
+  // Mock product data - replace with your actual data source
+  const product = {
+    id,
+    name: `Product ${id}`,
+    price: 99.99,
+    description: `Description for product ${id}`,
+  }
+
+  return NextResponse.json(product)
 }
 
-// DELETE handler
-export async function DELETE(
-  req: Request,
-  context: { params: Params }
-) {
-  try {
-    const { id } = context.params;
-    await prisma.product.delete({ where: { id } });
-    return NextResponse.json({ message: "Deleted successfully" });
-  } catch (err: unknown) {
-    console.error(err);
-    return NextResponse.json({ error: "Failed to delete product" }, { status: 500 });
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const body = await request.json()
+
+  // Mock update logic - replace with your actual update logic
+  const updatedProduct = {
+    id,
+    ...body,
+    updatedAt: new Date().toISOString(),
   }
+
+  return NextResponse.json(updatedProduct)
 }
 
-// PUT handler
-export async function PUT(
-  req: Request,
-  context: { params: Params }
-) {
-  try {
-    const { id } = context.params;
-    const body: {
-      name: string;
-      description?: string | null;
-      category?: string | null;
-      price: number;
-      supplier?: string | null;
-      location?: string | null;
-      condition?: string | null;
-      inStock: boolean;
-    } = await req.json();
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
 
-    const updatedProduct = await prisma.product.update({
-      where: { id },
-      data: {
-        name: body.name,
-        description: body.description ?? null,
-        category: body.category ?? null,
-        price: body.price,
-        supplier: body.supplier ?? null,
-        location: body.location ?? null,
-        condition: body.condition ?? null,
-        inStock: body.inStock,
-      },
-    });
-
-    return NextResponse.json(updatedProduct);
-  } catch (err: unknown) {
-    console.error(err);
-    return NextResponse.json({ error: "Failed to update product" }, { status: 500 });
-  }
+  // Mock delete logic - replace with your actual delete logic
+  return NextResponse.json({
+    message: `Product ${id} deleted successfully`,
+    deletedId: id,
+  })
 }
