@@ -1,157 +1,157 @@
-"use client";
+"use client"
 
-import { useEffect, useMemo, useState } from "react";
-import { X, Info, Search, ChevronLeft, ChevronRight, Eye, Plus, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useState } from "react"
+import { X, Info, Search, ChevronLeft, ChevronRight, Eye, Plus, Trash2 } from "lucide-react"
 
 type Product = {
-  id: string;
-  name: string;
-  category?: string | null;
-  price: number;
-  description?: string | null;
-  supplier?: string | null;
-  location?: string | null;
-  condition?: string | null;
-  inStock: boolean;
-  createdAt?: string;
-  updatedAt?: string;
-};
+  id: string
+  name: string
+  category?: string | null
+  price: number
+  description?: string | null
+  supplier?: string | null
+  location?: string | null
+  condition?: string | null
+  inStock: boolean
+  createdAt?: string
+  updatedAt?: string
+}
 
 type SelectedItem = {
-  productId: string;
-  name: string;
-  description?: string | null; // store description so we can show it
-  unitPrice: number;
-  quantity: number;
-  unit: string; // e.g., "Nos", "Kg", "Litre", "Box"
-};
+  productId: string
+  name: string
+  description?: string | null // store description so we can show it
+  unitPrice: number
+  quantity: number
+  unit: string // e.g., "Nos", "Kg", "Litre", "Box"
+}
 
-const UNITS = ["Nos", "Kg", "Litre", "Box", "Pack"] as const;
+const UNITS = ["Nos", "Kg", "Litre", "Box", "Pack"] as const
 
 const currency = new Intl.NumberFormat("en-PK", {
   style: "currency",
   currency: "PKR",
   maximumFractionDigits: 0,
-});
+})
 
 function pk(n: number) {
-  return currency.format(n);
+  return currency.format(n)
 }
 
 function todayISO() {
-  const d = new Date();
-  const tzOff = d.getTimezoneOffset();
-  const local = new Date(d.getTime() - tzOff * 60000);
-  return local.toISOString().slice(0, 10); // yyyy-mm-dd
+  const d = new Date()
+  const tzOff = d.getTimezoneOffset()
+  const local = new Date(d.getTime() - tzOff * 60000)
+  return local.toISOString().slice(0, 10) // yyyy-mm-dd
 }
 
 function genQuoteNo(prefix = "QTN") {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const s = Math.floor(Math.random() * 900 + 100); // 3-digit
-  return `${prefix}-${y}${m}-${s}`;
+  const d = new Date()
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, "0")
+  const s = Math.floor(Math.random() * 900 + 100) // 3-digit
+  return `${prefix}-${y}${m}-${s}`
 }
 
 export default function CreateQuotationPage() {
   // ---- Meta
-  const [quoteDate, setQuoteDate] = useState<string>(todayISO());
-  const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo());
-  const [quoteTo, setQuoteTo] = useState<string>("");
-  const [validityDays, setValidityDays] = useState<number>(15);
-  const [taxPercent, setTaxPercent] = useState<number>(0);
+  const [quoteDate, setQuoteDate] = useState<string>(todayISO())
+  const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo())
+  const [quoteTo, setQuoteTo] = useState<string>("")
+  const [validityDays, setValidityDays] = useState<number>(15)
+  const [taxPercent, setTaxPercent] = useState<number>(0)
 
   // ---- Products
-  const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [allProducts, setAllProducts] = useState<Product[]>([])
+  const [isLoading, setIsLoading] = useState<boolean>(false)
+  const [loadError, setLoadError] = useState<string | null>(null)
 
   // ---- Drawer
-  const [showDrawer, setShowDrawer] = useState<boolean>(false);
+  const [showDrawer, setShowDrawer] = useState<boolean>(false)
 
   // ---- Filters / search / pagination (used in the drawer)
-  const [search, setSearch] = useState<string>("");
-  const [categoryFilter, setCategoryFilter] = useState<string>("All");
-  const [page, setPage] = useState<number>(1);
-  const pageSize = 10;
+  const [search, setSearch] = useState<string>("")
+  const [categoryFilter, setCategoryFilter] = useState<string>("All")
+  const [page, setPage] = useState<number>(1)
+  const pageSize = 10
 
   // ---- Selected quotation items
-  const [items, setItems] = useState<SelectedItem[]>([]);
+  const [items, setItems] = useState<SelectedItem[]>([])
 
   // ---- View modal
-  const [viewProduct, setViewProduct] = useState<Product | null>(null);
+  const [viewProduct, setViewProduct] = useState<Product | null>(null)
 
   // ---- Banner/Toast-like messages
-  const [banner, setBanner] = useState<{ type: "success" | "error" | "info"; text: string } | null>(null);
+  const [banner, setBanner] = useState<{ type: "success" | "error" | "info"; text: string } | null>(null)
 
   // Fetch products
   useEffect(() => {
-    let alive = true;
+    let alive = true
     async function run() {
-      setIsLoading(true);
-      setLoadError(null);
+      setIsLoading(true)
+      setLoadError(null)
       try {
         // Adjust endpoint if your list route differs
-        const res = await fetch("/api/products/create", { cache: "no-store" });
+        const res = await fetch("/api/products/create", { cache: "no-store" })
         if (!res.ok) {
-          const txt = await res.text();
-          throw new Error(`Failed to fetch products: ${res.status} ${txt}`);
+          const txt = await res.text()
+          throw new Error(`Failed to fetch products: ${res.status} ${txt}`)
         }
-        const data = (await res.json()) as Product[];
-        if (alive) setAllProducts(data);
+        const data = (await res.json()) as Product[]
+        if (alive) setAllProducts(data)
       } catch (e: unknown) {
-        if (alive) setLoadError(e instanceof Error ? e.message : "Failed to fetch products");
+        if (alive) setLoadError(e instanceof Error ? e.message : "Failed to fetch products")
       } finally {
-        if (alive) setIsLoading(false);
+        if (alive) setIsLoading(false)
       }
     }
-    run();
+    run()
     return () => {
-      alive = false;
-    };
-  }, []);
+      alive = false
+    }
+  }, [])
 
   // Unique categories for drawer filter
   const categories = useMemo(() => {
-    const set = new Set<string>();
+    const set = new Set<string>()
     allProducts.forEach((p) => {
-      if (p.category && p.category.trim()) set.add(p.category.trim());
-    });
-    return ["All", ...Array.from(set).sort()];
-  }, [allProducts]);
+      if (p.category && p.category.trim()) set.add(p.category.trim())
+    })
+    return ["All", ...Array.from(set).sort()]
+  }, [allProducts])
 
   // Filter + search for drawer
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = search.trim().toLowerCase()
     return allProducts.filter((p) => {
-      const matchesCat = categoryFilter === "All" || (p.category || "").toLowerCase() === categoryFilter.toLowerCase();
-      if (!matchesCat) return false;
-      if (!q) return true;
+      const matchesCat = categoryFilter === "All" || (p.category || "").toLowerCase() === categoryFilter.toLowerCase()
+      if (!matchesCat) return false
+      if (!q) return true
       return (
         p.name.toLowerCase().includes(q) ||
         (p.category || "").toLowerCase().includes(q) ||
         (p.supplier || "").toLowerCase().includes(q) ||
         (p.description || "").toLowerCase().includes(q)
-      );
-    });
-  }, [allProducts, search, categoryFilter]);
+      )
+    })
+  }, [allProducts, search, categoryFilter])
 
   // Pagination for drawer
-  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
   useEffect(() => {
-    if (page > pageCount) setPage(Math.max(1, pageCount));
-  }, [pageCount, page]);
+    if (page > pageCount) setPage(Math.max(1, pageCount))
+  }, [pageCount, page])
   const pageSlice = useMemo(() => {
-    const start = (page - 1) * pageSize;
-    return filtered.slice(start, start + pageSize);
-  }, [filtered, page]);
+    const start = (page - 1) * pageSize
+    return filtered.slice(start, start + pageSize)
+  }, [filtered, page])
 
   // Add product to selected items
   function handleAddProduct(p: Product) {
     setItems((prev) => {
-      const exist = prev.find((i) => i.productId === p.id);
+      const exist = prev.find((i) => i.productId === p.id)
       if (exist) {
-        return prev.map((i) => (i.productId === p.id ? { ...i, quantity: i.quantity + 1 } : i));
+        return prev.map((i) => (i.productId === p.id ? { ...i, quantity: i.quantity + 1 } : i))
       }
       return [
         ...prev,
@@ -163,38 +163,80 @@ export default function CreateQuotationPage() {
           quantity: 1,
           unit: "Nos",
         },
-      ];
-    });
-    setBanner({ type: "success", text: `"${p.name}" added to quotation.` });
-    setTimeout(() => setBanner(null), 1800);
+      ]
+    })
+    setBanner({ type: "success", text: `"${p.name}" added to quotation.` })
+    setTimeout(() => setBanner(null), 1800)
   }
 
   // Remove item
   function handleRemoveItem(productId: string) {
-    setItems((prev) => prev.filter((i) => i.productId !== productId));
+    setItems((prev) => prev.filter((i) => i.productId !== productId))
   }
 
   // Totals
-  const subtotal = useMemo(() => items.reduce((sum, i) => sum + i.quantity * i.unitPrice, 0), [items]);
-  const taxAmount = useMemo(() => Math.round((subtotal * taxPercent) / 100), [subtotal, taxPercent]);
-  const grandTotal = useMemo(() => subtotal + taxAmount, [subtotal, taxAmount]);
+  const subtotal = useMemo(() => items.reduce((sum, i) => sum + i.quantity * i.unitPrice, 0), [items])
+  const taxAmount = useMemo(() => Math.round((subtotal * taxPercent) / 100), [subtotal, taxPercent])
+  const grandTotal = useMemo(() => subtotal + taxAmount, [subtotal, taxAmount])
 
-  // Save (mock)
+  // Save (real API)
   async function handleSaveQuotation() {
     try {
       if (!quoteTo.trim()) {
-        setBanner({ type: "error", text: "Please enter 'Quote To' before saving." });
-        return;
+        setBanner({ type: "error", text: "Please enter 'Quote To' before saving." })
+        return
       }
       if (!items.length) {
-        setBanner({ type: "error", text: "Please add at least one product to the quotation." });
-        return;
+        setBanner({ type: "error", text: "Please add at least one product to the quotation." })
+        return
       }
-      // Wire to your API here.
-      setBanner({ type: "success", text: "Quotation saved (mock). Wire this to your /api/quotations." });
-      setTimeout(() => setBanner(null), 2200);
+
+      const quotationData = {
+        quoteNo,
+        quoteDate,
+        quoteTo,
+        validityDays,
+        taxPercent,
+        subtotal,
+        taxAmount,
+        grandTotal,
+        message: "", // You can add a message field to the form if needed
+        items: items.map((item) => ({
+          productId: item.productId,
+          name: item.name,
+          description: item.description,
+          quantity: item.quantity,
+          unit: item.unit,
+          unitPrice: item.unitPrice,
+        })),
+      }
+
+      const response = await fetch("/api/create-quotation", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(quotationData),
+      })
+
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to save quotation")
+      }
+
+      setBanner({ type: "success", text: `Quotation ${quoteNo} saved successfully!` })
+
+      // Reset form after successful save
+      setTimeout(() => {
+        setItems([])
+        setQuoteTo("")
+        setQuoteNo(genQuoteNo())
+        setBanner(null)
+      }, 2000)
     } catch (e: unknown) {
-      setBanner({ type: "error", text: e instanceof Error ? e.message : "Failed to save quotation" });
+      setBanner({ type: "error", text: e instanceof Error ? e.message : "Failed to save quotation" })
+      setTimeout(() => setBanner(null), 3000)
     }
   }
 
@@ -212,9 +254,9 @@ export default function CreateQuotationPage() {
           </button>
           <button
             onClick={() => {
-              setQuoteNo(genQuoteNo());
-              setBanner({ type: "info", text: "Generated a new quote number." });
-              setTimeout(() => setBanner(null), 1400);
+              setQuoteNo(genQuoteNo())
+              setBanner({ type: "info", text: "Generated a new quote number." })
+              setTimeout(() => setBanner(null), 1400)
             }}
             className="text-sm px-3 py-2 rounded-md border hover:bg-gray-50"
           >
@@ -230,8 +272,8 @@ export default function CreateQuotationPage() {
             banner.type === "success"
               ? "bg-green-50 text-green-800 border border-green-200"
               : banner.type === "error"
-              ? "bg-red-50 text-red-800 border border-red-200"
-              : "bg-blue-50 text-blue-800 border border-blue-200"
+                ? "bg-red-50 text-red-800 border border-red-200"
+                : "bg-blue-50 text-blue-800 border border-blue-200"
           }`}
         >
           <Info className="h-4 w-4" />
@@ -333,8 +375,8 @@ export default function CreateQuotationPage() {
                             prev.map((x) =>
                               x.productId === i.productId
                                 ? { ...x, quantity: Math.max(1, Number(e.target.value || 1)) }
-                                : x
-                            )
+                                : x,
+                            ),
                           )
                         }
                         className="w-20 border rounded-lg px-2 py-1 text-center"
@@ -345,7 +387,7 @@ export default function CreateQuotationPage() {
                         value={i.unit}
                         onChange={(e) =>
                           setItems((prev) =>
-                            prev.map((x) => (x.productId === i.productId ? { ...x, unit: e.target.value } : x))
+                            prev.map((x) => (x.productId === i.productId ? { ...x, unit: e.target.value } : x)),
                           )
                         }
                         className="border rounded-lg px-2 py-1"
@@ -367,8 +409,8 @@ export default function CreateQuotationPage() {
                             prev.map((x) =>
                               x.productId === i.productId
                                 ? { ...x, unitPrice: Math.max(0, Number(e.target.value || 0)) }
-                                : x
-                            )
+                                : x,
+                            ),
                           )
                         }
                         className="w-28 border rounded-lg px-2 py-1 text-right"
@@ -414,9 +456,9 @@ export default function CreateQuotationPage() {
       <div className="flex items-center justify-end gap-3">
         <button
           onClick={() => {
-            setItems([]);
-            setBanner({ type: "info", text: "Cleared selected items." });
-            setTimeout(() => setBanner(null), 1200);
+            setItems([])
+            setBanner({ type: "info", text: "Cleared selected items." })
+            setTimeout(() => setBanner(null), 1200)
           }}
           className="px-4 py-2 rounded-lg border hover:bg-gray-50"
         >
@@ -451,8 +493,8 @@ export default function CreateQuotationPage() {
                   placeholder="Search by name, category, supplier, description…"
                   value={search}
                   onChange={(e) => {
-                    setSearch(e.target.value);
-                    setPage(1);
+                    setSearch(e.target.value)
+                    setPage(1)
                   }}
                   className="w-full border rounded-lg pl-9 pr-3 py-2"
                 />
@@ -460,8 +502,8 @@ export default function CreateQuotationPage() {
               <select
                 value={categoryFilter}
                 onChange={(e) => {
-                  setCategoryFilter(e.target.value);
-                  setPage(1);
+                  setCategoryFilter(e.target.value)
+                  setPage(1)
                 }}
                 className="border rounded-lg px-3 py-2 w-full md:w-1/3"
               >
@@ -581,8 +623,8 @@ export default function CreateQuotationPage() {
               </button>
               <button
                 onClick={() => {
-                  handleAddProduct(viewProduct);
-                  setViewProduct(null);
+                  handleAddProduct(viewProduct)
+                  setViewProduct(null)
                 }}
                 className="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
               >
@@ -593,7 +635,7 @@ export default function CreateQuotationPage() {
         </div>
       )}
     </div>
-  );
+  )
 }
 
 function DetailRow({ label, value }: { label: string; value: string }) {
@@ -602,5 +644,5 @@ function DetailRow({ label, value }: { label: string; value: string }) {
       <div className="text-sm text-gray-600">{label}</div>
       <div className="col-span-2 text-sm text-gray-900">{value}</div>
     </div>
-  );
+  )
 }

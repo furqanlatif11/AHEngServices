@@ -36,10 +36,19 @@ model Product {
 }
 
 model Quotation {
-  id        String   @id @default(cuid())
-  message   String?
-  status    String   @default("pending") // pending, approved, rejected
-  createdAt DateTime @default(now())
+  id           String   @id @default(cuid())
+  quoteNo      String   @unique // QTN-202412-123 format
+  quoteDate    DateTime // Date of quotation
+  quoteTo      String   // Customer/Company name
+  validityDays Int      @default(15) // Validity period in days
+  taxPercent   Float    @default(0) // Tax percentage
+  subtotal     Float    @default(0) // Calculated subtotal
+  taxAmount    Float    @default(0) // Calculated tax amount
+  grandTotal   Float    @default(0) // Final total amount
+  status       String   @default("pending") // pending, approved, rejected, sent
+  message      String? // Optional notes/message
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   // Relations
   items QuotationItem[]
@@ -49,12 +58,19 @@ model QuotationItem {
   id          String @id @default(cuid())
   quotationId String
   productId   String
+  name        String // Product name at time of quotation
+  description String? // Product description at time of quotation
   quantity    Int
-  price       Float
+  unit        String @default("Nos") // Nos, Kg, Litre, Box, Pack
+  unitPrice   Float // Price per unit at time of quotation
+  totalPrice  Float // quantity * unitPrice (calculated)
 
   // Relations
   product   Product   @relation(fields: [productId], references: [id])
-  quotation Quotation @relation(fields: [quotationId], references: [id])
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+
+  @@index([quotationId])
+  @@index([productId])
 }
 
 model Setting {
