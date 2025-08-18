@@ -60,7 +60,7 @@ export default function CreateQuotationPage() {
   const [quoteTo, setQuoteTo] = useState<string>("")
   const [validityDays, setValidityDays] = useState<number>(15)
   const [deliveryDays, setDeliveryDays] = useState<string>("Ready Stock")
-  const [taxPercent, setTaxPercent] = useState<number>(0)
+  const [discountPercent, setDiscountPercent] = useState<number>(0)
 
   // ---- Products
   const [allProducts, setAllProducts] = useState<Product[]>([])
@@ -176,9 +176,22 @@ export default function CreateQuotationPage() {
   }
 
   // Totals
-  const subtotal = useMemo(() => items.reduce((sum, i) => sum + i.quantity * i.unitPrice, 0), [items])
-  const taxAmount = useMemo(() => Math.round((subtotal * taxPercent) / 100), [subtotal, taxPercent])
-  const grandTotal = useMemo(() => subtotal + taxAmount, [subtotal, taxAmount])
+
+const subtotal = useMemo(
+  () => items.reduce((sum, i) => sum + i.quantity * i.unitPrice, 0),
+  [items]
+);
+
+const discountAmount = useMemo(
+  () => Math.round((subtotal * discountPercent) / 100),
+  [subtotal, discountPercent]
+);
+
+const grandTotal = useMemo(
+  () => subtotal - discountAmount,
+  [subtotal, discountAmount]
+);
+
 
   // Save (real API)
   async function handleSaveQuotation() {
@@ -197,9 +210,9 @@ export default function CreateQuotationPage() {
         quoteDate,
         quoteTo,
         validityDays,
-        taxPercent,
+        discountPercent, // Assuming no discount for now
         subtotal,
-        taxAmount,
+        discountAmount,
         grandTotal,
         message: "", // You can add a message field to the form if needed
         items: items.map((item) => ({
@@ -323,12 +336,12 @@ export default function CreateQuotationPage() {
           />
         </div>
         <div>
-          <label className="block text-sm text-gray-600 mb-1">Tax (%)</label>
+          <label className="block text-sm text-gray-600 mb-1">Discount (%)</label>
           <input
             type="number"
             min={0}
-            value={taxPercent}
-            onChange={(e) => setTaxPercent(Number(e.target.value || 0))}
+            value={discountPercent}
+            onChange={(e) => setDiscountPercent(Number(e.target.value || 0))}
             className="w-full border rounded-lg px-3 py-2"
           />
         </div>
@@ -453,8 +466,8 @@ export default function CreateQuotationPage() {
             <span>{pk(subtotal)}</span>
           </div>
           <div className="flex items-center justify-between text-sm text-gray-700">
-            <span>Tax ({taxPercent}%)</span>
-            <span>{pk(taxAmount)}</span>
+            <span>Discount ({discountPercent}%)</span>
+            <span>{pk(discountAmount)}</span>
           </div>
           <div className="flex items-center justify-between font-semibold text-gray-900">
             <span>Grand Total</span>

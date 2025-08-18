@@ -41,8 +41,8 @@ model Quotation {
   quoteNo      String          @unique
   quoteTo      String
   subtotal     Float           @default(0)
-  taxAmount    Float           @default(0)
-  taxPercent   Float           @default(0)
+  discountAmount    Float           @default(0)
+  discountPercent   Float           @default(0)
   updatedAt    DateTime        @updatedAt
   validityDays Int             @default(15)
   deliveryDays String          @default("Ready Stock")

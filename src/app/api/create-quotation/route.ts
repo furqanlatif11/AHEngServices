@@ -15,9 +15,9 @@ interface QuotationInput {
   quoteDate: string
   quoteTo: string
   validityDays?: number
-  taxPercent?: number
+  discountPercent?: number
   subtotal?: number
-  taxAmount?: number
+  discountAmount?: number
   grandTotal?: number
   message?: string
   items: QuotationItemInput[]
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
   try {
     const body: QuotationInput = await request.json()
 
-    const { quoteNo, quoteDate, quoteTo, validityDays, taxPercent, subtotal, taxAmount, grandTotal, message, items } =
+    const { quoteNo, quoteDate, quoteTo, validityDays, discountPercent, subtotal, discountAmount, grandTotal, message, items } =
       body
 
     // Validate required fields
@@ -45,9 +45,9 @@ export async function POST(request: NextRequest) {
           quoteDate: new Date(quoteDate),
           quoteTo,
           validityDays: validityDays ?? 15,
-          taxPercent: taxPercent ?? 0,
+          discountPercent: discountPercent ?? 0,
           subtotal: subtotal ?? 0,
-          taxAmount: taxAmount ?? 0,
+          discountAmount: discountAmount ?? 0,
           grandTotal: grandTotal ?? 0,
           message: message ?? null,
           status: "pending",
