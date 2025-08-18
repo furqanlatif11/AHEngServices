@@ -59,6 +59,7 @@ export default function CreateQuotationPage() {
   const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo())
   const [quoteTo, setQuoteTo] = useState<string>("")
   const [validityDays, setValidityDays] = useState<number>(15)
+  const [deliveryDays, setDeliveryDays] = useState<string>("Ready Stock")
   const [taxPercent, setTaxPercent] = useState<number>(0)
 
   // ---- Products
@@ -328,6 +329,16 @@ export default function CreateQuotationPage() {
             min={0}
             value={taxPercent}
             onChange={(e) => setTaxPercent(Number(e.target.value || 0))}
+            className="w-full border rounded-lg px-3 py-2"
+          />
+        </div>
+        <div>
+          <label className="block text-sm text-gray-600 mb-1">Delivery (Days)</label>
+          <input
+            type="string"
+            min={1}
+            value={deliveryDays}
+            onChange={(e) => setDeliveryDays(String(e.target.value || "Ready Stock"))}
             className="w-full border rounded-lg px-3 py-2"
           />
         </div>

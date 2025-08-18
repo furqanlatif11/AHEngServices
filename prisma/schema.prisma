@@ -1,73 +1,66 @@
-// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
-generator client {
-  provider = "prisma-client-js"
-}
-
 model User {
   id        String   @id @default(cuid())
   name      String
   email     String   @unique
-  password  String // hashed password if using auth
-  role      String   @default("user") // admin, user etc
+  password  String
+  role      String   @default("user")
   createdAt DateTime @default(now())
 }
 
 model Product {
-  id          String   @id @default(cuid())
-  name        String
-  description String?
-  category    String?
-  price       Float
-  supplier    String?
-  location    String?
-  condition   String?
-  inStock     Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  // Relations
+  id             String          @id @default(cuid())
+  name           String
+  description    String?
+  price          Float
+  inStock        Boolean         @default(true)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  category       String?
+  condition      String?
+  location       String?
+  supplier       String?
   quotationItems QuotationItem[]
 }
 
 model Quotation {
-  id           String   @id @default(cuid())
-  quoteNo      String   @unique // QTN-202412-123 format
-  quoteDate    DateTime // Date of quotation
-  quoteTo      String   // Customer/Company name
-  validityDays Int      @default(15) // Validity period in days
-  taxPercent   Float    @default(0) // Tax percentage
-  subtotal     Float    @default(0) // Calculated subtotal
-  taxAmount    Float    @default(0) // Calculated tax amount
-  grandTotal   Float    @default(0) // Final total amount
-  status       String   @default("pending") // pending, approved, rejected, sent
-  message      String? // Optional notes/message
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-
-  // Relations
-  items QuotationItem[]
+  id           String          @id @default(cuid())
+  message      String?
+  status       String          @default("pending")
+  createdAt    DateTime        @default(now())
+  grandTotal   Float           @default(0)
+  quoteDate    DateTime
+  quoteNo      String          @unique
+  quoteTo      String
+  subtotal     Float           @default(0)
+  taxAmount    Float           @default(0)
+  taxPercent   Float           @default(0)
+  updatedAt    DateTime        @updatedAt
+  validityDays Int             @default(15)
+  deliveryDays String          @default("Ready Stock")
+  items        QuotationItem[]
 }
 
 model QuotationItem {
-  id          String @id @default(cuid())
+  id          String    @id @default(cuid())
   quotationId String
   productId   String
-  name        String // Product name at time of quotation
-  description String? // Product description at time of quotation
   quantity    Int
-  unit        String @default("Nos") // Nos, Kg, Litre, Box, Pack
-  unitPrice   Float // Price per unit at time of quotation
-  totalPrice  Float // quantity * unitPrice (calculated)
-
-  // Relations
-  product   Product   @relation(fields: [productId], references: [id])
-  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+  description String?
+  name        String
+  totalPrice  Float
+  unit        String    @default("Nos")
+  unitPrice   Float
+  product     Product   @relation(fields: [productId], references: [id])
+  quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
 
   @@index([quotationId])
   @@index([productId])
