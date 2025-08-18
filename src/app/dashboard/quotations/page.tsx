@@ -111,59 +111,78 @@ export default function QuotationsPage() {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-        <div className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+        <div className="p-6 bg-primaryBlue  rounded-2xl shadow hover:shadow-md transition">
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
+            <div className="p-3 bg-blue-100 text-primaryBlue rounded-xl">
               <FileText className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-800">
-                Create New
-              </h3>
-              <p className="text-sm text-gray-500">Start a new quotation</p>
+              <h3 className="text-lg font-semibold text-white">Create New</h3>
+              <p className="text-sm text-white">Start a new quotation</p>
             </div>
           </div>
           <Link
             href="/dashboard/quotations/create-quotation"
-            className="inline-block mt-4 px-4 py-2 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            className="inline-block mt-6 px-4 py-2 text-sm w-full text-center font-medium bg-white text-primaryBlue rounded-lg hover:bg-blue-100"
           >
-            Create
+            Create +
+          </Link>
+        </div>
+        <div className="p-6 bg-gray-900 rounded-2xl shadow hover:shadow-md transition">
+          <div className="flex items-center gap-4">
+            <div className="p-3 bg-gray-800 text-white rounded-xl">
+              <ClipboardList className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-white">
+                Manage Quotations
+              </h3>
+              <p className="text-sm text-gray-300">
+                View, edit or delete existing quotations
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/dashboard/quotations"
+            className="inline-block mt-6 px-4 py-2 text-sm w-full text-center font-medium bg-white text-gray-900 rounded-lg hover:bg-gray-200"
+          >
+            Manage
           </Link>
         </div>
 
-        <div className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+        <div className="p-6 bg-green-600 rounded-2xl shadow hover:shadow-md transition">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-green-100 text-green-600 rounded-xl">
               <ClipboardList className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-800">
+              <h3 className="text-lg font-semibold text-white">
                 Total Quotations
               </h3>
-              <p className="text-sm text-gray-500">All saved quotations</p>
+              <p className="text-sm text-white">All saved quotations</p>
             </div>
           </div>
-          <p className="mt-4 text-3xl font-bold text-gray-800">
+          <p className="mt-4 text-5xl font-bold text-white">
             {quotations.length}
           </p>
         </div>
 
-        <div className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+        {/* <div className="p-6 bg-yellow-600 rounded-2xl shadow hover:shadow-md transition">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-yellow-100 text-yellow-600 rounded-xl">
               <FileText className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-800">
+              <h3 className="text-lg font-semibold text-white">
                 Pending Quotations
               </h3>
-              <p className="text-sm text-gray-500">Awaiting approval</p>
+              <p className="text-sm text-white">Awaiting approval</p>
             </div>
           </div>
-          <p className="mt-4 text-3xl font-bold text-gray-800">
+          <p className="mt-4 text-5xl font-bold text-white">
             {quotations.filter((q) => q.status === "pending").length}
           </p>
-        </div>
+        </div> */}
       </div>
 
       {/* Search */}
