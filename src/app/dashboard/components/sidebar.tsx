@@ -6,7 +6,7 @@ import {
   LayoutDashboard,
   Package,
   FileText,
-  Settings, 
+  Settings,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -14,10 +14,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const menuItems = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Products", href: "/dashboard/products", icon: Package },
-  { name: "Quotations", href: "/dashboard/quotations", icon: FileText },
-  { name: "Settings", href: "/dashboard/settings", icon: Settings },
+  { name: "Dashboard", href: ["/dashboard"], icon: LayoutDashboard },
+  { name: "Products", href: ["/dashboard/products"], icon: Package },
+  { name: "Quotations", href: ["/dashboard/quotations", "/dashboard/quotations/create-quotation"], icon: FileText },
+  { name: "Settings", href: ["/dashboard/settings"], icon: Settings },
 ];
 
 export default function Sidebar() {
@@ -41,15 +41,15 @@ export default function Sidebar() {
 
       {/* Sidebar content */}
       <div className="flex flex-col h-full p-4">
-       <img src="/assets/images/logo.svg" alt="Logo" className="w-32" />
+        <img src="/assets/images/logo.svg" alt="Logo" className="w-32" />
 
         <nav className="flex-1 space-y-2 mt-10">
           {menuItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive = item.href.some((link) => pathname === link);
             return (
               <Link
                 key={item.name}
-                href={item.href}
+                href={item.href[0]} // Always pass a string to Link
                 className={cn(
                   "flex items-center rounded-md px-3 py-2 text-gray-700 transition-colors",
                   collapsed ? "justify-center" : "space-x-2",
