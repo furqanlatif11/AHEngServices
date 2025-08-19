@@ -89,7 +89,7 @@ export default function AddProductModal({ onClose, product }: Props) {
 
     try {
       const res = await fetch(
-        product ? `/api/products/${product.id}` : "/api/products",
+        product ? `/api/products/${product.id}` : "/api/products/create",
         {
           method: product ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
@@ -275,7 +275,7 @@ export default function AddProductModal({ onClose, product }: Props) {
               </select>
             </div>
             <div>
-              <label className="block text                -gray-600 mb-1 font-medium">
+              <label className="block text-gray-600 mb-1 font-medium">
                 Description
               </label>
               <textarea

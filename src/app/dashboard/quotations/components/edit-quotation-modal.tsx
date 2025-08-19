@@ -1,0 +1,240 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { Quotation } from "@/types/quotation";
+
+import Modal from "./modal";
+import { calculateQuotationTotals } from "@/app/utils/quotationCalculations";
+
+interface EditQuotationModalProps {
+  quotation: Quotation;
+  onClose: () => void;
+  onUpdate: (quotation: Quotation) => void;
+}
+
+export default function EditQuotationModal({
+  quotation,
+  onClose,
+  onUpdate,
+}: EditQuotationModalProps) {
+  const [editQuotation, setEditQuotation] = useState<Quotation>(quotation);
+
+  // Recalculate totals whenever items or discount changes
+  useEffect(() => {
+    const { subtotal, discountAmount, grandTotal } = calculateQuotationTotals(
+      editQuotation.items,
+      editQuotation.discountPercent || 0
+    );
+
+    setEditQuotation(prev => ({
+      ...prev,
+      subtotal,
+      discountAmount,
+      grandTotal
+    }));
+  }, [editQuotation.items, editQuotation.discountPercent]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onUpdate(editQuotation);
+  };
+
+  const updateItem = (index: number, field: keyof typeof editQuotation.items[0], value: any) => {
+    const updatedItems = [...editQuotation.items];
+    updatedItems[index] = { ...updatedItems[index], [field]: value };
+    
+    // Recalculate total price for the item if quantity or unitPrice changed
+    if (field === 'quantity' || field === 'unitPrice') {
+      updatedItems[index].totalPrice = updatedItems[index].quantity * updatedItems[index].unitPrice;
+    }
+    
+    setEditQuotation(prev => ({ ...prev, items: updatedItems }));
+  };
+
+  return (
+    <Modal title="Edit Quotation" onClose={onClose}>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Quotation Meta */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-semibold mb-1">Quote No</label>
+            <input
+              type="text"
+              className="w-full border px-3 py-2 rounded"
+              value={editQuotation.quoteNo}
+              onChange={(e) =>
+                setEditQuotation({ ...editQuotation, quoteNo: e.target.value })
+              }
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-1">Client</label>
+            <input
+              type="text"
+              className="w-full border px-3 py-2 rounded"
+              value={editQuotation.quoteTo}
+              onChange={(e) =>
+                setEditQuotation({ ...editQuotation, quoteTo: e.target.value })
+              }
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-1">
+              Quote Date
+            </label>
+            <input
+              type="date"
+              className="w-full border px-3 py-2 rounded"
+              value={
+                new Date(editQuotation.quoteDate).toISOString().split("T")[0]
+              }
+              onChange={(e) =>
+                setEditQuotation({
+                  ...editQuotation,
+                  quoteDate: e.target.value,
+                })
+              }
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-1">
+              Validity (days)
+            </label>
+            <input
+              type="number"
+              className="w-full border px-3 py-2 rounded"
+              value={editQuotation.validityDays || 0}
+              onChange={(e) =>
+                setEditQuotation({
+                  ...editQuotation,
+                  validityDays: Number(e.target.value),
+                })
+              }
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-1">
+              Discount %
+            </label>
+            <input
+              type="number"
+              step="0.01"
+              className="w-full border px-3 py-2 rounded"
+              value={editQuotation.discountPercent ?? 0}
+              onChange={(e) =>
+                setEditQuotation({
+                  ...editQuotation,
+                  discountPercent: Number(e.target.value),
+                })
+              }
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-1">Status</label>
+            <select
+              className="w-full border px-3 py-2 rounded"
+              value={editQuotation.status}
+              onChange={(e) =>
+                setEditQuotation({ ...editQuotation, status: e.target.value })
+              }
+            >
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Items Section */}
+        <div className="overflow-x-auto mt-4">
+          <h4 className="text-md font-semibold mb-2">Quotation Items</h4>
+          <table className="w-full border-collapse border border-gray-300 text-gray-700">
+            <thead className="bg-gray-100">
+              <tr>
+                <th className="border px-2 py-1 text-left w-10">S.No</th>
+                <th className="border px-2 py-1 text-left">Description</th>
+                <th className="border px-2 py-1 text-left w-24">Unit</th>
+                <th className="border px-2 py-1 text-left w-24">Quantity</th>
+                <th className="border px-2 py-1 text-left w-32">Unit Price</th>
+                <th className="border px-2 py-1 text-left w-32">Total Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {editQuotation.items.map((item, idx) => (
+                <tr key={item.id} className="align-top">
+                  <td className="border px-2 py-1">{idx + 1}</td>
+                  <td className="border px-2 py-1">
+                    <textarea
+                      className="w-full resize-none border-none p-0 m-0"
+                      value={item.description || ""}
+                      onChange={(e) => updateItem(idx, 'description', e.target.value)}
+                    />
+                  </td>
+                  <td className="border px-2 py-1">
+                    <input
+                      type="text"
+                      className="w-full border-none p-0"
+                      value={item.unit}
+                      onChange={(e) => updateItem(idx, 'unit', e.target.value)}
+                    />
+                  </td>
+                  <td className="border px-2 py-1">
+                    <input
+                      type="number"
+                      className="w-full border-none p-0"
+                      value={item.quantity}
+                      onChange={(e) => updateItem(idx, 'quantity', Number(e.target.value))}
+                    />
+                  </td>
+                  <td className="border px-2 py-1">
+                    <input
+                      type="number"
+                      step="0.01"
+                      className="w-full border-none p-0"
+                      value={item.unitPrice}
+                      onChange={(e) => updateItem(idx, 'unitPrice', Number(e.target.value))}
+                    />
+                  </td>
+                  <td className="border px-2 py-1 text-right">
+                    {item.totalPrice.toFixed(2)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Totals */}
+        <div className="mt-4 text-right border-t pt-3 space-y-1">
+          <p>
+            <b>Subtotal:</b> PKR {editQuotation.subtotal?.toFixed(2)}
+          </p>
+          <p>
+            <b>Discount ({editQuotation.discountPercent ?? 0}%):</b> PKR{" "}
+            {editQuotation.discountAmount?.toFixed(2)}
+          </p>
+          <p className="text-lg">
+            <b>Grand Total:</b> PKR {editQuotation.grandTotal?.toFixed(2)}
+          </p>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex justify-end gap-2 mt-4">
+          <button
+            type="button"
+            className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300"
+            onClick={onClose}
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+          >
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </Modal>
+  );
+}

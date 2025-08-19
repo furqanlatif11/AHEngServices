@@ -52,9 +52,7 @@ export default function ProductsPage() {
         method: "DELETE",
       });
       if (res.ok) {
-        setProducts((prev) =>
-          prev.filter((p) => p.id !== deletingProduct.id)
-        );
+        setProducts((prev) => prev.filter((p) => p.id !== deletingProduct.id));
       } else {
         alert("Failed to delete product");
       }
@@ -107,8 +105,12 @@ export default function ProductsPage() {
               <th className="px-6 py-3 text-center text-lg font-medium">
                 Category
               </th>
-              <th className="px-6 py-3 text-center text-lg font-medium">Price</th>
-              <th className="px-6 py-3 text-center text-lg font-medium">Actions</th>
+              <th className="px-6 py-3 text-center text-lg font-medium">
+                Price
+              </th>
+              <th className="px-6 py-3 text-center text-lg font-medium">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
@@ -133,8 +135,12 @@ export default function ProductsPage() {
                   } hover:bg-blue-200 transition-colors`}
                 >
                   <td className="px-6 py-4 whitespace-nowrap">{p.name}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-center">{p.category}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-center">${p.price}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-center">
+                    {p.category}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-center">
+                    ${p.price}
+                  </td>
                   <td className="px-6 py-4 whitespace-nowrap flex gap-2 justify-center">
                     <button
                       title="View"
