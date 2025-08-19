@@ -60,6 +60,7 @@ export default function QuotationsPage() {
       ) : (
         <QuotationTable
           loading={loading}
+           limit={15}
           quotations={quotations.filter((q) =>
             [q.quoteNo, q.quoteTo].some((field) =>
               field?.toLowerCase().includes(search.toLowerCase())

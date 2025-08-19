@@ -16,7 +16,7 @@ import { usePathname } from "next/navigation";
 const menuItems = [
   { name: "Dashboard", href: ["/dashboard"], icon: LayoutDashboard },
   { name: "Products", href: ["/dashboard/products"], icon: Package },
-  { name: "Quotations", href: ["/dashboard/quotations", "/dashboard/quotations/create-quotation"], icon: FileText },
+  { name: "Quotations", href: ["/dashboard/quotations", "/dashboard/quotations/create-quotation", "/dashboard/quotations/all-quotations"], icon: FileText },
   { name: "Settings", href: ["/dashboard/settings"], icon: Settings },
 ];
 

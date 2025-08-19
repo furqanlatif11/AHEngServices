@@ -25,12 +25,13 @@ export default function EditQuotationModal({
       editQuotation.items,
       editQuotation.discountPercent || 0
     );
+    
 
-    setEditQuotation(prev => ({
+    setEditQuotation((prev) => ({
       ...prev,
       subtotal,
       discountAmount,
-      grandTotal
+      grandTotal,
     }));
   }, [editQuotation.items, editQuotation.discountPercent]);
 
@@ -39,16 +40,44 @@ export default function EditQuotationModal({
     onUpdate(editQuotation);
   };
 
-  const updateItem = (index: number, field: keyof typeof editQuotation.items[0], value: any) => {
+  useEffect(() => {
+  setEditQuotation(quotation);
+}, [quotation]);
+
+// Recalculate totals whenever items or discount changes
+useEffect(() => {
+  const { subtotal, discountAmount, grandTotal } = calculateQuotationTotals(
+    editQuotation.items,
+    editQuotation.discountPercent || 0
+  );
+
+  setEditQuotation((prev) => ({
+    ...prev,
+    subtotal,
+    discountAmount,
+    grandTotal,
+  }));
+}, [editQuotation.items, editQuotation.discountPercent]);
+
+  const updateItem = (
+    index: number,
+    field: keyof typeof editQuotation.items[0],
+    value: any
+  ) => {
     const updatedItems = [...editQuotation.items];
     updatedItems[index] = { ...updatedItems[index], [field]: value };
-    
-    // Recalculate total price for the item if quantity or unitPrice changed
-    if (field === 'quantity' || field === 'unitPrice') {
-      updatedItems[index].totalPrice = updatedItems[index].quantity * updatedItems[index].unitPrice;
+
+    if (field === "quantity" || field === "unitPrice") {
+      updatedItems[index].totalPrice =
+        updatedItems[index].quantity * updatedItems[index].unitPrice;
     }
-    
-    setEditQuotation(prev => ({ ...prev, items: updatedItems }));
+
+    setEditQuotation((prev) => ({ ...prev, items: updatedItems }));
+  };
+
+  const removeItem = (index: number) => {
+    const updatedItems = editQuotation.items.filter((_, i) => i !== index);
+    setEditQuotation((prev) => ({ ...prev, items: updatedItems }));
   };
 
   return (
@@ -56,7 +85,8 @@ export default function EditQuotationModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Quotation Meta */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
+          {/* Meta fields here... (same as before) */}
+           <div>
             <label className="block text-sm font-semibold mb-1">Quote No</label>
             <input
               type="text"
@@ -151,23 +181,26 @@ export default function EditQuotationModal({
           <table className="w-full border-collapse border border-gray-300 text-gray-700">
             <thead className="bg-gray-100">
               <tr>
-                <th className="border px-2 py-1 text-left w-10">S.No</th>
-                <th className="border px-2 py-1 text-left">Description</th>
-                <th className="border px-2 py-1 text-left w-24">Unit</th>
-                <th className="border px-2 py-1 text-left w-24">Quantity</th>
-                <th className="border px-2 py-1 text-left w-32">Unit Price</th>
-                <th className="border px-2 py-1 text-left w-32">Total Price</th>
+                <th className="border px-2 py-1 w-10">S.No</th>
+                <th className="border px-2 py-1">Description</th>
+                <th className="border px-2 py-1 w-24">Unit</th>
+                <th className="border px-2 py-1 w-24">Quantity</th>
+                <th className="border px-2 py-1 w-32">Unit Price</th>
+                <th className="border px-2 py-1 w-32">Total Price</th>
+                <th className="border px-2 py-1 w-20 text-center">Action</th>
               </tr>
             </thead>
             <tbody>
               {editQuotation.items.map((item, idx) => (
                 <tr key={item.id} className="align-top">
-                  <td className="border px-2 py-1">{idx + 1}</td>
+                  <td className="border px-2 py-1 text-center">{idx + 1}</td>
                   <td className="border px-2 py-1">
                     <textarea
                       className="w-full resize-none border-none p-0 m-0"
                       value={item.description || ""}
-                      onChange={(e) => updateItem(idx, 'description', e.target.value)}
+                      onChange={(e) =>
+                        updateItem(idx, "description", e.target.value)
+                      }
                     />
                   </td>
                   <td className="border px-2 py-1">
@@ -175,7 +208,9 @@ export default function EditQuotationModal({
                       type="text"
                       className="w-full border-none p-0"
                       value={item.unit}
-                      onChange={(e) => updateItem(idx, 'unit', e.target.value)}
+                      onChange={(e) =>
+                        updateItem(idx, "unit", e.target.value)
+                      }
                     />
                   </td>
                   <td className="border px-2 py-1">
@@ -183,7 +218,9 @@ export default function EditQuotationModal({
                       type="number"
                       className="w-full border-none p-0"
                       value={item.quantity}
-                      onChange={(e) => updateItem(idx, 'quantity', Number(e.target.value))}
+                      onChange={(e) =>
+                        updateItem(idx, "quantity", Number(e.target.value))
+                      }
                     />
                   </td>
                   <td className="border px-2 py-1">
@@ -192,11 +229,22 @@ export default function EditQuotationModal({
                       step="0.01"
                       className="w-full border-none p-0"
                       value={item.unitPrice}
-                      onChange={(e) => updateItem(idx, 'unitPrice', Number(e.target.value))}
+                      onChange={(e) =>
+                        updateItem(idx, "unitPrice", Number(e.target.value))
+                      }
                     />
                   </td>
                   <td className="border px-2 py-1 text-right">
                     {item.totalPrice.toFixed(2)}
+                  </td>
+                  <td className="border px-2 py-1 text-center">
+                    <button
+                      type="button"
+                      onClick={() => removeItem(idx)}
+                      className="px-2 py-1 text-xs bg-red-500 text-white rounded hover:bg-red-600"
+                    >
+                      Remove
+                    </button>
                   </td>
                 </tr>
               ))}
