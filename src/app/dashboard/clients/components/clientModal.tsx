@@ -109,26 +109,28 @@ export default function ClientModal({
         ) : (
           <div className="flex flex-col md:flex-row p-6 gap-6">
             <div className="flex-1 space-y-4">
-              {[
-                "clientName",
-                "contactPerson",
-                "email",
-                "phone",
-                "address",
-                "city",
-                "country",
-                "industry",
-              ].map((key) => (
+              {(
+                [
+                  "clientName",
+                  "contactPerson",
+                  "email",
+                  "phone",
+                  "address",
+                  "city",
+                  "country",
+                  "industry",
+                ] as (keyof Client)[]
+              ).map((key) => (
                 <div key={key}>
                   <label className="block text-sm font-medium text-gray-700">
                     {LABELS[key]}
                   </label>
                   {mode === "view" ? (
-                    <p className="text-gray-900">{(form as any)[key] || "-"}</p>
+                    <p className="text-gray-900">{form[key] || "-"}</p>
                   ) : (
                     <input
                       type="text"
-                      value={(form as any)[key] || ""}
+                      value={form[key] || ""}
                       onChange={(e) =>
                         setForm({ ...form, [key]: e.target.value })
                       }
