@@ -9,6 +9,7 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
+  User,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,7 +18,7 @@ const menuItems = [
   { name: "Dashboard", href: ["/dashboard"], icon: LayoutDashboard },
   { name: "Products", href: ["/dashboard/products"], icon: Package },
   { name: "Quotations", href: ["/dashboard/quotations", "/dashboard/quotations/create-quotation", "/dashboard/quotations/all-quotations"], icon: FileText },
-  { name: "Settings", href: ["/dashboard/settings"], icon: Settings },
+  { name: "Clients", href: ["/dashboard/clients"], icon: User },
 ];
 
 export default function Sidebar() {

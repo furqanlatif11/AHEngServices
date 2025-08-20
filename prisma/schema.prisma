@@ -32,21 +32,23 @@ model Product {
 }
 
 model Quotation {
-  id           String          @id @default(cuid())
-  message      String?
-  status       String          @default("pending")
-  createdAt    DateTime        @default(now())
-  grandTotal   Float           @default(0)
-  quoteDate    DateTime
-  quoteNo      String          @unique
-  quoteTo      String
-  subtotal     Float           @default(0)
-  discountAmount    Float           @default(0)
-  discountPercent   Float           @default(0)
-  updatedAt    DateTime        @updatedAt
-  validityDays Int             @default(15)
-  deliveryDays String          @default("Ready Stock")
-  items        QuotationItem[]
+  id              String          @id @default(cuid())
+  message         String?
+  status          String          @default("pending")
+  createdAt       DateTime        @default(now())
+  grandTotal      Float           @default(0)
+  quoteDate       DateTime
+  quoteNo         String          @unique
+  quoteTo         String
+  subtotal        Float           @default(0)
+  discountAmount  Float           @default(0)
+  discountPercent Float           @default(0)
+  updatedAt       DateTime        @updatedAt
+  validityDays    Int             @default(15)
+  deliveryDays    String          @default("Ready Stock")
+  items           QuotationItem[]
+  clientId        String
+  client          Client          @relation(fields: [clientId], references: [id])
 }
 
 model QuotationItem {
@@ -64,6 +66,30 @@ model QuotationItem {
 
   @@index([quotationId])
   @@index([productId])
+}
+
+model Client {
+  id            String  @id @default(cuid())
+  clientName    String
+  contactPerson String?
+  email         String? @unique
+  phone         String?
+  address       String?
+  city          String?
+  country       String? @default("Pakistan")
+  industry      String?
+  clientNTN     String?
+  clientGST     String?
+  sitePerson    String?
+  siteAddress   String?
+  sitePersonContact     String?
+  
+
+  // Relations
+  quotations Quotation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Setting {

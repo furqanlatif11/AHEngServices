@@ -1,6 +1,6 @@
 import Sidebar from "./components/sidebar";
 import Topbar from "./components/topbar";
-
+import { Toaster } from "react-hot-toast";
 
 export default function DashboardLayout({
   children,
@@ -19,6 +19,7 @@ export default function DashboardLayout({
 
         {/* Page content */}
         <main className="flex-1 p-6 overflow-y-auto">{children}</main>
+         <Toaster position="bottom-right" reverseOrder={false} />
       </div>
     </div>
   );
