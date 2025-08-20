@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Quotation } from "@/types/quotation";
+import { Quotation, QuotationItem } from "@/types/quotation";
 
 import Modal from "./modal";
 import { calculateQuotationTotals } from "@/app/utils/quotationCalculations";
@@ -25,7 +25,6 @@ export default function EditQuotationModal({
       editQuotation.items,
       editQuotation.discountPercent || 0
     );
-    
 
     setEditQuotation((prev) => ({
       ...prev,
@@ -41,28 +40,28 @@ export default function EditQuotationModal({
   };
 
   useEffect(() => {
-  setEditQuotation(quotation);
-}, [quotation]);
+    setEditQuotation(quotation);
+  }, [quotation]);
 
-// Recalculate totals whenever items or discount changes
-useEffect(() => {
-  const { subtotal, discountAmount, grandTotal } = calculateQuotationTotals(
-    editQuotation.items,
-    editQuotation.discountPercent || 0
-  );
+  // Recalculate totals whenever items or discount changes
+  useEffect(() => {
+    const { subtotal, discountAmount, grandTotal } = calculateQuotationTotals(
+      editQuotation.items,
+      editQuotation.discountPercent || 0
+    );
 
-  setEditQuotation((prev) => ({
-    ...prev,
-    subtotal,
-    discountAmount,
-    grandTotal,
-  }));
-}, [editQuotation.items, editQuotation.discountPercent]);
+    setEditQuotation((prev) => ({
+      ...prev,
+      subtotal,
+      discountAmount,
+      grandTotal,
+    }));
+  }, [editQuotation.items, editQuotation.discountPercent]);
 
-  const updateItem = (
+  const updateItem = <K extends keyof QuotationItem>(
     index: number,
-    field: keyof typeof editQuotation.items[0],
-    value: any
+    field: K,
+    value: QuotationItem[K]
   ) => {
     const updatedItems = [...editQuotation.items];
     updatedItems[index] = { ...updatedItems[index], [field]: value };
@@ -86,7 +85,7 @@ useEffect(() => {
         {/* Quotation Meta */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Meta fields here... (same as before) */}
-           <div>
+          <div>
             <label className="block text-sm font-semibold mb-1">Quote No</label>
             <input
               type="text"
@@ -208,9 +207,7 @@ useEffect(() => {
                       type="text"
                       className="w-full border-none p-0"
                       value={item.unit}
-                      onChange={(e) =>
-                        updateItem(idx, "unit", e.target.value)
-                      }
+                      onChange={(e) => updateItem(idx, "unit", e.target.value)}
                     />
                   </td>
                   <td className="border px-2 py-1">
