@@ -15,6 +15,7 @@ export interface Quotation {
   quoteDate: string;
   quoteTo: string;
   validityDays?: number;
+  deliveryDays?: string;
   discountPercent?: number;
   subtotal?: number;
   discountAmount?: number;

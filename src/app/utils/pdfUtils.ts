@@ -64,7 +64,7 @@ export async function downloadQuotationPDF(
     },
     { label: "Quote #", value: quotation.quoteNo },
     { label: "Validity", value: quotation.validityDays ?? "30 Days" },
-    { label: "Delivery", value: quotation.delivery ?? "2 Weeks" },
+    { label: "Delivery", value: quotation.deliveryDays ?? "2 Weeks" },
   ];
 
   doc.setFontSize(9);
