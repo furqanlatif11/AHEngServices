@@ -1,13 +1,23 @@
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+type RouteContext = {
+  params: { id: string };
+};
+
+export async function GET(req: NextRequest, context: RouteContext) {
   try {
+    const { id } = context.params;
+
     const quotation = await prisma.quotation.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: { items: true },
     });
-    if (!quotation) return NextResponse.json({ error: "Quotation not found" }, { status: 404 });
+
+    if (!quotation) {
+      return NextResponse.json({ error: "Quotation not found" }, { status: 404 });
+    }
+
     return NextResponse.json(quotation);
   } catch (error) {
     console.error(error);
@@ -15,11 +25,12 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   }
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, context: RouteContext) {
   try {
-    await prisma.quotation.delete({
-      where: { id: params.id },
-    });
+    const { id } = context.params;
+
+    await prisma.quotation.delete({ where: { id } });
+
     return NextResponse.json({ message: "Quotation deleted successfully" });
   } catch (error) {
     console.error(error);
@@ -27,11 +38,13 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
   }
 }
 
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, context: RouteContext) {
   try {
+    const { id } = context.params;
     const body = await req.json();
+
     const updated = await prisma.quotation.update({
-      where: { id: params.id },
+      where: { id },
       data: {
         quoteNo: body.quoteNo,
         quoteTo: body.quoteTo,
@@ -45,6 +58,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
         status: body.status,
       },
     });
+
     return NextResponse.json(updated);
   } catch (error) {
     console.error(error);
