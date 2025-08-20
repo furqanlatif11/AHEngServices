@@ -56,7 +56,7 @@ export default function ClientModal({
       onSubmit?.(updatedClient); // notify parent
       toast.success("Client updated successfully");
       setOpen(false);
-    } catch (err) {
+    } catch {
       toast.error("Failed to update client");
     } finally {
       setLoading(false);
@@ -74,7 +74,7 @@ export default function ClientModal({
       onDeleteConfirm?.(client.id); // notify parent
       toast.success("Client deleted successfully");
       setOpen(false);
-    } catch (err) {
+    } catch {
       toast.error("Failed to delete client");
     } finally {
       setLoading(false);
@@ -139,23 +139,25 @@ export default function ClientModal({
               ))}
             </div>
             <div className="flex-1 space-y-4">
-              {[
-                "clientNTN",
-                "clientGST",
-                "sitePerson",
-                "siteAddress",
-                "sitePersonContact",
-              ].map((key) => (
+              {(
+                [
+                  "clientNTN",
+                  "clientGST",
+                  "sitePerson",
+                  "siteAddress",
+                  "sitePersonContact",
+                ] as (keyof Client)[]
+              ).map((key) => (
                 <div key={key}>
                   <label className="block text-sm font-medium text-gray-700">
                     {LABELS[key]}
                   </label>
                   {mode === "view" ? (
-                    <p className="text-gray-900">{(form as any)[key] || "-"}</p>
+                    <p className="text-gray-900">{form[key] || "-"}</p>
                   ) : (
                     <input
                       type="text"
-                      value={(form as any)[key] || ""}
+                      value={form[key] || ""}
                       onChange={(e) =>
                         setForm({ ...form, [key]: e.target.value })
                       }

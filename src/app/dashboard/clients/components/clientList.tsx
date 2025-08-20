@@ -10,7 +10,7 @@ type Props = {
   onDelete?: (c: Client) => void;
 };
 
-export default function ClientList({ clients, onView, onEdit, onDelete }: Props) {
+export default function ClientList({ clients }: Props) {
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
       <AnimatePresence>

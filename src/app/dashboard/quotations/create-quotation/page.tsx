@@ -67,7 +67,7 @@ export default function CreateQuotationPage() {
   // ---- Meta
   const [quoteDate, setQuoteDate] = useState<string>(todayISO());
   const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo());
-  const [quoteTo, setQuoteTo] = useState<string>("");
+  const [, setQuoteTo] = useState<string>("");
   const [validityDays, setValidityDays] = useState<number>(15);
   const [deliveryDays, setDeliveryDays] = useState<string>("Ready Stock");
   const [discountPercent, setDiscountPercent] = useState<number>(0);
