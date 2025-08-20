@@ -4,7 +4,6 @@
 import { useState } from "react";
 import { Quotation } from "@/types/quotation";
 import { useQuotations } from "@/hooks/useQuotation";
-import QuotationSummaryCards from "../components/summary-cards";
 import QuotationTable from "../components/quotation-table";
 import ViewQuotationModal from "../components/view-quotation-modal";
 import EditQuotationModal from "../components/edit-quotation-modal";

@@ -41,12 +41,12 @@ export default function QuotationsPage() {
   };
 
   return (
-    <div className="p-4 bg-white rounded-lg shadow-md">
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-2xl font-bold">Quotations</h1>
+    <div className=" bg-white rounded-lg shadow-md">
+      <div className="flex items-center justify-between mb-4 p-6 bg-primaryBlue text-white rounded-t-2xl">
+        <h1 className="text-3xl font-bold">Quotations</h1>
       </div>
       <QuotationSummaryCards quotations={quotations} />
-      <div className="mb-4">
+      <div className="mb-4 p-6">
         <input
           type="text"
           placeholder="Search quotations by quote number or client..."
@@ -56,8 +56,10 @@ export default function QuotationsPage() {
         />
       </div>
       {loading ? (
-        <div className="text-center">Loading...</div>
-      ) : (
+              <article className="flex text-center items-center justify-center w-full h-full p-6">
+                <article className="w-10 h-10 border-4 border-t-blue-500 border-gray-300 rounded-full animate-spin"></article>
+              </article>
+            ) : (
         <QuotationTable
           loading={loading}
            limit={15}

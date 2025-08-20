@@ -1,158 +1,186 @@
-"use client"
+"use client";
+import { Client } from "@/types/clients";
 
-import { useEffect, useMemo, useState } from "react"
-import { X, Info, Search, ChevronLeft, ChevronRight, Eye, Plus, Trash2 } from "lucide-react"
+import { useEffect, useMemo, useState } from "react";
+import {
+  X,
+  Info,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Plus,
+  Trash2,
+} from "lucide-react";
 
 type Product = {
-  id: string
-  name: string
-  category?: string | null
-  price: number
-  description?: string | null
-  supplier?: string | null
-  location?: string | null
-  condition?: string | null
-  inStock: boolean
-  createdAt?: string
-  updatedAt?: string
-}
+  id: string;
+  name: string;
+  category?: string | null;
+  price: number;
+  description?: string | null;
+  supplier?: string | null;
+  location?: string | null;
+  condition?: string | null;
+  inStock: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+};
 
 type SelectedItem = {
-  productId: string
-  name: string
-  description?: string | null // store description so we can show it
-  unitPrice: number
-  quantity: number
-  unit: string // e.g., "Nos", "Kg", "Litre", "Box"
-}
+  productId: string;
+  name: string;
+  description?: string | null; // store description so we can show it
+  unitPrice: number;
+  quantity: number;
+  unit: string; // e.g., "Nos", "Kg", "Litre", "Box"
+};
 
-const UNITS = ["Nos", "Kg", "Litre", "Box", "Pack"] as const
+const UNITS = ["Nos", "Kg", "Litre", "Box", "Pack"] as const;
 
 const currency = new Intl.NumberFormat("en-PK", {
   style: "currency",
   currency: "PKR",
   maximumFractionDigits: 0,
-})
+});
 
 function pk(n: number) {
-  return currency.format(n)
+  return currency.format(n);
 }
 
 function todayISO() {
-  const d = new Date()
-  const tzOff = d.getTimezoneOffset()
-  const local = new Date(d.getTime() - tzOff * 60000)
-  return local.toISOString().slice(0, 10) // yyyy-mm-dd
+  const d = new Date();
+  const tzOff = d.getTimezoneOffset();
+  const local = new Date(d.getTime() - tzOff * 60000);
+  return local.toISOString().slice(0, 10); // yyyy-mm-dd
 }
 
 function genQuoteNo(prefix = "QTN") {
-  const d = new Date()
-  const y = d.getFullYear()
-  const m = String(d.getMonth() + 1).padStart(2, "0")
-  const s = Math.floor(Math.random() * 900 + 100) // 3-digit
-  return `${prefix}-${y}${m}-${s}`
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const s = Math.floor(Math.random() * 900 + 100); // 3-digit
+  return `${prefix}-${y}${m}-${s}`;
 }
 
 export default function CreateQuotationPage() {
   // ---- Meta
-  const [quoteDate, setQuoteDate] = useState<string>(todayISO())
-  const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo())
-  const [quoteTo, setQuoteTo] = useState<string>("")
-  const [validityDays, setValidityDays] = useState<number>(15)
-  const [deliveryDays, setDeliveryDays] = useState<string>("Ready Stock")
-  const [discountPercent, setDiscountPercent] = useState<number>(0)
-
+  const [quoteDate, setQuoteDate] = useState<string>(todayISO());
+  const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo());
+  const [quoteTo, setQuoteTo] = useState<string>("");
+  const [validityDays, setValidityDays] = useState<number>(15);
+  const [deliveryDays, setDeliveryDays] = useState<string>("Ready Stock");
+  const [discountPercent, setDiscountPercent] = useState<number>(0);
+  const [clients, setClients] = useState<Client[]>([]);
+  const [selectedClientId, setSelectedClientId] = useState("");
   // ---- Products
-  const [allProducts, setAllProducts] = useState<Product[]>([])
-  const [isLoading, setIsLoading] = useState<boolean>(false)
-  const [loadError, setLoadError] = useState<string | null>(null)
+  const [allProducts, setAllProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   // ---- Drawer
-  const [showDrawer, setShowDrawer] = useState<boolean>(false)
+  const [showDrawer, setShowDrawer] = useState<boolean>(false);
 
   // ---- Filters / search / pagination (used in the drawer)
-  const [search, setSearch] = useState<string>("")
-  const [categoryFilter, setCategoryFilter] = useState<string>("All")
-  const [page, setPage] = useState<number>(1)
-  const pageSize = 10
+  const [search, setSearch] = useState<string>("");
+  const [categoryFilter, setCategoryFilter] = useState<string>("All");
+  const [page, setPage] = useState<number>(1);
+  const pageSize = 10;
 
   // ---- Selected quotation items
-  const [items, setItems] = useState<SelectedItem[]>([])
+  const [items, setItems] = useState<SelectedItem[]>([]);
 
   // ---- View modal
-  const [viewProduct, setViewProduct] = useState<Product | null>(null)
+  const [viewProduct, setViewProduct] = useState<Product | null>(null);
 
   // ---- Banner/Toast-like messages
-  const [banner, setBanner] = useState<{ type: "success" | "error" | "info"; text: string } | null>(null)
+  const [banner, setBanner] = useState<{
+    type: "success" | "error" | "info";
+    text: string;
+  } | null>(null);
 
   // Fetch products
   useEffect(() => {
-    let alive = true
+    let alive = true;
     async function run() {
-      setIsLoading(true)
-      setLoadError(null)
+      setIsLoading(true);
+      setLoadError(null);
       try {
         // Adjust endpoint if your list route differs
-        const res = await fetch("/api/products/create", { cache: "no-store" })
+        const res = await fetch("/api/products/create", { cache: "no-store" });
         if (!res.ok) {
-          const txt = await res.text()
-          throw new Error(`Failed to fetch products: ${res.status} ${txt}`)
+          const txt = await res.text();
+          throw new Error(`Failed to fetch products: ${res.status} ${txt}`);
         }
-        const data = (await res.json()) as Product[]
-        if (alive) setAllProducts(data)
+        const data = (await res.json()) as Product[];
+        if (alive) setAllProducts(data);
       } catch (e: unknown) {
-        if (alive) setLoadError(e instanceof Error ? e.message : "Failed to fetch products")
+        if (alive)
+          setLoadError(
+            e instanceof Error ? e.message : "Failed to fetch products"
+          );
       } finally {
-        if (alive) setIsLoading(false)
+        if (alive) setIsLoading(false);
       }
     }
-    run()
+    run();
     return () => {
-      alive = false
-    }
-  }, [])
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/clients")
+      .then((res) => res.json())
+      .then((data: Client[]) => setClients(data))
+      .catch((err) => console.error("Failed to fetch clients", err));
+  }, []);
 
   // Unique categories for drawer filter
   const categories = useMemo(() => {
-    const set = new Set<string>()
+    const set = new Set<string>();
     allProducts.forEach((p) => {
-      if (p.category && p.category.trim()) set.add(p.category.trim())
-    })
-    return ["All", ...Array.from(set).sort()]
-  }, [allProducts])
+      if (p.category && p.category.trim()) set.add(p.category.trim());
+    });
+    return ["All", ...Array.from(set).sort()];
+  }, [allProducts]);
 
   // Filter + search for drawer
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase()
+    const q = search.trim().toLowerCase();
     return allProducts.filter((p) => {
-      const matchesCat = categoryFilter === "All" || (p.category || "").toLowerCase() === categoryFilter.toLowerCase()
-      if (!matchesCat) return false
-      if (!q) return true
+      const matchesCat =
+        categoryFilter === "All" ||
+        (p.category || "").toLowerCase() === categoryFilter.toLowerCase();
+      if (!matchesCat) return false;
+      if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
         (p.category || "").toLowerCase().includes(q) ||
         (p.supplier || "").toLowerCase().includes(q) ||
         (p.description || "").toLowerCase().includes(q)
-      )
-    })
-  }, [allProducts, search, categoryFilter])
+      );
+    });
+  }, [allProducts, search, categoryFilter]);
 
   // Pagination for drawer
-  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   useEffect(() => {
-    if (page > pageCount) setPage(Math.max(1, pageCount))
-  }, [pageCount, page])
+    if (page > pageCount) setPage(Math.max(1, pageCount));
+  }, [pageCount, page]);
   const pageSlice = useMemo(() => {
-    const start = (page - 1) * pageSize
-    return filtered.slice(start, start + pageSize)
-  }, [filtered, page])
+    const start = (page - 1) * pageSize;
+    return filtered.slice(start, start + pageSize);
+  }, [filtered, page]);
 
   // Add product to selected items
   function handleAddProduct(p: Product) {
     setItems((prev) => {
-      const exist = prev.find((i) => i.productId === p.id)
+      const exist = prev.find((i) => i.productId === p.id);
       if (exist) {
-        return prev.map((i) => (i.productId === p.id ? { ...i, quantity: i.quantity + 1 } : i))
+        return prev.map((i) =>
+          i.productId === p.id ? { ...i, quantity: i.quantity + 1 } : i
+        );
       }
       return [
         ...prev,
@@ -164,51 +192,57 @@ export default function CreateQuotationPage() {
           quantity: 1,
           unit: "Nos",
         },
-      ]
-    })
-    setBanner({ type: "success", text: `"${p.name}" added to quotation.` })
-    setTimeout(() => setBanner(null), 1800)
+      ];
+    });
+    setBanner({ type: "success", text: `"${p.name}" added to quotation.` });
+    setTimeout(() => setBanner(null), 1800);
   }
 
   // Remove item
   function handleRemoveItem(productId: string) {
-    setItems((prev) => prev.filter((i) => i.productId !== productId))
+    setItems((prev) => prev.filter((i) => i.productId !== productId));
   }
 
   // Totals
 
-const subtotal = useMemo(
-  () => items.reduce((sum, i) => sum + i.quantity * i.unitPrice, 0),
-  [items]
-);
+  const subtotal = useMemo(
+    () => items.reduce((sum, i) => sum + i.quantity * i.unitPrice, 0),
+    [items]
+  );
 
-const discountAmount = useMemo(
-  () => Math.round((subtotal * discountPercent) / 100),
-  [subtotal, discountPercent]
-);
+  const discountAmount = useMemo(
+    () => Math.round((subtotal * discountPercent) / 100),
+    [subtotal, discountPercent]
+  );
 
-const grandTotal = useMemo(
-  () => subtotal - discountAmount,
-  [subtotal, discountAmount]
-);
-
+  const grandTotal = useMemo(
+    () => subtotal - discountAmount,
+    [subtotal, discountAmount]
+  );
 
   // Save (real API)
   async function handleSaveQuotation() {
     try {
-      if (!quoteTo.trim()) {
-        setBanner({ type: "error", text: "Please enter 'Quote To' before saving." })
-        return
+      if (!selectedClientId) {
+        setBanner({
+          type: "error",
+          text: "Please select a client before saving.",
+        });
+        return;
       }
       if (!items.length) {
-        setBanner({ type: "error", text: "Please add at least one product to the quotation." })
-        return
+        setBanner({
+          type: "error",
+          text: "Please add at least one product to the quotation.",
+        });
+        return;
       }
-
+      const client = clients.find((c) => c.id === selectedClientId);
       const quotationData = {
         quoteNo,
         quoteDate,
-        quoteTo,
+        clientId: selectedClientId,
+        quoteTo: client?.clientName || "", // <- use client name
         validityDays,
         discountPercent, // Assuming no discount for now
         subtotal,
@@ -223,7 +257,7 @@ const grandTotal = useMemo(
           unit: item.unit,
           unitPrice: item.unitPrice,
         })),
-      }
+      };
 
       const response = await fetch("/api/create-quotation", {
         method: "POST",
@@ -231,48 +265,57 @@ const grandTotal = useMemo(
           "Content-Type": "application/json",
         },
         body: JSON.stringify(quotationData),
-      })
+      });
 
-      const result = await response.json()
+      const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "Failed to save quotation")
+        throw new Error(result.error || "Failed to save quotation");
       }
 
-      setBanner({ type: "success", text: `Quotation ${quoteNo} saved successfully!` })
+      setBanner({
+        type: "success",
+        text: `Quotation ${quoteNo} saved successfully!`,
+      });
 
       // Reset form after successful save
       setTimeout(() => {
-        setItems([])
-        setQuoteTo("")
-        setQuoteNo(genQuoteNo())
-        setBanner(null)
-      }, 2000)
+        setItems([]);
+        setQuoteTo("");
+        setQuoteNo(genQuoteNo());
+        setBanner(null);
+      }, 2000);
     } catch (e: unknown) {
-      setBanner({ type: "error", text: e instanceof Error ? e.message : "Failed to save quotation" })
-      setTimeout(() => setBanner(null), 3000)
+      setBanner({
+        type: "error",
+        text: e instanceof Error ? e.message : "Failed to save quotation",
+      });
+      setTimeout(() => setBanner(null), 3000);
     }
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className=" space-y-6 bg-white overflow-auto rounded-lg shadow-md">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-800">Create Quotation</h1>
+      <div className="flex items-center justify-between p-6 bg-primaryBlue text-white rounded-t-lg">
+        <h1 className="text-2xl font-bold ">Create Quotation</h1>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowDrawer(true)}
-            className="text-sm px-3 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700"
+            className="text-sm px-3 py-2 rounded-md bg-white text-primaryBlue hover:bg-secondaryBlue"
           >
-            Select Products
+           + Select Products
           </button>
           <button
             onClick={() => {
-              setQuoteNo(genQuoteNo())
-              setBanner({ type: "info", text: "Generated a new quote number." })
-              setTimeout(() => setBanner(null), 1400)
+              setQuoteNo(genQuoteNo());
+              setBanner({
+                type: "info",
+                text: "Generated a new quote number.",
+              });
+              setTimeout(() => setBanner(null), 1400);
             }}
-            className="text-sm px-3 py-2 rounded-md border hover:bg-gray-50"
+            className="text-sm px-3 py-2 rounded-md border hover:bg-white hover:text-primaryBlue transition"
           >
             New Quote No
           </button>
@@ -286,8 +329,8 @@ const grandTotal = useMemo(
             banner.type === "success"
               ? "bg-green-50 text-green-800 border border-green-200"
               : banner.type === "error"
-                ? "bg-red-50 text-red-800 border border-red-200"
-                : "bg-blue-50 text-blue-800 border border-blue-200"
+              ? "bg-red-50 text-red-800 border border-red-200"
+              : "bg-blue-50 text-blue-800 border border-blue-200"
           }`}
         >
           <Info className="h-4 w-4" />
@@ -296,7 +339,7 @@ const grandTotal = useMemo(
       )}
 
       {/* Meta */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-white p-4 rounded-xl shadow">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-white p-4 rounded-xl shadow p-6">
         <div>
           <label className="block text-sm text-gray-600 mb-1">Date</label>
           <input
@@ -307,7 +350,9 @@ const grandTotal = useMemo(
           />
         </div>
         <div>
-          <label className="block text-sm text-gray-600 mb-1">Quotation No.</label>
+          <label className="block text-sm text-gray-600 mb-1">
+            Quotation No.
+          </label>
           <input
             type="text"
             value={quoteNo}
@@ -317,16 +362,24 @@ const grandTotal = useMemo(
         </div>
         <div className="md:col-span-2">
           <label className="block text-sm text-gray-600 mb-1">Quote To</label>
-          <input
-            type="text"
-            placeholder="Customer / Company name"
-            value={quoteTo}
-            onChange={(e) => setQuoteTo(e.target.value)}
+          <select
+            value={selectedClientId}
+            onChange={(e) => setSelectedClientId(e.target.value)}
             className="w-full border rounded-lg px-3 py-2"
-          />
+          >
+            <option value="">Select a client</option>
+            {clients.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.clientName} {c.contactPerson ? `- ${c.contactPerson}` : ""}
+              </option>
+            ))}
+          </select>
         </div>
+
         <div>
-          <label className="block text-sm text-gray-600 mb-1">Validity (Days)</label>
+          <label className="block text-sm text-gray-600 mb-1">
+            Validity (Days)
+          </label>
           <input
             type="number"
             min={1}
@@ -336,7 +389,9 @@ const grandTotal = useMemo(
           />
         </div>
         <div>
-          <label className="block text-sm text-gray-600 mb-1">Discount (%)</label>
+          <label className="block text-sm text-gray-600 mb-1">
+            Discount (%)
+          </label>
           <input
             type="number"
             min={0}
@@ -346,19 +401,23 @@ const grandTotal = useMemo(
           />
         </div>
         <div>
-          <label className="block text-sm text-gray-600 mb-1">Delivery (Days)</label>
+          <label className="block text-sm text-gray-600 mb-1">
+            Delivery (Days)
+          </label>
           <input
             type="string"
             min={1}
             value={deliveryDays}
-            onChange={(e) => setDeliveryDays(String(e.target.value || "Ready Stock"))}
+            onChange={(e) =>
+              setDeliveryDays(String(e.target.value || "Ready Stock"))
+            }
             className="w-full border rounded-lg px-3 py-2"
           />
         </div>
       </div>
 
       {/* Selected Products (single panel) */}
-      <div className="bg-white rounded-xl shadow border flex flex-col">
+      <div className="bg-white rounded-xl shadow border flex flex-col m-6">
         <div className="flex items-center justify-between px-4 py-3 border-b bg-blue-600 text-white rounded-t-xl">
           <h2 className="font-semibold">Selected Products</h2>
           <span className="text-xs opacity-90">{items.length} selected</span>
@@ -368,24 +427,42 @@ const grandTotal = useMemo(
           <table className="min-w-full">
             <thead className="bg-blue-50">
               <tr>
-                <th className="text-left text-xs font-semibold text-gray-600 px-4 py-2">Description</th>
-                <th className="text-center text-xs font-semibold text-gray-600 px-4 py-2">Qty</th>
-                <th className="text-center text-xs font-semibold text-gray-600 px-4 py-2">Unit</th>
-                <th className="text-right text-xs font-semibold text-gray-600 px-4 py-2">Unit Price (PKR)</th>
-                <th className="text-right text-xs font-semibold text-gray-600 px-4 py-2">Total</th>
-                <th className="text-center text-xs font-semibold text-gray-600 px-4 py-2">Remove</th>
+                <th className="text-left text-xs font-semibold text-gray-600 px-4 py-2">
+                  Description
+                </th>
+                <th className="text-center text-xs font-semibold text-gray-600 px-4 py-2">
+                  Qty
+                </th>
+                <th className="text-center text-xs font-semibold text-gray-600 px-4 py-2">
+                  Unit
+                </th>
+                <th className="text-right text-xs font-semibold text-gray-600 px-4 py-2">
+                  Unit Price (PKR)
+                </th>
+                <th className="text-right text-xs font-semibold text-gray-600 px-4 py-2">
+                  Total
+                </th>
+                <th className="text-center text-xs font-semibold text-gray-600 px-4 py-2">
+                  Remove
+                </th>
               </tr>
             </thead>
             <tbody>
               {items.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-6 text-center text-gray-500">
+                  <td
+                    colSpan={6}
+                    className="px-4 py-6 text-center text-gray-500"
+                  >
                     No items added yet. Click “Select Products”.
                   </td>
                 </tr>
               ) : (
                 items.map((i, idx) => (
-                  <tr key={i.productId} className={idx % 2 ? "bg-white" : "bg-gray-50"}>
+                  <tr
+                    key={i.productId}
+                    className={idx % 2 ? "bg-white" : "bg-gray-50"}
+                  >
                     <td className="px-4 py-2 text-sm text-gray-800 whitespace-">
                       {i.description?.trim() ? i.description : i.name}
                     </td>
@@ -398,9 +475,15 @@ const grandTotal = useMemo(
                           setItems((prev) =>
                             prev.map((x) =>
                               x.productId === i.productId
-                                ? { ...x, quantity: Math.max(1, Number(e.target.value || 1)) }
-                                : x,
-                            ),
+                                ? {
+                                    ...x,
+                                    quantity: Math.max(
+                                      1,
+                                      Number(e.target.value || 1)
+                                    ),
+                                  }
+                                : x
+                            )
                           )
                         }
                         className="w-20 border rounded-lg px-2 py-1 text-center"
@@ -411,7 +494,11 @@ const grandTotal = useMemo(
                         value={i.unit}
                         onChange={(e) =>
                           setItems((prev) =>
-                            prev.map((x) => (x.productId === i.productId ? { ...x, unit: e.target.value } : x)),
+                            prev.map((x) =>
+                              x.productId === i.productId
+                                ? { ...x, unit: e.target.value }
+                                : x
+                            )
                           )
                         }
                         className="border rounded-lg px-2 py-1"
@@ -432,9 +519,15 @@ const grandTotal = useMemo(
                           setItems((prev) =>
                             prev.map((x) =>
                               x.productId === i.productId
-                                ? { ...x, unitPrice: Math.max(0, Number(e.target.value || 0)) }
-                                : x,
-                            ),
+                                ? {
+                                    ...x,
+                                    unitPrice: Math.max(
+                                      0,
+                                      Number(e.target.value || 0)
+                                    ),
+                                  }
+                                : x
+                            )
                           )
                         }
                         className="w-28 border rounded-lg px-2 py-1 text-right"
@@ -477,18 +570,21 @@ const grandTotal = useMemo(
       </div>
 
       {/* Footer Actions */}
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex items-center justify-end gap-3 p-6">
         <button
           onClick={() => {
-            setItems([])
-            setBanner({ type: "info", text: "Cleared selected items." })
-            setTimeout(() => setBanner(null), 1200)
+            setItems([]);
+            setBanner({ type: "info", text: "Cleared selected items." });
+            setTimeout(() => setBanner(null), 1200);
           }}
           className="px-4 py-2 rounded-lg border hover:bg-gray-50"
         >
           Clear Items
         </button>
-        <button onClick={handleSaveQuotation} className="px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+        <button
+          onClick={handleSaveQuotation}
+          className="px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
+        >
           Save Quotation
         </button>
       </div>
@@ -497,13 +593,20 @@ const grandTotal = useMemo(
       {showDrawer && (
         <div className="fixed inset-0 z-50">
           {/* Overlay */}
-          <div className="absolute inset-0 bg-black/40" onClick={() => setShowDrawer(false)} />
+          <div
+            className="absolute inset-0 bg-black/40"
+            onClick={() => setShowDrawer(false)}
+          />
 
           {/* Panel */}
           <div className="absolute right-0 top-0 h-full w-full sm:w-[560px] md:w-[720px] lg:w-[840px] bg-white shadow-2xl overflow-y-auto">
             <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-4 border-b bg-white">
               <div className="font-semibold text-lg">Available Products</div>
-              <button onClick={() => setShowDrawer(false)} className="p-2 rounded hover:bg-gray-100" title="Close">
+              <button
+                onClick={() => setShowDrawer(false)}
+                className="p-2 rounded hover:bg-gray-100"
+                title="Close"
+              >
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -517,8 +620,8 @@ const grandTotal = useMemo(
                   placeholder="Search by name, category, supplier, description…"
                   value={search}
                   onChange={(e) => {
-                    setSearch(e.target.value)
-                    setPage(1)
+                    setSearch(e.target.value);
+                    setPage(1);
                   }}
                   className="w-full border rounded-lg pl-9 pr-3 py-2"
                 />
@@ -526,8 +629,8 @@ const grandTotal = useMemo(
               <select
                 value={categoryFilter}
                 onChange={(e) => {
-                  setCategoryFilter(e.target.value)
-                  setPage(1)
+                  setCategoryFilter(e.target.value);
+                  setPage(1);
                 }}
                 className="border rounded-lg px-3 py-2 w-full md:w-1/3"
               >
@@ -542,28 +645,42 @@ const grandTotal = useMemo(
             {/* Drawer List */}
             <div className="px-4 pb-4 space-y-4">
               {isLoading ? (
-                <div className="text-center text-gray-500 py-10">Loading products…</div>
+                <div className="text-center text-gray-500 py-10">
+                  Loading products…
+                </div>
               ) : loadError ? (
-                <div className="text-center text-red-600 py-10">{loadError}</div>
+                <div className="text-center text-red-600 py-10">
+                  {loadError}
+                </div>
               ) : pageSlice.length === 0 ? (
-                <div className="text-center text-gray-500 py-10">No products found.</div>
+                <div className="text-center text-gray-500 py-10">
+                  No products found.
+                </div>
               ) : (
                 pageSlice.map((p) => (
-                  <div key={p.id} className="border rounded-xl p-4 shadow-sm hover:shadow-md transition">
+                  <div
+                    key={p.id}
+                    className="border rounded-xl p-4 shadow-sm hover:shadow-md transition"
+                  >
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <div className="font-semibold text-gray-900">{p.name}</div>
+                        <div className="font-semibold text-gray-900">
+                          {p.name}
+                        </div>
                         <div className="text-sm text-gray-700 mt-1">
                           {p.description?.trim() || "No description available."}
                         </div>
                         <div className="text-xs text-gray-500 mt-2">
-                          {p.category || "Uncategorized"} • {p.supplier || "Unknown supplier"} •{" "}
+                          {p.category || "Uncategorized"} •{" "}
+                          {p.supplier || "Unknown supplier"} •{" "}
                           {p.inStock ? "In stock" : "Out of stock"}
                         </div>
                       </div>
                       <div className="text-right shrink-0">
                         <div className="text-sm text-gray-600">Price</div>
-                        <div className="font-semibold">{pk(Math.round(p.price || 0))}</div>
+                        <div className="font-semibold">
+                          {pk(Math.round(p.price || 0))}
+                        </div>
                       </div>
                     </div>
 
@@ -622,7 +739,10 @@ const grandTotal = useMemo(
           <div className="w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4 bg-blue-600 text-white">
               <h3 className="font-semibold">Product Details</h3>
-              <button onClick={() => setViewProduct(null)} className="hover:text-gray-200">
+              <button
+                onClick={() => setViewProduct(null)}
+                className="hover:text-gray-200"
+              >
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -631,9 +751,18 @@ const grandTotal = useMemo(
               <DetailRow label="Category" value={viewProduct.category || "-"} />
               <DetailRow label="Supplier" value={viewProduct.supplier || "-"} />
               <DetailRow label="Location" value={viewProduct.location || "-"} />
-              <DetailRow label="Condition" value={viewProduct.condition || "-"} />
-              <DetailRow label="In Stock" value={viewProduct.inStock ? "Yes" : "No"} />
-              <DetailRow label="Price" value={pk(Math.round(viewProduct.price || 0))} />
+              <DetailRow
+                label="Condition"
+                value={viewProduct.condition || "-"}
+              />
+              <DetailRow
+                label="In Stock"
+                value={viewProduct.inStock ? "Yes" : "No"}
+              />
+              <DetailRow
+                label="Price"
+                value={pk(Math.round(viewProduct.price || 0))}
+              />
               <div>
                 <div className="text-sm text-gray-600 mb-1">Description</div>
                 <div className="rounded-lg border px-3 py-2 text-sm text-gray-800 whitespace-pre-wrap min-h-[60px]">
@@ -642,13 +771,16 @@ const grandTotal = useMemo(
               </div>
             </div>
             <div className="px-5 py-4 flex items-center justify-end gap-2 border-t">
-              <button onClick={() => setViewProduct(null)} className="px-4 py-2 rounded-lg border hover:bg-gray-50">
+              <button
+                onClick={() => setViewProduct(null)}
+                className="px-4 py-2 rounded-lg border hover:bg-gray-50"
+              >
                 Close
               </button>
               <button
                 onClick={() => {
-                  handleAddProduct(viewProduct)
-                  setViewProduct(null)
+                  handleAddProduct(viewProduct);
+                  setViewProduct(null);
                 }}
                 className="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
               >
@@ -659,7 +791,7 @@ const grandTotal = useMemo(
         </div>
       )}
     </div>
-  )
+  );
 }
 
 function DetailRow({ label, value }: { label: string; value: string }) {
@@ -668,5 +800,5 @@ function DetailRow({ label, value }: { label: string; value: string }) {
       <div className="text-sm text-gray-600">{label}</div>
       <div className="col-span-2 text-sm text-gray-900">{value}</div>
     </div>
-  )
+  );
 }

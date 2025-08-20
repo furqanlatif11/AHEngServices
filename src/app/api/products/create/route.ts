@@ -21,6 +21,7 @@ export async function POST(req: Request) {
         name: body.name,
         description: body.description || null,
         // remove `category` if it's not in DB yet, or add it properly via migration
+        category: body.category || null,
         price: body.price,
         supplier: body.supplier || null,
         location: body.location || null,

@@ -150,7 +150,6 @@ export default function ClientForm({ initialData, onSubmit, onClose, loading }: 
                   type="text"
                   value={form.sitePerson ?? ""}
                   onChange={(e) => setForm({ ...form, sitePerson: e.target.value })}
-                  required
                   className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
                 />
               </div>

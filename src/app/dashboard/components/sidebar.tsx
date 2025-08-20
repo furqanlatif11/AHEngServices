@@ -6,7 +6,6 @@ import {
   LayoutDashboard,
   Package,
   FileText,
-  Settings,
   ChevronLeft,
   ChevronRight,
   User,

@@ -98,9 +98,9 @@ export default function QuotationTable({
   }
 
   return (
-    <div className="overflow-x-auto bg-white rounded-2xl shadow">
+    <div className="overflow-x-auto bg-white rounded-2xl shadow p-6">
       <table className="w-full text-left border-collapse">
-        <thead className="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider">
+        <thead className="bg-secondaryBlue text-primaryBlue text-sm uppercase tracking-wider">
           <tr>
             <th className="p-4 border-b">Quote No</th>
             <th className="p-4 border-b">Date</th>

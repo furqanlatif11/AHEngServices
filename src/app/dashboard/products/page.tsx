@@ -72,24 +72,24 @@ export default function ProductsPage() {
   );
 
   return (
-    <div className="p-6 bg-white h-full overflow-auto rounded-lg shadow-md">
+    <div className=" bg-white  overflow-auto rounded-lg shadow-md">
       {/* Header and controls */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-        <h1 className="text-2xl font-bold text-gray-800">Products</h1>
+      <div className="flex flex-col md:flex-row justify-between bg-primaryBlue text-white p-6 items-start md:items-center mb-6 gap-4">
+        <h1 className="text-3xl font-bold">Products</h1>
         <div className="flex flex-col md:flex-row gap-3 w-full md:w-auto">
           <input
             type="text"
             placeholder="Search products..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="border px-4 py-2 rounded-lg focus:ring-2 focus:ring-blue-500 w-full md:w-64"
+            className="border px-4 py-2 rounded-lg text-primaryBlue focus:ring-2 focus:ring-blue-500 w-full md:w-96"
           />
           <button
             onClick={() => {
               setEditingProduct(null);
               setIsModalOpen(true);
             }}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition"
+            className="flex items-center gap-2 bg-white hover:bg-secondaryBlue text-primaryBlue px-4 py-2 rounded-lg transition"
           >
             <Plus className="h-4 w-4" /> Add Product
           </button>
@@ -97,9 +97,9 @@ export default function ProductsPage() {
       </div>
 
       {/* Products Table */}
-      <div className="overflow-x-auto bg-white rounded-xl shadow-md">
+      <div className="overflow-x-auto bg-white rounded-xl shadow-md m-6">
         <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-blue-700 text-white">
+          <thead className="bg-primaryBlue text-white ">
             <tr>
               <th className="px-6 py-3 text-left text-lg font-medium">Name</th>
               <th className="px-6 py-3 text-center text-lg font-medium">
@@ -109,17 +109,18 @@ export default function ProductsPage() {
                 Price
               </th>
               <th className="px-6 py-3 text-center text-lg font-medium">
+                Location
+              </th>
+              <th className="px-6 py-3 text-center text-lg font-medium">
                 Actions
               </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
             {isLoading ? (
-              <tr>
-                <td colSpan={4} className="px-6 py-4 text-center">
-                  Loading...
-                </td>
-              </tr>
+              <article className="flex text-center items-center justify-center w-full h-full p-6">
+                <article className="w-10 h-10 border-4 border-t-blue-500 border-gray-300 rounded-full animate-spin"></article>
+              </article>
             ) : filteredProducts.length === 0 ? (
               <tr>
                 <td colSpan={4} className="px-6 py-4 text-center">
@@ -139,7 +140,10 @@ export default function ProductsPage() {
                     {p.category}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-center">
-                    ${p.price}
+                    Pkr {p.price}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-center">
+                    at {p.location}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap flex gap-2 justify-center">
                     <button
