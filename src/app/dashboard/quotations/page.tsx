@@ -1,9 +1,7 @@
 // pages/QuotationsPage.tsx (Main refactored component)
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { PlusCircle } from "lucide-react";
 import { Quotation } from "@/types/quotation";
 import { useQuotations } from "@/hooks/useQuotation";
 import QuotationSummaryCards from "./components/summary-cards";

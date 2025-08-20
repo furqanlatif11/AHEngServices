@@ -1,6 +1,5 @@
 import autoTable from "jspdf-autotable";
-import type { Quotation } from "@/types/quotation";
-
+import { Quotation, QuotationItem } from "@/types/quotation";
 const COMPANY = {
   name: "A.H. Engineering Services",
   address: "123 Industrial Road, Lahore, Pakistan",
@@ -59,7 +58,10 @@ export async function downloadQuotationPDF(
   const boxWidth = 60;
   const boxHeight = 8; // smaller
   const metaData = [
-    { label: "Date", value: new Date(quotation.quoteDate).toLocaleDateString() },
+    {
+      label: "Date",
+      value: new Date(quotation.quoteDate).toLocaleDateString(),
+    },
     { label: "Quote #", value: quotation.quoteNo },
     { label: "Validity", value: quotation.validityDays ?? "30 Days" },
     { label: "Delivery", value: quotation.delivery ?? "2 Weeks" },
@@ -93,7 +95,7 @@ export async function downloadQuotationPDF(
   autoTable(doc, {
     startY: tableY,
     head: [["Sr#", "Description", "Unit", "Qty", "Unit Price", "Total Price"]],
-    body: quotation.items.map((item: any, i: number) => {
+    body: quotation.items.map((item: QuotationItem, i: number) => {
       const qty = Number(item.quantity) || 0;
       const price = Number(item.unitPrice) || 0;
       const total = qty * price;
@@ -127,9 +129,11 @@ export async function downloadQuotationPDF(
   });
 
   // === TOTALS ===
-  const finalY = (doc as any).lastAutoTable?.finalY ?? tableY + 30;
+  const finalY =
+    (doc as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 80;
   const subTotal = quotation.items.reduce(
-    (acc: number, item: any) => acc + (Number(item.unitPrice) || 0) * (Number(item.quantity) || 0),
+    (acc: number, item: QuotationItem) =>
+      acc + (Number(item.unitPrice) || 0) * (Number(item.quantity) || 0),
     0
   );
   const discountPercent = quotation.discountPercent ?? 0;
@@ -137,14 +141,21 @@ export async function downloadQuotationPDF(
   const grandTotal = subTotal - discountAmount;
 
   doc.setFontSize(11).setFont("times", "bold");
-  doc.text(`Sub Total: PKR ${subTotal.toLocaleString()}`, 200, finalY + 10, { align: "right" });
+  doc.text(`Sub Total: PKR ${subTotal.toLocaleString()}`, 200, finalY + 10, {
+    align: "right",
+  });
   doc.text(
     `Discount (${discountPercent}%): PKR ${discountAmount.toLocaleString()}`,
     200,
     finalY + 18,
     { align: "right" }
   );
-  doc.text(`Grand Total: PKR ${grandTotal.toLocaleString()}`, 200, finalY + 26, { align: "right" });
+  doc.text(
+    `Grand Total: PKR ${grandTotal.toLocaleString()}`,
+    200,
+    finalY + 26,
+    { align: "right" }
+  );
 
   // === AUTHORIZED SIGNATURE ===
   const signY = finalY + 50;
