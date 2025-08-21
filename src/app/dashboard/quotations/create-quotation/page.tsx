@@ -36,7 +36,7 @@ type SelectedItem = {
   quantity: number;
   unit: string; // e.g., "Nos", "Kg", "Litre", "Box"
 };
-type OptionType = { value: string; label: string };
+// type OptionType = { value: string; label: string };
 
 const UNITS = ["Nos", "Kg", "Litre", "Box", "Pack"] as const;
 

@@ -4,7 +4,7 @@ import ClientList from "./components/clientList";
 import ClientForm from "./components/clientForm";
 import { Client } from "@/types/clients";
 import ClientSearch from "./components/clientSearch";
-import { toast, Toaster } from "react-hot-toast";
+import { toast } from "react-hot-toast";
 export default function ClientPage() {
   const [clients, setClients] = useState<Client[]>([]);
   const [open, setOpen] = useState(false);
