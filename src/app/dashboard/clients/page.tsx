@@ -4,7 +4,7 @@ import ClientList from "./components/clientList";
 import ClientForm from "./components/clientForm";
 import { Client } from "@/types/clients";
 import ClientSearch from "./components/clientSearch";
-
+import { toast, Toaster } from "react-hot-toast";
 export default function ClientPage() {
   const [clients, setClients] = useState<Client[]>([]);
   const [open, setOpen] = useState(false);
@@ -45,27 +45,48 @@ export default function ClientPage() {
   //   }
   // };
 
-  // FETCH clients
-  useEffect(() => {
+  // Function to fetch clients
+  const fetchClients = async () => {
     setLoadingClients(true);
-    fetch("/api/clients")
-      .then((res) => res.json())
-      .then((data: Client[]) => setClients(data))
-      .catch((err) => console.error(err))
-      .finally(() => setLoadingClients(false));
+    try {
+      const res = await fetch("/api/clients");
+      if (!res.ok) throw new Error("Failed to fetch clients");
+      const data: Client[] = await res.json();
+      setClients(data);
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to fetch clients");
+    } finally {
+      setLoadingClients(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchClients();
   }, []);
 
   const handleAdd = async (form: Omit<Client, "id">) => {
     setLoading(true);
-    const res = await fetch("/api/clients", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    const newClient = await res.json();
-    setClients((prev) => [newClient, ...prev]);
-    setOpen(false);
-    setLoading(false);
+    try {
+      const res = await fetch("/api/clients", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.error || "Failed to add client");
+
+      setClients((prev) => [data, ...prev]);
+      toast.success("Client added successfully!");
+      await fetchClients(); // REFRESH client list
+      setOpen(false);
+    } catch (error: any) {
+      console.error(error);
+      toast.error(error.message || "Failed to add client");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const filteredClients = clients.filter((c) =>
@@ -75,7 +96,7 @@ export default function ClientPage() {
   );
 
   return (
-    <div className="space-y-6 bg-white rounded-2xl shadow h-full">
+    <div className="space-y-6 bg-white rounded-2xl shadow ">
       <div className="flex justify-between items-center bg-primaryBlue text-white px-6 py-4 rounded-t-2xl">
         <h1 className="text-3xl font-bold">Clients</h1>
         <button

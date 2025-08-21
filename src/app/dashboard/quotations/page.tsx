@@ -1,7 +1,6 @@
-// pages/QuotationsPage.tsx (Main refactored component)
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Quotation } from "@/types/quotation";
 import { useQuotations } from "@/hooks/useQuotation";
 import QuotationSummaryCards from "./components/summary-cards";
@@ -13,11 +12,37 @@ import DeleteQuotationModal from "./components/delete-quotation-modal";
 export default function QuotationsPage() {
   const { quotations, loading, deleteQuotation, updateQuotation } =
     useQuotations();
+
   const [search, setSearch] = useState("");
+  const [yearFilter, setYearFilter] = useState<string>(""); // NEW: Year filter
   const [viewQuotation, setViewQuotation] = useState<Quotation | null>(null);
   const [editQuotation, setEditQuotation] = useState<Quotation | null>(null);
   const [deleteQuotationModal, setDeleteQuotationModal] =
     useState<Quotation | null>(null);
+
+  // Extract unique years from quotations
+  const years = useMemo(() => {
+    if (!quotations) return [];
+    const set = new Set(
+      quotations.map((q) => new Date(q.createdAt).getFullYear().toString())
+    );
+    return Array.from(set).sort((a, b) => Number(b) - Number(a)); // Sort DESC
+  }, [quotations]);
+
+  // Apply filters
+  const filteredQuotations = useMemo(() => {
+    return quotations.filter((q) => {
+      const matchesSearch = [q.quoteNo, q.quoteTo].some((field) =>
+        field?.toLowerCase().includes(search.toLowerCase())
+      );
+
+      const matchesYear =
+        yearFilter === "" ||
+        new Date(q.createdAt).getFullYear().toString() === yearFilter;
+
+      return matchesSearch && matchesYear;
+    });
+  }, [quotations, search, yearFilter]);
 
   const handleDelete = async (id: string) => {
     try {
@@ -25,39 +50,55 @@ export default function QuotationsPage() {
       setDeleteQuotationModal(null);
     } catch (err) {
       console.error("Failed to delete quotation:", err);
-      // You could add a toast notification here
     }
   };
+
   const handleUpdate = async (updated: Quotation) => {
     try {
       await updateQuotation(updated);
       setEditQuotation(null);
     } catch (err) {
       console.error("Failed to update quotation:", err);
-      // You could add a toast notification here
     }
   };
 
   return (
-    <div className=" bg-white rounded-lg shadow-md">
-      <div className="flex items-center justify-between mb-4 p-6 bg-primaryBlue text-white rounded-t-2xl">
-        <h1 className="text-3xl font-bold">Quotations</h1>
-      </div>
-      <QuotationSummaryCards quotations={quotations} />
-      <div className="mb-4 p-6">
+    <div className="p-6 bg-white rounded-2xl shadow">
+      <h1 className="text-3xl font-bold mb-4">Quotations</h1>
+      <QuotationSummaryCards quotations={filteredQuotations} />
+
+      {/* Filters */}
+      <div className="flex flex-col md:flex-row gap-4 mb-6">
+        {/* Search */}
         <input
           type="text"
-          placeholder="Search quotations by quote number or client..."
+          placeholder="Search by Quote No or Client..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="input input-bordered w-full max-w-md p-3 border border-gray-300 rounded"
         />
+
+        {/* Year Filter */}
+        <div className="flex items-center gap-2">
+          <label htmlFor="yearFilter">Filter By Year</label>
+          <select
+            value={yearFilter}
+            onChange={(e) => setYearFilter(e.target.value)}
+            className="border rounded-lg px-5 py-2"
+          >
+            <option value="">All</option>
+            {years.map((year) => (
+              <option key={year} value={year}>
+                {year}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
+
       {loading ? (
-              <article className="flex text-center items-center justify-center w-full h-full p-6">
-                <article className="w-10 h-10 border-4 border-t-blue-500 border-gray-300 rounded-full animate-spin"></article>
-              </article>
-            ) : (
+        <div>Loading quotations...</div>
+      ) : (
         <QuotationTable
           loading={loading}
            limit={15}
@@ -71,12 +112,14 @@ export default function QuotationsPage() {
           onDelete={(quotation) => setDeleteQuotationModal(quotation)}
         />
       )}
+
       {viewQuotation && (
         <ViewQuotationModal
           quotation={viewQuotation}
           onClose={() => setViewQuotation(null)}
         />
       )}
+
       {editQuotation && (
         <EditQuotationModal
           quotation={editQuotation}
@@ -84,6 +127,7 @@ export default function QuotationsPage() {
           onUpdate={handleUpdate}
         />
       )}
+
       {deleteQuotationModal && (
         <DeleteQuotationModal
           quotation={deleteQuotationModal}

@@ -27,9 +27,9 @@ export default function QuotationTable({
 
   if (loading) {
     return (
-      <div className="overflow-x-auto bg-white rounded-2xl shadow">
+      <div className="overflow-x-auto bg-white rounded-2xl shadow ">
         <table className="w-full text-left border-collapse">
-          <thead className="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider">
+          <thead className="bg-primaryBlue text-white text-sm uppercase tracking-wider p-6">
             <tr>
               <th className="p-4 border-b">Quote No</th>
               <th className="p-4 border-b">Date</th>
@@ -39,7 +39,7 @@ export default function QuotationTable({
               <th className="p-4 border-b text-center">Actions</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="text-gray-600 p-6">
             <tr>
               <td colSpan={6} className="p-6 text-center text-gray-500">
                 Loading...
@@ -53,9 +53,9 @@ export default function QuotationTable({
 
   if (quotations.length === 0) {
     return (
-      <div className="overflow-x-auto bg-white rounded-2xl shadow">
+      <div className="overflow-x-auto bg-white rounded-2xl shadow ">
         <table className="w-full text-left border-collapse">
-          <thead className="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider">
+          <thead className="bg-primaryBlue text-white text-sm uppercase tracking-wider p-6">
             <tr>
               <th className="p-4 border-b">Quote No</th>
               <th className="p-4 border-b">Date</th>
@@ -65,7 +65,7 @@ export default function QuotationTable({
               <th className="p-4 border-b text-center">Actions</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="text-gray-600 p-6">
             <tr>
               <td colSpan={6} className="p-6 text-center text-gray-500">
                 No quotations found.
@@ -98,9 +98,9 @@ export default function QuotationTable({
   }
 
   return (
-    <div className="overflow-x-auto bg-white rounded-2xl shadow p-6">
+    <div className="overflow-x-auto bg-white rounded-2xl shadow ">
       <table className="w-full text-left border-collapse">
-        <thead className="bg-secondaryBlue text-primaryBlue text-sm uppercase tracking-wider">
+        <thead className="bg-primaryBlue text-white text-sm uppercase tracking-wider p-6">
           <tr>
             <th className="p-4 border-b">Quote No</th>
             <th className="p-4 border-b">Date</th>
@@ -110,7 +110,7 @@ export default function QuotationTable({
             <th className="p-4 border-b text-center">Actions</th>
           </tr>
         </thead>
-        <tbody className="text-gray-600">
+        <tbody className="text-gray-600 p-6">
           {displayed.map((q) => (
             <tr key={q.id} className="hover:bg-gray-50 transition">
               <td className="p-4 border-b font-medium">{q.quoteNo}</td>

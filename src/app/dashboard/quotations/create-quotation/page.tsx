@@ -85,7 +85,7 @@ export default function CreateQuotationPage() {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [loadError, setLoadError] = useState<string | null>(null);
-
+  const [loading, setLoading] = useState(false);
   // ---- Drawer
   const [showDrawer, setShowDrawer] = useState<boolean>(false);
 
