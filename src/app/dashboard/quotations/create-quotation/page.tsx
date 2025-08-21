@@ -1,6 +1,6 @@
 "use client";
 import { Client } from "@/types/clients";
-
+import Select from "react-select";
 import { useEffect, useMemo, useState } from "react";
 import {
   X,
@@ -48,6 +48,12 @@ function pk(n: number) {
   return currency.format(n);
 }
 
+type ClientOption = {
+  value: string;
+  label: string;
+  client: Client;
+};
+
 function todayISO() {
   const d = new Date();
   const tzOff = d.getTimezoneOffset();
@@ -72,7 +78,9 @@ export default function CreateQuotationPage() {
   const [deliveryDays, setDeliveryDays] = useState<string>("Ready Stock");
   const [discountPercent, setDiscountPercent] = useState<number>(0);
   const [clients, setClients] = useState<Client[]>([]);
-  const [selectedClientId, setSelectedClientId] = useState("");
+  const [selectedClient, setSelectedClient] = useState<ClientOption | null>(
+    null
+  );
   // ---- Products
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -135,6 +143,44 @@ export default function CreateQuotationPage() {
       .then((data: Client[]) => setClients(data))
       .catch((err) => console.error("Failed to fetch clients", err));
   }, []);
+
+  const clientOptions = useMemo((): ClientOption[] => {
+    return clients.map((client) => ({
+      value: client.id,
+      label: `${client.clientName}${
+        client.contactPerson ? ` - ${client.contactPerson}` : ""
+      }`,
+      client: client,
+    }));
+  }, [clients]);
+
+  const selectStyles = {
+    control: (provided: any) => ({
+      ...provided,
+      borderRadius: "0.5rem",
+      borderColor: "#d1d5db",
+      padding: "0.25rem",
+      fontSize: "0.875rem",
+      "&:hover": {
+        borderColor: "#9ca3af",
+      },
+    }),
+    option: (provided: any, state: any) => ({
+      ...provided,
+      fontSize: "0.875rem",
+      backgroundColor: state.isSelected
+        ? "#2563eb"
+        : state.isFocused
+        ? "#eff6ff"
+        : "white",
+      color: state.isSelected ? "white" : "#374151",
+    }),
+    placeholder: (provided: any) => ({
+      ...provided,
+      color: "#9ca3af",
+      fontSize: "0.875rem",
+    }),
+  };
 
   // Unique categories for drawer filter
   const categories = useMemo(() => {
@@ -223,7 +269,7 @@ export default function CreateQuotationPage() {
   // Save (real API)
   async function handleSaveQuotation() {
     try {
-      if (!selectedClientId) {
+      if (!selectedClient) {
         setBanner({
           type: "error",
           text: "Please select a client before saving.",
@@ -237,12 +283,11 @@ export default function CreateQuotationPage() {
         });
         return;
       }
-      const client = clients.find((c) => c.id === selectedClientId);
       const quotationData = {
         quoteNo,
         quoteDate,
-        clientId: selectedClientId,
-        quoteTo: client?.clientName || "", // <- use client name
+        clientId: selectedClient.value,
+        quoteTo: selectedClient.client.clientName,
         validityDays,
         discountPercent, // Assuming no discount for now
         subtotal,
@@ -304,7 +349,7 @@ export default function CreateQuotationPage() {
             onClick={() => setShowDrawer(true)}
             className="text-sm px-3 py-2 rounded-md bg-white text-primaryBlue hover:bg-secondaryBlue"
           >
-           + Select Products
+            + Select Products
           </button>
           <button
             onClick={() => {
@@ -362,18 +407,37 @@ export default function CreateQuotationPage() {
         </div>
         <div className="md:col-span-2">
           <label className="block text-sm text-gray-600 mb-1">Quote To</label>
-          <select
-            value={selectedClientId}
-            onChange={(e) => setSelectedClientId(e.target.value)}
-            className="w-full border rounded-lg px-3 py-2"
-          >
-            <option value="">Select a client</option>
-            {clients.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.clientName} {c.contactPerson ? `- ${c.contactPerson}` : ""}
-              </option>
-            ))}
-          </select>
+          <Select
+            options={clientOptions}
+            value={selectedClient}
+            onChange={(option) => setSelectedClient(option)}
+            placeholder="Search and select a client..."
+            isClearable
+            isSearchable
+            styles={selectStyles}
+            filterOption={(option, inputValue) => {
+              if (!inputValue) return true;
+              const searchTerm = inputValue.toLowerCase();
+              return (
+                option.data.client.clientName
+                  .toLowerCase()
+                  .includes(searchTerm) ||
+                (option.data.client.contactPerson
+                  ?.toLowerCase()
+                  .includes(searchTerm) ??
+                  false) ||
+                (option.data.client.email?.toLowerCase().includes(searchTerm) ??
+                  false) ||
+                (option.data.client.phone?.toLowerCase().includes(searchTerm) ??
+                  false)
+              );
+            }}
+            noOptionsMessage={({ inputValue }) =>
+              inputValue
+                ? `No clients found matching "${inputValue}"`
+                : "No clients available"
+            }
+          />
         </div>
 
         <div>
