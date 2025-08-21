@@ -2,15 +2,13 @@
 import { Client } from "@/types/clients";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
-
 type ClientModalProps = {
   open: boolean;
   setOpen: (val: boolean) => void;
   mode: "view" | "edit" | "delete";
   client: Client;
-  onDeleteConfirm?: (id: string) => Promise<void>; // notify parent
-  onUpdateConfirm?: (updated: Client) => Promise<void>; // notify parent
-  onSubmit?: (updatedClient: Client) => Promise<void | Client>; // <- MUST match usage
+  onDeleteConfirm?: (id: string) => Promise<boolean>; // expects a Promise<boolean>
+  onSubmit?: (updated: Client) => Promise<Client>; // expects a Promise<Client>
 };
 
 const LABELS: Record<string, string> = {
@@ -35,16 +33,15 @@ export default function ClientModal({
   mode,
   client,
   onDeleteConfirm,
-  onUpdateConfirm,
+  onSubmit,
 }: ClientModalProps) {
-  const [form, setForm] = useState<Client>({ ...client });
+  const [form, setForm] = useState({ ...client });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     setForm({ ...client }); // reset form when client changes
   }, [client]);
 
-  // Update client
   const handleUpdate = async () => {
     setLoading(true);
     try {
@@ -53,36 +50,32 @@ export default function ClientModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to update client");
+      if (!res.ok) throw new Error("Update failed");
 
+      const updatedClient = await res.json();
+      onSubmit?.(updatedClient); // notify parent
       toast.success("Client updated successfully");
-      onUpdateConfirm && onUpdateConfirm(data); // notify parent
       setOpen(false);
-    } catch (err: any) {
-      console.error(err);
-      toast.error(err.message || "Failed to update client");
+    } catch {
+      toast.error("Failed to update client");
     } finally {
       setLoading(false);
     }
   };
 
-  // Delete client
   const handleDelete = async () => {
     setLoading(true);
     try {
       const res = await fetch(`/api/clients/${client.id}`, {
         method: "DELETE",
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to delete client");
+      if (!res.ok) throw new Error("Delete failed");
 
+      onDeleteConfirm?.(client.id); // notify parent
       toast.success("Client deleted successfully");
-      onDeleteConfirm && onDeleteConfirm(client.id); // notify parent
       setOpen(false);
-    } catch (err: any) {
-      console.error(err);
-      toast.error(err.message || "Failed to delete client");
+    } catch {
+      toast.error("Failed to delete client");
     } finally {
       setLoading(false);
     }
@@ -188,7 +181,6 @@ export default function ClientModal({
           >
             Cancel
           </button>
-
           {mode === "edit" && (
             <button
               onClick={handleUpdate}
@@ -198,7 +190,6 @@ export default function ClientModal({
               {loading ? "Saving..." : "Save"}
             </button>
           )}
-
           {mode === "delete" && (
             <button
               onClick={handleDelete}

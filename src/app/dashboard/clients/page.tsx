@@ -81,9 +81,13 @@ export default function ClientPage() {
       toast.success("Client added successfully!");
       await fetchClients(); // REFRESH client list
       setOpen(false);
-    } catch (error: any) {
-      console.error(error);
-      toast.error(error.message || "Failed to add client");
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        console.error(error);
+        toast.error(error.message);
+      } else {
+        toast.error("Failed to add client");
+      }
     } finally {
       setLoading(false);
     }

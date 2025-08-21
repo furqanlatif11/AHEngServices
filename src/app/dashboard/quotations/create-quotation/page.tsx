@@ -12,6 +12,7 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
+import { StylesConfig } from "react-select";
 
 type Product = {
   id: string;
@@ -35,6 +36,7 @@ type SelectedItem = {
   quantity: number;
   unit: string; // e.g., "Nos", "Kg", "Litre", "Box"
 };
+type OptionType = { value: string; label: string };
 
 const UNITS = ["Nos", "Kg", "Litre", "Box", "Pack"] as const;
 
@@ -85,7 +87,6 @@ export default function CreateQuotationPage() {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
   // ---- Drawer
   const [showDrawer, setShowDrawer] = useState<boolean>(false);
 
@@ -143,7 +144,7 @@ export default function CreateQuotationPage() {
       .then((data: Client[]) => setClients(data))
       .catch((err) => console.error("Failed to fetch clients", err));
   }, []);
-
+  // If your options are just { value: string; label: string }
   const clientOptions = useMemo((): ClientOption[] => {
     return clients.map((client) => ({
       value: client.id,
@@ -154,18 +155,16 @@ export default function CreateQuotationPage() {
     }));
   }, [clients]);
 
-  const selectStyles = {
-    control: (provided: any) => ({
+  const selectStyles: StylesConfig<ClientOption, false> = {
+    control: (provided) => ({
       ...provided,
       borderRadius: "0.5rem",
       borderColor: "#d1d5db",
       padding: "0.25rem",
       fontSize: "0.875rem",
-      "&:hover": {
-        borderColor: "#9ca3af",
-      },
+      "&:hover": { borderColor: "#9ca3af" },
     }),
-    option: (provided: any, state: any) => ({
+    option: (provided, state) => ({
       ...provided,
       fontSize: "0.875rem",
       backgroundColor: state.isSelected
@@ -175,7 +174,7 @@ export default function CreateQuotationPage() {
         : "white",
       color: state.isSelected ? "white" : "#374151",
     }),
-    placeholder: (provided: any) => ({
+    placeholder: (provided) => ({
       ...provided,
       color: "#9ca3af",
       fontSize: "0.875rem",

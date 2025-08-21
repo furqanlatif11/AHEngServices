@@ -51,16 +51,8 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json(newClient);
-  } catch (error: any) {
+  } catch (error) {
     console.error("Error creating client:", error);
-
-    // Prisma unique constraint error
-    if (error.code === "P2002") {
-      return NextResponse.json(
-        { error: "Duplicate field value, a client with this email already exists" },
-        { status: 400 }
-      );
-    }
 
     return NextResponse.json({ error: "Failed to create client" }, { status: 500 });
   }
