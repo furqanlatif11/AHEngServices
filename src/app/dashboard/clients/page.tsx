@@ -12,39 +12,6 @@ export default function ClientPage() {
   const [loadingClients, setLoadingClients] = useState(true); // fetching clients loading
   const [search, setSearch] = useState("");
 
-  // DELETE client
-  // const handleDelete = async (id: string) => {
-  //   try {
-  //     const res = await fetch(`/api/clients/${id}`, { method: "DELETE" });
-  //     if (!res.ok) throw new Error("Failed to delete client");
-
-  //     setClients((prev) => prev.filter((c) => c.id !== id));
-  //     return true;
-  //   } catch (error) {
-  //     console.error(error);
-  //     return false;
-  //   }
-  // };
-
-  // UPDATE client
-  // const handleUpdate = async (updated: Client) => {
-  //   try {
-  //     const res = await fetch(`/api/clients/${updated.id}`, {
-  //       method: "PUT",
-  //       headers: { "Content-Type": "application/json" },
-  //       body: JSON.stringify(updated),
-  //     });
-  //     if (!res.ok) throw new Error("Failed to update client");
-
-  //     const data = await res.json();
-  //     setClients((prev) => prev.map((c) => (c.id === data.id ? data : c)));
-  //     return data;
-  //   } catch (error) {
-  //     console.error(error);
-  //     throw error;
-  //   }
-  // };
-
   // Function to fetch clients
   const fetchClients = async () => {
     setLoadingClients(true);
