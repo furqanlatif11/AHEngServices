@@ -12,6 +12,9 @@ import {
   CheckCircle,
   Package,
   Users,
+  FileSpreadsheet,
+  Box,
+  UserCheck,
 } from "lucide-react";
 
 interface Product {
@@ -112,7 +115,7 @@ export default function DashboardPage() {
               {loading ? "…" : quotations.length}{" "}
               <span className="text-sm text-gray-500 px-4">Nos.</span>
             </p>
-            <div className="flex gap-2 mt-4">
+            <div className="flex gap-2 mt-4 text-center">
               <Link
                 href="/dashboard/quotations/create-quotation"
                 className="px-4 py-2 text-sm rounded-md bg-blue-600 text-white hover:bg-blue-700 transition w-full"
@@ -174,9 +177,14 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left Column: Quotations */}
         <div className="bg-white rounded-xl shadow">
-          <h3 className="text-xl bg-primaryBlue p-6 font-semibold rounded-t-2xl text-white">
-            Recent Quotations
-          </h3>
+          <div className="flex items-center gap-4 bg-primaryBlue p-6 rounded-t-2xl">
+            <div className="bg-blue-100 rounded-md ">
+              <FileSpreadsheet size={30} className="text-primaryBlue m-2 " />
+            </div>
+            <h3 className="text-xl  font-semibold text-white">
+              Recent Quotations
+            </h3>
+          </div>
           {loading ? (
             <p className="p-6">Loading quotations…</p>
           ) : quotations.length === 0 ? (
@@ -254,59 +262,93 @@ export default function DashboardPage() {
         {/* Right Column: Products + Clients */}
         <div className="space-y-6">
           {/* Recent Products */}
-          <div className="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
-            <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Package className="text-green-600" size={20} />
-              Recent Products
-            </h2>
+          <div className="bg-white  rounded-2xl shadow-md border border-gray-100">
+            <div className="flex items-center gap-4 bg-green-600 p-6 rounded-t-2xl">
+              <div className="bg-green-100 rounded-md ">
+                <Box size={30} className="text-green-600 m-2 " />
+              </div>
+              <h3 className="text-xl  font-semibold text-white">
+                Recent Products Added
+              </h3>
+            </div>
             {loadingProducts ? (
               <p>Loading products…</p>
             ) : products.length === 0 ? (
               <p className="text-gray-500">No products found.</p>
             ) : (
-              <ul className="space-y-3">
-                {products.slice(0, 5).map((p) => (
-                  <li
-                    key={p.id}
-                    className="p-4 rounded-xl border border-gray-100 bg-gray-50 hover:bg-gray-100 transition"
-                  >
-                    <span className="font-medium text-gray-800">{p.name}</span>
-                    <p className="text-xs text-gray-500">
-                      {p.category || "Uncategorized"}
-                    </p>
-                    <p className="text-xs text-gray-400">💲 {p.price} Rs.</p>
-                  </li>
-                ))}
-              </ul>
+              <div className="p-6">
+                <ul className="bg-white rounded-xl shadow-sm divide-y divide-gray-200">
+                  {products.slice(0, 5).map((p, i) => (
+                    <li
+                      key={p.id}
+                      className={`flex justify-between items-center p-4 ${
+                        i % 2 === 0 ? "bg-gray-50" : "bg-white"
+                      } hover:bg-gray-100 transition`}
+                    >
+                      <div>
+                        <p className="font-medium text-gray-900">{p.name}</p>
+                        <p className="text-xs text-gray-500">
+                          {p.category || "Uncategorized"}
+                        </p>
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">
+                        {p.price} Rs.
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
 
           {/* Recent Clients */}
-          <div className="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
-            <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Users className="text-[#222222]" size={20} />
-              Recent Clients
-            </h2>
+          <div className="bg-white x rounded-2xl shadow-md border border-gray-100">
+            <div className="flex items-center gap-4 bg-black p-6 rounded-t-2xl">
+              <div className="bg-white rounded-md ">
+                <UserCheck  size={30} className="text-black m-2 " />
+              </div>
+              <h3 className="text-xl  font-semibold text-white">
+                Recent Clients Added
+              </h3>
+            </div>
             {loadingClients ? (
               <p>Loading clients…</p>
             ) : clients.length === 0 ? (
               <p className="text-gray-500">No clients found.</p>
             ) : (
-              <ul className="space-y-3">
+              <ul className="space-y-4 p-6">
                 {clients.slice(0, 5).map((c) => (
                   <li
                     key={c.id}
-                    className="p-4 rounded-xl border border-gray-100 bg-gray-50 hover:bg-gray-100 transition"
+                    className="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:bg-gray-50 transition"
                   >
-                    <span className="font-medium text-gray-800">
-                      {c.clientName}
-                    </span>
-                    <p className="text-xs text-gray-500">
-                      {c.city}, {c.country}
-                    </p>
-                    <p className="text-xs text-gray-400">
-                      📧 {c.email || "N/A"}
-                    </p>
+                    {/* Initials Avatar */}
+                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-black text-white font-bold shadow-sm">
+                      {c.clientName
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")
+                        .toUpperCase()
+                        .slice(0, 2)}
+                    </div>
+
+                    {/* Client Info */}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-gray-900 truncate">
+                        {c.clientName}
+                      </p>
+                      <p className="text-xs text-gray-500">
+                        {c.city}, {c.country}
+                      </p>
+                    </div>
+
+                    {/* Contact Info */}
+                    <div className="hidden sm:block text-xs text-gray-500 text-right">
+                      <p className="flex items-center gap-1">
+                        <span className="text-gray-400">📧</span>
+                        {c.email || "N/A"}
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ul>
