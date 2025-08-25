@@ -1,16 +1,28 @@
 // DELETE /api/quotation-item/[id]
+import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { NextRequest, NextResponse } from "next/server";
 
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
-    const { id } = params;
+    const { id } = await params;
 
-    await prisma.quotationItem.delete({ where: { id } });
+    if (!id) {
+      return NextResponse.json({ error: "Item ID is required" }, { status: 400 });
+    }
 
-    return NextResponse.json({ message: "Item deleted successfully" });
+    const deletedItem = await prisma.quotationItem.delete({
+      where: { id },
+    });
+
+    return NextResponse.json({
+      message: "Item deleted successfully",
+      deletedItem,
+    });
   } catch (error) {
-    console.error(error);
+    console.error("Failed to delete quotation item:", error);
     return NextResponse.json(
       { error: "Failed to delete item" },
       { status: 500 }
