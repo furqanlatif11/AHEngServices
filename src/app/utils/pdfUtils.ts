@@ -1,18 +1,35 @@
 import autoTable from "jspdf-autotable";
 import { Quotation, QuotationItem } from "@/types/quotation";
+
+declare module "jspdf" {
+  interface jsPDF {
+    getNumberOfPages(): number;
+    getCurrentPageInfo(): { pageNumber: number };
+  }
+}
+
 const COMPANY = {
-  name: "A.H. Engineering Services",
-  address: "123 Industrial Road, Lahore, Pakistan",
-  phone: "+92 300 1234567",
-  email: "info@ahengineering.com",
+  name: "A. H. Engineering Services",
+  tagline: "An Industrial Automation & Control Company",
+  address: "Office# 2, 2nd Floor, Liaqat Plaza, Liaqat Chowk Sabzazar, Lahore, Pakistan",
+  phone: "+92 321 8468477",
+  email: "sales@ahengineeringservices.com",
   ntn: "1234567-8",
   gst: "9876543-1",
+  website: "www.ahengineeringservices.com",
 };
+
+// Brand palette
+const BLUE: [number, number, number] = [0, 86, 210];
+const BLUE_SOFT: [number, number, number] = [240, 246, 255];
+const GRAY_900: [number, number, number] = [33, 37, 41];
+const GRAY_700: [number, number, number] = [73, 80, 87];
+const GRAY_100: [number, number, number] = [245, 245, 245];
 
 async function loadImageAsDataURL(src: string): Promise<string> {
   const res = await fetch(src);
   const blob = await res.blob();
-  return await new Promise<string>((resolve, reject) => {
+  return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as string);
     reader.onerror = reject;
@@ -25,144 +42,242 @@ export async function downloadQuotationPDF(
   logoPath = "/assets/images/aheLogo.png"
 ) {
   const { default: jsPDF } = await import("jspdf");
-  const doc = new jsPDF();
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
 
-  // --- FONT ---
-  doc.setFont("times", "normal");
+  const PAGE_W = doc.internal.pageSize.getWidth();
+  const PAGE_H = doc.internal.pageSize.getHeight();
+  const MARGIN_X = 15;
+  const HEADER_H = 42;
+  const FOOTER_H = 16;
 
   // Load logo
   let logoDataUrl: string | undefined;
   try {
     logoDataUrl = await loadImageAsDataURL(logoPath);
-  } catch (e) {
-    console.warn("Logo load failed", e);
+  } catch {
+    // no-op
   }
 
-  // === HEADER LEFT ===
-  doc.setFontSize(20).setFont("times", "bold");
-  doc.text(COMPANY.name, 15, 20);
+  const currency = (n: number) => `PKR ${Number(n || 0).toLocaleString("en-PK")}`;
+  const line = (x1: number, y1: number, x2: number, y2: number) =>
+    doc.line(x1, y1, x2, y2);
 
-  if (logoDataUrl) doc.addImage(logoDataUrl, "PNG", 15, 25, 35, 18);
+  // Header (first page only)
+  const drawHeader = () => {
+    doc.setFillColor(...BLUE_SOFT);
+    doc.rect(0, 0, PAGE_W, HEADER_H, "F");
 
-  doc.setFontSize(11).setFont("times", "normal");
-  doc.text(`NTN: ${COMPANY.ntn}   GST: ${COMPANY.gst}`, 15, 50);
-  doc.text(COMPANY.address, 15, 58);
-  doc.text(`Phone: ${COMPANY.phone}   Email: ${COMPANY.email}`, 15, 66);
+    if (logoDataUrl) {
+      doc.addImage(logoDataUrl, "PNG", MARGIN_X, 10, 32, 16);
+    }
 
-  // === HEADER RIGHT ===
-  doc.setFontSize(22).setFont("times", "bold");
-  doc.text("QUOTATION", 200, 20, { align: "right" });
+    doc.setTextColor(...GRAY_900);
+    doc.setFont("times", "bold").setFontSize(18);
+    doc.text(COMPANY.name, PAGE_W / 2, 16, { align: "center" });
 
-  const metaStartX = 145;
-  const metaStartY = 30;
-  const boxWidth = 60;
-  const boxHeight = 8; // smaller
-  const metaData = [
+    doc.setFont("times", "italic").setFontSize(10).setTextColor(...GRAY_700);
+    doc.text(COMPANY.tagline, PAGE_W / 2, 22, { align: "center" });
+
+    const rightX = PAGE_W - MARGIN_X;
+    let y = 25;
+    doc.setFont("times", "normal").setFontSize(9).setTextColor(...GRAY_700);
+    doc.text(`Phone: ${COMPANY.phone}`, rightX, y, { align: "right" });
+    y += 5;
+    doc.text(`Email: ${COMPANY.email}`, rightX, y, { align: "right" });
+    y += 5;
+    doc.text(`NTN: ${COMPANY.ntn}   GST: ${COMPANY.gst}`, rightX, y, {
+      align: "right",
+    });
+
+    doc.setTextColor(...BLUE);
+    doc.setFont("times", "bold").setFontSize(22);
+    doc.text("QUOTATION", PAGE_W / 2, HEADER_H - 6, { align: "center" });
+
+    doc.setDrawColor(...BLUE);
+    line(MARGIN_X, HEADER_H - 4, PAGE_W - MARGIN_X, HEADER_H - 4);
+  };
+
+  // Footer (draw after all pages are known)
+  const drawFooter = (pageNumber: number, totalPages: number) => {
+    const y = PAGE_H - FOOTER_H + 4;
+    doc.setDrawColor(220, 220, 220);
+    line(MARGIN_X, y - 2, PAGE_W - MARGIN_X, y - 2);
+
+    doc.setFont("times", "normal").setFontSize(8).setTextColor(...GRAY_700);
+    doc.text(
+      `${COMPANY.address}  •  ${COMPANY.website}  •  ${COMPANY.phone}`,
+      PAGE_W / 2,
+      y + 2,
+      { align: "center" }
+    );
+
+    doc.text(`Page ${pageNumber} of ${totalPages}`, PAGE_W - MARGIN_X, y + 2, {
+      align: "right",
+    });
+  };
+
+  // Draw header only once (page 1)
+  drawHeader();
+
+  // === QuoteTo & Meta ===
+  const topY = HEADER_H + 6;
+  doc.setFillColor(...GRAY_100);
+  doc.setDrawColor(...BLUE);
+  doc.roundedRect(MARGIN_X, topY, 110, 22, 2, 2, "FD");
+
+  doc.setFont("times", "bold").setFontSize(10).setTextColor(...BLUE);
+  doc.text("Quote To", MARGIN_X + 4, topY + 7);
+
+  doc.setFont("times", "normal").setFontSize(11).setTextColor(...GRAY_900);
+  doc.text(String(quotation.quoteTo || ""), MARGIN_X + 4, topY + 14);
+
+  const metaX = PAGE_W - MARGIN_X - 70;
+  doc.setFillColor(...BLUE_SOFT);
+  doc.setDrawColor(...BLUE);
+  doc.roundedRect(metaX, topY, 70, 22, 2, 2, "FD");
+
+  const meta = [
+    { label: "Quote #", value: String(quotation.quoteNo || "") },
     {
       label: "Date",
       value: new Date(quotation.quoteDate).toLocaleDateString(),
     },
-    { label: "Quote #", value: quotation.quoteNo },
-    { label: "Validity", value: quotation.validityDays ?? "30 Days" },
-    { label: "Delivery", value: quotation.deliveryDays ?? "2 Weeks" },
+    { label: "Validity", value: String(quotation.validityDays ?? "30 Days") },
+    { label: "Delivery", value: String(quotation.deliveryDays ?? "2 Weeks") },
   ];
-
   doc.setFontSize(9);
-  metaData.forEach((m, i) => {
-    const y = metaStartY + i * (boxHeight + 2);
-    doc.setDrawColor(0, 86, 210);
-    doc.setFillColor(240, 245, 255);
-    doc.roundedRect(metaStartX, y, boxWidth, boxHeight, 2, 2, "FD");
-
-    doc.setFont("times", "bold");
-    doc.text(m.label + ":", metaStartX + 2, y + 6);
-    doc.setFont("times", "normal");
-    doc.text(String(m.value), metaStartX + 25, y + 6);
+  let metaY = topY + 6;
+  meta.forEach((m) => {
+    doc.setFont("times", "bold").setTextColor(...GRAY_700);
+    doc.text(`${m.label}:`, metaX + 4, metaY);
+    doc.setFont("times", "normal").setTextColor(...GRAY_900);
+    doc.text(m.value, metaX + 28, metaY);
+    metaY += 5;
   });
 
-  // === CLIENT INFO ===
-  const clientBoxY = 85;
-  doc.setFillColor(0, 86, 210);
-  doc.roundedRect(15, clientBoxY, 90, 8, 2, 2, "F");
-  doc.setFontSize(11).setFont("times", "bold").setTextColor(255, 255, 255);
-  doc.text("Client Information", 20, clientBoxY + 6); // aligned left
-
-  doc.setFont("times", "normal").setTextColor(0, 0, 0);
-  doc.text(quotation.quoteTo, 20, clientBoxY + 16);
-
-  // === ITEMS TABLE ===
-  const tableY = clientBoxY + 25;
+  // === Items Table ===
+  const tableStartY = topY + 28;
   autoTable(doc, {
-    startY: tableY,
-    head: [["Sr#", "Description", "Unit", "Qty", "Unit Price", "Total Price"]],
-    body: quotation.items.map((item: QuotationItem, i: number) => {
+    startY: tableStartY,
+    head: [["#", "Description", "Unit", "Qty", "Rate (PKR)", "Amount (PKR)"]],
+    body: (quotation.items || []).map((item: QuotationItem, i: number) => {
       const qty = Number(item.quantity) || 0;
-      const price = Number(item.unitPrice) || 0;
-      const total = qty * price;
+      const rate = Number(item.unitPrice) || 0;
+      const amt = qty * rate;
       return [
-        i + 1,
+        String(i + 1),
         item.description ?? "",
         item.unit ?? "",
-        qty.toString(),
-        price.toLocaleString(),
-        total.toLocaleString(),
+        String(qty),
+        Number(rate).toLocaleString("en-PK"),
+        Number(amt).toLocaleString("en-PK"),
       ];
     }),
     theme: "grid",
+    margin: { left: MARGIN_X, right: MARGIN_X },
     headStyles: {
-      fillColor: [0, 86, 210],
+      fillColor: BLUE as any,
       textColor: [255, 255, 255],
       fontStyle: "bold",
+    },
+    bodyStyles: {
+      font: "times",
+      fontSize: 10,
       halign: "center",
       valign: "middle",
     },
-    alternateRowStyles: { fillColor: [245, 245, 245] },
-    styles: { font: "times", fontSize: 10, halign: "center", valign: "middle" },
     columnStyles: {
-      0: { cellWidth: 12 },
-      1: { cellWidth: 80, halign: "left" }, // Description left aligned
-      2: { cellWidth: 20 },
-      3: { cellWidth: 20 },
-      4: { cellWidth: 28 },
-      5: { cellWidth: 30 },
+      0: { cellWidth: 10 },
+      1: { cellWidth: 78, halign: "left" },
+      2: { cellWidth: 18 },
+      3: { cellWidth: 16 },
+      4: { cellWidth: 30, halign: "right" },
+      5: { cellWidth: 33, halign: "right", fontStyle: "bold" },
     },
   });
 
-  // === TOTALS ===
-  const finalY =
-    (doc as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 80;
+  // === Totals Box ===
+  const finalY = (doc as any).lastAutoTable?.finalY ?? tableStartY;
+
   const subTotal = quotation.items.reduce(
-    (acc: number, item: QuotationItem) =>
-      acc + (Number(item.unitPrice) || 0) * (Number(item.quantity) || 0),
+    (acc, it) =>
+      acc + (Number(it.quantity) || 0) * (Number(it.unitPrice) || 0),
     0
   );
-  const discountPercent = quotation.discountPercent ?? 0;
-  const discountAmount = quotation.discountAmount ?? 0;
-  const grandTotal = subTotal - discountAmount;
+  const discountPercent = Number(quotation.discountPercent || 0);
+  const discountAmount =
+    quotation.discountAmount != null
+      ? Number(quotation.discountAmount)
+      : Number(((discountPercent / 100) * subTotal).toFixed(2));
+  const grandTotal = Math.max(subTotal - discountAmount, 0);
 
-  doc.setFontSize(11).setFont("times", "bold");
-  doc.text(`Sub Total: PKR ${subTotal.toLocaleString()}`, 200, finalY + 10, {
-    align: "right",
+  let blockY = finalY + 10;
+  if (blockY + 60 > PAGE_H - FOOTER_H - 10) {
+    doc.addPage();
+    blockY = HEADER_H + 10;
+  }
+
+  const totalsX = PAGE_W - MARGIN_X - 85;
+  doc.setFillColor(...GRAY_100);
+  doc.roundedRect(totalsX, blockY, 85, 34, 3, 3, "F");
+
+  doc.setFont("times", "normal").setFontSize(10).setTextColor(...GRAY_900);
+  doc.text(`Sub Total: ${currency(subTotal)}`, totalsX + 6, blockY + 10);
+  doc.text(
+    `Discount (${discountPercent}%): ${currency(discountAmount)}`,
+    totalsX + 6,
+    blockY + 18
+  );
+  doc.setFont("times", "bold").setFontSize(11);
+  doc.text(
+    `Grand Total: ${currency(grandTotal)}`,
+    totalsX + 6,
+    blockY + 27
+  );
+
+  // === Terms & Conditions ===
+  let termsY = blockY + 44;
+  if (termsY + 35 > PAGE_H - FOOTER_H - 10) {
+    doc.addPage();
+    termsY = HEADER_H + 10;
+  }
+
+  doc.setFillColor(...BLUE_SOFT);
+  doc.roundedRect(MARGIN_X, termsY, PAGE_W - 2 * MARGIN_X, 8, 2, 2, "F");
+  doc.setFont("times", "bold").setFontSize(11).setTextColor(...BLUE);
+  doc.text("Terms & Conditions", MARGIN_X + 4, termsY + 6);
+
+  const terms = [
+    "This quotation is valid for 30 days from the date of issue.",
+    "Delivery starts after receipt of Purchase Order & advance (if applicable).",
+    "Prices are in PKR and subject to change due to taxes or supplier pricing.",
+    "Payment terms: as agreed in the Purchase Order.",
+    "Warranty and support as per company policy.",
+  ];
+  let ty = termsY + 14;
+  doc.setFont("times", "normal").setFontSize(9).setTextColor(...GRAY_700);
+  terms.forEach((t, i) => {
+    const wrapped = doc.splitTextToSize(
+      `${i + 1}. ${t}`,
+      PAGE_W - 2 * MARGIN_X - 6
+    );
+    doc.text(wrapped, MARGIN_X + 4, ty);
+    ty += wrapped.length * 5;
   });
-  doc.text(
-    `Discount (${discountPercent}%): PKR ${discountAmount.toLocaleString()}`,
-    200,
-    finalY + 18,
-    { align: "right" }
-  );
-  doc.text(
-    `Grand Total: PKR ${grandTotal.toLocaleString()}`,
-    200,
-    finalY + 26,
-    { align: "right" }
-  );
 
-  // === AUTHORIZED SIGNATURE ===
-  const signY = finalY + 50;
-  doc.setFont("times", "normal").setFontSize(11);
-  doc.line(15, signY, 80, signY); // underline
-  doc.text("Authorized By", 47, signY + 6, { align: "center" });
+  const signY = Math.min(ty + 12, PAGE_H - FOOTER_H - 8);
+  line(MARGIN_X, signY, MARGIN_X + 65, signY);
+  doc.setFont("times", "italic").setFontSize(9).setTextColor(...GRAY_700);
+  doc.text("Authorized Signature", MARGIN_X + 32.5, signY + 5, {
+    align: "center",
+  });
 
-  // Save
+  // === Footers for ALL pages ===
+  const totalPages = doc.getNumberOfPages();
+  for (let i = 1; i <= totalPages; i++) {
+    doc.setPage(i);
+    drawFooter(i, totalPages);
+  }
+
   doc.save(`Quotation-${quotation.quoteNo}.pdf`);
 }
