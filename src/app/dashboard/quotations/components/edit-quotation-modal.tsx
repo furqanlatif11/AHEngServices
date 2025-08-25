@@ -74,9 +74,31 @@ export default function EditQuotationModal({
     setEditQuotation((prev) => ({ ...prev, items: updatedItems }));
   };
 
-  const removeItem = (index: number) => {
-    const updatedItems = editQuotation.items.filter((_, i) => i !== index);
-    setEditQuotation((prev) => ({ ...prev, items: updatedItems }));
+  const deleteQuotationItem = async (itemId: string) => {
+    const res = await fetch(`/api/quotation-item/${itemId}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) throw new Error("Failed to delete quotation item");
+    return res.json();
+  };
+  const removeItem = async (index: number) => {
+    const item = editQuotation.items[index];
+    if (!item.id) return;
+
+    try {
+      // Call backend API to delete item
+      await deleteQuotationItem(item.id);
+
+      // Update local state
+      const updatedItems = editQuotation.items.filter((_, i) => i !== index);
+      setEditQuotation((prev) => ({
+        ...prev,
+        items: updatedItems,
+      }));
+    } catch (err) {
+      console.error("Failed to delete item:", err);
+      alert("Failed to delete item. Please try again.");
+    }
   };
 
   return (
@@ -274,7 +296,7 @@ export default function EditQuotationModal({
           </button>
           <button
             type="submit"
-            className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
           >
             Save Changes
           </button>
