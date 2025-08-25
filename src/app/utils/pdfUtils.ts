@@ -5,6 +5,7 @@ declare module "jspdf" {
   interface jsPDF {
     getNumberOfPages(): number;
     getCurrentPageInfo(): { pageNumber: number };
+    lastAutoTable?: { finalY: number };
   }
 }
 
@@ -55,14 +56,14 @@ export async function downloadQuotationPDF(
   try {
     logoDataUrl = await loadImageAsDataURL(logoPath);
   } catch {
-    // no-op
+    // ignore
   }
 
-  const currency = (n: number) => `PKR ${Number(n || 0).toLocaleString("en-PK")}`;
+  const currency = (n: number) => `PKR ${n.toLocaleString("en-PK")}`;
   const line = (x1: number, y1: number, x2: number, y2: number) =>
     doc.line(x1, y1, x2, y2);
 
-  // Header (first page only)
+  // ---------------- Header ----------------
   const drawHeader = () => {
     doc.setFillColor(...BLUE_SOFT);
     doc.rect(0, 0, PAGE_W, HEADER_H, "F");
@@ -97,7 +98,7 @@ export async function downloadQuotationPDF(
     line(MARGIN_X, HEADER_H - 4, PAGE_W - MARGIN_X, HEADER_H - 4);
   };
 
-  // Footer (draw after all pages are known)
+  // ---------------- Footer ----------------
   const drawFooter = (pageNumber: number, totalPages: number) => {
     const y = PAGE_H - FOOTER_H + 4;
     doc.setDrawColor(220, 220, 220);
@@ -116,10 +117,9 @@ export async function downloadQuotationPDF(
     });
   };
 
-  // Draw header only once (page 1)
   drawHeader();
 
-  // === QuoteTo & Meta ===
+  // ---------------- Meta ----------------
   const topY = HEADER_H + 6;
   doc.setFillColor(...GRAY_100);
   doc.setDrawColor(...BLUE);
@@ -138,10 +138,7 @@ export async function downloadQuotationPDF(
 
   const meta = [
     { label: "Quote #", value: String(quotation.quoteNo || "") },
-    {
-      label: "Date",
-      value: new Date(quotation.quoteDate).toLocaleDateString(),
-    },
+    { label: "Date", value: new Date(quotation.quoteDate).toLocaleDateString() },
     { label: "Validity", value: String(quotation.validityDays ?? "30 Days") },
     { label: "Delivery", value: String(quotation.deliveryDays ?? "2 Weeks") },
   ];
@@ -155,7 +152,7 @@ export async function downloadQuotationPDF(
     metaY += 5;
   });
 
-  // === Items Table ===
+  // ---------------- Items Table ----------------
   const tableStartY = topY + 28;
   autoTable(doc, {
     startY: tableStartY,
@@ -169,14 +166,14 @@ export async function downloadQuotationPDF(
         item.description ?? "",
         item.unit ?? "",
         String(qty),
-        Number(rate).toLocaleString("en-PK"),
-        Number(amt).toLocaleString("en-PK"),
+        rate.toLocaleString("en-PK"),
+        amt.toLocaleString("en-PK"),
       ];
     }),
     theme: "grid",
     margin: { left: MARGIN_X, right: MARGIN_X },
     headStyles: {
-      fillColor: BLUE as any,
+      fillColor: BLUE,
       textColor: [255, 255, 255],
       fontStyle: "bold",
     },
@@ -196,12 +193,11 @@ export async function downloadQuotationPDF(
     },
   });
 
-  // === Totals Box ===
-  const finalY = (doc as any).lastAutoTable?.finalY ?? tableStartY;
+  // ---------------- Totals ----------------
+  const finalY = doc.lastAutoTable?.finalY ?? tableStartY;
 
   const subTotal = quotation.items.reduce(
-    (acc, it) =>
-      acc + (Number(it.quantity) || 0) * (Number(it.unitPrice) || 0),
+    (acc, it) => acc + (Number(it.quantity) || 0) * (Number(it.unitPrice) || 0),
     0
   );
   const discountPercent = Number(quotation.discountPercent || 0);
@@ -229,13 +225,9 @@ export async function downloadQuotationPDF(
     blockY + 18
   );
   doc.setFont("times", "bold").setFontSize(11);
-  doc.text(
-    `Grand Total: ${currency(grandTotal)}`,
-    totalsX + 6,
-    blockY + 27
-  );
+  doc.text(`Grand Total: ${currency(grandTotal)}`, totalsX + 6, blockY + 27);
 
-  // === Terms & Conditions ===
+  // ---------------- Terms ----------------
   let termsY = blockY + 44;
   if (termsY + 35 > PAGE_H - FOOTER_H - 10) {
     doc.addPage();
@@ -257,10 +249,7 @@ export async function downloadQuotationPDF(
   let ty = termsY + 14;
   doc.setFont("times", "normal").setFontSize(9).setTextColor(...GRAY_700);
   terms.forEach((t, i) => {
-    const wrapped = doc.splitTextToSize(
-      `${i + 1}. ${t}`,
-      PAGE_W - 2 * MARGIN_X - 6
-    );
+    const wrapped = doc.splitTextToSize(`${i + 1}. ${t}`, PAGE_W - 2 * MARGIN_X - 6);
     doc.text(wrapped, MARGIN_X + 4, ty);
     ty += wrapped.length * 5;
   });
@@ -268,11 +257,9 @@ export async function downloadQuotationPDF(
   const signY = Math.min(ty + 12, PAGE_H - FOOTER_H - 8);
   line(MARGIN_X, signY, MARGIN_X + 65, signY);
   doc.setFont("times", "italic").setFontSize(9).setTextColor(...GRAY_700);
-  doc.text("Authorized Signature", MARGIN_X + 32.5, signY + 5, {
-    align: "center",
-  });
+  doc.text("Authorized Signature", MARGIN_X + 32.5, signY + 5, { align: "center" });
 
-  // === Footers for ALL pages ===
+  // ---------------- Footers ----------------
   const totalPages = doc.getNumberOfPages();
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
