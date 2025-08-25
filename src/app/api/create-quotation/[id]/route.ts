@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
+import { QuotationItem } from "@/types/quotation";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -74,7 +75,7 @@ export async function PUT(req: NextRequest, context: RouteContext) {
 
         // Update QuotationItems
         items: {
-          upsert: body.items.map((item: any) => ({
+          upsert: body.items.map((item: QuotationItem) => ({
             where: { id: item.id ?? "" }, // if new, no id
             update: {
               productId: item.productId,
