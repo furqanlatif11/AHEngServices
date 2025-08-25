@@ -29,6 +29,47 @@ interface Product {
   inStock: boolean;
 }
 
+// Skeleton Components
+const QuotationSkeleton = () => (
+  <div className="border border-primaryBlue rounded-lg p-6 m-4 animate-pulse">
+    <div className="flex items-center justify-between mb-3">
+      <div className="h-6 bg-gray-200 rounded-md w-40"></div>
+      <div className="h-4 w-4 bg-gray-200 rounded"></div>
+    </div>
+    <div className="flex justify-between mb-2">
+      <div className="h-8 bg-gray-200 rounded-md w-32"></div>
+      <div className="h-6 w-6 bg-gray-200 rounded"></div>
+    </div>
+    <div className="h-6 bg-gray-200 rounded w-20 mb-3"></div>
+    <div className="flex justify-end">
+      <div className="h-4 bg-gray-200 rounded w-24"></div>
+    </div>
+  </div>
+);
+
+const ProductSkeleton = () => (
+  <li className="flex justify-between items-center p-4 bg-gray-50 animate-pulse">
+    <div>
+      <div className="h-4 bg-gray-200 rounded w-32 mb-1"></div>
+      <div className="h-3 bg-gray-200 rounded w-20"></div>
+    </div>
+    <div className="h-4 bg-gray-200 rounded w-16"></div>
+  </li>
+);
+
+const ClientSkeleton = () => (
+  <li className="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-200 shadow-sm animate-pulse">
+    <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
+    <div className="flex-1 min-w-0">
+      <div className="h-4 bg-gray-200 rounded w-32 mb-1"></div>
+      <div className="h-3 bg-gray-200 rounded w-24"></div>
+    </div>
+    <div className="hidden sm:block">
+      <div className="h-3 bg-gray-200 rounded w-20"></div>
+    </div>
+  </li>
+);
+
 export default function DashboardPage() {
   const { quotations, loading } = useQuotations();
   const [products, setProducts] = useState<Product[]>([]);
@@ -186,7 +227,11 @@ export default function DashboardPage() {
             </h3>
           </div>
           {loading ? (
-            <p className="p-6">Loading quotations…</p>
+            <div>
+              {Array.from({ length: 3 }).map((_, index) => (
+                <QuotationSkeleton key={index} />
+              ))}
+            </div>
           ) : quotations.length === 0 ? (
             <p className="p-6 text-gray-500">No quotations found.</p>
           ) : (
@@ -272,9 +317,15 @@ export default function DashboardPage() {
               </h3>
             </div>
             {loadingProducts ? (
-              <p>Loading products…</p>
+              <div className="p-6">
+                <ul className="bg-white rounded-xl shadow-sm divide-y divide-gray-200">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <ProductSkeleton key={index} />
+                  ))}
+                </ul>
+              </div>
             ) : products.length === 0 ? (
-              <p className="text-gray-500">No products found.</p>
+              <p className="p-6 text-gray-500">No products found.</p>
             ) : (
               <div className="p-6">
                 <ul className="bg-white rounded-xl shadow-sm divide-y divide-gray-200">
@@ -305,16 +356,20 @@ export default function DashboardPage() {
           <div className="bg-white x rounded-2xl shadow-md border border-gray-100">
             <div className="flex items-center gap-4 bg-black p-6 rounded-t-2xl">
               <div className="bg-white rounded-md ">
-                <UserCheck  size={30} className="text-black m-2 " />
+                <UserCheck size={30} className="text-black m-2 " />
               </div>
               <h3 className="text-xl  font-semibold text-white">
                 Recent Clients Added
               </h3>
             </div>
             {loadingClients ? (
-              <p>Loading clients…</p>
+              <ul className="space-y-4 p-6">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <ClientSkeleton key={index} />
+                ))}
+              </ul>
             ) : clients.length === 0 ? (
-              <p className="text-gray-500">No clients found.</p>
+              <p className="p-6 text-gray-500">No clients found.</p>
             ) : (
               <ul className="space-y-4 p-6">
                 {clients.slice(0, 5).map((c) => (
