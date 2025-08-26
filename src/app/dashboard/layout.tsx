@@ -3,7 +3,7 @@ import Topbar from "./components/topbar";
 import { Toaster } from "react-hot-toast";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from '../api/auth/[...nextauth]/route';
+import { authOptions } from "../lib/authOptions";
 
 export default async function DashboardLayout({
   children,
