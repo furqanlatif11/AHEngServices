@@ -15,8 +15,8 @@ const COMPANY = {
   address: "Office# 2, 2nd Floor, Liaqat Plaza, Liaqat Chowk Sabzazar, Lahore, Pakistan",
   phone: "+92 321 8468477",
   email: "sales@ahengineeringservices.com",
-  ntn: "1234567-8",
-  gst: "9876543-1",
+  ntn: "8178168-3",
+  gst: "32-77-8762-151-70",
   website: "www.ahengineeringservices.com",
 };
 
