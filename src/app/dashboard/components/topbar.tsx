@@ -72,7 +72,7 @@ export default function Topbar() {
                 </div>
                 <div className="py-2">
                   <button
-                    onClick={handleLogout}
+                     onClick={() => signOut({ callbackUrl: "/auth/signin" })}
                     disabled={isLoggingOut}
                     className={`flex items-center gap-2 w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition ${
                       isLoggingOut ? "opacity-70 cursor-not-allowed" : ""
