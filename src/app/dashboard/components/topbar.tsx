@@ -21,10 +21,10 @@ export default function Topbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleLogout = async () => {
-    setIsLoggingOut(true);
-    await signOut({ redirect: true, callbackUrl: "/auth/signin" });
-  };
+  // const handleLogout = async () => {
+  //   setIsLoggingOut(true);
+  //   await signOut({ redirect: true, callbackUrl: "/auth/signin" });
+  // };
 
   return (
     <header className="h-16 bg-white border-b shadow-sm flex items-center justify-between px-6 sticky top-0 z-50">
