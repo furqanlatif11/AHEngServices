@@ -13,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { StylesConfig } from "react-select";
+import toast from "react-hot-toast";
 
 type Product = {
   id: string;
@@ -87,6 +88,7 @@ export default function CreateQuotationPage() {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+
   // ---- Drawer
   const [showDrawer, setShowDrawer] = useState<boolean>(false);
 
@@ -98,6 +100,7 @@ export default function CreateQuotationPage() {
 
   // ---- Selected quotation items
   const [items, setItems] = useState<SelectedItem[]>([]);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
 
   // ---- View modal
   const [viewProduct, setViewProduct] = useState<Product | null>(null);
@@ -268,6 +271,7 @@ export default function CreateQuotationPage() {
   // Save (real API)
   async function handleSaveQuotation() {
     try {
+      setIsSaving(true);
       if (!selectedClient) {
         setBanner({
           type: "error",
@@ -321,6 +325,7 @@ export default function CreateQuotationPage() {
         type: "success",
         text: `Quotation ${quoteNo} saved successfully!`,
       });
+      toast.success(`Quotation ${quoteNo} saved successfully!`);
 
       // Reset form after successful save
       setTimeout(() => {
@@ -334,7 +339,10 @@ export default function CreateQuotationPage() {
         type: "error",
         text: e instanceof Error ? e.message : "Failed to save quotation",
       });
+      toast.error(e instanceof Error ? e.message : "Failed to save quotation");
       setTimeout(() => setBanner(null), 3000);
+    } finally {
+      setIsSaving(false);
     }
   }
 
@@ -646,9 +654,40 @@ export default function CreateQuotationPage() {
         </button>
         <button
           onClick={handleSaveQuotation}
-          className="px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
+          disabled={isSaving}
+          className={`px-5 py-2 rounded-lg font-medium transition ${
+            isSaving
+              ? "bg-blue-400 cursor-not-allowed"
+              : "bg-blue-600 hover:bg-blue-700 text-white"
+          }`}
         >
-          Save Quotation
+          {isSaving ? (
+            <span className="flex items-center justify-center gap-2">
+              <svg
+                className="w-4 h-4 animate-spin"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                ></circle>
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                ></path>
+              </svg>
+              Saving...
+            </span>
+          ) : (
+            "Save Quotation"
+          )}
         </button>
       </div>
 

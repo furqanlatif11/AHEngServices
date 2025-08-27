@@ -213,8 +213,8 @@ export default function QuotationTable({
                     })}
                   </span>
                 </td>
-                <td className="py-4 px-6">
-                  <div className="max-w-xs">
+                <td className="py-4 px-6 text-center">
+                  <div className="max-w-[10rem]">
                     <p className="text-gray-900 truncate" title={q.quoteTo}>
                       {q.quoteTo}
                     </p>
