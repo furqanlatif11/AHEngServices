@@ -10,60 +10,57 @@ interface QuotationSummaryCardsProps {
 
 export default function QuotationSummaryCards({ quotations }: QuotationSummaryCardsProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6  p-6">
-      <div className="p-6 bg-primaryBlue rounded-2xl shadow hover:shadow-md transition">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-6">
+      {/* Create New */}
+      <div className="group relative p-6 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-500 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-blue-100 text-primaryBlue rounded-xl">
+          <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm text-white group-hover:scale-105 transition">
             <FileText className="w-6 h-6" />
           </div>
           <div>
             <h3 className="text-lg font-semibold text-white">Create New</h3>
-            <p className="text-sm text-white">Start a new quotation</p>
+            <p className="text-sm text-white/80">Start a new quotation</p>
           </div>
         </div>
         <Link
           href="/dashboard/quotations/create-quotation"
-          className="inline-block mt-6 px-4 py-2 text-sm w-full text-center font-medium bg-white text-primaryBlue rounded-lg hover:bg-blue-100"
+          className="mt-6 inline-block w-full text-center px-4 py-2 rounded-lg bg-white text-blue-600 font-medium hover:bg-blue-100 transition"
         >
           Create +
         </Link>
       </div>
 
-      <div className="p-6 bg-gray-900 rounded-2xl shadow hover:shadow-md transition">
+      {/* Manage Quotations */}
+      <div className="group relative p-6 rounded-2xl bg-gradient-to-br from-gray-900 to-gray-800 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-gray-800 text-white rounded-xl">
+          <div className="p-3 rounded-xl bg-white/10 backdrop-blur-sm text-white group-hover:scale-105 transition">
             <ClipboardList className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white">
-              Manage Quotations
-            </h3>
-            <p className="text-sm text-gray-300">
-              View, edit or delete existing quotations
-            </p>
+            <h3 className="text-lg font-semibold text-white">Manage Quotations</h3>
+            <p className="text-sm text-gray-400">View, edit or delete existing</p>
           </div>
         </div>
         <Link
           href="/dashboard/quotations/all-quotations"
-          className="inline-block mt-6 px-4 py-2 text-sm w-full text-center font-medium bg-white text-gray-900 rounded-lg hover:bg-gray-200"
+          className="mt-6 inline-block w-full text-center px-4 py-2 rounded-lg bg-white text-gray-900 font-medium hover:bg-gray-200 transition"
         >
           Manage
         </Link>
       </div>
 
-      <div className="p-6 bg-green-600 rounded-2xl shadow hover:shadow-md transition">
+      {/* Total Quotations */}
+      <div className="group relative p-6 rounded-2xl bg-gradient-to-br from-emerald-600 to-green-500 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-green-100 text-green-600 rounded-xl">
+          <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm text-white group-hover:scale-105 transition">
             <ClipboardList className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white">
-              Total Quotations
-            </h3>
-            <p className="text-sm text-white">All saved quotations</p>
+            <h3 className="text-lg font-semibold text-white">Total Quotations</h3>
+            <p className="text-sm text-white/80">All saved quotations</p>
           </div>
         </div>
-        <p className="mt-4 text-5xl font-bold text-white">
+        <p className="mt-6 text-5xl font-bold tracking-tight text-white drop-shadow-sm">
           {quotations.length}
         </p>
       </div>
