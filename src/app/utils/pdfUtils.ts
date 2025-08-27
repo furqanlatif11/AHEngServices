@@ -240,7 +240,7 @@ export async function downloadQuotationPDF(
   doc.text("Terms & Conditions", MARGIN_X + 4, termsY + 6);
 
   const terms = [
-    "This quotation is valid for 30 days from the date of issue.",
+    `This quotation is valid for ${quotation.validityDays} days from the date of issue.`,
     "Delivery starts after receipt of Purchase Order & advance (if applicable).",
     "Prices are in PKR and subject to change due to taxes or supplier pricing.",
     "Payment terms: as agreed in the Purchase Order.",
