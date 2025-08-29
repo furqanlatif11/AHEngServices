@@ -66,6 +66,7 @@ export async function PUT(req: NextRequest, context: RouteContext) {
         quoteTo: body.quoteTo,
         quoteDate: new Date(body.quoteDate),
         validityDays: body.validityDays,
+        deliveryDays: body.deliveryDays,
         discountPercent: body.discountPercent,
         subtotal: body.subtotal,
         discountAmount: body.discountAmount,

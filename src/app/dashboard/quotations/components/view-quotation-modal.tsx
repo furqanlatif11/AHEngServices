@@ -32,6 +32,10 @@ export default function ViewQuotationModal({
           <span className="font-semibold">Validity (days):</span>
           <span>{quotation.validityDays || "-"}</span>
         </div>
+         <div className="flex justify-between p-2 rounded-md bg-blue-100">
+          <span className="font-semibold">Delivery Time:</span>
+          <span>{quotation.deliveryDays || "-"}</span>
+        </div>
         <div className="flex justify-between p-2 rounded-md bg-blue-100">
           <span className="font-semibold">Status:</span>
           <span>{quotation.status}</span>

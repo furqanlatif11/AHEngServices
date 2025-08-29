@@ -16,6 +16,7 @@ interface QuotationInput {
   clientId?: string
   quoteTo: string
   validityDays?: number
+  deliveryDays?: string
   discountPercent?: number
   subtotal?: number
   discountAmount?: number
@@ -28,7 +29,7 @@ export async function POST(request: NextRequest) {
   try {
     const body: QuotationInput = await request.json()
 
-    const { quoteNo, quoteDate, clientId, quoteTo, validityDays, discountPercent, subtotal, discountAmount, grandTotal, message, items } =
+    const { quoteNo, quoteDate, clientId, quoteTo, validityDays, deliveryDays ,discountPercent, subtotal, discountAmount, grandTotal, message, items } =
       body
 
     // Validate required fields
@@ -47,6 +48,7 @@ export async function POST(request: NextRequest) {
           client: { connect: { id: clientId } }, // <- connect the relation
           quoteTo,
           validityDays: validityDays ?? 15,
+          deliveryDays: deliveryDays ?? "Ready Stock",
           discountPercent: discountPercent ?? 0,
           subtotal: subtotal ?? 0,
           discountAmount: discountAmount ?? 0,

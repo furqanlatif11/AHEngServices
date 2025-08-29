@@ -78,7 +78,7 @@ export default function CreateQuotationPage() {
   const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo());
   const [, setQuoteTo] = useState<string>("");
   const [validityDays, setValidityDays] = useState<number>(15);
-  const [deliveryDays, setDeliveryDays] = useState<string>("Ready Stock");
+  const [deliveryDays, setDeliveryDays] = useState<string>("");
   const [discountPercent, setDiscountPercent] = useState<number>(0);
   const [clients, setClients] = useState<Client[]>([]);
   const [selectedClient, setSelectedClient] = useState<ClientOption | null>(

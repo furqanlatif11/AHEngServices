@@ -165,6 +165,22 @@ export default function EditQuotationModal({
           </div>
           <div>
             <label className="block text-sm font-semibold mb-1">
+              Delivery Time
+            </label>
+            <input
+              type="text"
+              className="w-full border px-3 py-2 rounded"
+              value={editQuotation.deliveryDays || 0}
+              onChange={(e) =>
+                setEditQuotation({
+                  ...editQuotation,
+                  deliveryDays: String(e.target.value),
+                })
+              }
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-1">
               Discount %
             </label>
             <input
