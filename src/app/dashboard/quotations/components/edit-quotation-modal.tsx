@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Quotation, QuotationItem } from "@/types/quotation";
+import toast from "react-hot-toast";
 
 import Modal from "./modal";
 import { calculateQuotationTotals } from "@/app/utils/quotationCalculations";
@@ -18,7 +19,7 @@ export default function EditQuotationModal({
   onUpdate,
 }: EditQuotationModalProps) {
   const [editQuotation, setEditQuotation] = useState<Quotation>(quotation);
-
+  const [isSaving, setIsSaving] = useState(false);
   // Recalculate totals whenever items or discount changes
   useEffect(() => {
     const { subtotal, discountAmount, grandTotal } = calculateQuotationTotals(
@@ -34,10 +35,19 @@ export default function EditQuotationModal({
     }));
   }, [editQuotation.items, editQuotation.discountPercent]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onUpdate(editQuotation);
-  };
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  try {
+    setIsSaving(true);
+    await onUpdate(editQuotation); // assume async API call
+    toast.success("Quotation updated successfully!");
+  } catch (error) {
+    console.error(error);
+    toast.error("Failed to update quotation.");
+  } finally {
+    setIsSaving(false);
+  }
+};
 
   useEffect(() => {
     setEditQuotation(quotation);
@@ -312,9 +322,41 @@ export default function EditQuotationModal({
           </button>
           <button
             type="submit"
-            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            disabled={isSaving}
+            className={`px-4 py-2 rounded text-white flex items-center justify-center
+    ${
+      isSaving
+        ? "bg-blue-400 cursor-not-allowed"
+        : "bg-blue-600 hover:bg-blue-700"
+    }`}
           >
-            Save Changes
+            {isSaving ? (
+              <>
+                <svg
+                  className="animate-spin h-4 w-4 mr-2 text-white"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  ></circle>
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                  ></path>
+                </svg>
+                Saving...
+              </>
+            ) : (
+              "Save Changes"
+            )}
           </button>
         </div>
       </form>
