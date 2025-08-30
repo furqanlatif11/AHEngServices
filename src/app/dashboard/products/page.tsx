@@ -72,7 +72,7 @@ export default function ProductsPage() {
   );
 
   return (
-    <div className=" bg-white  overflow-auto rounded-lg shadow-md">
+    <div className=" bg-white   rounded-lg shadow-md">
       {/* Header and controls */}
       <div className="flex flex-col md:flex-row justify-between bg-primaryBlue text-white p-6 items-start md:items-center mb-6 gap-4">
         <h1 className="text-3xl font-bold">Products</h1>
@@ -97,102 +97,112 @@ export default function ProductsPage() {
       </div>
 
       {/* Products Table */}
-      <div className="overflow-x-auto bg-white rounded-xl shadow-md m-6">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-primaryBlue text-white ">
-            <tr>
-              <th className="px-6 py-3 text-left text-lg font-medium">Name</th>
-              <th className="px-6 py-3 text-center text-lg font-medium">
-                Category
-              </th>
-              <th className="px-6 py-3 text-center text-lg font-medium">
-                Price
-              </th>
-              <th className="px-6 py-3 text-center text-lg font-medium">
-                Location
-              </th>
-              <th className="px-6 py-3 text-center text-lg font-medium">
-                Actions
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {isLoading ? (
-              <article className="flex text-center items-center justify-center w-full h-full p-6">
-                <article className="w-10 h-10 border-4 border-t-blue-500 border-gray-300 rounded-full animate-spin"></article>
-              </article>
-            ) : filteredProducts.length === 0 ? (
+      <div className="bg-white rounded-xl shadow-md p-6">
+        <div className="w-full overflow-hidden">
+          <table className="w-full table-fixed border-collapse rounded-lg overflow-hidden">
+            <thead className="bg-primaryBlue text-white ">
               <tr>
-                <td colSpan={4} className="px-6 py-4 text-center">
-                  No products found.
-                </td>
+                <th className="px-6 py-3 text-left text-lg font-medium">
+                  Name
+                </th>
+                <th className="px-6 py-3 text-center text-lg font-medium">
+                  Category
+                </th>
+                <th className="px-6 py-3 text-center text-lg font-medium">
+                  Price
+                </th>
+                <th className="px-6 py-3 text-center text-lg font-medium">
+                  Location
+                </th>
+                <th className="px-6 py-3 text-center text-lg font-medium">
+                  Actions
+                </th>
               </tr>
-            ) : (
-              filteredProducts.map((p, idx) => (
-                <tr
-                  key={p.id}
-                  className={`${
-                    idx % 2 === 0 ? "bg-blue-50" : "bg-blue-100"
-                  } hover:bg-blue-200 transition-colors`}
-                >
-                  <td className="px-6 py-4 whitespace-nowrap">{p.name}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-center">
-                    {p.category}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-center">
-                    Pkr {p.price}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-center">
-                    at {p.location}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap flex gap-2 justify-center">
-                    <button
-                      title="View"
-                      className="p-2 text-blue-700 hover:bg-blue-50 rounded-md"
-                      onClick={() => setViewingProduct(p)}
-                    >
-                      <Eye className="h-4 w-4" />
-                    </button>
-
-                    {viewingProduct && (
-                      <ViewProductModal
-                        product={viewingProduct}
-                        onClose={() => setViewingProduct(null)}
-                      />
-                    )}
-
-                    <button
-                      title="Edit"
-                      className="p-2 text-blue-700 hover:bg-blue-50 rounded-md"
-                      onClick={() => {
-                        setEditingProduct(p);
-                        setIsModalOpen(true);
-                      }}
-                    >
-                      <Edit className="h-4 w-4" />
-                    </button>
-
-                    <button
-                      title="Delete"
-                      className="p-2 text-red-600 hover:bg-red-50 rounded-md"
-                      onClick={() => setDeletingProduct(p)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-
-                    {deletingProduct && (
-                      <DeleteProductModal
-                        productName={deletingProduct.name}
-                        onConfirm={handleDeleteConfirm}
-                        onClose={() => setDeletingProduct(null)}
-                      />
-                    )}
+            </thead>
+            <tbody className="divide-y divide-gray-200">
+              {isLoading ? (
+                <article className="flex text-center items-center justify-center w-full h-full p-6">
+                  <article className="w-10 h-10 border-4 border-t-blue-500 border-gray-300 rounded-full animate-spin"></article>
+                </article>
+              ) : filteredProducts.length === 0 ? (
+                <tr>
+                  <td colSpan={4} className="px-6 py-4 text-center">
+                    No products found.
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ) : (
+                filteredProducts.map((p, idx) => (
+                  <tr
+                    key={p.id}
+                    className={`${
+                      idx % 2 === 0 ? "bg-blue-50" : "bg-blue-100"
+                    } hover:bg-blue-200 transition-colors`}
+                  >
+                    <td className="px-4 py-3 truncate" title={p.name}>
+                      {p.name}
+                    </td>
+                    <td
+                      className="px-4 py-3 text-center truncate"
+                      title={p.category || "-"}
+                    >
+                      {p.category || "-"}
+                    </td>
+                    <td className="px-4 py-3 text-center">Pkr {p.price}</td>
+                    <td
+                      className="px-4 py-3 text-center truncate"
+                      title={p.location || "-"}
+                    >
+                      {p.location ? `at ${p.location}` : "-"}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap flex gap-2 justify-center">
+                      <button
+                        title="View"
+                        className="p-2 text-blue-700 hover:bg-blue-50 rounded-md"
+                        onClick={() => setViewingProduct(p)}
+                      >
+                        <Eye className="h-4 w-4" />
+                      </button>
+
+                      {viewingProduct && (
+                        <ViewProductModal
+                          product={viewingProduct}
+                          onClose={() => setViewingProduct(null)}
+                        />
+                      )}
+
+                      <button
+                        title="Edit"
+                        className="p-2 text-blue-700 hover:bg-blue-50 rounded-md"
+                        onClick={() => {
+                          setEditingProduct(p);
+                          setIsModalOpen(true);
+                        }}
+                      >
+                        <Edit className="h-4 w-4" />
+                      </button>
+
+                      <button
+                        title="Delete"
+                        className="p-2 text-red-600 hover:bg-red-50 rounded-md"
+                        onClick={() => setDeletingProduct(p)}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+
+                      {deletingProduct && (
+                        <DeleteProductModal
+                          productName={deletingProduct.name}
+                          onConfirm={handleDeleteConfirm}
+                          onClose={() => setDeletingProduct(null)}
+                        />
+                      )}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Add/Edit Product Modal */}
