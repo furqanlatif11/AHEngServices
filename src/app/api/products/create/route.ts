@@ -4,7 +4,11 @@ import { prisma } from "@/lib/prisma";
 
 export async function GET() {
   try {
-    const products = await prisma.product.findMany();
+    const products = await prisma.product.findMany({
+  orderBy: {
+    updatedAt: "desc", // latest updated first
+  },
+})
     return NextResponse.json(products);
   } catch (err) {
     console.error(err);

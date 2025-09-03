@@ -1,109 +1,161 @@
-"use client";
+"use client"
 
-import {
-  X,
-  Package,
-  Tag,
-  DollarSign,
-  MapPin,
-  Factory,
-  Layers,
-} from "lucide-react";
+import { X, Package, MapPin, User, Tag, Info, DollarSign } from "lucide-react"
 
-export interface Product {
-  id: string;
-  name: string;
-  category?: string | null;
-  price: number;
-  description?: string;
-  supplier?: string;
-  location?: string;
-  condition?: string;
-  inStock: boolean;
+interface Product {
+  id: string
+  name: string
+  category?: string | null
+  price: number
+  description?: string
+  supplier?: string
+  location?: string
+  condition?: string
+  inStock: boolean
 }
 
-interface Props {
-  product: Product;
-  onClose: () => void;
+interface ViewProductModalProps {
+  product: Product
+  onClose: () => void
 }
 
-export default function ViewProductModal({ product, onClose }: Props) {
+export default function ViewProductModal({ product, onClose }: ViewProductModalProps) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="bg-white rounded-lg w-full max-w-xl max-h-[85vh] flex flex-col border border-gray-200">
-        {/* Header */}
-        <div className="flex justify-between items-center px-5 py-3 border-b">
-          <h2 className="text-lg font-semibold flex items-center gap-2 text-gray-800">
-            <Package className="h-5 w-5 text-blue-600" />
-            Product Details
-          </h2>
-          <button
-            onClick={onClose}
-            className="text-gray-500 hover:text-gray-700 transition"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Scrollable Content */}
-        <div className="p-5 space-y-4 overflow-y-auto text-sm">
-          <InfoCard label="Name" value={product.name} icon={<Tag />} />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <InfoCard label="Category" value={product.category || "-"} icon={<Layers />} />
-            <InfoCard label="Price" value={`$${product.price.toFixed(2)}`} icon={<DollarSign />} />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <InfoCard label="Supplier" value={product.supplier || "-"} icon={<Factory />} />
-            <InfoCard label="Location" value={product.location || "-"} icon={<MapPin />} />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <InfoCard label="Condition" value={product.condition || "-"} />
-            <InfoCard label="In Stock" value={product.inStock ? "Available" : "Out of stock"} />
-          </div>
-
-          {product.description && (
-            <div className="p-3 rounded border bg-gray-50">
-              <span className="block text-gray-500 text-xs font-medium mb-1">Description</span>
-              <p className="text-gray-700 leading-relaxed whitespace-pre-line break-words">
-                {product.description}
-              </p>
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden">
+        <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
+                <Package className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-white">Product Details</h2>
+                <p className="text-blue-100">View product information</p>
+              </div>
             </div>
-          )}
+            <button onClick={onClose} className="p-2 hover:bg-white/20 rounded-lg transition-colors">
+              <X className="h-6 w-6 text-white" />
+            </button>
+          </div>
         </div>
 
-        {/* Footer */}
-        <div className="p-4 flex justify-end border-t">
-          <button
-            onClick={onClose}
-            className="px-5 py-2 text-sm font-medium bg-blue-600 text-white rounded hover:bg-blue-700 transition"
-          >
-            Close
-          </button>
+        <div className="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
+          <div className="space-y-6">
+            {/* Product Header */}
+            <div className="flex items-start gap-4 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-100">
+              <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center">
+                <span className="text-white font-bold text-2xl">{product.name.charAt(0).toUpperCase()}</span>
+              </div>
+              <div className="flex-1">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">{product.name}</h3>
+                <div className="flex items-center gap-4">
+                  <span className="text-3xl font-bold text-blue-600">PKR {product.price.toLocaleString()}</span>
+                  {product.inStock ? (
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                      In Stock
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">
+                      Out of Stock
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Product Information Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <div className="p-2 bg-blue-100 rounded-lg">
+                    <Tag className="h-5 w-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Category</p>
+                    <p className="text-lg font-semibold text-gray-900">{product.category || "Uncategorized"}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <div className="p-2 bg-green-100 rounded-lg">
+                    <MapPin className="h-5 w-5 text-green-600" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Location</p>
+                    <p className="text-lg font-semibold text-gray-900">{product.location || "Not specified"}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <div className="p-2 bg-purple-100 rounded-lg">
+                    <User className="h-5 w-5 text-purple-600" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Supplier</p>
+                    <p className="text-lg font-semibold text-gray-900">{product.supplier || "Not specified"}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <div className="p-2 bg-orange-100 rounded-lg">
+                    <Info className="h-5 w-5 text-orange-600" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Condition</p>
+                    <p className="text-lg font-semibold text-gray-900">{product.condition || "Not specified"}</p>
+                  </div>
+                </div>
+
+                {/* <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <div className="p-2 bg-indigo-100 rounded-lg">
+                    <Package className="h-5 w-5 text-indigo-600" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Product ID</p>
+                    <p className="text-lg font-semibold text-gray-900 font-mono">{product.id}</p>
+                  </div>
+                </div> */}
+
+                <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <div className="p-2 bg-yellow-100 rounded-lg">
+                    <DollarSign className="h-5 w-5 text-yellow-600" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-500">Stock Status</p>
+                    <p className="text-lg font-semibold text-gray-900">
+                      {product.inStock ? "Available" : "Out of Stock"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Description */}
+            {product.description && (
+              <div className="p-6 bg-gray-50 rounded-xl">
+                <h4 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                  <Info className="h-5 w-5 text-gray-600" />
+                  Description
+                </h4>
+                <p className="text-gray-700 leading-relaxed">{product.description}</p>
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="flex justify-end pt-4 border-t border-gray-200">
+              <button
+                onClick={onClose}
+                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-xl hover:from-blue-700 hover:to-indigo-800 transition-all font-semibold"
+              >
+                Close
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  );
-}
-
-function InfoCard({
-  label,
-  value,
-  icon,
-}: {
-  label: string;
-  value: string | number;
-  icon?: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-center gap-2 p-3 rounded border bg-white">
-      {icon && <div className="text-blue-600">{icon}</div>}
-      <div>
-        <span className="block text-xs text-gray-500">{label}</span>
-        <span className="text-gray-800 font-medium">{value}</span>
-      </div>
-    </div>
-  );
+  )
 }

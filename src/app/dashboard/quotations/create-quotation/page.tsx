@@ -42,6 +42,7 @@ type SelectedItem = {
   unitPrice: number
   quantity: number
   unit: string
+  category?: string | null
 }
 
 const UNITS = ["Nos.", "No.", "Feet", "Mtr", "Roll"] as const
@@ -282,6 +283,7 @@ export default function CreateQuotationPage() {
           quantity: item.quantity,
           unit: item.unit,
           unitPrice: item.unitPrice,
+          categories: item.category,
         })),
       }
 
@@ -560,7 +562,7 @@ export default function CreateQuotationPage() {
                               <p className="font-semibold text-slate-800 text-sm">
                                 {i.description?.trim() ? i.description : i.name}
                               </p>
-                              <p className="text-xs text-slate-500 mt-1">Product ID: {i.productId}</p>
+                              <p className="text-xs text-slate-500 mt-1">Name: {i.name}</p>
                             </div>
                           </div>
                         </td>
