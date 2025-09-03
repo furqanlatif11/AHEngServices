@@ -549,7 +549,7 @@ export default function CreateQuotationPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {items.map((i, idx) => (
+                    {items.map((i) => (
                       <tr key={i.productId} className="group hover:bg-blue-50/30 transition-all duration-200">
                         <td className="px-6 py-5">
                           <div className="flex items-start gap-3">
@@ -675,7 +675,7 @@ export default function CreateQuotationPage() {
 
               {/* Mobile Card View */}
               <div className="lg:hidden divide-y divide-slate-200">
-                {items.map((i, idx) => (
+                {items.map((i) => (
                   <div key={i.productId} className="p-6 space-y-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-start gap-3 min-w-0 flex-1">
