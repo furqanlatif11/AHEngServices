@@ -14,13 +14,9 @@ import {
   Box,
   UserCheck,
   TrendingUp,
-  TrendingDown,
-  DollarSign,
   Users,
   Package,
   FileText,
-  Plus,
-  Filter,
   Search,
   MoreVertical,
   ChevronRight,
@@ -159,7 +155,7 @@ export default function DashboardPage() {
   }, []);
 
   // Enhanced calculations
-  const totalRevenue = quotations.reduce((sum, q) => sum + (q.grandTotal || 0), 0);
+  // const totalRevenue = quotations.reduce((sum, q) => sum + (q.grandTotal || 0), 0);
   const approvedQuotes = quotations.filter(q => q.status === 'approved').length;
   const pendingQuotes = quotations.filter(q => q.status !== 'approved').length;
   const inStockProducts = products.filter(p => p.inStock).length;
@@ -212,7 +208,7 @@ export default function DashboardPage() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Dashboard Overview</h1>
-            <p className="text-gray-600 mt-1">Welcome back! Here's what's happening with your business today.</p>
+            <p className="text-gray-600 mt-1">Welcome back! Here&apos;s what&apos;s happening with your business today.</p>
           </div>
           {/* <div className="flex gap-3">
             <button className="px-4 py-2 text-sm bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors flex items-center gap-2">
@@ -363,7 +359,7 @@ export default function DashboardPage() {
                 </div>
                 <select
                   value={timeFilter}
-                  onChange={(e) => setTimeFilter(e.target.value as any)}
+                  onChange={(e) => setTimeFilter(e.target.value as "today" | "week" | "month")}
                   className="px-3 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="all">All Time</option>

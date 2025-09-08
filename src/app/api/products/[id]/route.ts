@@ -74,11 +74,12 @@ export async function DELETE(
       { success: true, message: "Product deleted successfully" },
       { status: 200 }
     );
-  } catch (error: any) {
-    console.error("DELETE /api/products/[id] error:", error);
-    return NextResponse.json(
-      { error: error.message || "Failed to delete product" },
-      { status: 500 }
-    );
-  }
+  } catch (error: unknown) {
+  console.error("DELETE /api/products/[id] error:", error);
+
+  const message =
+    error instanceof Error ? error.message : "Failed to delete product";
+
+  return NextResponse.json({ error: message }, { status: 500 });
+}
 }
