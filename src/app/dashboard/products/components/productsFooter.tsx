@@ -15,7 +15,7 @@ export function ProductsFooter({ filteredCount, totalCount, searchQuery }: Produ
         {searchQuery && (
           <span>
             {" "}
-            matching "<span className="font-semibold text-blue-600">{searchQuery}</span>"
+            matching &quot;<span className="font-semibold text-blue-600">{searchQuery}</span>&quot;
           </span>
         )}
       </p>
