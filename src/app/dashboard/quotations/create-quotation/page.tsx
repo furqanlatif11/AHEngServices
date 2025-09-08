@@ -63,11 +63,9 @@ type ClientOption = {
   client: Client
 }
 
-function todayISO() {
-  const d = new Date()
-  const tzOff = d.getTimezoneOffset()
-  const local = new Date(d.getTime() - tzOff * 60000)
-  return local.toISOString().slice(0, 10)
+function getTodayISO(): string {
+  const today = new Date()
+  return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
 }
 
 function genQuoteNo(prefix = "QTN") {
@@ -79,7 +77,7 @@ function genQuoteNo(prefix = "QTN") {
 }
 
 export default function CreateQuotationPage() {
-  const [quoteDate, setQuoteDate] = useState<string>(todayISO())
+  const [quoteDate, setQuoteDate] = useState<string>(getTodayISO())
   const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo())
   const [, setQuoteTo] = useState<string>("")
   const [validityDays, setValidityDays] = useState<number>(15)
@@ -271,6 +269,7 @@ export default function CreateQuotationPage() {
         clientId: selectedClient.value,
         quoteTo: selectedClient.client.clientName,
         validityDays,
+        deliveryDays,
         discountPercent,
         subtotal,
         discountAmount,
@@ -477,7 +476,7 @@ export default function CreateQuotationPage() {
               <input
                 type="text"
                 value={deliveryDays}
-                onChange={(e) => setDeliveryDays(e.target.value || "Ready Stock")}
+                onChange={(e) => setDeliveryDays(e.target.value)}
                 placeholder="Ready Stock"
                 className="w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:bg-white"
               />

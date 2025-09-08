@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
           client: { connect: { id: clientId } }, // <- connect the relation
           quoteTo,
           validityDays: validityDays ?? 15,
-          deliveryDays: deliveryDays ?? "Ready Stock",
+          deliveryDays: deliveryDays,
           discountPercent: discountPercent ?? 0,
           subtotal: subtotal ?? 0,
           discountAmount: discountAmount ?? 0,

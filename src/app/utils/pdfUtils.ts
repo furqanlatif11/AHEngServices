@@ -163,7 +163,7 @@ const infoX = MARGIN_X + metaW + 12;
 const info = [
   { label: "Quote #", value: String(quotation.quoteNo || "") },
   { label: "Date", value: new Date(quotation.quoteDate).toLocaleDateString() },
-  { label: "Validity", value: String(quotation.validityDays ?? "30 Days") },
+  { label: "Validity",value: `${quotation.validityDays ?? 30} Days`},
   { label: "Delivery", value: String(quotation.deliveryDays ?? "2 Weeks") },
 ];
 
