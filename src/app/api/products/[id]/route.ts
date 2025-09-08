@@ -49,36 +49,22 @@ export async function PUT(
 
 
 export async function DELETE(
-  req: NextRequest,
-  context: { params: { id: string } }
+  req: Request,
+  { params }: { params: { id: string } }
 ) {
   try {
-    const { id } = context.params;
+    console.log("Delete request ID:", params.id);
 
-    console.log("Deleting product with ID:", id);
-
-    const product = await prisma.product.findUnique({
-      where: { id },
+    const deleted = await prisma.product.delete({
+      where: { id: params.id }, // ✅ keep as string
     });
 
-    if (!product) {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
-    }
-
-    await prisma.product.delete({
-      where: { id },
-    });
-
+    return NextResponse.json(deleted, { status: 200 });
+  } catch (error) {
+    console.error("Delete API error:", error);
     return NextResponse.json(
-      { success: true, message: "Product deleted successfully" },
-      { status: 200 }
+      { error: "Failed to delete product" },
+      { status: 500 }
     );
-  } catch (error: unknown) {
-    console.error("DELETE /api/products/[id] error:", error);
-
-    const message =
-      error instanceof Error ? error.message : "Failed to delete product";
-
-    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
