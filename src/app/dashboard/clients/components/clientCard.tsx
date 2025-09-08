@@ -53,7 +53,7 @@ export default function ClientCard({
       >
         {/* Left: Avatar + Name */}
         <div className="flex items-center gap-4 min-w-[200px]">
-          <div className="w-12 h-12 rounded-full bg-black flex items-center justify-center text-white font-semibold text-lg shadow-inner">
+          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white font-semibold text-lg shadow-inner">
             {getInitials(client.clientName) || <User size={20} />}
           </div>
           <div>

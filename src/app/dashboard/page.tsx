@@ -13,6 +13,21 @@ import {
   FileSpreadsheet,
   Box,
   UserCheck,
+  TrendingUp,
+  TrendingDown,
+  DollarSign,
+  Users,
+  Package,
+  FileText,
+  Plus,
+  Filter,
+  Search,
+  MoreVertical,
+  ChevronRight,
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  X
 } from "lucide-react";
 
 interface Product {
@@ -27,45 +42,49 @@ interface Product {
   inStock: boolean;
 }
 
-// Skeleton Components
+// Enhanced Skeleton Components
 const QuotationSkeleton = () => (
-  <div className="border border-primaryBlue rounded-lg p-6 m-4 animate-pulse">
-    <div className="flex items-center justify-between mb-3">
-      <div className="h-6 bg-gray-200 rounded-md w-40"></div>
-      <div className="h-4 w-4 bg-gray-200 rounded"></div>
+  <div className="bg-white border border-gray-100 rounded-2xl p-6 animate-pulse">
+    <div className="flex items-center justify-between mb-4">
+      <div className="h-5 bg-gray-200 rounded-lg w-32"></div>
+      <div className="h-8 w-8 bg-gray-200 rounded-lg"></div>
     </div>
-    <div className="flex justify-between mb-2">
-      <div className="h-8 bg-gray-200 rounded-md w-32"></div>
-      <div className="h-6 w-6 bg-gray-200 rounded"></div>
+    <div className="flex justify-between items-center mb-3">
+      <div className="h-7 bg-gray-200 rounded-lg w-28"></div>
+      <div className="h-6 w-6 bg-gray-200 rounded-full"></div>
     </div>
-    <div className="h-6 bg-gray-200 rounded w-20 mb-3"></div>
-    <div className="flex justify-end">
+    <div className="h-4 bg-gray-200 rounded w-16 mb-4"></div>
+    <div className="flex justify-between items-center">
       <div className="h-4 bg-gray-200 rounded w-24"></div>
+      <div className="h-4 bg-gray-200 rounded w-20"></div>
     </div>
   </div>
 );
 
 const ProductSkeleton = () => (
-  <li className="flex justify-between items-center p-4 bg-gray-50 animate-pulse">
-    <div>
-      <div className="h-4 bg-gray-200 rounded w-32 mb-1"></div>
-      <div className="h-3 bg-gray-200 rounded w-20"></div>
+  <div className="flex justify-between items-center p-4 bg-gray-50/50 rounded-xl animate-pulse">
+    <div className="flex items-center gap-3">
+      <div className="w-10 h-10 bg-gray-200 rounded-xl"></div>
+      <div>
+        <div className="h-4 bg-gray-200 rounded w-28 mb-1"></div>
+        <div className="h-3 bg-gray-200 rounded w-20"></div>
+      </div>
     </div>
     <div className="h-4 bg-gray-200 rounded w-16"></div>
-  </li>
+  </div>
 );
 
 const ClientSkeleton = () => (
-  <li className="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-200 shadow-sm animate-pulse">
+  <div className="flex items-center gap-4 p-4 bg-white rounded-2xl border border-gray-100 animate-pulse">
     <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
     <div className="flex-1 min-w-0">
-      <div className="h-4 bg-gray-200 rounded w-32 mb-1"></div>
+      <div className="h-4 bg-gray-200 rounded w-32 mb-2"></div>
       <div className="h-3 bg-gray-200 rounded w-24"></div>
     </div>
     <div className="hidden sm:block">
       <div className="h-3 bg-gray-200 rounded w-20"></div>
     </div>
-  </li>
+  </div>
 );
 
 export default function DashboardPage() {
@@ -75,9 +94,11 @@ export default function DashboardPage() {
   const [loadingProducts, setLoadingProducts] = useState(false);
   const [loadingClients, setLoadingClients] = useState(false);
 
-  // Local UI states for quotation cards
+  // Enhanced UI states
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [hiddenPrices, setHiddenPrices] = useState<Record<string, boolean>>({});
+  const [timeFilter, setTimeFilter] = useState<'all' | 'today' | 'week' | 'month'>('all');
+  const [searchTerm, setSearchTerm] = useState('');
 
   // Copy handler
   const handleCopy = (quoteNo: string) => {
@@ -90,13 +111,12 @@ export default function DashboardPage() {
     if (quotations.length > 0) {
       const initialState: Record<string, boolean> = {};
       quotations.forEach((q) => {
-        initialState[q.quoteNo] = true; // 👈 all hidden by default
+        initialState[q.quoteNo] = true;
       });
       setHiddenPrices(initialState);
     }
   }, [quotations]);
 
-  // Toggle price visibility per quotation
   const togglePrice = (quoteNo: string) => {
     setHiddenPrices((prev) => ({
       ...prev,
@@ -104,11 +124,11 @@ export default function DashboardPage() {
     }));
   };
 
-  // Fetch products
+  // Fetch functions
   const fetchProducts = async () => {
     setLoadingProducts(true);
     try {
-      const res = await fetch("/api/products/create"); // ✅ corrected endpoint
+      const res = await fetch("/api/products/create");
       if (!res.ok) throw new Error("Failed to fetch products");
       const data = await res.json();
       setProducts(data);
@@ -119,7 +139,6 @@ export default function DashboardPage() {
     }
   };
 
-  // Fetch clients
   const fetchClients = async () => {
     setLoadingClients(true);
     try {
@@ -139,273 +158,450 @@ export default function DashboardPage() {
     fetchClients();
   }, []);
 
+  // Enhanced calculations
+  const totalRevenue = quotations.reduce((sum, q) => sum + (q.grandTotal || 0), 0);
+  const approvedQuotes = quotations.filter(q => q.status === 'approved').length;
+  const pendingQuotes = quotations.filter(q => q.status !== 'approved').length;
+  const inStockProducts = products.filter(p => p.inStock).length;
+  const outOfStockProducts = products.filter(p => !p.inStock).length;
+
+  // Filter quotations based on search and time
+  const filteredQuotations = quotations.filter(q => {
+    const matchesSearch = q.quoteTo.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         q.quoteNo.toLowerCase().includes(searchTerm.toLowerCase());
+    
+    if (!matchesSearch) return false;
+    
+    if (timeFilter === 'all') return true;
+    
+    const quoteDate = new Date(q.createdAt);
+    const now = new Date();
+    
+    switch (timeFilter) {
+      case 'today':
+        return quoteDate.toDateString() === now.toDateString();
+      case 'week':
+        const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+        return quoteDate >= weekAgo;
+      case 'month':
+        const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        return quoteDate >= monthAgo;
+      default:
+        return true;
+    }
+  });
+
+  const getStatusIcon = (status: string) => {
+    switch (status?.toLowerCase()) {
+      case 'approved':
+        return <CheckCircle2 size={16} className="text-green-500" />;
+      case 'pending':
+        return <Clock size={16} className="text-yellow-500" />;
+      case 'rejected':
+        return <X size={16} className="text-red-500" />;
+      default:
+        return <AlertCircle size={16} className="text-gray-500" />;
+    }
+  };
+
   return (
-    <div className="p-6 space-y-8 bg-secondaryBlue rounded-2xl shadow border border-primaryBlue ">
-      {/* Top Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Quotations */}
-        <div className="bg-white rounded-2xl shadow hover:shadow-lg transition">
-          <h2 className="text-2xl font-semibold  bg-primaryBlue p-6 text-white rounded-t-2xl">
-            Quotations
-          </h2>
-          <div className="p-6">
-            <span className="text-sm text-gray-500">Latest records</span>
-            <p className="text-5xl font-bold text-blue-600 mt-2">
-              {loading ? "…" : quotations.length}{" "}
-              <span className="text-sm text-gray-500 px-4">Nos.</span>
-            </p>
-            <div className="flex gap-2 mt-4 text-center">
-              <Link
-                href="/dashboard/quotations/create-quotation"
-                className="px-4 py-2 text-sm rounded-md bg-blue-600 text-white hover:bg-blue-700 transition w-full"
-              >
-                + Create New
-              </Link>
-              <Link
-                href="/dashboard/quotations/all-quotations"
-                className="px-4 py-2 text-sm rounded-md bg-black text-white hover:bg-gray-700 transition w-full"
-              >
-                Manage
-              </Link>
+    <div className="min-h-screen ">
+      <div className="max-w-7xl mx-auto space-y-8">
+        
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Dashboard Overview</h1>
+            <p className="text-gray-600 mt-1">Welcome back! Here's what's happening with your business today.</p>
+          </div>
+          {/* <div className="flex gap-3">
+            <button className="px-4 py-2 text-sm bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors flex items-center gap-2">
+              <Filter size={16} />
+              Filter
+            </button>
+            <button className="px-4 py-2 text-sm bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors flex items-center gap-2">
+              <Plus size={16} />
+              Quick Add
+            </button>
+          </div> */}
+        </div>
+
+        {/* Enhanced Stats Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          {/* Total Revenue */}
+          {/* <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 text-white shadow-lg hover:shadow-xl transition-shadow">
+            <div className="flex items-center justify-between">
+              <div className="p-3 bg-white/20 rounded-xl">
+                <DollarSign size={24} />
+              </div>
+              <TrendingUp size={20} className="text-green-200" />
+            </div>
+            <div className="mt-4">
+              <h3 className="text-sm font-medium text-green-100">Total Revenue</h3>
+              <p className="text-2xl font-bold mt-1">
+                PKR {totalRevenue.toLocaleString()}
+              </p>
+              <p className="text-xs text-green-200 mt-1">+12% from last month</p>
+            </div>
+          </div> */}
+
+          {/* Quotations */}
+          <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg hover:shadow-xl transition-shadow">
+            <div className="flex items-center justify-between">
+              <div className="p-3 bg-white/20 rounded-xl">
+                <FileText size={24} />
+              </div>
+              <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                {approvedQuotes} approved
+              </span>
+            </div>
+            <div className="mt-4">
+              <h3 className="text-sm font-medium text-blue-100">Quotations</h3>
+              <p className="text-5xl font-bold mt-1">{loading ? "..." : quotations.length}</p>
+              <p className="text-xs text-blue-200 mt-1">{pendingQuotes} pending review</p>
+            </div>
+          </div>
+
+          {/* Products */}
+          <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 text-white shadow-lg hover:shadow-xl transition-shadow">
+            <div className="flex items-center justify-between">
+              <div className="p-3 bg-white/20 rounded-xl">
+                <Package size={24} />
+              </div>
+              <span className="text-xs bg-white/20 px-2 py-1 rounded-full">
+                {inStockProducts} in stock
+              </span>
+            </div>
+            <div className="mt-4">
+              <h3 className="text-sm font-medium text-orange-100">Products</h3>
+              <p className="text-5xl font-bold mt-1">{loadingProducts ? "..." : products.length}</p>
+              <p className="text-xs text-orange-200 mt-1">{outOfStockProducts} out of stock</p>
+            </div>
+          </div>
+
+          {/* Clients */}
+          <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg hover:shadow-xl transition-shadow">
+            <div className="flex items-center justify-between">
+              <div className="p-3 bg-white/20 rounded-xl">
+                <Users size={24} />
+              </div>
+              <TrendingUp size={20} className="text-purple-200" />
+            </div>
+            <div className="mt-4">
+              <h3 className="text-sm font-medium text-purple-100">Active Clients</h3>
+              <p className="text-5xl font-bold mt-1">{loadingClients ? "..." : clients.length}</p>
             </div>
           </div>
         </div>
 
-        {/* Products */}
-        <div className="bg-white rounded-2xl shadow hover:shadow-lg transition">
-          <h2 className="text-2xl font-semibold text-white bg-green-600 p-6 rounded-t-2xl">
-            Products
-          </h2>
-          <div className="p-6">
-            <span className="text-sm text-gray-500">Inventory count</span>
-            <p className="text-5xl font-bold text-green-600 mt-2">
-              {loadingProducts ? "…" : products.length}
-              <span className="text-sm text-gray-500 px-4">Nos.</span>
-            </p>
-            <Link
-              href="/dashboard/products"
-              className="block px-4 py-2 text-sm rounded-md bg-green-600 text-white hover:bg-green-700 transition mt-4 text-center"
-            >
-              + Add New Product
+        {/* Quick Actions */}
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <h3 className="text-2xl font-semibold text-gray-900 mb-4">Quick Actions</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <Link href="/dashboard/quotations/create-quotation" 
+                  className="flex flex-col items-center p-4 rounded-xl bg-blue-50 hover:bg-blue-100 transition-colors group">
+              <div className="p-3 bg-blue-600 rounded-xl text-white group-hover:scale-110 transition-transform">
+                <FileSpreadsheet size={20} />
+              </div>
+              <span className="text-base font-medium text-blue-900 mt-2">Create New Quote</span>
+            </Link>
+            <Link href="/dashboard/products" 
+                  className="flex flex-col items-center p-4 rounded-xl bg-green-50 hover:bg-green-100 transition-colors group">
+              <div className="p-3 bg-green-600 rounded-xl text-white group-hover:scale-110 transition-transform">
+                <Box size={20} />
+              </div>
+              <span className="text-base font-medium text-green-900 mt-2">Add Product</span>
+            </Link>
+            <Link href="/dashboard/clients" 
+                  className="flex flex-col items-center p-4 rounded-xl bg-purple-50 hover:bg-purple-100 transition-colors group">
+              <div className="p-3 bg-purple-600 rounded-xl text-white group-hover:scale-110 transition-transform">
+                <UserCheck size={20} />
+              </div>
+              <span className="text-base font-medium text-purple-900 mt-2">Add New Client</span>
+            </Link>
+            <Link href="/dashboard/quotations/all-quotations" 
+                  className="flex flex-col items-center p-4 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors group">
+              <div className="p-3 bg-gray-600 rounded-xl text-white group-hover:scale-110 transition-transform">
+                <MoreVertical size={20} />
+              </div>
+              <span className="text-base font-medium text-gray-900 mt-2">View All</span>
             </Link>
           </div>
         </div>
 
-        {/* Clients */}
-        <div className="bg-white rounded-2xl shadow hover:shadow-lg transition">
-          <h2 className="text-2xl p-6 bg-[#222222] text-white rounded-t-2xl font-semibold">
-            Clients
-          </h2>
-          <div className="p-6">
-            <span className="text-sm text-gray-500">Total clients</span>
-            <p className="text-5xl font-bold text-[#222222] mt-2">
-              {loadingClients ? "…" : clients.length}
-              <span className="text-sm text-gray-500 px-4">Nos.</span>
-            </p>
-            <Link
-              href="/dashboard/clients"
-              className="block px-4 py-2 text-sm rounded-md bg-[#222222] text-white hover:bg-gray-700 transition mt-4 text-center"
-            >
-              + Add New Client
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Recent Data Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Left Column: Quotations */}
-        <div className="bg-white rounded-xl shadow">
-          <div className="flex items-center gap-4 bg-primaryBlue p-6 rounded-t-2xl">
-            <div className="bg-blue-100 rounded-md ">
-              <FileSpreadsheet size={30} className="text-primaryBlue m-2 " />
-            </div>
-            <h3 className="text-xl  font-semibold text-white">
-              Recent Quotations
-            </h3>
-          </div>
-          {loading ? (
-            <div>
-              {Array.from({ length: 3 }).map((_, index) => (
-                <QuotationSkeleton key={index} />
-              ))}
-            </div>
-          ) : quotations.length === 0 ? (
-            <p className="p-6 text-gray-500">No quotations found.</p>
-          ) : (
-            quotations.slice(0, 10).map((q) => {
-              const priceHidden = hiddenPrices[q.quoteNo] || false;
-              const isCopied = copiedId === q.quoteNo;
-
-              return (
-                <div
-                  key={q.quoteNo}
-                  className="border border-primaryBlue rounded-lg hover:bg-gray-50 transition p-6 m-4"
-                >
-                  {/* Quote No + Copy */}
-                  <div className="flex items-center justify-between">
-                    <p className="font-medium bg-secondaryBlue inline-block px-3 py-1 rounded-md text-primaryBlue">
-                      #{q.quoteNo} — {q.quoteTo}
-                    </p>
-                    <button
-                      onClick={() => handleCopy(q.quoteNo)}
-                      className="ml-3 text-gray-500 hover:text-primaryBlue flex items-center gap-1 text-sm"
-                    >
-                      {isCopied ? (
-                        <CheckCircle size={15} className="text-green-500" />
-                      ) : (
-                        <Copy size={15} />
-                      )}
-                    </button>
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+          
+          {/* Recent Quotations - Wider */}
+          <div className="xl:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <div className="p-6 border-b border-gray-100">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-blue-100 rounded-xl">
+                    <FileSpreadsheet size={20} className="text-blue-600" />
                   </div>
-
-                  {/* Price + Toggle */}
-                  <div className="flex justify-between text-lg mt-3 mb-2">
-                    {priceHidden ? (
-                      <p className="bg-gray-100 px-3 py-1 rounded-md text-gray-500 italic">
-                        Price Hidden
-                      </p>
-                    ) : (
-                      <p className="bg-green-100 px-3 py-1 rounded-md">
-                        <span className="text-green-700 font-semibold text-xl">
-                          Pkr. {q.grandTotal || "N/A"} Rs.
-                        </span>
-                      </p>
-                    )}
-                    <button
-                      onClick={() => togglePrice(q.quoteNo)}
-                      className="ml-3 text-gray-500 hover:text-primaryBlue flex items-center gap-1"
-                    >
-                      {priceHidden ? <Eye size={15} /> : <EyeOff size={15} />}
-                    </button>
-                  </div>
-
-                  {/* Status */}
-                  <span
-                    className={`px-2 rounded-sm text-sm font-medium ${
-                      q.status === "approved"
-                        ? "bg-green-100 text-green-600"
-                        : "bg-yellow-100 text-yellow-600"
-                    }`}
-                  >
-                    {q.status || "Pending"}
-                  </span>
-
-                  {/* Date */}
-                  <p className="text-sm text-gray-400 mt-3 flex items-center gap-1 justify-end">
-                    <CalendarDays className="text-primaryBlue" size={20} />
-                    Issued On: {new Date(q.createdAt).toLocaleDateString()}
-                  </p>
+                  <h3 className="text-xl font-semibold text-gray-900">Recent Quotations</h3>
                 </div>
-              );
-            })
-          )}
-        </div>
+                <Link href="/dashboard/quotations/all-quotations" 
+                      className="text-sm text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                  View All <ChevronRight size={16} />
+                </Link>
+              </div>
 
-        {/* Right Column: Products + Clients */}
-        <div className="space-y-6">
-          {/* Recent Products */}
-          <div className="bg-white  rounded-2xl shadow-md border border-gray-100">
-            <div className="flex items-center gap-4 bg-green-600 p-6 rounded-t-2xl">
-              <div className="bg-green-100 rounded-md ">
-                <Box size={30} className="text-green-600 m-2 " />
+              {/* Enhanced Search and Filter */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                <div className="relative flex-1">
+                  <Search size={16} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                  <input
+                    type="text"
+                    placeholder="Search quotations..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+                <select
+                  value={timeFilter}
+                  onChange={(e) => setTimeFilter(e.target.value as any)}
+                  className="px-3 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  <option value="all">All Time</option>
+                  <option value="today">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month">This Month</option>
+                </select>
               </div>
-              <h3 className="text-xl  font-semibold text-white">
-                Recent Products Added
-              </h3>
             </div>
-            {loadingProducts ? (
-              <div className="p-6">
-                <ul className="bg-white rounded-xl shadow-sm divide-y divide-gray-200">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <ProductSkeleton key={index} />
+
+            <div className="p-6">
+              {loading ? (
+                <div className="space-y-4">
+                  {Array.from({ length: 3 }).map((_, index) => (
+                    <QuotationSkeleton key={index} />
                   ))}
-                </ul>
-              </div>
-            ) : products.length === 0 ? (
-              <p className="p-6 text-gray-500">No products found.</p>
-            ) : (
-              <div className="p-6">
-                <ul className="bg-white rounded-xl shadow-sm divide-y divide-gray-200">
-                  {products.slice(0, 5).map((p, i) => (
-                    <li
-                      key={p.id}
-                      className={`flex justify-between items-center p-4 ${
-                        i % 2 === 0 ? "bg-gray-50" : "bg-white"
-                      } hover:bg-gray-100 transition`}
-                    >
-                      <div>
-                        <p className="font-medium text-gray-900">{p.name}</p>
-                        <p className="text-xs text-gray-500">
-                          {p.category || "Uncategorized"}
-                        </p>
+                </div>
+              ) : filteredQuotations.length === 0 ? (
+                <div className="text-center py-12">
+                  <FileText size={48} className="text-gray-300 mx-auto mb-4" />
+                  <p className="text-gray-500">No quotations found matching your criteria.</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {filteredQuotations.slice(0, 6).map((q) => {
+                    const priceHidden = hiddenPrices[q.quoteNo] || false;
+                    const isCopied = copiedId === q.quoteNo;
+
+                    return (
+                      <div
+                        key={q.quoteNo}
+                        className="bg-gray-50/50 border border-gray-100 rounded-2xl p-6  shadow hover:shadow-md transition-all duration-200"
+                      >
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex items-center gap-3">
+                            <div className="p-2 bg-blue-100 rounded-xl">
+                              <FileText size={16} className="text-blue-600" />
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-gray-900">#{q.quoteNo}</h4>
+                              <p className="text-sm text-gray-600">{q.quoteTo}</p>
+                            </div>
+                          </div>
+                          <button
+                            onClick={() => handleCopy(q.quoteNo)}
+                            className="p-2 hover:bg-gray-100 rounded-xl transition-colors"
+                          >
+                            {isCopied ? (
+                              <CheckCircle size={16} className="text-green-500" />
+                            ) : (
+                              <Copy size={16} className="text-gray-400" />
+                            )}
+                          </button>
+                        </div>
+
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="flex items-center gap-2">
+                            {priceHidden ? (
+                              <div className="px-3 py-1 bg-gray-100 rounded-lg text-gray-500 text-sm">
+                                Price Hidden
+                              </div>
+                            ) : (
+                              <div className="px-3 py-1 bg-green-100 rounded-lg">
+                                <span className="text-green-700 font-semibold">
+                                  PKR {(q.grandTotal || 0).toLocaleString()}
+                                </span>
+                              </div>
+                            )}
+                            <button
+                              onClick={() => togglePrice(q.quoteNo)}
+                              className="p-1 hover:bg-gray-100 rounded-lg transition-colors"
+                            >
+                              {priceHidden ? <Eye size={16} /> : <EyeOff size={16} />}
+                            </button>
+                          </div>
+                          
+                          <div className="flex items-center gap-2">
+                            {getStatusIcon(q.status)}
+                            <span className={`px-2 py-1 rounded-lg text-xs font-medium ${
+                              q.status?.toLowerCase() === 'approved'
+                                ? 'bg-green-100 text-green-700'
+                                : q.status?.toLowerCase() === 'pending'
+                                ? 'bg-yellow-100 text-yellow-700'
+                                : 'bg-gray-100 text-gray-700'
+                            }`}>
+                              {q.status || 'Pending'}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between text-sm text-gray-500">
+                          <div className="flex items-center gap-1">
+                            <CalendarDays size={14} />
+                            {new Date(q.createdAt).toLocaleDateString('en-US', {
+                              month: 'short',
+                              day: 'numeric',
+                              year: 'numeric'
+                            })}
+                          </div>
+                          {/* <button className="text-blue-600 hover:text-blue-700 font-medium">
+                            View Details
+                          </button> */}
+                        </div>
                       </div>
-                      <span className="text-sm font-semibold text-gray-800">
-                        {p.price} Rs.
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* Recent Clients */}
-          <div className="bg-white x rounded-2xl shadow-md border border-gray-100">
-            <div className="flex items-center gap-4 bg-black p-6 rounded-t-2xl">
-              <div className="bg-white rounded-md ">
-                <UserCheck size={30} className="text-black m-2 " />
+          {/* Right Sidebar */}
+          <div className="space-y-6">
+            
+            {/* Recent Products */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100">
+              <div className="p-6 border-b border-gray-100">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 bg-green-100 rounded-xl">
+                      <Box size={20} className="text-green-600" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-gray-900">Latest Products</h3>
+                  </div>
+                  <Link href="/dashboard/products" 
+                        className="text-sm text-green-600 hover:text-green-700 flex items-center gap-1">
+                    View All <ChevronRight size={14} />
+                  </Link>
+                </div>
               </div>
-              <h3 className="text-xl  font-semibold text-white">
-                Recent Clients Added
-              </h3>
+
+              <div className="p-6">
+                {loadingProducts ? (
+                  <div className="space-y-3">
+                    {Array.from({ length: 4 }).map((_, index) => (
+                      <ProductSkeleton key={index} />
+                    ))}
+                  </div>
+                ) : products.length === 0 ? (
+                  <div className="text-center py-8">
+                    <Box size={32} className="text-gray-300 mx-auto mb-3" />
+                    <p className="text-gray-500 text-sm">No products found.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {products.slice(0, 4).map((p) => (
+                      <div
+                        key={p.id}
+                        className="flex justify-between items-center p-4 bg-gray-50/50 rounded-xl hover:bg-gray-100/50 transition-colors"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-white text-sm font-medium ${
+                            p.inStock ? 'bg-green-500' : 'bg-red-500'
+                          }`}>
+                            {p.name.charAt(0).toUpperCase()}
+                          </div>
+                          <div>
+                            <p className="font-medium text-gray-900 text-sm">{p.name}</p>
+                            <p className="text-xs text-gray-500">{p.category || 'Uncategorized'}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-sm font-semibold text-gray-900">
+                            PKR {p.price.toLocaleString()}
+                          </p>
+                          <p className={`text-xs ${p.inStock ? 'text-green-600' : 'text-red-600'}`}>
+                            {p.inStock ? 'In Stock' : 'Out of Stock'}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-            {loadingClients ? (
-              <ul className="space-y-4 p-6">
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <ClientSkeleton key={index} />
-                ))}
-              </ul>
-            ) : clients.length === 0 ? (
-              <p className="p-6 text-gray-500">No clients found.</p>
-            ) : (
-              <ul className="space-y-4 p-6">
-                {clients.slice(0, 5).map((c) => (
-                  <li
-                    key={c.id}
-                    className="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:bg-gray-50 transition"
-                  >
-                    {/* Initials Avatar */}
-                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-black text-white font-bold shadow-sm">
-                      {c.clientName
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")
-                        .toUpperCase()
-                        .slice(0, 2)}
-                    </div>
 
-                    {/* Client Info */}
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-gray-900 truncate">
-                        {c.clientName}
-                      </p>
-                      <p className="text-xs text-gray-500">
-                        {c.city}, {c.country}
-                      </p>
+            {/* Recent Clients */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100">
+              <div className="p-6 border-b border-gray-100">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 bg-purple-100 rounded-xl">
+                      <UserCheck size={20} className="text-purple-600" />
                     </div>
+                    <h3 className="text-lg font-semibold text-gray-900">Recent Clients</h3>
+                  </div>
+                  <Link href="/dashboard/clients" 
+                        className="text-sm text-purple-600 hover:text-purple-700 flex items-center gap-1">
+                    View All <ChevronRight size={14} />
+                  </Link>
+                </div>
+              </div>
 
-                    {/* Contact Info */}
-                    <div className="hidden sm:block text-xs text-gray-500 text-right">
-                      <p className="flex items-center gap-1">
-                        <span className="text-gray-400">📧</span>
-                        {c.email || "N/A"}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
+              <div className="p-6">
+                {loadingClients ? (
+                  <div className="space-y-4">
+                    {Array.from({ length: 4 }).map((_, index) => (
+                      <ClientSkeleton key={index} />
+                    ))}
+                  </div>
+                ) : clients.length === 0 ? (
+                  <div className="text-center py-8">
+                    <Users size={32} className="text-gray-300 mx-auto mb-3" />
+                    <p className="text-gray-500 text-sm">No clients found.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {clients.slice(0, 4).map((c) => (
+                      <div
+                        key={c.id}
+                        className="flex items-center gap-4 p-4 bg-gray-50/50 rounded-2xl hover:bg-gray-100/50 transition-colors"
+                      >
+                        <div className="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-purple-600 text-white font-bold text-sm shadow-sm">
+                          {c.clientName
+                            .split(" ")
+                            .map((n) => n[0])
+                            .join("")
+                            .toUpperCase()
+                            .slice(0, 2)}
+                        </div>
+
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-semibold text-gray-900 truncate">
+                            {c.clientName}
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            {c.city}, {c.country}
+                          </p>
+                          <p className="text-xs text-gray-400 truncate mt-1">
+                            {c.email || 'No email provided'}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>

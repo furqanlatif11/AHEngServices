@@ -334,5 +334,5 @@ const signDataUrl = await loadImageAsDataURL(signImg.src);
     drawFooter(i, totalPages);
   }
 
-  doc.save(`Quotation-${quotation.quoteNo}.pdf`);
+  doc.save(`${quotation.quoteNo}.pdf`);
 }

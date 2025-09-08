@@ -62,6 +62,7 @@ function handleAddProduct() {
       });
       if (res.ok) {
         setProducts((prev) => prev.filter((p) => p.id !== deletingProduct.id));
+        alert("Product deleted successfully");
       } else {
         alert("Failed to delete product");
       }
