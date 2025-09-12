@@ -46,9 +46,10 @@ model Quotation {
   updatedAt       DateTime        @updatedAt
   validityDays    Int             @default(15)
   deliveryDays    String          @default("Ready Stock")
-  items           QuotationItem[]
   clientId        String
   client          Client          @relation(fields: [clientId], references: [id])
+  items           QuotationItem[]
+  purchaseOrders PurchaseOrder[]
 }
 
 model QuotationItem {
@@ -69,27 +70,24 @@ model QuotationItem {
 }
 
 model Client {
-  id            String  @id @default(cuid())
-  clientName    String
-  contactPerson String?
-  email         String? @unique
-  phone         String?
-  address       String?
-  city          String?
-  country       String? @default("Pakistan")
-  industry      String?
-  clientNTN     String?
-  clientGST     String?
-  sitePerson    String?
-  siteAddress   String?
-  sitePersonContact     String?
-  
-
-  // Relations
-  quotations Quotation[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                String      @id @default(cuid())
+  clientName        String
+  contactPerson     String?
+  email             String?     @unique
+  phone             String?
+  address           String?
+  city              String?
+  country           String?     @default("Pakistan")
+  industry          String?
+  clientNTN         String?
+  clientGST         String?
+  sitePerson        String?
+  siteAddress       String?
+  sitePersonContact String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  quotations        Quotation[]
+  purchaseOrders PurchaseOrder[]
 }
 
 model Setting {
@@ -97,4 +95,42 @@ model Setting {
   key       String   @unique
   value     String
   updatedAt DateTime @updatedAt
+}
+
+// ─── Purchase Orders ──────────────────────────────
+model PurchaseOrder {
+  id               String               @id @default(uuid())
+  poNumber         String               @unique
+  poDate           DateTime             @default(now())
+  referenceQuoteId String?
+  referenceQuote   Quotation?           @relation(fields: [referenceQuoteId], references: [id])
+
+  clientId         String
+  client           Client                @relation(fields: [clientId], references: [id])
+
+  subTotal         Float
+  gst              Float
+  grandTotal       Float
+
+  status           PurchaseOrderStatus   @default(PENDING)
+
+  attachments      POAttachment[]
+
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+}
+
+enum PurchaseOrderStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  COMPLETED
+}
+
+model POAttachment {
+  id              String        @id @default(uuid())
+  url             String
+  purchaseOrderId String
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id])
+  uploadedAt      DateTime      @default(now())
 }
