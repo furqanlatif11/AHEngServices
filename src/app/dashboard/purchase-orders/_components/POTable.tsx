@@ -1,0 +1,975 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { Search, Eye, FileText, Hash, User, CheckCircle, Clock, XCircle, AlertCircle, Trash2, Pencil, X, Image, Download, Calendar, Mail, Phone, Upload, Plus, Loader2 } from "lucide-react";
+import { pk } from "@/app/lib/currency";
+import toast from "react-hot-toast";
+
+type Client = { id: string; clientName: string; contactPerson?: string; email?: string; phone?: string };
+type Quotation = { id: string; quoteNo: string; grandTotal?: number };
+type Attachment = { id: string; url: string; name?: string; type?: string };
+type PurchaseOrder = {
+  id: string;
+  poNumber: string;
+  poDate: string;
+  client: Client;
+  referenceQuote?: Quotation | null;
+  subTotal: number;
+  gst: number;
+  grandTotal: number;
+  status: "PENDING" | "APPROVED" | "REJECTED" | "COMPLETED";
+  attachments?: Attachment[];
+  description?: string;
+  deliveryDate?: string;
+};
+
+function getStatusStyle(status: string) {
+  switch (status) {
+    case "PENDING":
+      return "bg-yellow-100 text-yellow-800 border-yellow-200";
+    case "APPROVED":
+      return "bg-green-100 text-green-800 border-green-200";
+    case "COMPLETED":
+      return "bg-blue-100 text-blue-800 border-blue-200";
+    case "REJECTED":
+      return "bg-red-100 text-red-800 border-red-200";
+    default:
+      return "bg-gray-100 text-gray-800 border-gray-200";
+  }
+}
+
+function getStatusIcon(status: string) {
+  switch (status) {
+    case "PENDING":
+      return <Clock className="w-4 h-4" />;
+    case "APPROVED":
+    case "COMPLETED":
+      return <CheckCircle className="w-4 h-4" />;
+    case "REJECTED":
+      return <XCircle className="w-4 h-4" />;
+    default:
+      return <AlertCircle className="w-4 h-4" />;
+  }
+}
+
+// Helper function to format date for input
+function formatDateForInput(dateString: string | undefined): string {
+  if (!dateString) return "";
+  try {
+    const date = new Date(dateString);
+    return date.toISOString().split('T')[0];
+  } catch {
+    return "";
+  }
+}
+
+// Modal Components
+function Modal({ isOpen, onClose, children, title, size = "md" }) {
+  if (!isOpen) return null;
+
+  const sizeClasses = {
+    sm: "max-w-md",
+    md: "max-w-2xl",
+    lg: "max-w-4xl",
+    xl: "max-w-6xl"
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-y-auto">
+      <div className="flex min-h-screen items-center justify-center px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" onClick={onClose} />
+        
+        <div className={`inline-block w-full ${sizeClasses[size]} transform overflow-hidden rounded-2xl bg-white text-left align-bottom shadow-xl transition-all sm:my-8 sm:align-middle`}>
+          <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+            <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+            <button
+              onClick={onClose}
+              className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+          <div className="px-6 py-4 max-h-[80vh] overflow-y-auto">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// View PO Modal
+function ViewPOModal({ po, isOpen, onClose }) {
+  if (!po) return null;
+
+  return (
+    <Modal isOpen={isOpen} onClose={onClose} title={`Purchase Order - ${po.poNumber}`} size="lg">
+      <div className="space-y-6">
+        {/* Header Info */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">PO Number</label>
+              <p className="text-lg font-semibold text-gray-900">{po.poNumber}</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">PO Date</label>
+              <div className="flex items-center gap-2 text-gray-900">
+                <Calendar className="h-4 w-4 text-gray-500" />
+                {new Date(po.poDate).toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" })}
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+              <span className={`inline-flex items-center gap-1 px-3 py-2 rounded-full text-sm font-medium border ${getStatusStyle(po.status)}`}>
+                {getStatusIcon(po.status)}
+                {po.status}
+              </span>
+            </div>
+          </div>
+          
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Client</label>
+              <div className="space-y-1">
+                <p className="font-semibold text-gray-900">{po.client.clientName}</p>
+                {po.client.contactPerson && (
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <User className="h-4 w-4" />
+                    {po.client.contactPerson}
+                  </div>
+                )}
+                {po.client.email && (
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <Mail className="h-4 w-4" />
+                    {po.client.email}
+                  </div>
+                )}
+                {po.client.phone && (
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <Phone className="h-4 w-4" />
+                    {po.client.phone}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Financial Details */}
+        <div className="bg-gray-50 rounded-lg p-4">
+          <h4 className="font-semibold text-gray-900 mb-3">Financial Summary</h4>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-600">Subtotal</label>
+              <p className="text-lg font-semibold text-gray-900">{pk(po.subTotal)}</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-600">GST</label>
+              <p className="text-lg font-semibold text-gray-900">{pk(po.gst)}</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-600">Grand Total</label>
+              <p className="text-xl font-bold text-blue-600">{pk(po.grandTotal)}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Reference Quote */}
+        {po.referenceQuote && (
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Reference Quote</label>
+            <div className="bg-blue-50 rounded-lg p-3 flex items-center gap-3">
+              <FileText className="h-5 w-5 text-blue-600" />
+              <div>
+                <p className="font-semibold text-blue-900">{po.referenceQuote.quoteNo}</p>
+                {po.referenceQuote.grandTotal && (
+                  <p className="text-sm text-blue-700">{pk(po.referenceQuote.grandTotal)}</p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Description */}
+        {po.description && (
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
+            <p className="text-gray-900 bg-gray-50 rounded-lg p-3">{po.description}</p>
+          </div>
+        )}
+
+        {/* Delivery Date */}
+        {po.deliveryDate && (
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Delivery Date</label>
+            <div className="flex items-center gap-2 text-gray-900">
+              <Calendar className="h-4 w-4 text-gray-500" />
+              {new Date(po.deliveryDate).toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" })}
+            </div>
+          </div>
+        )}
+
+        {/* Attachments */}
+        {po.attachments && po.attachments.length > 0 && (
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Attachments ({po.attachments.length})</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {po.attachments.map((attachment) => (
+                <AttachmentCard key={attachment.id} attachment={attachment} />
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </Modal>
+  );
+}
+
+// Enhanced Edit PO Modal with Professional Behavior
+function EditPOModal({ po, isOpen, onClose, onSave }) {
+  const [editData, setEditData] = useState({
+    poNumber: "",
+    poDate: "",
+    status: "PENDING",
+    description: "",
+    deliveryDate: "",
+    subTotal: 0,
+    gst: 0,
+    grandTotal: 0
+  });
+
+  const [attachments, setAttachments] = useState([]);
+  const [newAttachment, setNewAttachment] = useState({ url: "", name: "", type: "" });
+  const [showAddAttachment, setShowAddAttachment] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [hasChanges, setHasChanges] = useState(false);
+
+  // Professional form behavior: Reset and populate form when PO changes
+  useEffect(() => {
+    if (po && isOpen) {
+      const initialData = {
+        poNumber: po.poNumber || "",
+        poDate: formatDateForInput(po.poDate),
+        status: po.status || "PENDING",
+        description: po.description || "",
+        deliveryDate: formatDateForInput(po.deliveryDate),
+        subTotal: po.subTotal || 0,
+        gst: po.gst || 0,
+        grandTotal: po.grandTotal || 0
+      };
+      
+      setEditData(initialData);
+      setAttachments(po.attachments || []);
+      setHasChanges(false);
+      setShowAddAttachment(false);
+      setNewAttachment({ url: "", name: "", type: "" });
+    }
+  }, [po, isOpen]);
+
+  // Track changes for professional behavior
+  const handleDataChange = (field, value) => {
+    setEditData(prev => ({ ...prev, [field]: value }));
+    setHasChanges(true);
+  };
+
+  // Auto-calculate grand total when subTotal or gst changes
+  const handleFinancialChange = (field, value) => {
+    const numValue = parseFloat(value) || 0;
+    const newEditData = { ...editData, [field]: numValue };
+    
+    if (field === 'subTotal' || field === 'gst') {
+      newEditData.grandTotal = newEditData.subTotal + newEditData.gst;
+    }
+    
+    setEditData(newEditData);
+    setHasChanges(true);
+  };
+
+  const handleAddAttachment = () => {
+    if (newAttachment.url && newAttachment.name) {
+      const attachment = {
+        id: `temp_${Date.now()}`, // Temporary ID for new attachments
+        url: newAttachment.url.trim(),
+        name: newAttachment.name.trim(),
+        type: newAttachment.type.trim() || 'application/octet-stream'
+      };
+      setAttachments(prev => [...prev, attachment]);
+      setNewAttachment({ url: "", name: "", type: "" });
+      setShowAddAttachment(false);
+      setHasChanges(true);
+    } else {
+      toast.error("Please provide both URL and name for the attachment");
+    }
+  };
+
+  const handleRemoveAttachment = (id) => {
+    setAttachments(prev => prev.filter(att => att.id !== id));
+    setHasChanges(true);
+  };
+
+  const handleSave = async () => {
+    if (!hasChanges) {
+      toast.info("No changes to save");
+      return;
+    }
+
+    // Basic validation
+    if (!editData.poNumber?.trim()) {
+      toast.error("PO Number is required");
+      return;
+    }
+
+    if (!editData.poDate) {
+      toast.error("PO Date is required");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Prepare payload with proper data types
+      const payload = {
+        poNumber: editData.poNumber.trim(),
+        status: editData.status,
+        description: editData.description?.trim() || "",
+        subTotal: parseFloat(editData.subTotal) || 0,
+        gst: parseFloat(editData.gst) || 0,
+        grandTotal: parseFloat(editData.grandTotal) || 0,
+      };
+
+      // Only include dates if they have valid values
+      if (editData.poDate) {
+        payload.poDate = editData.poDate;
+      }
+      if (editData.deliveryDate) {
+        payload.deliveryDate = editData.deliveryDate;
+      }
+
+      console.log("Sending payload:", payload); // Debug log
+
+      const res = await fetch(`/api/purchase-orders/${po.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const responseData = await res.json();
+      console.log("Response:", responseData); // Debug log
+
+      if (!res.ok) {
+        throw new Error(responseData.error || `Server error: ${res.status}`);
+      }
+
+      onSave(responseData);
+      setHasChanges(false);
+      onClose();
+      toast.success("Purchase order updated successfully");
+    } catch (error) {
+      console.error("Error updating PO:", error);
+      toast.error(error.message || "Failed to update purchase order");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCancel = () => {
+    if (hasChanges) {
+      if (confirm("You have unsaved changes. Are you sure you want to cancel?")) {
+        onClose();
+      }
+    } else {
+      onClose();
+    }
+  };
+
+  if (!po) return null;
+
+  return (
+    <Modal isOpen={isOpen} onClose={handleCancel} title={`Edit Purchase Order - ${po.poNumber}`} size="lg">
+      <div className="space-y-6">
+        {/* Change Indicator */}
+        {hasChanges && (
+          <div className="bg-amber-50 border-l-4 border-amber-400 p-3">
+            <p className="text-sm text-amber-700">You have unsaved changes</p>
+          </div>
+        )}
+
+        {/* Basic Information */}
+        <div className="bg-white border rounded-lg p-4">
+          <h4 className="font-medium text-gray-900 mb-4">Basic Information</h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">PO Number *</label>
+              <input
+                type="text"
+                value={editData.poNumber}
+                onChange={(e) => handleDataChange('poNumber', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="Enter PO number"
+                required
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">PO Date *</label>
+              <input
+                type="date"
+                value={editData.poDate}
+                onChange={(e) => handleDataChange('poDate', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Status and Delivery Information */}
+        <div className="bg-white border rounded-lg p-4">
+          <h4 className="font-medium text-gray-900 mb-4">Status & Delivery</h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Status *</label>
+              <select
+                value={editData.status}
+                onChange={(e) => handleDataChange('status', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="PENDING">Pending</option>
+                <option value="APPROVED">Approved</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="COMPLETED">Completed</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Delivery Date</label>
+              <input
+                type="date"
+                value={editData.deliveryDate}
+                onChange={(e) => handleDataChange('deliveryDate', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Financial Information */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <h4 className="font-medium text-gray-900 mb-4">Financial Details</h4>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Subtotal (PKR) *</label>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                value={editData.subTotal}
+                onChange={(e) => handleFinancialChange('subTotal', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="0.00"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">GST (PKR) *</label>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                value={editData.gst}
+                onChange={(e) => handleFinancialChange('gst', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="0.00"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Grand Total (PKR)</label>
+              <div className="relative">
+                <input
+                  type="number"
+                  step="0.01"
+                  value={editData.grandTotal}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-600"
+                  readOnly
+                />
+                <div className="absolute inset-y-0 right-0 flex items-center pr-3">
+                  <span className="text-xs text-gray-500">Auto-calculated</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="mt-3 text-right">
+            <p className="text-lg font-bold text-blue-600">{pk(editData.grandTotal)}</p>
+          </div>
+        </div>
+
+        {/* Description - Commented out since it doesn't exist in database schema */}
+        {/* 
+        <div className="bg-white border rounded-lg p-4">
+          <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
+          <textarea
+            value={editData.description}
+            onChange={(e) => handleDataChange('description', e.target.value)}
+            rows={4}
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            placeholder="Enter detailed description of the purchase order..."
+          />
+        </div>
+        */}
+
+        {/* Attachments Management */}
+        <div className="bg-white border rounded-lg p-4">
+          <div className="flex items-center justify-between mb-4">
+            <h4 className="font-medium text-gray-900">Attachments ({attachments.length})</h4>
+            <button
+              onClick={() => setShowAddAttachment(!showAddAttachment)}
+              className="flex items-center gap-2 px-3 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              disabled={loading}
+            >
+              <Plus className="w-4 h-4" />
+              Add Attachment
+            </button>
+          </div>
+
+          {/* Add Attachment Form */}
+          {showAddAttachment && (
+            <div className="bg-blue-50 rounded-lg p-4 mb-4 space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <input
+                    type="url"
+                    placeholder="Attachment URL *"
+                    value={newAttachment.url}
+                    onChange={(e) => setNewAttachment({ ...newAttachment, url: e.target.value })}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    required
+                  />
+                </div>
+                <div>
+                  <input
+                    type="text"
+                    placeholder="Attachment Name *"
+                    value={newAttachment.name}
+                    onChange={(e) => setNewAttachment({ ...newAttachment, name: e.target.value })}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    required
+                  />
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="MIME Type (e.g., image/jpeg, application/pdf)"
+                  value={newAttachment.type}
+                  onChange={(e) => setNewAttachment({ ...newAttachment, type: e.target.value })}
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                />
+                <button
+                  onClick={handleAddAttachment}
+                  className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                  disabled={!newAttachment.url || !newAttachment.name}
+                >
+                  Add
+                </button>
+                <button
+                  onClick={() => setShowAddAttachment(false)}
+                  className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Attachments List */}
+          {attachments.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {attachments.map((attachment) => (
+                <div key={attachment.id} className="flex items-center gap-3 border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
+                  <div className="flex-shrink-0">
+                    {attachment.type?.startsWith('image/') ? (
+                      <Image className="w-5 h-5 text-blue-600" />
+                    ) : (
+                      <FileText className="w-5 h-5 text-gray-600" />
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-gray-900 truncate">{attachment.name}</p>
+                    <p className="text-xs text-gray-500 truncate">{attachment.type}</p>
+                  </div>
+                  <button
+                    onClick={() => handleRemoveAttachment(attachment.id)}
+                    className="flex-shrink-0 p-1 text-red-500 hover:bg-red-50 rounded transition-colors"
+                    title="Remove attachment"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-gray-500 italic">No attachments added</p>
+          )}
+        </div>
+
+        {/* Actions */}
+        <div className="flex justify-between items-center pt-6 border-t border-gray-200">
+          <div className="text-sm text-gray-500">
+            * Required fields
+          </div>
+          <div className="flex gap-3">
+            <button
+              onClick={handleCancel}
+              className="px-6 py-2 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+              disabled={loading}
+            >
+              Cancel
+            </button>
+            <button
+              onClick={handleSave}
+              disabled={loading || !hasChanges || !editData.poNumber || !editData.poDate}
+              className="px-6 py-2 text-white bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed rounded-lg transition-colors flex items-center gap-2"
+            >
+              {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+              {loading ? 'Saving...' : 'Save Changes'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+// Delete Confirmation Modal
+function DeleteConfirmModal({ po, isOpen, onClose, onConfirm }) {
+  const [loading, setLoading] = useState(false);
+
+  const handleDelete = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/purchase-orders/${po.id}`, { method: "DELETE" });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || "Failed to delete");
+      }
+      onConfirm(po.id);
+      onClose();
+      toast.success("Purchase order deleted successfully");
+    } catch (error) {
+      console.error("Error deleting PO:", error);
+      toast.error(error.message || "Failed to delete purchase order");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!po) return null;
+
+  return (
+    <Modal isOpen={isOpen} onClose={onClose} title="Delete Purchase Order" size="sm">
+      <div className="space-y-4">
+        <div className="flex items-center gap-3 p-4 bg-red-50 rounded-lg border border-red-200">
+          <AlertCircle className="h-6 w-6 text-red-600 flex-shrink-0" />
+          <div>
+            <p className="text-sm font-medium text-red-800">Are you sure you want to delete this purchase order?</p>
+            <p className="text-sm text-red-600 mt-1">PO Number: <strong>{po.poNumber}</strong></p>
+            <p className="text-sm text-red-600">Amount: <strong>{pk(po.grandTotal)}</strong></p>
+          </div>
+        </div>
+        
+        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+          <p className="text-sm text-yellow-800">
+            <strong>Warning:</strong> This action cannot be undone. All associated data including attachments will be permanently removed.
+          </p>
+        </div>
+        
+        <div className="flex justify-end gap-3 pt-4 border-t">
+          <button
+            onClick={onClose}
+            className="px-4 py-2 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+            disabled={loading}
+          >
+            Cancel
+          </button>
+          <button
+            onClick={handleDelete}
+            disabled={loading}
+            className="px-4 py-2 text-white bg-red-600 hover:bg-red-700 disabled:bg-red-400 rounded-lg transition-colors flex items-center gap-2"
+          >
+            {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+            {loading ? 'Deleting...' : 'Delete'}
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+// Attachment Card Component
+function AttachmentCard({ attachment }) {
+  const [showImageModal, setShowImageModal] = useState(false);
+  
+  const isImage = attachment.type?.startsWith('image/') || attachment.url.match(/\.(jpg|jpeg|png|gif|webp)$/i);
+
+  return (
+    <>
+      <div className="border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
+        <div className="flex items-center gap-3">
+          {isImage ? (
+            <button
+              onClick={() => setShowImageModal(true)}
+              className="flex-shrink-0 p-2 bg-blue-100 rounded-lg hover:bg-blue-200 transition-colors"
+            >
+              <Image className="h-4 w-4 text-blue-600" />
+            </button>
+          ) : (
+            <div className="flex-shrink-0 p-2 bg-gray-100 rounded-lg">
+              <FileText className="h-4 w-4 text-gray-600" />
+            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-medium text-gray-900 truncate">
+              {attachment.name || 'Attachment'}
+            </p>
+            <p className="text-xs text-gray-500">{attachment.type || 'Unknown type'}</p>
+          </div>
+          <a
+            href={attachment.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-shrink-0 p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded"
+            title="Download"
+          >
+            <Download className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      {/* Image Preview Modal */}
+      {isImage && showImageModal && (
+        <Modal isOpen={showImageModal} onClose={() => setShowImageModal(false)} title={attachment.name || 'Image'} size="xl">
+          <div className="flex justify-center">
+            <img
+              src={attachment.url}
+              alt={attachment.name || 'Attachment'}
+              className="max-w-full max-h-96 object-contain rounded-lg"
+            />
+          </div>
+        </Modal>
+      )}
+    </>
+  );
+}
+
+type Props = {
+  purchaseOrders: PurchaseOrder[];
+  onDeleted(id: string): void;
+  onUpdated(po: PurchaseOrder): void;
+};
+
+export default function POTable({ purchaseOrders, onDeleted, onUpdated }: Props) {
+  const [query, setQuery] = useState("");
+  const [selectedPO, setSelectedPO] = useState<PurchaseOrder | null>(null);
+  const [modals, setModals] = useState({
+    view: false,
+    edit: false,
+    delete: false
+  });
+
+  const filtered = purchaseOrders.filter((po) => {
+    const q = query.toLowerCase();
+    return (
+      po.poNumber.toLowerCase().includes(q) ||
+      po.client.clientName.toLowerCase().includes(q) ||
+      po.status.toLowerCase().includes(q) ||
+      (po.description && po.description.toLowerCase().includes(q))
+    );
+  });
+
+  const openModal = (type: 'view' | 'edit' | 'delete', po: PurchaseOrder) => {
+    setSelectedPO(po);
+    setModals({ ...modals, [type]: true });
+  };
+
+  const closeModal = (type: 'view' | 'edit' | 'delete') => {
+    setModals({ ...modals, [type]: false });
+    setTimeout(() => setSelectedPO(null), 150); // Small delay to prevent flicker
+  };
+
+  return (
+    <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+      <div className="p-6 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-blue-50">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="rounded-lg bg-blue-100 p-2">
+              <FileText className="h-5 w-5 text-blue-600" />
+            </div>
+            <div>
+              <h2 className="text-xl font-semibold text-slate-800">All Purchase Orders</h2>
+              <p className="text-sm text-slate-600">Manage and track your purchase orders</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                type="text"
+                placeholder="Search orders..."
+                className="pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-64 bg-white"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="min-w-full">
+          <thead className="bg-gradient-to-r from-slate-50 to-slate-100">
+            <tr>
+              <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">PO Details</th>
+              <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Client</th>
+              <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">Quote Reference</th>
+              <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-slate-600">Amount (PKR)</th>
+              <th className="px-6 py-4 text-center text-xs font-semibold uppercase tracking-wider text-slate-600">Status</th>
+              <th className="px-6 py-4 text-center text-xs font-semibold uppercase tracking-wider text-slate-600">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="bg-white divide-y divide-slate-100">
+            {filtered.map((po, index) => (
+              <tr key={po.id} className={`hover:bg-blue-50/30 transition-all duration-200 ${index % 2 === 0 ? "bg-slate-50/30" : ""}`}>
+                <td className="px-6 py-5 whitespace-nowrap">
+                  <div className="flex items-start gap-3">
+                    <div className="rounded-lg bg-blue-100 p-2">
+                      <Hash className="h-4 w-4 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-semibold text-slate-800">{po.poNumber}</div>
+                      <div className="text-xs text-slate-500 mt-1">
+                        {new Date(po.poDate).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-6 py-5 whitespace-nowrap">
+                  <div className="flex items-start gap-3">
+                    <div className="rounded-lg bg-slate-100 p-2">
+                      <User className="h-4 w-4 text-slate-600" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-semibold text-slate-800">{po.client.clientName}</div>
+                      {po.client.contactPerson && <div className="text-xs text-slate-500 mt-1">{po.client.contactPerson}</div>}
+                      {po.client.email && <div className="text-xs text-slate-400 mt-1">{po.client.email}</div>}
+                    </div>
+                  </div>
+                </td>
+                <td className="px-6 py-5 whitespace-nowrap">
+                  {po.referenceQuote ? (
+                    <div className="flex items-center gap-2">
+                      <FileText className="h-4 w-4 text-slate-400" />
+                      <div>
+                        <div className="text-sm font-medium text-slate-800">{po.referenceQuote.quoteNo}</div>
+                        {po.referenceQuote.grandTotal && <div className="text-xs text-slate-500">{pk(po.referenceQuote.grandTotal)}</div>}
+                      </div>
+                    </div>
+                  ) : (
+                    <span className="text-sm text-slate-400 italic">No reference</span>
+                  )}
+                </td>
+                <td className="px-6 py-5 whitespace-nowrap text-right">
+                  <div>
+                    <div className="text-lg font-bold text-slate-800">{pk(po.grandTotal)}</div>
+                    <div className="text-xs text-slate-500 space-y-1">
+                      <div>Subtotal: {pk(po.subTotal)}</div>
+                      <div>GST: {pk(po.gst)}</div>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-6 py-5 whitespace-nowrap text-center">
+                  <span className={`inline-flex items-center gap-1 px-3 py-2 rounded-full text-sm font-medium border ${getStatusStyle(po.status)}`}>
+                    {getStatusIcon(po.status)}
+                    {po.status}
+                  </span>
+                </td>
+                <td className="px-6 py-5 whitespace-nowrap text-center">
+                  <div className="flex items-center justify-center gap-2">
+                    <button 
+                      onClick={() => openModal('view', po)} 
+                      className="p-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg transition-colors" 
+                      title="View Details"
+                    >
+                      <Eye className="w-4 h-4" />
+                    </button>
+                    <button 
+                      onClick={() => openModal('edit', po)} 
+                      className="p-2 text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg transition-colors" 
+                      title="Edit Purchase Order"
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                    <button 
+                      onClick={() => openModal('delete', po)} 
+                      className="p-2 text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg transition-colors" 
+                      title="Delete Purchase Order"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                    {po.attachments && po.attachments.length > 0 && (
+                      <button
+                        onClick={() => openModal('view', po)}
+                        className="flex items-center gap-1 text-slate-400 hover:text-slate-600 p-1 rounded transition-colors"
+                        title={`${po.attachments.length} attachments`}
+                      >
+                        <FileText className="w-4 h-4" />
+                        <span className="text-xs">{po.attachments.length}</span>
+                      </button>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+            {filtered.length === 0 && (
+              <tr>
+                <td className="px-6 py-8 text-center text-slate-500" colSpan={6}>
+                  {query ? `No purchase orders found matching "${query}"` : "No purchase orders found"}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="px-6 py-4 bg-gradient-to-r from-slate-50 to-blue-50 border-t border-slate-200 flex items-center justify-between">
+        <div className="text-sm text-slate-600">
+          Showing <span className="font-semibold">{filtered.length > 0 ? 1 : 0}</span> to{" "}
+          <span className="font-semibold">{filtered.length}</span> of{" "}
+          <span className="font-semibold">{purchaseOrders.length}</span> results
+        </div>
+        <div className="text-sm text-slate-500">
+          Total Value: <span className="font-semibold text-slate-800">
+            {pk(filtered.reduce((sum, po) => sum + po.grandTotal, 0))}
+          </span>
+        </div>
+      </div>
+
+      {/* Modals */}
+      <ViewPOModal 
+        po={selectedPO} 
+        isOpen={modals.view} 
+        onClose={() => closeModal('view')} 
+      />
+      <EditPOModal 
+        po={selectedPO} 
+        isOpen={modals.edit} 
+        onClose={() => closeModal('edit')} 
+        onSave={onUpdated}
+      />
+      <DeleteConfirmModal 
+        po={selectedPO} 
+        isOpen={modals.delete} 
+        onClose={() => closeModal('delete')} 
+        onConfirm={onDeleted}
+      />
+    </div>
+  );
+}
