@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import type { PurchaseOrderStatus, PaymentTerm, PaymentMode } from "@prisma/client";
+import type {
+  PurchaseOrderStatus,
+  PaymentTerm,
+  PaymentMode,
+} from "@prisma/client";
+import type { PurchaseOrder } from "@prisma/client";
 
 // Type definitions
 interface PaymentData {
@@ -34,25 +39,27 @@ interface UpdatePORequest {
 
 // Validation helper functions
 const validatePaymentTerm = (term: string): term is PaymentTerm => {
-  return ['FULL_ADVANCE', 'HALF_ADVANCE', 'AFTER_DELIVERY', 'CUSTOM'].includes(term);
+  return ["FULL_ADVANCE", "HALF_ADVANCE", "AFTER_DELIVERY", "CUSTOM"].includes(
+    term
+  );
 };
 
 const validatePaymentMode = (mode: string): mode is PaymentMode => {
-  return ['ONLINE', 'CHEQUE', 'CASH'].includes(mode);
+  return ["ONLINE", "CHEQUE", "CASH"].includes(mode);
 };
 
 const validatePOStatus = (status: string): status is PurchaseOrderStatus => {
-  return ['PENDING', 'APPROVED', 'REJECTED', 'COMPLETED'].includes(status);
+  return ["PENDING", "APPROVED", "REJECTED", "COMPLETED"].includes(status);
 };
 
 // Helper to safely parse date
-const parseDate = (dateString: string | null | undefined): Date | null => {
-  if (!dateString) return null;
+const parseDate = (dateString: string | null | undefined): Date | undefined => {
+  if (!dateString) return undefined;
   try {
     const date = new Date(dateString);
-    return isNaN(date.getTime()) ? null : date;
+    return isNaN(date.getTime()) ? undefined : date;
   } catch {
-    return null;
+    return undefined;
   }
 };
 
@@ -64,7 +71,7 @@ export async function GET(
   try {
     if (!params.id) {
       return NextResponse.json(
-        { error: "Purchase Order ID is required" }, 
+        { error: "Purchase Order ID is required" },
         { status: 400 }
       );
     }
@@ -97,7 +104,7 @@ export async function GET(
           select: {
             id: true,
             url: true,
-           
+
             uploadedAt: true,
           },
         },
@@ -112,7 +119,7 @@ export async function GET(
             createdAt: true,
           },
           orderBy: {
-            createdAt: 'desc',
+            createdAt: "desc",
           },
         },
       },
@@ -120,7 +127,7 @@ export async function GET(
 
     if (!po) {
       return NextResponse.json(
-        { error: "Purchase order not found" }, 
+        { error: "Purchase order not found" },
         { status: 404 }
       );
     }
@@ -129,7 +136,7 @@ export async function GET(
   } catch (error) {
     console.error("Error fetching purchase order:", error);
     return NextResponse.json(
-      { error: "Failed to fetch purchase order" }, 
+      { error: "Failed to fetch purchase order" },
       { status: 500 }
     );
   }
@@ -143,27 +150,27 @@ export async function PUT(
   try {
     if (!params.id) {
       return NextResponse.json(
-        { error: "Purchase Order ID is required" }, 
+        { error: "Purchase Order ID is required" },
         { status: 400 }
       );
     }
 
     const body: UpdatePORequest = await req.json();
-    
+
     // Check if PO exists
     const existingPO = await prisma.purchaseOrder.findUnique({
       where: { id: params.id },
-      select: { 
-        id: true, 
+      select: {
+        id: true,
         poNumber: true,
         payments: { select: { id: true } },
-        attachments: { select: { id: true } }
+        attachments: { select: { id: true } },
       },
     });
 
     if (!existingPO) {
       return NextResponse.json(
-        { error: "Purchase order not found" }, 
+        { error: "Purchase order not found" },
         { status: 404 }
       );
     }
@@ -174,10 +181,10 @@ export async function PUT(
         where: { poNumber: body.poNumber.trim() },
         select: { id: true },
       });
-      
+
       if (duplicatePO) {
         return NextResponse.json(
-          { error: "PO Number already exists" }, 
+          { error: "PO Number already exists" },
           { status: 400 }
         );
       }
@@ -185,7 +192,7 @@ export async function PUT(
 
     if (body.status && !validatePOStatus(body.status)) {
       return NextResponse.json(
-        { error: "Invalid purchase order status" }, 
+        { error: "Invalid purchase order status" },
         { status: 400 }
       );
     }
@@ -194,17 +201,17 @@ export async function PUT(
     if (body.payments) {
       for (let i = 0; i < body.payments.length; i++) {
         const payment = body.payments[i];
-        
+
         if (!validatePaymentTerm(payment.paymentTerm)) {
           return NextResponse.json(
-            { error: `Invalid payment term for payment ${i + 1}` }, 
+            { error: `Invalid payment term for payment ${i + 1}` },
             { status: 400 }
           );
         }
 
         if (!validatePaymentMode(payment.mode)) {
           return NextResponse.json(
-            { error: `Invalid payment mode for payment ${i + 1}` }, 
+            { error: `Invalid payment mode for payment ${i + 1}` },
             { status: 400 }
           );
         }
@@ -212,14 +219,18 @@ export async function PUT(
         const paymentAmount = Number(payment.amount);
         if (isNaN(paymentAmount) || paymentAmount <= 0) {
           return NextResponse.json(
-            { error: `Valid amount is required for payment ${i + 1}` }, 
+            { error: `Valid amount is required for payment ${i + 1}` },
             { status: 400 }
           );
         }
 
         if (payment.mode !== "CASH" && !payment.referenceNumber?.trim()) {
           return NextResponse.json(
-            { error: `Reference number is required for ${payment.mode} payment ${i + 1}` }, 
+            {
+              error: `Reference number is required for ${
+                payment.mode
+              } payment ${i + 1}`,
+            },
             { status: 400 }
           );
         }
@@ -227,145 +238,153 @@ export async function PUT(
     }
 
     // Use transaction with increased timeout and optimized approach
-    const updatedPO = await prisma.$transaction(async (tx) => {
-      // 1. Update main PO data first (fastest operation)
-      const poData: any = {
-        updatedAt: new Date(),
-      };
+    const updatedPO = await prisma.$transaction(
+      async (tx) => {
+        // 1. Update main PO data first (fastest operation)
+        const poData: Partial<PurchaseOrder> = {
+          updatedAt: new Date(),
+          // Add other fields conditionally below
+        };
 
-      if (body.poNumber !== undefined) poData.poNumber = body.poNumber.trim();
-      if (body.poDate !== undefined) poData.poDate = parseDate(body.poDate);
-      if (body.deliveryDate !== undefined) poData.deliveryDate = parseDate(body.deliveryDate);
-      if (body.referenceQuoteId !== undefined) poData.referenceQuoteId = body.referenceQuoteId;
-      if (body.clientId !== undefined) poData.clientId = body.clientId;
-      if (body.subTotal !== undefined) poData.subTotal = Number(body.subTotal);
-      if (body.gst !== undefined) poData.gst = Number(body.gst);
-      if (body.grandTotal !== undefined) poData.grandTotal = Number(body.grandTotal);
-      if (body.status !== undefined) poData.status = body.status;
+        if (body.poNumber !== undefined) poData.poNumber = body.poNumber.trim();
+        if (body.poDate !== undefined) poData.poDate = parseDate(body.poDate);
+        
+        if (body.referenceQuoteId !== undefined)
+          poData.referenceQuoteId = body.referenceQuoteId;
+        if (body.clientId !== undefined) poData.clientId = body.clientId;
+        if (body.subTotal !== undefined)
+          poData.subTotal = Number(body.subTotal);
+        if (body.gst !== undefined) poData.gst = Number(body.gst);
+        if (body.grandTotal !== undefined)
+          poData.grandTotal = Number(body.grandTotal);
+        if (body.status !== undefined) poData.status = body.status;
 
-      await tx.purchaseOrder.update({
-        where: { id: params.id },
-        data: poData,
-      });
-
-      // 2. Handle payments update if provided
-      if (body.payments !== undefined) {
-        // Delete and recreate payments
-        await tx.payment.deleteMany({
-          where: { purchaseOrderId: params.id },
+        await tx.purchaseOrder.update({
+          where: { id: params.id },
+          data: poData,
         });
 
-        if (body.payments.length > 0) {
-          await tx.payment.createMany({
-            data: body.payments.map((payment: PaymentData) => ({
-              purchaseOrderId: params.id,
-              paymentTerm: payment.paymentTerm,
-              mode: payment.mode,
-              referenceNumber: payment.referenceNumber?.trim() || null,
-              amount: Number(payment.amount),
-              paymentDate: parseDate(payment.paymentDate?.toString()) || new Date(),
-            })),
+        // 2. Handle payments update if provided
+        if (body.payments !== undefined) {
+          // Delete and recreate payments
+          await tx.payment.deleteMany({
+            where: { purchaseOrderId: params.id },
           });
-        }
-      }
 
-      // 3. Handle attachments update if provided
-      if (body.attachments !== undefined) {
-        // Delete and recreate attachments
-        await tx.pOAttachment.deleteMany({
-          where: { purchaseOrderId: params.id },
+          if (body.payments.length > 0) {
+            await tx.payment.createMany({
+              data: body.payments.map((payment: PaymentData) => ({
+                purchaseOrderId: params.id,
+                paymentTerm: payment.paymentTerm,
+                mode: payment.mode,
+                referenceNumber: payment.referenceNumber?.trim() || null,
+                amount: Number(payment.amount),
+                paymentDate:
+                  parseDate(payment.paymentDate?.toString()) || new Date(),
+              })),
+            });
+          }
+        }
+
+        // 3. Handle attachments update if provided
+        if (body.attachments !== undefined) {
+          // Delete and recreate attachments
+          await tx.pOAttachment.deleteMany({
+            where: { purchaseOrderId: params.id },
+          });
+
+          if (body.attachments.length > 0) {
+            await tx.pOAttachment.createMany({
+              data: body.attachments.map((attachment: AttachmentData) => ({
+                purchaseOrderId: params.id,
+                url: attachment.url.trim(),
+                name: attachment.name?.trim() || null,
+                type: attachment.type?.trim() || null,
+              })),
+            });
+          }
+        }
+
+        // 4. Return the updated PO with all relations (final operation)
+        return await tx.purchaseOrder.findUnique({
+          where: { id: params.id },
+          include: {
+            client: {
+              select: {
+                id: true,
+                clientName: true,
+                contactPerson: true,
+                email: true,
+                phone: true,
+              },
+            },
+            referenceQuote: {
+              select: {
+                id: true,
+                quoteNo: true,
+                grandTotal: true,
+                createdAt: true,
+              },
+            },
+            attachments: {
+              select: {
+                id: true,
+                url: true,
+
+                uploadedAt: true,
+              },
+            },
+            payments: {
+              select: {
+                id: true,
+                paymentDate: true,
+                paymentTerm: true,
+                mode: true,
+                referenceNumber: true,
+                amount: true,
+                createdAt: true,
+              },
+              orderBy: {
+                createdAt: "desc",
+              },
+            },
+          },
         });
-
-        if (body.attachments.length > 0) {
-          await tx.pOAttachment.createMany({
-            data: body.attachments.map((attachment: AttachmentData) => ({
-              purchaseOrderId: params.id,
-              url: attachment.url.trim(),
-              name: attachment.name?.trim() || null,
-              type: attachment.type?.trim() || null,
-            })),
-          });
-        }
+      },
+      {
+        maxWait: 10000, // Maximum time to wait for a transaction slot (10s)
+        timeout: 15000, // Maximum time for the transaction to run (15s)
       }
-
-      // 4. Return the updated PO with all relations (final operation)
-      return await tx.purchaseOrder.findUnique({
-        where: { id: params.id },
-        include: {
-          client: {
-            select: {
-              id: true,
-              clientName: true,
-              contactPerson: true,
-              email: true,
-              phone: true,
-            },
-          },
-          referenceQuote: {
-            select: {
-              id: true,
-              quoteNo: true,
-              grandTotal: true,
-              createdAt: true,
-            },
-          },
-          attachments: {
-            select: {
-              id: true,
-              url: true,
-             
-              uploadedAt: true,
-            },
-          },
-          payments: {
-            select: {
-              id: true,
-              paymentDate: true,
-              paymentTerm: true,
-              mode: true,
-              referenceNumber: true,
-              amount: true,
-              createdAt: true,
-            },
-            orderBy: {
-              createdAt: 'desc',
-            },
-          },
-        },
-      });
-    }, {
-      maxWait: 10000, // Maximum time to wait for a transaction slot (10s)
-      timeout: 15000, // Maximum time for the transaction to run (15s)
-    });
+    );
 
     return NextResponse.json(updatedPO);
   } catch (error) {
     console.error("Error updating purchase order:", error);
-    
-    if (error && typeof error === 'object' && 'code' in error) {
+
+    if (error && typeof error === "object" && "code" in error) {
       switch (error.code) {
-        case 'P2002':
+        case "P2002":
           return NextResponse.json(
-            { error: "A purchase order with this number already exists" }, 
+            { error: "A purchase order with this number already exists" },
             { status: 400 }
           );
-        case 'P2025':
+        case "P2025":
           return NextResponse.json(
-            { error: "Purchase order not found" }, 
+            { error: "Purchase order not found" },
             { status: 404 }
           );
-        case 'P2003':
+        case "P2003":
           return NextResponse.json(
-            { error: "Invalid reference to client or quotation" }, 
+            { error: "Invalid reference to client or quotation" },
             { status: 400 }
           );
         default:
           console.error(`Prisma error code: ${error.code}`);
       }
     }
-    
+
     return NextResponse.json(
-      { error: "Failed to update purchase order" }, 
+      { error: "Failed to update purchase order" },
       { status: 500 }
     );
   }
@@ -379,13 +398,13 @@ export async function PATCH(
   try {
     if (!params.id) {
       return NextResponse.json(
-        { error: "Purchase Order ID is required" }, 
+        { error: "Purchase Order ID is required" },
         { status: 400 }
       );
     }
 
     const body = await req.json();
-    
+
     // Check if PO exists
     const existingPO = await prisma.purchaseOrder.findUnique({
       where: { id: params.id },
@@ -394,7 +413,7 @@ export async function PATCH(
 
     if (!existingPO) {
       return NextResponse.json(
-        { error: "Purchase order not found" }, 
+        { error: "Purchase order not found" },
         { status: 404 }
       );
     }
@@ -405,10 +424,10 @@ export async function PATCH(
         where: { poNumber: body.poNumber.trim() },
         select: { id: true },
       });
-      
+
       if (duplicatePO) {
         return NextResponse.json(
-          { error: "PO Number already exists" }, 
+          { error: "PO Number already exists" },
           { status: 400 }
         );
       }
@@ -418,17 +437,17 @@ export async function PATCH(
     if (body.payments) {
       for (let i = 0; i < body.payments.length; i++) {
         const payment = body.payments[i];
-        
+
         if (!validatePaymentTerm(payment.paymentTerm)) {
           return NextResponse.json(
-            { error: `Invalid payment term for payment ${i + 1}` }, 
+            { error: `Invalid payment term for payment ${i + 1}` },
             { status: 400 }
           );
         }
 
         if (!validatePaymentMode(payment.mode)) {
           return NextResponse.json(
-            { error: `Invalid payment mode for payment ${i + 1}` }, 
+            { error: `Invalid payment mode for payment ${i + 1}` },
             { status: 400 }
           );
         }
@@ -436,14 +455,18 @@ export async function PATCH(
         const paymentAmount = Number(payment.amount);
         if (isNaN(paymentAmount) || paymentAmount <= 0) {
           return NextResponse.json(
-            { error: `Valid amount is required for payment ${i + 1}` }, 
+            { error: `Valid amount is required for payment ${i + 1}` },
             { status: 400 }
           );
         }
 
         if (payment.mode !== "CASH" && !payment.referenceNumber?.trim()) {
           return NextResponse.json(
-            { error: `Reference number is required for ${payment.mode} payment ${i + 1}` }, 
+            {
+              error: `Reference number is required for ${
+                payment.mode
+              } payment ${i + 1}`,
+            },
             { status: 400 }
           );
         }
@@ -451,189 +474,190 @@ export async function PATCH(
     }
 
     // Option 1: Use optimized transaction
-    const updatedPO = await prisma.$transaction(async (tx) => {
-      // Prepare update data - only include valid PO fields
-      const dataToUpdate: any = {
-        updatedAt: new Date(),
-      };
-      
-      // Build update object first (faster)
-      if (body.poNumber !== undefined) {
-        dataToUpdate.poNumber = body.poNumber.trim();
-      }
+    const updatedPO = await prisma.$transaction(
+      async (tx) => {
+        // Prepare update data - only include valid PO fields
+        const dataToUpdate: Partial<PurchaseOrder> = {
+          updatedAt: new Date(),
+          // Add other fields conditionally below
+        };
 
-      if (body.status !== undefined) {
-        if (!validatePOStatus(body.status)) {
-          throw new Error("Invalid purchase order status");
+        // Build update object first (faster)
+        if (body.poNumber !== undefined) {
+          dataToUpdate.poNumber = body.poNumber.trim();
         }
-        dataToUpdate.status = body.status;
-      }
 
-      if (body.deliveryDate !== undefined) {
-        dataToUpdate.deliveryDate = parseDate(body.deliveryDate);
-      }
-
-      if (body.subTotal !== undefined) {
-        const subTotal = Number(body.subTotal);
-        if (isNaN(subTotal) || subTotal < 0) {
-          throw new Error("Invalid subtotal value");
+        if (body.status !== undefined) {
+          if (!validatePOStatus(body.status)) {
+            throw new Error("Invalid purchase order status");
+          }
+          dataToUpdate.status = body.status;
         }
-        dataToUpdate.subTotal = subTotal;
-      }
 
-      if (body.gst !== undefined) {
-        const gst = Number(body.gst);
-        if (isNaN(gst) || gst < 0) {
-          throw new Error("Invalid GST value");
+       
+
+        if (body.subTotal !== undefined) {
+          const subTotal = Number(body.subTotal);
+          if (isNaN(subTotal) || subTotal < 0) {
+            throw new Error("Invalid subtotal value");
+          }
+          dataToUpdate.subTotal = subTotal;
         }
-        dataToUpdate.gst = gst;
-      }
 
-      if (body.grandTotal !== undefined) {
-        const grandTotal = Number(body.grandTotal);
-        if (isNaN(grandTotal) || grandTotal < 0) {
-          throw new Error("Invalid grand total value");
+        if (body.gst !== undefined) {
+          const gst = Number(body.gst);
+          if (isNaN(gst) || gst < 0) {
+            throw new Error("Invalid GST value");
+          }
+          dataToUpdate.gst = gst;
         }
-        dataToUpdate.grandTotal = grandTotal;
-      }
-      
-      if (body.poDate !== undefined) {
-        dataToUpdate.poDate = parseDate(body.poDate);
-        if (body.poDate && !dataToUpdate.poDate) {
-          throw new Error("Invalid PO date format");
+
+        if (body.grandTotal !== undefined) {
+          const grandTotal = Number(body.grandTotal);
+          if (isNaN(grandTotal) || grandTotal < 0) {
+            throw new Error("Invalid grand total value");
+          }
+          dataToUpdate.grandTotal = grandTotal;
         }
-      }
 
-      // Update main PO first
-      await tx.purchaseOrder.update({
-        where: { id: params.id },
-        data: dataToUpdate,
-      });
+        if (body.poDate !== undefined) {
+          const parsedDate = parseDate(body.poDate);
+          dataToUpdate.poDate = parsedDate || undefined;
+          if (body.poDate && !parsedDate) {
+            throw new Error("Invalid PO date format");
+          }
+        }
 
-      // Handle payments update if provided
-      if (body.payments !== undefined) {
-        await tx.payment.deleteMany({
-          where: { purchaseOrderId: params.id },
+        // Update main PO first
+        await tx.purchaseOrder.update({
+          where: { id: params.id },
+          data: dataToUpdate,
         });
 
-        if (body.payments.length > 0) {
-          await tx.payment.createMany({
-            data: body.payments.map((payment: PaymentData) => ({
-              purchaseOrderId: params.id,
-              paymentTerm: payment.paymentTerm,
-              mode: payment.mode,
-              referenceNumber: payment.referenceNumber?.trim() || null,
-              amount: Number(payment.amount),
-              paymentDate: parseDate(payment.paymentDate?.toString()) || new Date(),
-            })),
+        // Handle payments update if provided
+        if (body.payments !== undefined) {
+          await tx.payment.deleteMany({
+            where: { purchaseOrderId: params.id },
           });
-        }
-      }
 
-      // Update attachments if provided
-      if (body.attachments !== undefined) {
-        await tx.pOAttachment.deleteMany({
-          where: { purchaseOrderId: params.id },
+          if (body.payments.length > 0) {
+            await tx.payment.createMany({
+              data: body.payments.map((payment: PaymentData) => ({
+                purchaseOrderId: params.id,
+                paymentTerm: payment.paymentTerm,
+                mode: payment.mode,
+                referenceNumber: payment.referenceNumber?.trim() || null,
+                amount: Number(payment.amount),
+                paymentDate:
+                  parseDate(payment.paymentDate?.toString()) || new Date(),
+              })),
+            });
+          }
+        }
+
+        // Update attachments if provided
+        if (body.attachments !== undefined) {
+          await tx.pOAttachment.deleteMany({
+            where: { purchaseOrderId: params.id },
+          });
+
+          if (body.attachments.length > 0) {
+            await tx.pOAttachment.createMany({
+              data: body.attachments.map((attachment: AttachmentData) => ({
+                purchaseOrderId: params.id,
+                url: attachment.url?.trim(),
+                name: attachment.name?.trim() || null,
+                type: attachment.type?.trim() || null,
+              })),
+            });
+          }
+        }
+
+        // Final fetch with includes
+        return await tx.purchaseOrder.findUnique({
+          where: { id: params.id },
+          include: {
+            client: {
+              select: {
+                id: true,
+                clientName: true,
+                contactPerson: true,
+                email: true,
+                phone: true,
+              },
+            },
+            referenceQuote: {
+              select: {
+                id: true,
+                quoteNo: true,
+                grandTotal: true,
+                createdAt: true,
+              },
+            },
+            attachments: {
+              select: {
+                id: true,
+                url: true,
+
+                uploadedAt: true,
+              },
+            },
+            payments: {
+              select: {
+                id: true,
+                paymentDate: true,
+                paymentTerm: true,
+                mode: true,
+                referenceNumber: true,
+                amount: true,
+                createdAt: true,
+              },
+              orderBy: {
+                createdAt: "desc",
+              },
+            },
+          },
         });
-
-        if (body.attachments.length > 0) {
-          await tx.pOAttachment.createMany({
-            data: body.attachments.map((attachment: AttachmentData) => ({
-              purchaseOrderId: params.id,
-              url: attachment.url?.trim(),
-              name: attachment.name?.trim() || null,
-              type: attachment.type?.trim() || null,
-            })),
-          });
-        }
+      },
+      {
+        maxWait: 10000, // 10 seconds max wait
+        timeout: 15000, // 15 seconds max execution
       }
-
-      // Final fetch with includes
-      return await tx.purchaseOrder.findUnique({
-        where: { id: params.id },
-        include: {
-          client: {
-            select: {
-              id: true,
-              clientName: true,
-              contactPerson: true,
-              email: true,
-              phone: true,
-            },
-          },
-          referenceQuote: {
-            select: {
-              id: true,
-              quoteNo: true,
-              grandTotal: true,
-              createdAt: true,
-            },
-          },
-          attachments: {
-            select: {
-              id: true,
-              url: true,
-             
-              uploadedAt: true,
-            },
-          },
-          payments: {
-            select: {
-              id: true,
-              paymentDate: true,
-              paymentTerm: true,
-              mode: true,
-              referenceNumber: true,
-              amount: true,
-              createdAt: true,
-            },
-            orderBy: {
-              createdAt: 'desc',
-            },
-          },
-        },
-      });
-    }, {
-      maxWait: 10000, // 10 seconds max wait
-      timeout: 15000, // 15 seconds max execution
-    });
+    );
 
     return NextResponse.json(updatedPO);
   } catch (error) {
     console.error("Error partially updating purchase order:", error);
-    
-    if (error && typeof error === 'object' && 'code' in error) {
+
+    if (error && typeof error === "object" && "code" in error) {
       switch (error.code) {
-        case 'P2002':
+        case "P2002":
           return NextResponse.json(
-            { error: "A purchase order with this number already exists" }, 
+            { error: "A purchase order with this number already exists" },
             { status: 400 }
           );
-        case 'P2025':
+        case "P2025":
           return NextResponse.json(
-            { error: "Purchase order not found" }, 
+            { error: "Purchase order not found" },
             { status: 404 }
           );
-        case 'P2003':
+        case "P2003":
           return NextResponse.json(
-            { error: "Invalid reference to client or quotation" }, 
+            { error: "Invalid reference to client or quotation" },
             { status: 400 }
           );
         default:
           console.error(`Prisma error code: ${error.code}`);
       }
     }
-    
+
     // Handle thrown errors from validation
     if (error instanceof Error) {
-      return NextResponse.json(
-        { error: error.message }, 
-        { status: 400 }
-      );
+      return NextResponse.json({ error: error.message }, { status: 400 });
     }
-    
+
     return NextResponse.json(
-      { error: "Failed to update purchase order" }, 
+      { error: "Failed to update purchase order" },
       { status: 500 }
     );
   }
@@ -647,7 +671,7 @@ export async function DELETE(
   try {
     if (!params.id) {
       return NextResponse.json(
-        { error: "Purchase Order ID is required" }, 
+        { error: "Purchase Order ID is required" },
         { status: 400 }
       );
     }
@@ -660,7 +684,7 @@ export async function DELETE(
 
     if (!existingPO) {
       return NextResponse.json(
-        { error: "Purchase order not found" }, 
+        { error: "Purchase order not found" },
         { status: 404 }
       );
     }
@@ -683,24 +707,24 @@ export async function DELETE(
       });
     });
 
-    return NextResponse.json({ 
+    return NextResponse.json({
       message: "Purchase order deleted successfully",
-      deletedPO: existingPO.poNumber 
+      deletedPO: existingPO.poNumber,
     });
   } catch (error) {
     console.error("Error deleting purchase order:", error);
-    
-    if (error && typeof error === 'object' && 'code' in error) {
-      if (error.code === 'P2025') {
+
+    if (error && typeof error === "object" && "code" in error) {
+      if (error.code === "P2025") {
         return NextResponse.json(
-          { error: "Purchase order not found" }, 
+          { error: "Purchase order not found" },
           { status: 404 }
         );
       }
     }
-    
+
     return NextResponse.json(
-      { error: "Failed to delete purchase order" }, 
+      { error: "Failed to delete purchase order" },
       { status: 500 }
     );
   }
