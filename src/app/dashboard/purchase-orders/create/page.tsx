@@ -36,7 +36,7 @@ export default function PurchaseOrdersPage() {
   const [clients, setClients] = useState<Client[]>([]);
   const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([]);
   const [isLoadingData, setIsLoadingData] = useState(true);
-  const [error, setError] = useState("");
+  const [,setError] = useState("");
 
   useEffect(() => {
     (async () => {
@@ -52,8 +52,8 @@ export default function PurchaseOrdersPage() {
 
         if (poRes.ok) setPurchaseOrders(await poRes.json());
         else setError((e) => e || "Failed to fetch purchase orders");
-      } catch (e: any) {
-        setError(e.message || "Failed to load data");
+      } catch {
+        setError("Failed to load data");
       } finally {
         setIsLoadingData(false);
       }
@@ -130,7 +130,11 @@ export default function PurchaseOrdersPage() {
 
               <POForm
                 clients={clients}
-                onCreated={(po) => setPurchaseOrders((prev) => [po, ...prev])}
+                onCreated={(po) => {
+                  const client = clients.find(c => c.id === po.clientId);
+                  if (!client) return;
+                  setPurchaseOrders((prev) => [{...po, client, poDate: new Date(po.poDate).toISOString(), createdAt: new Date(po.createdAt).toISOString()}, ...prev]);
+                }}
               />
             </div>
           </div>
@@ -195,10 +199,3 @@ export default function PurchaseOrdersPage() {
   );
 }
 
-function pk(n: number) {
-  return new Intl.NumberFormat("en-PK", {
-    style: "currency",
-    currency: "PKR",
-    maximumFractionDigits: 0,
-  }).format(n);
-}
