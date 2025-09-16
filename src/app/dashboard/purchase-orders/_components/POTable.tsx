@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import { pk } from "@/app/lib/currency";
 import toast from "react-hot-toast";
-
+import { PurchaseOrderStatus } from "@prisma/client";
 // Enhanced types based on your schema
 type Client = {
   id: string;
@@ -41,6 +41,7 @@ type Quotation = {
   id: string;
   quoteNo: string;
   grandTotal?: number;
+  createdAt: string;
 };
 
 type Attachment = {
@@ -81,6 +82,7 @@ type PurchaseOrder = {
   payments?: Payment[];
   description?: string;
   deliveryDate?: string;
+  createdAt: string;
 };
 
 // Helper functions
@@ -485,7 +487,16 @@ function ViewPOModal({
     </Modal>
   );
 }
-
+type EditData = {
+  poNumber: string;
+  poDate: string;
+  status: PurchaseOrderStatus; // a single value, not the enum object
+  description: string;
+  deliveryDate: string;
+  subTotal: number;
+  gst: number;
+  grandTotal: number;
+};
 // Enhanced Edit PO Modal
 function EditPOModal({
   po,
@@ -498,10 +509,19 @@ function EditPOModal({
   onClose: () => void;
   onSave: (po: PurchaseOrder) => void;
 }) {
-  const [editData, setEditData] = useState({
+  const [editData, setEditData] = useState<{
+    poNumber: string;
+    poDate: string;
+    status: PurchaseOrderStatus;
+    description: string;
+    deliveryDate: string;
+    subTotal: number;
+    gst: number;
+    grandTotal: number;
+  }>({
     poNumber: "",
     poDate: "",
-    status: "PENDING" as const,
+    status: PurchaseOrderStatus.APPROVED,
     description: "",
     deliveryDate: "",
     subTotal: 0,
@@ -525,7 +545,7 @@ function EditPOModal({
       const initialData = {
         poNumber: po.poNumber || "",
         poDate: formatDateForInput(po.poDate),
-        status: po.status || ("PENDING" as const),
+        status: po.status, // ✅ now compatible
         description: po.description || "",
         deliveryDate: formatDateForInput(po.deliveryDate),
         subTotal: po.subTotal || 0,
@@ -613,7 +633,7 @@ function EditPOModal({
 
   const handleSave = async () => {
     if (!hasChanges) {
-      toast.info("No changes to save");
+      toast.success("No changes to save");
       return;
     }
 
@@ -636,6 +656,7 @@ function EditPOModal({
         subTotal: parseFloat(editData.subTotal.toString()) || 0,
         gst: parseFloat(editData.gst.toString()) || 0,
         grandTotal: parseFloat(editData.grandTotal.toString()) || 0,
+        poDate: editData.poDate,
         payments: payments.map((payment) => ({
           id: payment.id.startsWith("temp_") ? undefined : payment.id,
           paymentDate: payment.paymentDate,
@@ -649,9 +670,7 @@ function EditPOModal({
       if (editData.poDate) {
         payload.poDate = editData.poDate;
       }
-      if (editData.deliveryDate) {
-        payload.deliveryDate = editData.deliveryDate;
-      }
+      
 
       const res = await fetch(`/api/purchase-orders/${po!.id}`, {
         method: "PATCH",

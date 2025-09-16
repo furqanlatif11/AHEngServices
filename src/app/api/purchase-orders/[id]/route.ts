@@ -257,7 +257,7 @@ export async function PUT(
 
         if (body.payments.length > 0) {
           await tx.payment.createMany({
-            data: body.payments.map((payment) => ({
+            data: body.payments.map((payment: PaymentData) => ({
               purchaseOrderId: params.id,
               paymentTerm: payment.paymentTerm,
               mode: payment.mode,
@@ -278,7 +278,7 @@ export async function PUT(
 
         if (body.attachments.length > 0) {
           await tx.pOAttachment.createMany({
-            data: body.attachments.map((attachment) => ({
+            data: body.attachments.map((attachment: AttachmentData) => ({
               purchaseOrderId: params.id,
               url: attachment.url.trim(),
               name: attachment.name?.trim() || null,
@@ -518,7 +518,7 @@ export async function PATCH(
 
         if (body.payments.length > 0) {
           await tx.payment.createMany({
-            data: body.payments.map((payment) => ({
+            data: body.payments.map((payment: PaymentData) => ({
               purchaseOrderId: params.id,
               paymentTerm: payment.paymentTerm,
               mode: payment.mode,
@@ -538,7 +538,7 @@ export async function PATCH(
 
         if (body.attachments.length > 0) {
           await tx.pOAttachment.createMany({
-            data: body.attachments.map((attachment) => ({
+            data: body.attachments.map((attachment: AttachmentData) => ({
               purchaseOrderId: params.id,
               url: attachment.url?.trim(),
               name: attachment.name?.trim() || null,
