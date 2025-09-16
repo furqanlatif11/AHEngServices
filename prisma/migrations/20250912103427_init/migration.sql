@@ -1,5 +1,6 @@
 -- CreateEnum
-CREATE TYPE "public"."PurchaseOrderStatus" AS ENUM ('PENDING', 'APPROVED', 'REJECTED', 'COMPLETED');
+-- CREATE TYPE "public"."PurchaseOrderStatus" AS ENUM ('PENDING', 'APPROVED', 'REJECTED', 'COMPLETED');
+
 
 -- CreateTable
 CREATE TABLE "public"."User" (

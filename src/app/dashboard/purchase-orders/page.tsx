@@ -76,8 +76,17 @@ function EnhancedSummaryCards({
 }: SummaryCardsProps) {
   const analytics = useMemo(() => {
     const orders = filteredOrders;
-    const totalAmount = orders.reduce((sum, po) => sum + po.grandTotal, 0);
-    const totalGST = orders.reduce((sum, po) => sum + po.gst, 0);
+
+    // Calculate subtotal and GST amount for each PO
+    const subTotal = orders.reduce((sum, po) => sum + po.subTotal, 0);
+    const totalGST = orders.reduce(
+      (sum, po) => sum + (po.subTotal * po.gst) / 100,
+      0
+    );
+
+    // Total = subtotal + gst
+    const totalAmount = subTotal + totalGST;
+
     const avgOrderValue = orders.length > 0 ? totalAmount / orders.length : 0;
 
     const statusCounts = {
@@ -95,6 +104,7 @@ function EnhancedSummaryCards({
       avgOrderValue,
       statusCounts,
       uniqueClients,
+      subTotal,
     };
   }, [filteredOrders]);
 
@@ -111,7 +121,7 @@ function EnhancedSummaryCards({
           : "No orders",
     },
     {
-      title: "Total Value",
+      title: "Total Value (incl. GST)",
       value: pk(analytics.totalAmount),
       icon: DollarSign,
       color: "green" as const,
@@ -121,12 +131,12 @@ function EnhancedSummaryCards({
           : "No value",
     },
     {
-      title: "Total GST (18%)",
+      title: "Total GST",
       value: pk(analytics.totalGST),
       icon: Calculator,
       color: "purple" as const,
       change: `${(
-        (analytics.totalGST / analytics.totalAmount) * 100 || 0
+        (analytics.totalGST / analytics.subTotal) * 100 || 0
       ).toFixed(1)}% of total`,
     },
     {
@@ -432,8 +442,6 @@ export default function PurchaseOrdersPage() {
 
       if (response.ok) {
         setPurchaseOrders((prev) => prev.filter((po) => po.id !== id));
-      } else {
-        setError("Failed to delete purchase order");
       }
     } catch (err) {
       setError("Error deleting purchase order");
@@ -508,7 +516,7 @@ export default function PurchaseOrdersPage() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="mx-auto max-w-7xl space-y-6 p-6">
+      <div className="mx-auto max-w-7xl space-y-6 ">
         {/* Enhanced Header */}
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-8 text-white shadow-2xl">
           <div className="relative z-10">
@@ -578,49 +586,76 @@ export default function PurchaseOrdersPage() {
                 </p>
               </div>
             </div>
-            <button className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-700 font-medium px-3 py-2 rounded-lg hover:bg-blue-50 transition-colors">
-              <Eye className="w-4 h-4" />
-              View All
-            </button>
           </div>
 
-          <div className="space-y-3">
-            {filteredOrders.slice(0, 5).map((po) => (
-              <div
-                key={po.id}
-                className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100 hover:bg-slate-100 transition-colors group"
-              >
-                <div className="flex items-center gap-4 flex-1 min-w-0">
-                  <div className="p-2 bg-blue-100 rounded-lg group-hover:bg-blue-200 transition-colors">
-                    <FileText className="w-4 h-4 text-blue-600" />
+          <div className="space-y-4">
+            {filteredOrders.slice(0, 5).map((po) => {
+              const gstAmount = (po.subTotal * po.gst) / 100;
+
+              return (
+                <div
+                  key={po.id}
+                  className="p-4 bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
+                >
+                  {/* Header */}
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-blue-100 rounded-lg">
+                        <FileText className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-slate-800">
+                          {po.poNumber}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {po.client.clientName} •{" "}
+                          {new Date(po.poDate).toLocaleDateString()}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusStyle(
+                        po.status
+                      )}`}
+                    >
+                      {po.status}
+                    </span>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <p className="text-sm font-semibold text-slate-800 truncate">
-                        {po.poNumber}
-                      </p>
-                      <span
-                        className={`inline-flex px-2 py-1 rounded-full text-xs font-medium ${getStatusStyle(
-                          po.status
-                        )}`}
-                      >
-                        {po.status}
+
+                  {/* Amounts */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                    <div className="flex flex-col">
+                      <span className="text-slate-500">Subtotal</span>
+                      <span className="font-medium text-slate-800">
+                        {pk(po.subTotal)}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 truncate mt-1">
-                      {po.client.clientName} •{" "}
-                      {new Date(po.poDate).toLocaleDateString()}
-                    </p>
+
+                    <div className="flex flex-col">
+                      <span className="text-slate-500">GST %</span>
+                      <span className="font-medium text-slate-800">
+                        {po.gst}%
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col">
+                      <span className="text-slate-500">GST Amount</span>
+                      <span className="font-medium text-slate-800">
+                        {pk(gstAmount)}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col">
+                      <span className="text-slate-500">Grand Total</span>
+                      <span className="font-bold text-green-600">
+                        {pk(po.grandTotal)}
+                      </span>
+                    </div>
                   </div>
                 </div>
-                <div className="text-right ml-4">
-                  <p className="text-sm font-bold text-slate-800">
-                    {pk(po.grandTotal)}
-                  </p>
-                  <p className="text-xs text-slate-500">GST: {pk(po.gst)}</p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
 
             {filteredOrders.length === 0 && (
               <div className="text-center py-12 text-slate-500">

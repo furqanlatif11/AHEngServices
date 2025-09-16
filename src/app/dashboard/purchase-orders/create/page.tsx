@@ -67,7 +67,7 @@ export default function PurchaseOrdersPage() {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent mx-auto"></div>
-          <p className="mt-4 text-slate-600">Loading purchase orders...</p>
+          <p className="mt-4 text-slate-600">Loading...</p>
         </div>
       </div>
     );
@@ -85,7 +85,7 @@ export default function PurchaseOrdersPage() {
                     <FileText className="h-8 w-8" />
                   </div>
                   <div>
-                    <h1 className="text-3xl font-bold">Purchase Orders</h1>
+                    <h1 className="text-3xl font-bold">Add Purchase Orders</h1>
                     <p className="text-blue-100">
                       Create and manage purchase orders
                     </p>
@@ -121,14 +121,14 @@ export default function PurchaseOrdersPage() {
         <div className="w-full gap-8">
           <div className="lg:col-span-2">
             <div className="rounded-2xl bg-white p-8 shadow-lg border border-slate-200">
-              <div className="mb-8 flex items-center gap-3">
+              {/* <div className="mb-8 flex items-center gap-3">
                 <div className="rounded-lg bg-blue-100 p-2">
                   <Plus className="h-5 w-5 text-blue-600" />
                 </div>
                 <h2 className="text-xl font-semibold text-slate-800">
                   Create New Purchase Order
                 </h2>
-              </div>
+              </div> */}
 
               <POForm
                 clients={clients}

@@ -113,6 +113,7 @@ model PurchaseOrder {
   grandTotal       Float
 
   status           PurchaseOrderStatus   @default(PENDING)
+ payments         Payment[]             // 🔗 One PO can have many payments
 
   attachments      POAttachment[]
 
@@ -133,4 +134,31 @@ model POAttachment {
   purchaseOrderId String
   purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id])
   uploadedAt      DateTime      @default(now())
+}
+
+model Payment {
+  id               String         @id @default(uuid())
+  purchaseOrderId  String
+  purchaseOrder    PurchaseOrder  @relation(fields: [purchaseOrderId], references: [id])
+
+  paymentDate      DateTime       @default(now())       // Date of payment
+  paymentTerm      PaymentTerm                        // e.g. 100% advance, 50/50
+  mode             PaymentMode                        // Online, Cheque, Cash
+  referenceNumber  String?                            // Cheque No / IBFT / TID etc
+  amount           Float                              // Paid amount
+
+  createdAt        DateTime       @default(now())
+}
+
+enum PaymentTerm {
+  FULL_ADVANCE
+  HALF_ADVANCE
+  AFTER_DELIVERY
+  CUSTOM
+}
+
+enum PaymentMode {
+  ONLINE
+  CHEQUE
+  CASH
 }
