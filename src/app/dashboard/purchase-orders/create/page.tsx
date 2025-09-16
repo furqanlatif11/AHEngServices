@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FileText, Clock, Plus } from "lucide-react";
+import { FileText, Clock } from "lucide-react";
 import POForm from "../_components/POForm";
-import POTable from "../_components/POTable";
-import SummaryCards from "../_components/summaryCards";
 
 type Client = {
   id: string;
