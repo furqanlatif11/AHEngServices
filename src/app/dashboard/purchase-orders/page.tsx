@@ -6,11 +6,15 @@ import {
   Clock,
   Plus,
   Filter,
+  Calendar,
+  TrendingUp,
   DollarSign,
   Calculator,
   BarChart3,
   ChevronDown,
   RefreshCw,
+  Download,
+  Eye,
   Users,
   CheckCircle,
   AlertCircle,
@@ -404,7 +408,7 @@ function FiltersComponent({
 
 // Main Purchase Orders Page Component
 export default function PurchaseOrdersPage() {
-  const [, setClients] = useState<Client[]>([]);
+  const [clients, setClients] = useState<Client[]>([]);
   const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([]);
   const [isLoadingData, setIsLoadingData] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
@@ -439,7 +443,7 @@ export default function PurchaseOrdersPage() {
       if (response.ok) {
         setPurchaseOrders((prev) => prev.filter((po) => po.id !== id));
       }
-    } catch {
+    } catch (err) {
       setError("Error deleting purchase order");
     }
   };
