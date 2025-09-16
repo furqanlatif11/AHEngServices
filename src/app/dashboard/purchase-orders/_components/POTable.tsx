@@ -19,7 +19,6 @@ import {
   Calendar,
   Mail,
   Phone,
-  Upload,
   Plus,
   Loader2,
   CreditCard,
@@ -487,16 +486,7 @@ function ViewPOModal({
     </Modal>
   );
 }
-type EditData = {
-  poNumber: string;
-  poDate: string;
-  status: PurchaseOrderStatus; // a single value, not the enum object
-  description: string;
-  deliveryDate: string;
-  subTotal: number;
-  gst: number;
-  grandTotal: number;
-};
+
 // Enhanced Edit PO Modal
 function EditPOModal({
   po,
@@ -595,14 +585,18 @@ function EditPOModal({
     setHasChanges(true);
   };
 
-  const updatePayment = (index: number, field: keyof Payment, value: any) => {
-    setPayments((prev) =>
-      prev.map((payment, i) =>
-        i === index ? { ...payment, [field]: value } : payment
-      )
-    );
-    setHasChanges(true);
-  };
+  const updatePayment = <K extends keyof Payment>(
+  index: number,
+  field: K,
+  value: Payment[K]
+) => {
+  setPayments((prev) =>
+    prev.map((payment, i) =>
+      i === index ? { ...payment, [field]: value } : payment
+    )
+  );
+  setHasChanges(true);
+};
 
   const removePayment = (index: number) => {
     setPayments((prev) => prev.filter((_, i) => i !== index));
