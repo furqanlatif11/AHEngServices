@@ -1,56 +1,72 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useRef, useState, useEffect } from "react"
-import Select from "react-select"
-import type { StylesConfig } from "react-select"
-import { Plus, Upload, FileText, Hash, Calendar, DollarSign, User, Trash2, CreditCard, X } from "lucide-react"
-import toast from "react-hot-toast"
+import { useRef, useState, useEffect } from "react";
+import Select from "react-select";
+import type { StylesConfig } from "react-select";
+import {
+  Plus,
+  Upload,
+  FileText,
+  Hash,
+  Calendar,
+  DollarSign,
+  User,
+  Trash2,
+  CreditCard,
+  X,
+} from "lucide-react";
+import toast from "react-hot-toast";
+import { PurchaseOrder } from "@prisma/client";
 
 type Client = {
-  id: string
-  clientName: string
-  contactPerson?: string
-  email?: string
-  phone?: string
-}
+  id: string;
+  clientName: string;
+  contactPerson?: string;
+  email?: string;
+  phone?: string;
+};
 
 type Quotation = {
-  id: string
-  quoteNo: string
-  grandTotal?: number
-  createdAt: string
-}
+  id: string;
+  quoteNo: string;
+  grandTotal?: number;
+  createdAt: string;
+};
 
 // Enums from Prisma schema
-type PaymentTerm = "FULL_ADVANCE" | "HALF_ADVANCE" | "AFTER_DELIVERY" | "CUSTOM"
-type PaymentMode = "ONLINE" | "CHEQUE" | "CASH"
+type PaymentTerm =
+  | "FULL_ADVANCE"
+  | "HALF_ADVANCE"
+  | "AFTER_DELIVERY"
+  | "CUSTOM";
+type PaymentMode = "ONLINE" | "CHEQUE" | "CASH";
 
 type PaymentData = {
-  paymentTerm: PaymentTerm
-  mode: PaymentMode
-  referenceNumber: string
-  amount: string
-}
+  paymentTerm: PaymentTerm;
+  mode: PaymentMode;
+  referenceNumber: string;
+  amount: string;
+};
 
-export type ClientOption = { value: string; label: string; client: Client }
+export type ClientOption = { value: string; label: string; client: Client };
 export type QuotationOption = {
-  value: string
-  label: string
-  quotation: Quotation
-}
+  value: string;
+  label: string;
+  quotation: Quotation;
+};
 
 export type FormDataT = {
-  poNumber: string
-  poDate: string
-  clientId: string
-  referenceQuoteId: string
-  subTotal: string
-  gst: string
-  grandTotal: string
-  status: "PENDING" | "APPROVED" | "REJECTED" | "COMPLETED"
-}
+  poNumber: string;
+  poDate: string;
+  clientId: string;
+  referenceQuoteId: string;
+  subTotal: string;
+  gst: string;
+  grandTotal: string;
+  status: "PENDING" | "APPROVED" | "REJECTED" | "COMPLETED";
+};
 
 // Payment term options
 const paymentTermOptions = [
@@ -61,71 +77,79 @@ const paymentTermOptions = [
   },
   { value: "AFTER_DELIVERY" as PaymentTerm, label: "100% After Delivery" },
   { value: "CUSTOM" as PaymentTerm, label: "Custom Terms" },
-]
+];
 
 // Payment mode options
 const paymentModeOptions = [
   { value: "ONLINE" as PaymentMode, label: "Online Transfer" },
   { value: "CHEQUE" as PaymentMode, label: "Cheque" },
   { value: "CASH" as PaymentMode, label: "Cash" },
-]
+];
 
 function getTodayISO(): string {
-  const today = new Date()
+  const today = new Date();
   return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(
     2,
-    "0",
-  )}-${String(today.getDate()).padStart(2, "0")}`
+    "0"
+  )}-${String(today.getDate()).padStart(2, "0")}`;
 }
 
 function genPONumber(prefix = "PO") {
-  const d = new Date()
-  const y = d.getFullYear()
-  const m = String(d.getMonth() + 1).padStart(2, "0")
-  const s = Math.floor(Math.random() * 900 + 100)
-  return `${prefix}-${y}${m}-${s}`
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const s = Math.floor(Math.random() * 900 + 100);
+  return `${prefix}-${y}${m}-${s}`;
 }
 
-const selectStyles: StylesConfig<ClientOption | QuotationOption | any, false> = {
-  control: (provided) => ({
-    ...provided,
-    borderRadius: "0.75rem",
-    borderColor: "#e2e8f0",
-    backgroundColor: "#f8fafc",
-    padding: "0.5rem",
-    fontSize: "0.875rem",
-    minHeight: "3rem",
-    "&:hover": { borderColor: "#3b82f6" },
-    "&:focus-within": {
-      borderColor: "#2563eb",
-      boxShadow: "0 0 0 2px rgba(59, 130, 246, 0.1)",
-    },
-  }),
-  option: (provided, state) => ({
-    ...provided,
-    fontSize: "0.875rem",
-    backgroundColor: state.isSelected ? "#2563eb" : state.isFocused ? "rgba(59, 130, 246, 0.1)" : "#ffffff",
-    color: state.isSelected ? "#ffffff" : "#1f2937",
-  }),
-  placeholder: (provided) => ({
-    ...provided,
-    color: "#6b7280",
-    fontSize: "0.875rem",
-  }),
-}
+const selectStyles: StylesConfig<ClientOption | QuotationOption, false> =
+  {
+    control: (provided) => ({
+      ...provided,
+      borderRadius: "0.75rem",
+      borderColor: "#e2e8f0",
+      backgroundColor: "#f8fafc",
+      padding: "0.5rem",
+      fontSize: "0.875rem",
+      minHeight: "3rem",
+      "&:hover": { borderColor: "#3b82f6" },
+      "&:focus-within": {
+        borderColor: "#2563eb",
+        boxShadow: "0 0 0 2px rgba(59, 130, 246, 0.1)",
+      },
+    }),
+    option: (provided, state) => ({
+      ...provided,
+      fontSize: "0.875rem",
+      backgroundColor: state.isSelected
+        ? "#2563eb"
+        : state.isFocused
+        ? "rgba(59, 130, 246, 0.1)"
+        : "#ffffff",
+      color: state.isSelected ? "#ffffff" : "#1f2937",
+    }),
+    placeholder: (provided) => ({
+      ...provided,
+      color: "#6b7280",
+      fontSize: "0.875rem",
+    }),
+  };
 
 type Props = {
-  clients: Client[]
-  onCreated(po: any): void
-}
+  clients: Client[];
+  onCreated(po: PurchaseOrder): void;
+};
 
 export default function POForm({ clients, onCreated }: Props) {
-  const [quotations, setQuotations] = useState<Quotation[]>([])
-  const [selectedClient, setSelectedClient] = useState<ClientOption | null>(null)
-  const [selectedQuotation, setSelectedQuotation] = useState<QuotationOption | null>(null)
-  const [attachments, setAttachments] = useState<File[]>([])
-  const [loading, setLoading] = useState(false)
-  const [payments, setPayments] = useState<PaymentData[]>([])
+  const [quotations, setQuotations] = useState<Quotation[]>([]);
+  const [selectedClient, setSelectedClient] = useState<ClientOption | null>(
+    null
+  );
+  const [selectedQuotation, setSelectedQuotation] =
+    useState<QuotationOption | null>(null);
+  const [attachments, setAttachments] = useState<File[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [payments, setPayments] = useState<PaymentData[]>([]);
 
   const [formData, setFormData] = useState<FormDataT>({
     poNumber: genPONumber(),
@@ -136,40 +160,42 @@ export default function POForm({ clients, onCreated }: Props) {
     gst: "18",
     grandTotal: "",
     status: "PENDING",
-  })
+  });
 
   useEffect(() => {
-    const sub = Number.parseFloat(formData.subTotal) || 0
-    const taxPercent = Number.parseFloat(formData.gst) || 0 // treat gst as percentage
-    const taxAmount = (sub * taxPercent) / 100
-    const grandTotal = sub + taxAmount
+    const sub = Number.parseFloat(formData.subTotal) || 0;
+    const taxPercent = Number.parseFloat(formData.gst) || 0; // treat gst as percentage
+    const taxAmount = (sub * taxPercent) / 100;
+    const grandTotal = sub + taxAmount;
     setFormData((p) => ({
       ...p,
       grandTotal: grandTotal.toFixed(2),
-    }))
-  }, [formData.subTotal, formData.gst])
+    }));
+  }, [formData.subTotal, formData.gst]);
 
   useEffect(() => {
-    if (!selectedClient) return
-    ;(async () => {
-      try {
-        const res = await fetch(`/api/create-quotation?clientId=${selectedClient.value}`)
-        if (!res.ok) throw new Error("Failed to fetch quotations")
-        const data = await res.json()
-        const arr = Array.isArray(data) ? data : data.quotations || []
-        setQuotations(arr)
-      } catch (e) {
-        setQuotations([])
-      }
-    })()
-    setFormData((prev) => ({ ...prev, clientId: selectedClient.value }))
-  }, [selectedClient])
+  if (!selectedClient) return;
+  (async () => {
+    try {
+      const res = await fetch(`/api/create-quotation?clientId=${selectedClient.value}`);
+      if (!res.ok) throw new Error("Failed to fetch quotations");
+      const data = await res.json();
+      const arr = Array.isArray(data) ? data : data.quotations || [];
+      setQuotations(arr);
+    } catch {
+      setQuotations([]);
+    }
+  })();
+  setFormData((prev) => ({ ...prev, clientId: selectedClient.value }));
+}, [selectedClient]);
 
   const clientOptions: ClientOption[] = clients.map((client) => ({
     value: client.id,
-    label: `${client.clientName}${client.contactPerson ? ` - ${client.contactPerson}` : ""}`,
+    label: `${client.clientName}${
+      client.contactPerson ? ` - ${client.contactPerson}` : ""
+    }`,
     client,
-  }))
+  }));
 
   const quotationOptions: QuotationOption[] = quotations.map((q) => ({
     value: q.id,
@@ -183,31 +209,31 @@ export default function POForm({ clients, onCreated }: Props) {
         : ""
     }`,
     quotation: q,
-  }))
+  }));
 
   const handleInputChange = (field: keyof FormDataT, value: string) => {
-    setFormData((p) => ({ ...p, [field]: value }))
-  }
+    setFormData((p) => ({ ...p, [field]: value }));
+  };
 
   const handleQuotationSelect = (option: QuotationOption | null) => {
-    setSelectedQuotation(option)
+    setSelectedQuotation(option);
     if (option?.quotation.grandTotal) {
-      const g = option.quotation.grandTotal
+      const g = option.quotation.grandTotal;
       setFormData((p) => ({
         ...p,
         referenceQuoteId: option.value,
         subTotal: (g * 0.85).toFixed(2),
         gst: (g * 0.15).toFixed(2),
-      }))
+      }));
     } else {
       setFormData((p) => ({
         ...p,
         referenceQuoteId: "",
         subTotal: "",
         gst: "",
-      }))
+      }));
     }
-  }
+  };
 
   // Payment handlers
   const addPayment = () => {
@@ -219,67 +245,79 @@ export default function POForm({ clients, onCreated }: Props) {
         referenceNumber: "",
         amount: "",
       },
-    ])
-  }
+    ]);
+  };
 
   const removePayment = (index: number) => {
-    setPayments((prev) => prev.filter((_, i) => i !== index))
-  }
+    setPayments((prev) => prev.filter((_, i) => i !== index));
+  };
 
-  const updatePayment = (index: number, field: keyof PaymentData, value: string) => {
-    setPayments((prev) => prev.map((payment, i) => (i === index ? { ...payment, [field]: value } : payment)))
-  }
+  const updatePayment = (
+    index: number,
+    field: keyof PaymentData,
+    value: string
+  ) => {
+    setPayments((prev) =>
+      prev.map((payment, i) =>
+        i === index ? { ...payment, [field]: value } : payment
+      )
+    );
+  };
 
   const getReferenceLabel = (mode: PaymentMode): string => {
     switch (mode) {
       case "ONLINE":
-        return "IBFT/TID Number"
+        return "IBFT/TID Number";
       case "CHEQUE":
-        return "Cheque Number"
+        return "Cheque Number";
       case "CASH":
-        return "Receipt Number"
+        return "Receipt Number";
       default:
-        return "Reference Number"
+        return "Reference Number";
     }
-  }
+  };
 
-  const fileInputRef = useRef<HTMLInputElement>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files || [])
-    setAttachments((prev) => [...prev, ...files])
-  }
-  const removeAttachment = (idx: number) => setAttachments((p) => p.filter((_, i) => i !== idx))
+    const files = Array.from(e.target.files || []);
+    setAttachments((prev) => [...prev, ...files]);
+  };
+  const removeAttachment = (idx: number) =>
+    setAttachments((p) => p.filter((_, i) => i !== idx));
 
   const submit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!selectedClient) return toast.error("Please select a client")
-    if (!formData.poNumber.trim()) return toast.error("Please enter a PO number")
+    e.preventDefault();
+    if (!selectedClient) return toast.error("Please select a client");
+    if (!formData.poNumber.trim())
+      return toast.error("Please enter a PO number");
     if (!formData.subTotal || Number.parseFloat(formData.subTotal) <= 0)
-      return toast.error("Please enter a valid subtotal")
+      return toast.error("Please enter a valid subtotal");
 
     // Validate payments
     for (let i = 0; i < payments.length; i++) {
-      const payment = payments[i]
+      const payment = payments[i];
       if (!payment.amount || Number.parseFloat(payment.amount) <= 0) {
-        return toast.error(`Please enter a valid amount for payment ${i + 1}`)
+        return toast.error(`Please enter a valid amount for payment ${i + 1}`);
       }
       if (payment.mode !== "CASH" && !payment.referenceNumber.trim()) {
-        return toast.error(`Please enter ${getReferenceLabel(payment.mode)} for payment ${i + 1}`)
+        return toast.error(
+          `Please enter ${getReferenceLabel(payment.mode)} for payment ${i + 1}`
+        );
       }
     }
 
-    setLoading(true)
+    setLoading(true);
     try {
-      let urls: string[] = []
+      let urls: string[] = [];
       if (attachments.length) {
-        const fd = new FormData()
-        attachments.forEach((f) => fd.append("files", f))
-        const up = await fetch("/api/upload", { method: "POST", body: fd })
+        const fd = new FormData();
+        attachments.forEach((f) => fd.append("files", f));
+        const up = await fetch("/api/upload", { method: "POST", body: fd });
         if (up.ok) {
-          const data = await up.json()
-          urls = data.urls || []
+          const data = await up.json();
+          urls = data.urls || [];
         } else {
-          toast.error("Failed to upload attachments")
+          toast.error("Failed to upload attachments");
         }
       }
 
@@ -303,15 +341,15 @@ export default function POForm({ clients, onCreated }: Props) {
             amount: Number.parseFloat(payment.amount),
           })),
         }),
-      })
+      });
 
       if (!res.ok) {
-        const err = await res.json()
-        throw new Error(err.error || "Failed to create purchase order")
+        const err = await res.json();
+        throw new Error(err.error || "Failed to create purchase order");
       }
-      const created = await res.json()
-      toast.success(`Purchase order ${formData.poNumber} created`)
-      onCreated(created)
+      const created = await res.json();
+      toast.success(`Purchase order ${formData.poNumber} created`);
+      onCreated(created);
 
       // Reset form
       setFormData({
@@ -323,17 +361,21 @@ export default function POForm({ clients, onCreated }: Props) {
         gst: "18",
         grandTotal: "",
         status: "PENDING",
-      })
-      setSelectedClient(null)
-      setSelectedQuotation(null)
-      setAttachments([])
-      setPayments([])
-    } catch (e: any) {
-      toast.error(e.message || "Failed to create purchase order")
-    } finally {
-      setLoading(false)
+      });
+      setSelectedClient(null);
+      setSelectedQuotation(null);
+      setAttachments([]);
+      setPayments([]);
+    } catch (err: unknown) {
+    if (err instanceof Error) {
+      toast.error(err.message || "Failed to create purchase order");
+    } else {
+      toast.error("Failed to create purchase order");
     }
+  } finally {
+    setLoading(false);
   }
+  };
 
   return (
     <div className="grid lg:grid-cols-3 gap-8">
@@ -382,18 +424,21 @@ export default function POForm({ clients, onCreated }: Props) {
                 isSearchable
                 styles={selectStyles}
                 filterOption={(option, inputValue) => {
-                  if (!inputValue) return true
-                  const search = inputValue.toLowerCase()
-                  const data = (option as { data: ClientOption }).data.client
+                  if (!inputValue) return true;
+                  const search = inputValue.toLowerCase();
+                  const data = (option as { data: ClientOption }).data.client;
                   return (
                     data.clientName.toLowerCase().includes(search) ||
-                    (data.contactPerson?.toLowerCase().includes(search) ?? false) ||
+                    (data.contactPerson?.toLowerCase().includes(search) ??
+                      false) ||
                     (data.email?.toLowerCase().includes(search) ?? false) ||
                     (data.phone?.toLowerCase().includes(search) ?? false)
-                  )
+                  );
                 }}
                 noOptionsMessage={({ inputValue }) =>
-                  inputValue ? `No clients found matching "${inputValue}"` : "No clients available"
+                  inputValue
+                    ? `No clients found matching &quot;${inputValue}&quot;`
+                    : "No clients available"
                 }
               />
             </div>
@@ -405,7 +450,11 @@ export default function POForm({ clients, onCreated }: Props) {
                 options={quotationOptions}
                 value={selectedQuotation}
                 onChange={handleQuotationSelect}
-                placeholder={selectedClient ? "Select quotation (optional)" : "Select client first"}
+                placeholder={
+                  selectedClient
+                    ? "Select quotation (optional)"
+                    : "Select client first"
+                }
                 isClearable
                 isSearchable
                 isDisabled={!selectedClient}
@@ -432,7 +481,9 @@ export default function POForm({ clients, onCreated }: Props) {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-600">GST (%)</label>
+              <label className="text-sm font-medium text-slate-600">
+                GST (%)
+              </label>
               <div className="relative w-full">
                 <input
                   type="number"
@@ -444,7 +495,9 @@ export default function POForm({ clients, onCreated }: Props) {
                    focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:bg-white"
                   placeholder="0.00"
                 />
-                <span className="absolute inset-y-0 right-3 flex items-center text-slate-500 text-sm">%</span>
+                <span className="absolute inset-y-0 right-3 flex items-center text-slate-500 text-sm">
+                  %
+                </span>
               </div>
             </div>
           </div>
@@ -469,14 +522,21 @@ export default function POForm({ clients, onCreated }: Props) {
               <div className="text-center py-8 text-slate-500 bg-slate-50 rounded-lg border-2 border-dashed border-slate-300">
                 <CreditCard className="w-8 h-8 mx-auto mb-2 text-slate-400" />
                 <p>No payments added yet</p>
-                <p className="text-xs mt-1">Click "Add Payment" to add payment details</p>
+                <p className="text-xs mt-1">
+                  Click "Add Payment" to add payment details
+                </p>
               </div>
             )}
 
             {payments.map((payment, index) => (
-              <div key={index} className="border border-slate-200 rounded-lg p-4 bg-slate-50">
+              <div
+                key={index}
+                className="border border-slate-200 rounded-lg p-4 bg-slate-50"
+              >
                 <div className="flex items-center justify-between mb-4">
-                  <h4 className="font-medium text-slate-700">Payment {index + 1}</h4>
+                  <h4 className="font-medium text-slate-700">
+                    Payment {index + 1}
+                  </h4>
                   <button
                     type="button"
                     onClick={() => removePayment(index)}
@@ -488,11 +548,21 @@ export default function POForm({ clients, onCreated }: Props) {
 
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-slate-600">Payment Terms *</label>
+                    <label className="text-sm font-medium text-slate-600">
+                      Payment Terms *
+                    </label>
                     <Select
                       options={paymentTermOptions}
-                      value={paymentTermOptions.find((opt) => opt.value === payment.paymentTerm)}
-                      onChange={(option) => updatePayment(index, "paymentTerm", option?.value || "FULL_ADVANCE")}
+                      value={paymentTermOptions.find(
+                        (opt) => opt.value === payment.paymentTerm
+                      )}
+                      onChange={(option) =>
+                        updatePayment(
+                          index,
+                          "paymentTerm",
+                          option?.value || "FULL_ADVANCE"
+                        )
+                      }
                       placeholder="Select payment terms"
                       styles={selectStyles}
                       isSearchable={false}
@@ -500,11 +570,17 @@ export default function POForm({ clients, onCreated }: Props) {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-slate-600">Payment Mode *</label>
+                    <label className="text-sm font-medium text-slate-600">
+                      Payment Mode *
+                    </label>
                     <Select
                       options={paymentModeOptions}
-                      value={paymentModeOptions.find((opt) => opt.value === payment.mode)}
-                      onChange={(option) => updatePayment(index, "mode", option?.value || "ONLINE")}
+                      value={paymentModeOptions.find(
+                        (opt) => opt.value === payment.mode
+                      )}
+                      onChange={(option) =>
+                        updatePayment(index, "mode", option?.value || "ONLINE")
+                      }
                       placeholder="Select payment mode"
                       styles={selectStyles}
                       isSearchable={false}
@@ -515,28 +591,39 @@ export default function POForm({ clients, onCreated }: Props) {
                 <div className="grid md:grid-cols-2 gap-4 mt-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-slate-600">
-                      {getReferenceLabel(payment.mode)} {payment.mode !== "CASH" ? "*" : ""}
+                      {getReferenceLabel(payment.mode)}{" "}
+                      {payment.mode !== "CASH" ? "*" : ""}
                     </label>
                     <input
                       type="text"
                       value={payment.referenceNumber}
-                      onChange={(e) => updatePayment(index, "referenceNumber", e.target.value)}
+                      onChange={(e) =>
+                        updatePayment(index, "referenceNumber", e.target.value)
+                      }
                       required={payment.mode !== "CASH"}
                       className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                       placeholder={
-                        payment.mode === "CASH" ? "Optional" : `Enter ${getReferenceLabel(payment.mode).toLowerCase()}`
+                        payment.mode === "CASH"
+                          ? "Optional"
+                          : `Enter ${getReferenceLabel(
+                              payment.mode
+                            ).toLowerCase()}`
                       }
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-slate-600">Amount (PKR) *</label>
+                    <label className="text-sm font-medium text-slate-600">
+                      Amount (PKR) *
+                    </label>
                     <input
                       type="number"
                       step="0.01"
                       min="0"
                       value={payment.amount}
-                      onChange={(e) => updatePayment(index, "amount", e.target.value)}
+                      onChange={(e) =>
+                        updatePayment(index, "amount", e.target.value)
+                      }
                       required
                       className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                       placeholder="0.00"
@@ -556,8 +643,12 @@ export default function POForm({ clients, onCreated }: Props) {
               className="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center hover:border-blue-400 hover:bg-blue-50 transition-colors cursor-pointer"
             >
               <Upload className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-              <p className="text-slate-600 font-medium">Click to upload files</p>
-              <p className="text-sm text-slate-400 mt-1">PNG, JPG, PDF up to 10MB each</p>
+              <p className="text-slate-600 font-medium">
+                Click to upload files
+              </p>
+              <p className="text-sm text-slate-400 mt-1">
+                PNG, JPG, PDF up to 10MB each
+              </p>
             </div>
             <input
               ref={fileInputRef}
@@ -578,8 +669,12 @@ export default function POForm({ clients, onCreated }: Props) {
                     <div className="flex items-center gap-3">
                       <FileText className="w-5 h-5 text-slate-400" />
                       <div>
-                        <span className="text-sm font-medium text-slate-700">{file.name}</span>
-                        <p className="text-xs text-slate-500">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                        <span className="text-sm font-medium text-slate-700">
+                          {file.name}
+                        </span>
+                        <p className="text-xs text-slate-500">
+                          {(file.size / 1024 / 1024).toFixed(2)} MB
+                        </p>
                       </div>
                     </div>
                     <button
@@ -602,16 +697,22 @@ export default function POForm({ clients, onCreated }: Props) {
         <div className="sticky top-6 space-y-6">
           {/* Summary Card */}
           <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-            <h3 className="text-lg font-semibold text-slate-800 mb-4">Order Summary</h3>
+            <h3 className="text-lg font-semibold text-slate-800 mb-4">
+              Order Summary
+            </h3>
 
             <div className="space-y-4">
               <div className="flex justify-between items-center py-2 border-b border-slate-100">
                 <span className="text-sm text-slate-600">Subtotal</span>
-                <span className="font-medium text-slate-800">PKR {formData.subTotal || "0.00"}</span>
+                <span className="font-medium text-slate-800">
+                  PKR {formData.subTotal || "0.00"}
+                </span>
               </div>
 
               <div className="flex justify-between items-center py-2 border-b border-slate-100">
-                <span className="text-sm text-slate-600">GST ({formData.gst || "0"}%)</span>
+                <span className="text-sm text-slate-600">
+                  GST ({formData.gst || "0"}%)
+                </span>
                 <span className="font-medium text-slate-800">
                   PKR{" "}
                   {(
@@ -622,18 +723,29 @@ export default function POForm({ clients, onCreated }: Props) {
               </div>
 
               <div className="flex justify-between items-center py-3 border-t-2 border-slate-200">
-                <span className="text-base font-semibold text-slate-800">Grand Total</span>
-                <span className="text-xl font-bold text-blue-600">PKR {formData.grandTotal || "0.00"}</span>
+                <span className="text-base font-semibold text-slate-800">
+                  Grand Total
+                </span>
+                <span className="text-xl font-bold text-blue-600">
+                  PKR {formData.grandTotal || "0.00"}
+                </span>
               </div>
             </div>
           </div>
 
           {/* Status Card */}
           <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-            <h3 className="text-lg font-semibold text-slate-800 mb-4">Status</h3>
+            <h3 className="text-lg font-semibold text-slate-800 mb-4">
+              Status
+            </h3>
             <select
               value={formData.status}
-              onChange={(e) => handleInputChange("status", e.target.value as any)}
+              onChange={(e) =>
+                handleInputChange(
+                  "status",
+                  e.target.value as FormDataT["status"]
+                )
+              }
               className="w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:bg-white"
             >
               <option value="PENDING">Pending</option>
@@ -666,5 +778,5 @@ export default function POForm({ clients, onCreated }: Props) {
         </div>
       </div>
     </div>
-  )
+  );
 }
