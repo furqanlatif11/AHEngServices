@@ -1,6 +1,11 @@
 -- CreateEnum
--- CREATE TYPE "public"."PurchaseOrderStatus" AS ENUM ('PENDING', 'APPROVED', 'REJECTED', 'COMPLETED');
+CREATE TYPE "public"."PurchaseOrderStatus" AS ENUM ('PENDING', 'APPROVED', 'REJECTED', 'COMPLETED');
 
+-- CreateEnum
+CREATE TYPE "public"."PaymentTerm" AS ENUM ('FULL_ADVANCE', 'HALF_ADVANCE', 'AFTER_DELIVERY', 'CUSTOM');
+
+-- CreateEnum
+CREATE TYPE "public"."PaymentMode" AS ENUM ('ONLINE', 'CHEQUE', 'CASH');
 
 -- CreateTable
 CREATE TABLE "public"."User" (
@@ -126,6 +131,20 @@ CREATE TABLE "public"."POAttachment" (
     CONSTRAINT "POAttachment_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "public"."Payment" (
+    "id" TEXT NOT NULL,
+    "purchaseOrderId" TEXT NOT NULL,
+    "paymentDate" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "paymentTerm" "public"."PaymentTerm" NOT NULL,
+    "mode" "public"."PaymentMode" NOT NULL,
+    "referenceNumber" TEXT,
+    "amount" DOUBLE PRECISION NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Payment_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "User_email_key" ON "public"."User"("email");
 
@@ -164,3 +183,6 @@ ALTER TABLE "public"."PurchaseOrder" ADD CONSTRAINT "PurchaseOrder_clientId_fkey
 
 -- AddForeignKey
 ALTER TABLE "public"."POAttachment" ADD CONSTRAINT "POAttachment_purchaseOrderId_fkey" FOREIGN KEY ("purchaseOrderId") REFERENCES "public"."PurchaseOrder"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."Payment" ADD CONSTRAINT "Payment_purchaseOrderId_fkey" FOREIGN KEY ("purchaseOrderId") REFERENCES "public"."PurchaseOrder"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
