@@ -6,6 +6,7 @@ import Select, { type SingleValue } from "react-select"
 import type { StylesConfig } from "react-select"
 import { Plus, Upload, FileText, Hash, Calendar, DollarSign, User, Trash2, CreditCard, X } from "lucide-react"
 import toast from "react-hot-toast"
+import { PurchaseOrder } from "@prisma/client"
 
 type Client = {
   id: string
@@ -125,7 +126,7 @@ const selectStyles: StylesConfig<ClientOption | QuotationOption, false> = {
 
 type Props = {
   clients: Client[]
-  onCreated: (po: any) => void
+  onCreated: (po: PurchaseOrder) => void
 }
 
 export default function POForm({ clients, onCreated }: Props) {
@@ -220,7 +221,6 @@ export default function POForm({ clients, onCreated }: Props) {
       const grandTotal = option.quotation.grandTotal
       // Assuming the grand total includes 18% GST
       const subTotal = grandTotal / 1.18
-      const gstAmount = grandTotal - subTotal
       
       setFormData((p) => ({
         ...p,
@@ -498,7 +498,6 @@ export default function POForm({ clients, onCreated }: Props) {
               <label className="flex items-center gap-2 text-sm font-medium text-slate-600">
                 <FileText className="w-4 h-4" /> Reference Quote
               </label>
-              // @ts-expect-error – ignoring because ClientOption | QuotationOption mismatch
               <Select<QuotationOption>
                 options={quotationOptions}
                 value={selectedQuotation}
@@ -568,7 +567,7 @@ export default function POForm({ clients, onCreated }: Props) {
               <div className="text-center py-8 text-slate-500 bg-slate-50 rounded-lg border-2 border-dashed border-slate-300">
                 <CreditCard className="w-8 h-8 mx-auto mb-2 text-slate-400" />
                 <p>No payments added yet</p>
-                <p className="text-xs mt-1">Click "Add Payment" to add payment details</p>
+                <p className="text-xs mt-1">Click &quot;Add Payment&quot; to add payment details</p>
               </div>
             )}
 
@@ -588,7 +587,6 @@ export default function POForm({ clients, onCreated }: Props) {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-slate-600">Payment Terms *</label>
-                    // @ts-expect-error – ignoring because ClientOption | QuotationOption mismatch
                     <Select<PaymentTermOption>
                       options={paymentTermOptions}
                       value={paymentTermOptions.find((opt) => opt.value === payment.paymentTerm)}
