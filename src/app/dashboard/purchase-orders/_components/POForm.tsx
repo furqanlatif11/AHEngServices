@@ -422,7 +422,7 @@ export default function POFormSimplified({ clients, onCreated }: Props) {
             {payments.length === 0 && (
               <div className="text-center py-8 text-slate-500 bg-slate-50 rounded-lg border-2 border-dashed border-slate-300">
                 <p>No payments added yet</p>
-                <p className="text-xs mt-1">Click "Add Payment" to add payment details</p>
+                <p className="text-xs mt-1">Click &quot;Add Payment&quot; to add payment details</p>
               </div>
             )}
 
