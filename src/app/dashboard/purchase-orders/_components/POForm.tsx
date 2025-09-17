@@ -4,6 +4,7 @@ import type React from "react"
 import { useState, useEffect, useRef } from "react"
 import { Plus, Upload, FileText, Hash, Calendar, DollarSign, User, Trash2, X } from "lucide-react"
 import toast from "react-hot-toast"
+import { PurchaseOrder } from "@prisma/client"
 
 // Simplified types
 type Client = {
@@ -44,7 +45,7 @@ type FormData = {
 
 type Props = {
   clients: Client[]
-  onCreated: (po: any) => void
+  onCreated(po: PurchaseOrder): void
 }
 
 // Helper functions
