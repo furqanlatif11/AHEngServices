@@ -10,6 +10,7 @@ import {
   ChevronRight,
   File,
   User,
+  Plus,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,9 +18,13 @@ import { usePathname } from "next/navigation";
 const menuItems = [
   { name: "Dashboard", href: ["/dashboard"], icon: LayoutDashboard },
   { name: "Products", href: ["/dashboard/products"], icon: Package },
-  { name: "Purchase Orders", href: ["/dashboard/purchase-orders", "/dashboard/purchase-orders/create"], icon: File },
-  { name: "Quotations", href: ["/dashboard/quotations", "/dashboard/quotations/create-quotation", "/dashboard/quotations/all-quotations"], icon: FileText },
+  { name: "Purchase Orders", href: ["/dashboard/purchase-orders"], icon: File },
+  { name: "Delivery Challans", href: ["/dashboard/delivery-challans"], icon: FileText },
+  { name: "Quotations", href: ["/dashboard/quotations", "/dashboard/quotations/all-quotations"], icon: FileText },
   { name: "Clients", href: ["/dashboard/clients"], icon: User },
+  { name: "Add Puchase Order", href: ["/dashboard/purchase-orders/create"], icon: Plus },
+  { name: "Create New Quotation", href: ["/dashboard/quotations/create-quotation"], icon: Plus },
+
 ];
 
 export default function Sidebar() {
@@ -56,7 +61,7 @@ export default function Sidebar() {
                   "flex items-center rounded-md px-3 py-2 text-gray-700 transition-colors",
                   collapsed ? "justify-center" : "space-x-2",
                   isActive
-                    ? "bg-blue-100 text-blue-700 font-semibold"
+                    ? "bg-blue-100 text-blue-700 font-normal"
                     : "hover:bg-gray-100 hover:text-black"
                 )}
               >

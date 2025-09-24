@@ -17,18 +17,25 @@ model User {
 }
 
 model Product {
-  id             String          @id @default(cuid())
-  name           String
-  description    String?
-  price          Float
-  inStock        Boolean         @default(true)
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
-  category       String?
-  condition      String?
-  location       String?
-  supplier       String?
-  quotationItems QuotationItem[]
+  id                    String                  @id @default(cuid())
+  name                  String
+  description           String?
+  price                 Float
+  inStock               Boolean                 @default(true)
+  stockQuantity         Int                     @default(0)
+  unit                  String                  @default("Nos")
+  category              String?
+  condition             String?
+  location              String?
+  supplier              String?
+  // SKU or product code for better tracking
+  productCode           String?                 @unique
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  
+  // Relations
+  quotationItems        QuotationItem[]
+  deliveryChallanItems  DeliveryChallanItem[]
 }
 
 model Quotation {
@@ -47,9 +54,12 @@ model Quotation {
   validityDays    Int             @default(15)
   deliveryDays    String          @default("Ready Stock")
   clientId        String
+  
+  // Relations
   client          Client          @relation(fields: [clientId], references: [id])
   items           QuotationItem[]
-  purchaseOrders PurchaseOrder[]
+  purchaseOrders  PurchaseOrder[]
+  deliveryChallans DeliveryChallan[]
 }
 
 model QuotationItem {
@@ -62,6 +72,8 @@ model QuotationItem {
   totalPrice  Float
   unit        String    @default("Nos")
   unitPrice   Float
+  
+  // Relations
   product     Product   @relation(fields: [productId], references: [id])
   quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
 
@@ -70,24 +82,27 @@ model QuotationItem {
 }
 
 model Client {
-  id                String      @id @default(cuid())
+  id                String            @id @default(cuid())
   clientName        String
   contactPerson     String?
-  email             String?     @unique
+  email             String?           @unique
   phone             String?
   address           String?
   city              String?
-  country           String?     @default("Pakistan")
+  country           String?           @default("Pakistan")
   industry          String?
   clientNTN         String?
   clientGST         String?
   sitePerson        String?
   siteAddress       String?
   sitePersonContact String?
-  createdAt         DateTime    @default(now())
-  updatedAt         DateTime    @updatedAt
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  
+  // Relations
   quotations        Quotation[]
-  purchaseOrders PurchaseOrder[]
+  purchaseOrders    PurchaseOrder[]
+  deliveryChallans  DeliveryChallan[]
 }
 
 model Setting {
@@ -99,40 +114,68 @@ model Setting {
 
 // ─── Purchase Orders ──────────────────────────────
 model PurchaseOrder {
-  id               String               @id @default(uuid())
-  poNumber         String               @unique
-  poDate           DateTime             @default(now())
+  id               String              @id @default(uuid())
+  poNumber         String              @unique
+  poDate           DateTime            @default(now())
+  orderDate        DateTime?           // When the order was actually placed
+  
+  // Reference to quotation
   referenceQuoteId String?
-  referenceQuote   Quotation?           @relation(fields: [referenceQuoteId], references: [id])
+  referenceQuote   Quotation?          @relation(fields: [referenceQuoteId], references: [id])
 
+  // Client information
   clientId         String
-  client           Client                @relation(fields: [clientId], references: [id])
+  client           Client              @relation(fields: [clientId], references: [id])
 
+  // Financial details
   subTotal         Float
   gst              Float
   grandTotal       Float
 
-  status           PurchaseOrderStatus   @default(PENDING)
- payments         Payment[]             // 🔗 One PO can have many payments
-
+  // Status and tracking
+  status           PurchaseOrderStatus @default(PENDING)
+  priority         OrderPriority       @default(NORMAL)
+  
+  // Delivery information
+  expectedDeliveryDate DateTime?
+  deliveryAddress  String?
+  specialInstructions String?
+  
+  // Relations
+  payments         Payment[]
   attachments      POAttachment[]
+  deliveryChallans DeliveryChallan[]
 
-  createdAt        DateTime              @default(now())
-  updatedAt        DateTime              @updatedAt
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
 }
 
 enum PurchaseOrderStatus {
   PENDING
-  APPROVED
-  REJECTED
+  CONFIRMED
+  IN_PROGRESS
+  READY_FOR_DISPATCH
+  DISPATCHED
+  DELIVERED
   COMPLETED
+  CANCELLED
+}
+
+enum OrderPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
 }
 
 model POAttachment {
   id              String        @id @default(uuid())
+  filename        String
   url             String
+  fileSize        Int?
+  mimeType        String?
   purchaseOrderId String
-  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id])
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
   uploadedAt      DateTime      @default(now())
 }
 
@@ -141,11 +184,12 @@ model Payment {
   purchaseOrderId  String
   purchaseOrder    PurchaseOrder  @relation(fields: [purchaseOrderId], references: [id])
 
-  paymentDate      DateTime       @default(now())       // Date of payment
-  paymentTerm      PaymentTerm                        // e.g. 100% advance, 50/50
-  mode             PaymentMode                        // Online, Cheque, Cash
-  referenceNumber  String?                            // Cheque No / IBFT / TID etc
-  amount           Float                              // Paid amount
+  paymentDate      DateTime       @default(now())
+  paymentTerm      PaymentTerm
+  mode             PaymentMode
+  referenceNumber  String?        // Cheque No / IBFT / TID etc
+  amount           Float
+  remarks          String?
 
   createdAt        DateTime       @default(now())
 }
@@ -158,7 +202,108 @@ enum PaymentTerm {
 }
 
 enum PaymentMode {
-  ONLINE
+  ONLINE_TRANSFER
   CHEQUE
   CASH
+  CREDIT_CARD
+  BANK_DRAFT
+}
+
+// ─── Enhanced Delivery Challans ──────────────────────────────
+model DeliveryChallan {
+  id                String                 @id @default(uuid())
+  challanNumber     String                 @unique
+  challanDate       DateTime               @default(now())
+  
+  // Order reference information
+  orderDate         DateTime?
+  orderNumber       String?               // Can be PO number or custom order number
+  referenceNumber   String?               // DC reference number
+  
+  // Purchase Order relation (optional)
+  purchaseOrderId   String?
+  purchaseOrder     PurchaseOrder?         @relation(fields: [purchaseOrderId], references: [id])
+  
+  // Quotation relation (optional - for direct quotation to DC)
+  quotationId       String?
+  quotation         Quotation?             @relation(fields: [quotationId], references: [id])
+  
+  // Dispatch information
+  dispatchDate      DateTime?
+  dispatchMethod    DispatchMethod         @default(SELF)
+  
+  // Client information
+  clientId          String
+  client            Client                 @relation(fields: [clientId], references: [id])
+  clientName        String                 // Cached for performance
+  clientContact     String?
+  clientAddress     String?
+  
+  // Delivery details
+  deliveryAddress   String
+  deliveryDate      DateTime?
+  deliveryTime      String?               // Expected/actual delivery time
+  deliveredBy       String?               // Person who delivered
+  receivedBy        String?               // Person who received
+  
+ 
+  
+  // Items and totals
+  items             DeliveryChallanItem[]
+  totalQuantity     Int                    @default(0)
+  
+  // Timestamps
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  
+  // Indexes for better query performance
+  @@index([challanNumber])
+  @@index([clientId])
+  @@index([purchaseOrderId])
+  @@index([status])
+  @@index([challanDate])
+}
+
+model DeliveryChallanItem {
+  id                String          @id @default(uuid())
+  deliveryChallanId String
+  deliveryChallan   DeliveryChallan @relation(fields: [deliveryChallanId], references: [id], onDelete: Cascade)
+  
+  // Product information
+  productId         String
+  product           Product         @relation(fields: [productId], references: [id])
+  
+  // Quantity and pricing
+  quantity          Int
+  unit              String          @default("Nos")
+  unitPrice         Float
+  totalPrice        Float
+  
+  // Item details
+  description       String?
+  
+ 
+  createdAt         DateTime        @default(now())
+  
+  @@index([deliveryChallanId])
+  @@index([productId])
+}
+
+// ─── Enums ──────────────────────────────
+enum DispatchMethod {
+  SELF                    // Own delivery
+  CARGO                   // General cargo service
+  DAEWOO                  // Daewoo Express
+  TCS                     // TCS Courier
+  CUSTOM_TRANSPORT        // Custom transport arrangement
+}
+
+enum DeliveryChallanStatus {
+  DRAFT                   // Being prepared
+  PENDING                 // Ready but not dispatched
+  CONFIRMED               // Confirmed for dispatch
+  IN_TRANSIT              // On the way
+  OUT_FOR_DELIVERY        // Final delivery stage
+  DELIVERED               // Successfully delivered
+  PARTIALLY_DELIVERED     // Some items delivered
 }

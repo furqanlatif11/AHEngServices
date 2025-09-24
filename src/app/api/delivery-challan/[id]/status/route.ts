@@ -1,0 +1,51 @@
+
+import { NextRequest, NextResponse } from 'next/server'
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
+// app/api/delivery-challans/[id]/status/route.ts
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const { status } = await request.json()
+
+    if (!status) {
+      return NextResponse.json(
+        { error: 'Status is required' },
+        { status: 400 }
+      )
+    }
+
+    const validStatuses = [
+      'DRAFT',
+      'PENDING', 
+      'CONFIRMED',
+      'IN_TRANSIT',
+      'OUT_FOR_DELIVERY',
+      'DELIVERED',
+      'PARTIALLY_DELIVERED'
+    ]
+
+    if (!validStatuses.includes(status)) {
+      return NextResponse.json(
+        { error: 'Invalid status' },
+        { status: 400 }
+      )
+    }
+
+    const updatedChallan = await prisma.deliveryChallan.update({
+      where: { id: params.id },
+      data: { status }
+    })
+
+    return NextResponse.json(updatedChallan)
+  } catch (error) {
+    console.error('Error updating challan status:', error)
+    return NextResponse.json(
+      { error: 'Failed to update status' },
+      { status: 500 }
+    )
+  }
+}
