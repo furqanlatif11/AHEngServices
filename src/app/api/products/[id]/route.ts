@@ -4,7 +4,6 @@ import { prisma } from "@/lib/prisma";
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
 
-  // Mock product data - replace with your actual data source
   const product = {
     id,
     name: `Product ${id}`,
