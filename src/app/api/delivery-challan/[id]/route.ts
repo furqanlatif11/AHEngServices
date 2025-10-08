@@ -1,41 +1,235 @@
-// app/api/delivery-challans/route.ts
+// app/api/delivery-challan/[id]/route.ts
 import { NextRequest, NextResponse } from 'next/server'
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
-export async function GET(request: NextRequest) {
+// GET single delivery challan by ID
+export async function GET(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
   try {
-    const { searchParams } = new URL(request.url)
-    const page = parseInt(searchParams.get('page') || '1')
-    const limit = parseInt(searchParams.get('limit') || '10')
-    const search = searchParams.get('search')
-    const status = searchParams.get('status')
-    const clientId = searchParams.get('clientId')
+    const { id } = params
 
-    const skip = (page - 1) * limit
+    console.log('Fetching delivery challan with ID:', id)
 
-    const where: any = {}
+    const challan = await prisma.deliveryChallan.findUnique({
+      where: { id },
+      include: {
+        client: {
+          select: {
+            id: true,
+            clientName: true,
+            phone: true,
+            city: true,
+            address: true
+          }
+        },
+        purchaseOrder: {
+          select: {
+            id: true,
+            poNumber: true,
+            poDate: true,
+            grandTotal: true
+          }
+        },
+        items: {
+          include: {
+            product: {
+              select: {
+                id: true,
+                name: true,
+                productCode: true,
+                stockQuantity: true,
+                unit: true,
+                description: true
+              }
+            }
+          }
+        }
+      }
+    })
+
+    if (!challan) {
+      console.log('Delivery challan not found:', id)
+      return NextResponse.json(
+        { error: 'Delivery challan not found' },
+        { status: 404 }
+      )
+    }
+
+    console.log('Successfully fetched delivery challan:', challan.challanNumber)
+    return NextResponse.json(challan)
     
-    if (search) {
-      where.OR = [
-        { challanNumber: { contains: search, mode: 'insensitive' } },
-        { clientName: { contains: search, mode: 'insensitive' } },
-        { deliveryAddress: { contains: search, mode: 'insensitive' } }
-      ]
+  } catch (error) {
+    console.error('Error fetching delivery challan:', error)
+    return NextResponse.json(
+      { error: 'Failed to fetch delivery challan' },
+      { status: 500 }
+    )
+  }
+}
+
+// PUT (update) delivery challan
+// PUT (update) delivery challan
+export async function PUT(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const { id } = params
+    const data = await request.json()
+
+    console.log('=== UPDATE REQUEST START ===')
+    console.log('Challan ID:', id)
+    console.log('Received data:', JSON.stringify(data, null, 2))
+
+    // Validate required fields
+    if (!data.challanNumber) {
+      return NextResponse.json(
+        { error: 'Challan number is required' },
+        { status: 400 }
+      )
     }
 
-    if (status) {
-      where.status = status
+    if (!data.status) {
+      return NextResponse.json(
+        { error: 'Status is required' },
+        { status: 400 }
+      )
     }
 
-    if (clientId) {
-      where.clientId = clientId
+    // Check if challan exists
+    const existingChallan = await prisma.deliveryChallan.findUnique({
+      where: { id },
+      include: { items: true }
+    })
+
+    if (!existingChallan) {
+      console.log('Challan not found:', id)
+      return NextResponse.json(
+        { error: 'Delivery challan not found' },
+        { status: 404 }
+      )
     }
 
-    const [challans, total] = await Promise.all([
-      prisma.deliveryChallan.findMany({
-        where,
+    console.log('Existing challan found:', existingChallan.challanNumber)
+
+    // Validate items if provided
+    if (data.items && Array.isArray(data.items)) {
+      console.log('Validating items, count:', data.items.length)
+      
+      for (let i = 0; i < data.items.length; i++) {
+        const item = data.items[i]
+        console.log(`Item ${i}:`, item)
+        
+        if (!item.productId) {
+          return NextResponse.json(
+            { error: `Item ${i + 1}: Product is required` },
+            { status: 400 }
+          )
+        }
+        
+        if (!item.quantity || parseFloat(item.quantity) <= 0) {
+          return NextResponse.json(
+            { error: `Item ${i + 1}: Valid quantity is required` },
+            { status: 400 }
+          )
+        }
+
+        // Verify product exists
+        const product = await prisma.product.findUnique({
+          where: { id: item.productId }
+        })
+
+        if (!product) {
+          return NextResponse.json(
+            { error: `Item ${i + 1}: Product not found` },
+            { status: 400 }
+          )
+        }
+      }
+    }
+
+    // Update in a transaction
+    console.log('Starting transaction...')
+    const updatedChallan = await prisma.$transaction(async (tx) => {
+      // Handle items update if provided
+      if (data.items && Array.isArray(data.items)) {
+        console.log('Deleting existing items...')
+        
+        // Delete all existing items
+        const deleteResult = await tx.deliveryChallanItem.deleteMany({
+          where: { deliveryChallanId: id }
+        })
+        console.log('Deleted items count:', deleteResult.count)
+
+        // Create new items
+        if (data.items.length > 0) {
+          console.log('Creating new items...')
+          
+          const itemsToCreate = data.items.map((item: any) => {
+            const itemData = {
+              deliveryChallanId: id,
+              productId: item.productId,
+              quantity: parseFloat(item.quantity),
+              unit: item.unit || 'PCS',
+              unitPrice: 0,
+              totalPrice: 0,
+              description: item.description || null
+            }
+            console.log('Item to create:', itemData)
+            return itemData
+          })
+
+          const createResult = await tx.deliveryChallanItem.createMany({
+            data: itemsToCreate
+          })
+          console.log('Created items count:', createResult.count)
+        }
+      }
+
+      // Prepare update data
+      console.log('Updating challan record...')
+      const updateData: any = {
+        challanNumber: data.challanNumber,
+        status: data.status,
+        dispatchMethod: data.dispatchMethod,
+        deliveryAddress: data.deliveryAddress,
+        deliveredBy: data.deliveredBy || null,
+        receivedBy: data.receivedBy || null,
+        deliveryTime: data.deliveryTime || null,
+        referenceNumber: data.referenceNumber || null,
+        orderNumber: data.orderNumber || null,
+        totalQuantity: data.totalQuantity || 0
+      }
+
+      // Handle optional date fields
+      if (data.challanDate) {
+        updateData.challanDate = new Date(data.challanDate)
+      }
+      if (data.deliveryDate) {
+        updateData.deliveryDate = new Date(data.deliveryDate)
+      }
+      if (data.orderDate) {
+        updateData.orderDate = new Date(data.orderDate)
+      }
+      if (data.dispatchDate) {
+        updateData.dispatchDate = new Date(data.dispatchDate)
+      }
+
+      // Handle purchaseOrderId - check if field exists in schema
+      if (data.hasOwnProperty('purchaseOrderId')) {
+        updateData.purchaseOrderId = data.purchaseOrderId || null
+      }
+
+      console.log('Update data:', JSON.stringify(updateData, null, 2))
+
+      // Update the main challan
+      const updated = await tx.deliveryChallan.update({
+        where: { id },
+        data: updateData,
         include: {
           client: {
             select: {
@@ -58,188 +252,109 @@ export async function GET(request: NextRequest) {
                 select: {
                   id: true,
                   name: true,
-                  productCode: true
+                  productCode: true,
+                  stockQuantity: true,
+                  unit: true,
+                  description: true
                 }
               }
             }
-          },
-          _count: {
-            select: {
-              items: true
-            }
           }
-        },
-        orderBy: { createdAt: 'desc' },
-        skip,
-        take: limit
-      }),
-      prisma.deliveryChallan.count({ where })
-    ])
+        }
+      })
 
-    return NextResponse.json({
-      challans,
-      pagination: {
-        page,
-        limit,
-        total,
-        pages: Math.ceil(total / limit)
-      }
+      console.log('Challan updated successfully')
+      return updated
     })
+
+    console.log('=== UPDATE REQUEST SUCCESS ===')
+    return NextResponse.json(updatedChallan)
+    
   } catch (error) {
-    console.error('Error fetching delivery challans:', error)
+    console.error('=== UPDATE REQUEST FAILED ===')
+    console.error('Error type:', error?.constructor?.name)
+    console.error('Error message:', error instanceof Error ? error.message : 'Unknown error')
+    console.error('Full error:', error)
+    
+    // Check for Prisma-specific errors
+    if (error instanceof Error) {
+      if (error.message.includes('Unknown field')) {
+        return NextResponse.json(
+          { 
+            error: 'Database schema mismatch',
+            details: error.message
+          },
+          { status: 500 }
+        )
+      }
+      
+      if (error.message.includes('Foreign key constraint')) {
+        return NextResponse.json(
+          { 
+            error: 'Related record not found',
+            details: error.message
+          },
+          { status: 400 }
+        )
+      }
+    }
+    
     return NextResponse.json(
-      { error: 'Failed to fetch delivery challans' },
+      { 
+        error: 'Failed to update delivery challan',
+        details: error instanceof Error ? error.message : 'Unknown error',
+        type: error?.constructor?.name || 'Unknown'
+      },
       { status: 500 }
     )
   }
 }
 
-export async function POST(request: NextRequest) {
+// DELETE delivery challan
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
   try {
-    const data = await request.json()
-    
-    console.log('Creating delivery challan with data:', JSON.stringify(data, null, 2))
+    const { id } = params
 
-    // Validate required fields
-    if (!data.challanNumber) {
-      return NextResponse.json(
-        { error: 'Challan number is required' },
-        { status: 400 }
-      )
-    }
+    console.log('Deleting delivery challan:', id)
 
-    if (!data.challanDate) {
-      return NextResponse.json(
-        { error: 'Challan date is required' },
-        { status: 400 }
-      )
-    }
-
-    if (!data.clientId) {
-      return NextResponse.json(
-        { error: 'Client ID is required' },
-        { status: 400 }
-      )
-    }
-
-    if (!data.deliveryAddress) {
-      return NextResponse.json(
-        { error: 'Delivery address is required' },
-        { status: 400 }
-      )
-    }
-
-    if (!data.items || data.items.length === 0) {
-      return NextResponse.json(
-        { error: 'At least one item is required' },
-        { status: 400 }
-      )
-    }
-
-    // Check if challan number already exists
+    // Check if challan exists
     const existingChallan = await prisma.deliveryChallan.findUnique({
-      where: { challanNumber: data.challanNumber }
+      where: { id }
     })
 
-    if (existingChallan) {
+    if (!existingChallan) {
       return NextResponse.json(
-        { error: 'Challan number already exists' },
-        { status: 400 }
+        { error: 'Delivery challan not found' },
+        { status: 404 }
       )
     }
 
-    // Verify client exists
-    const client = await prisma.client.findUnique({
-      where: { id: data.clientId }
-    })
-
-    if (!client) {
-      return NextResponse.json(
-        { error: 'Client not found' },
-        { status: 400 }
-      )
-    }
-
-    // Verify all products exist
-    const productIds = data.items.map((item: any) => item.productId)
-    const products = await prisma.product.findMany({
-      where: { id: { in: productIds } }
-    })
-
-    if (products.length !== productIds.length) {
-      return NextResponse.json(
-        { error: 'One or more products not found' },
-        { status: 400 }
-      )
-    }
-
-    // Calculate total quantity
-    const totalQuantity = data.items.reduce((sum: number, item: any) => sum + item.quantity, 0)
-
-    // Create delivery challan with items in a transaction
-    const deliveryChallan = await prisma.$transaction(async (tx) => {
-      return await tx.deliveryChallan.create({
-        data: {
-          challanNumber: data.challanNumber,
-          challanDate: new Date(data.challanDate),
-          orderDate: data.orderDate ? new Date(data.orderDate) : null,
-          orderNumber: data.orderNumber,
-          referenceNumber: data.referenceNumber,
-          purchaseOrderId: data.purchaseOrderId || null,
-          dispatchDate: data.dispatchDate ? new Date(data.dispatchDate) : null,
-          dispatchMethod: data.dispatchMethod,
-          clientId: data.clientId,
-          clientName: data.clientName,
-          clientContact: data.clientContact,
-          clientAddress: data.clientAddress,
-          deliveryAddress: data.deliveryAddress,
-          deliveryDate: data.deliveryDate ? new Date(data.deliveryDate) : null,
-          deliveryTime: data.deliveryTime,
-          deliveredBy: data.deliveredBy,
-          receivedBy: data.receivedBy,
-          totalQuantity,
-          status: 'PENDING',
-          items: {
-            create: data.items.map((item: any) => ({
-              productId: item.productId,
-              quantity: item.quantity,
-              unit: item.unit,
-              unitPrice: item.unitPrice,
-              totalPrice: item.totalPrice,
-              description: item.description
-            }))
-          }
-        },
-        include: {
-          client: true,
-          purchaseOrder: {
-            select: {
-              id: true,
-              poNumber: true,
-              poDate: true,
-              grandTotal: true
-            }
-          },
-          items: {
-            include: {
-              product: true
-            }
-          }
-        }
+    // Delete in transaction (items first, then challan)
+    await prisma.$transaction(async (tx) => {
+      // Delete all items first
+      await tx.deliveryChallanItem.deleteMany({
+        where: { deliveryChallanId: id }
+      })
+      
+      // Then delete the challan
+      await tx.deliveryChallan.delete({
+        where: { id }
       })
     })
 
-    console.log('Created delivery challan:', deliveryChallan.id)
-
-    return NextResponse.json(deliveryChallan, { status: 201 })
+    console.log('Successfully deleted delivery challan:', existingChallan.challanNumber)
+    return NextResponse.json({ 
+      message: 'Delivery challan deleted successfully',
+      id: id 
+    })
     
   } catch (error) {
-    console.error('Error creating delivery challan:', error)
+    console.error('Error deleting delivery challan:', error)
     return NextResponse.json(
-      { 
-        error: 'Failed to create delivery challan',
-        details: error instanceof Error ? error.message : 'Unknown error'
-      },
+      { error: 'Failed to delete delivery challan' },
       { status: 500 }
     )
   }
