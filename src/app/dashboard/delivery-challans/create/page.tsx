@@ -528,7 +528,7 @@ export default function CreateDeliveryChallanPage() {
 
       if (response.ok) {
         const createdChallan = await response.json()
-        router.push(`/delivery-challans/${createdChallan.id}`)
+        router.push(`/dashboard/delivery-challans/`)
       } else {
         const error = await response.json()
         setErrors({ submit: error.message || 'Failed to create delivery challan' })
@@ -556,7 +556,7 @@ export default function CreateDeliveryChallanPage() {
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
         <Link 
-          href="/delivery-challans"
+          href="/dashboard/delivery-challans"
           className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
         >
           <ArrowLeft className="h-6 w-6" />
@@ -932,7 +932,7 @@ export default function CreateDeliveryChallanPage() {
           {/* Items List */}
           {formData.items.length > 0 ? (
             <div className="space-y-4">
-              {formData.items.map((item, index) => (
+              {formData.items.map((item) => (
                 <div key={item.id} className="border border-gray-200 rounded-lg p-4 bg-gray-50">
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex-1">

@@ -1,9 +1,33 @@
 // app/api/delivery-challan/[id]/route.ts
 import { NextRequest, NextResponse } from 'next/server'
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient, Prisma } from '@prisma/client'
 
 const prisma = new PrismaClient()
-
+interface DeliveryChallanItemUpdate {
+  id?: string
+  productId: string
+  quantity: number | string
+  unit: string
+  description?: string | null
+}
+interface DeliveryChallanUpdateInput {
+  challanNumber: string
+  challanDate?: string
+  status: string
+  dispatchMethod: string
+  deliveryAddress: string
+  deliveredBy?: string | null
+  receivedBy?: string | null
+  deliveryTime?: string | null
+  referenceNumber?: string | null
+  orderNumber?: string | null
+  deliveryDate?: string | null
+  orderDate?: string | null
+  dispatchDate?: string | null
+  purchaseOrderId?: string | null
+  totalQuantity: number
+  items?: DeliveryChallanItemUpdate[]
+}
 // GET single delivery challan by ID
 export async function GET(
   request: NextRequest,
@@ -169,7 +193,7 @@ export async function PUT(
         if (data.items.length > 0) {
           console.log('Creating new items...')
           
-          const itemsToCreate = data.items.map((item: any) => {
+          const itemsToCreate = data.items.map((item: DeliveryChallanItemUpdate) => {
             const itemData = {
               deliveryChallanId: id,
               productId: item.productId,
@@ -192,7 +216,7 @@ export async function PUT(
 
       // Prepare update data
       console.log('Updating challan record...')
-      const updateData: any = {
+      const updateData: Prisma.DeliveryChallanUpdateInput = {
         challanNumber: data.challanNumber,
         status: data.status,
         dispatchMethod: data.dispatchMethod,
