@@ -18,16 +18,12 @@ type DeliveryChallanWithRelations = DeliveryChallan & {
 }
 
 // app/api/delivery-challans/[id]/pdf/route.ts
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }  // ✅ Changed to Promise
-) {
+export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
   try {
-    // ✅ Await the params
-    const { id } = await params
-    
+    const { id } = params
+
     const challan = await prisma.deliveryChallan.findUnique({
-      where: { id },  // ✅ Use the awaited id
+      where: { id },
       include: {
         client: true,
         purchaseOrder: {
@@ -35,47 +31,40 @@ export async function GET(
             id: true,
             poNumber: true,
             poDate: true,
-            grandTotal: true
-          }
+            grandTotal: true,
+          },
         },
         quotation: {
           select: {
             id: true,
             quoteNo: true,
             quoteDate: true,
-            grandTotal: true
-          }
+            grandTotal: true,
+          },
         },
         items: {
           include: {
-            product: true
-          }
-        }
-      }
+            product: true,
+          },
+        },
+      },
     })
 
     if (!challan) {
-      return NextResponse.json(
-        { error: 'Delivery challan not found' },
-        { status: 404 }
-      )
+      return NextResponse.json({ error: "Delivery challan not found" }, { status: 404 })
     }
 
-    // Generate PDF using the typed challan
     const pdfContent = generateDeliveryChallanPDF(challan)
-    
+
     return new NextResponse(pdfContent, {
       headers: {
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="delivery-challan-${challan.challanNumber}.pdf"`
-      }
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="delivery-challan-${challan.challanNumber}.pdf"`,
+      },
     })
   } catch (error) {
-    console.error('Error generating PDF:', error)
-    return NextResponse.json(
-      { error: 'Failed to generate PDF' },
-      { status: 500 }
-    )
+    console.error("[v0] Error generating delivery challan PDF:", error)
+    return NextResponse.json({ error: "Failed to generate PDF" }, { status: 500 })
   }
 }
 
