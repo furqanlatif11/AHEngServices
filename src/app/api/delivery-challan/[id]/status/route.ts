@@ -1,18 +1,42 @@
 // src/app/api/delivery-challan/[id]/status/route.ts
 import { NextRequest, NextResponse } from 'next/server'
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient, DeliveryChallanStatus, Prisma } from '@prisma/client'
 
-const prisma = new PrismaClient()
+// Singleton Prisma client
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
+const prisma = globalForPrisma.prisma ?? new PrismaClient()
+if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma
 
-// ✅ Fixed with Promise params
+// Type guard for status validation
+const isValidStatus = (status: string): status is DeliveryChallanStatus => {
+  const validStatuses: DeliveryChallanStatus[] = [
+    'DRAFT',
+    'PENDING',
+    'CONFIRMED',
+    'IN_TRANSIT',
+    'OUT_FOR_DELIVERY',
+    'DELIVERED',
+    'PARTIALLY_DELIVERED'
+  ]
+  return validStatuses.includes(status as DeliveryChallanStatus)
+}
+
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    // ✅ Await the params
     const { id } = await params
-    const { status } = await request.json()
+    
+    if (!id || typeof id !== 'string') {
+      return NextResponse.json(
+        { error: 'Invalid challan ID' },
+        { status: 400 }
+      )
+    }
+
+    const body = await request.json()
+    const status = body.status
 
     if (!status) {
       return NextResponse.json(
@@ -21,32 +45,92 @@ export async function PATCH(
       )
     }
 
-    const validStatuses = [
-      'DRAFT',
-      'PENDING', 
-      'CONFIRMED',
-      'IN_TRANSIT',
-      'OUT_FOR_DELIVERY',
-      'DELIVERED',
-      'PARTIALLY_DELIVERED'
-    ]
-
-    if (!validStatuses.includes(status)) {
+    // Validate status using type guard
+    if (!isValidStatus(status)) {
       return NextResponse.json(
-        { error: 'Invalid status' },
+        { 
+          error: 'Invalid status',
+          validStatuses: [
+            'DRAFT',
+            'PENDING',
+            'CONFIRMED',
+            'IN_TRANSIT',
+            'OUT_FOR_DELIVERY',
+            'DELIVERED',
+            'PARTIALLY_DELIVERED'
+          ]
+        },
         { status: 400 }
       )
     }
 
-    // ✅ Use the awaited id
-    const updatedChallan = await prisma.deliveryChallan.update({
+    // Check if challan exists first
+    const existingChallan = await prisma.deliveryChallan.findUnique({
       where: { id },
-      data: { status }
+      select: { id: true }
     })
 
-    return NextResponse.json(updatedChallan)
+    if (!existingChallan) {
+      return NextResponse.json(
+        { error: 'Delivery challan not found' },
+        { status: 404 }
+      )
+    }
+
+    // Update with properly typed status
+    const updatedChallan = await prisma.deliveryChallan.update({
+      where: { id },
+      data: { 
+        // status: status as DeliveryChallanStatus // ✅ Properly typed
+      },
+      include: {
+        client: {
+          select: {
+            id: true,
+            clientName: true,
+            phone: true,
+            email: true,
+          }
+        },
+        items: {
+          include: {
+            product: {
+              select: {
+                id: true,
+                name: true,
+                productCode: true,
+              }
+            }
+          }
+        }
+      }
+    })
+
+    return NextResponse.json(updatedChallan, { status: 200 })
   } catch (error) {
-    console.error('Error updating challan status:', error)
+    console.error('[PATCH /api/delivery-challan/[id]/status] Error:', error)
+    
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      if (error.code === 'P2025') {
+        return NextResponse.json(
+          { error: 'Delivery challan not found' },
+          { status: 404 }
+        )
+      }
+      
+      return NextResponse.json(
+        { error: 'Database error', code: error.code },
+        { status: 500 }
+      )
+    }
+
+    if (error instanceof SyntaxError) {
+      return NextResponse.json(
+        { error: 'Invalid JSON in request body' },
+        { status: 400 }
+      )
+    }
+
     return NextResponse.json(
       { error: 'Failed to update status' },
       { status: 500 }

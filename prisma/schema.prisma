@@ -256,6 +256,7 @@ model DeliveryChallan {
   createdAt         DateTime               @default(now())
   updatedAt         DateTime               @updatedAt
   
+  status          DeliveryChallanStatus    @default(DRAFT)  // ✅ Add just this line
   // Indexes for better query performance
   @@index([challanNumber])
   @@index([clientId])
@@ -306,3 +307,4 @@ enum DeliveryChallanStatus {
   DELIVERED               // Successfully delivered
   PARTIALLY_DELIVERED     // Some items delivered
 }
+
