@@ -253,6 +253,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
               data: body.attachments.map((attachment: AttachmentData) => ({
                 purchaseOrderId: id,
                 url: attachment.url.trim(),
+                 filename: attachment.name?.trim() || attachment.url.split('/').pop() || 'attachment', // ✅ Add this
                 name: attachment.name?.trim() || null,
                 type: attachment.type?.trim() || null,
               })),
