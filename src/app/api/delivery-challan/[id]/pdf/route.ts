@@ -1,7 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient, DeliveryChallan, DeliveryChallanItem, Client, Product, PurchaseOrder, Quotation } from '@prisma/client'
 
 const prisma = new PrismaClient()
+
+// Define the complete type for the challan with all relations
+type DeliveryChallanWithRelations = DeliveryChallan & {
+  client: Client | null
+  purchaseOrder: (PurchaseOrder & { grandTotal: number | null }) | null
+  quotation: (Quotation & { 
+    quoteNo: string
+    quoteDate: Date
+    grandTotal: number
+  }) | null
+  items: (DeliveryChallanItem & {
+    product: Product
+  })[]
+}
+
 // app/api/delivery-challans/[id]/pdf/route.ts
 export async function GET(
   request: NextRequest,
@@ -12,8 +27,22 @@ export async function GET(
       where: { id: params.id },
       include: {
         client: true,
-        purchaseOrder: true,
-        quotation: true,
+        purchaseOrder: {
+          select: {
+            id: true,
+            poNumber: true,
+            poDate: true,
+            grandTotal: true
+          }
+        },
+        quotation: {
+          select: {
+            id: true,
+            quoteNo: true,
+            quoteDate: true,
+            grandTotal: true
+          }
+        },
         items: {
           include: {
             product: true
@@ -29,9 +58,7 @@ export async function GET(
       )
     }
 
-    // Here you would generate PDF using a library like puppeteer or jsPDF
-    // For now, returning a placeholder response
-    
+    // Generate PDF using the typed challan
     const pdfContent = generateDeliveryChallanPDF(challan)
     
     return new NextResponse(pdfContent, {
@@ -49,10 +76,12 @@ export async function GET(
   }
 }
 
-// Helper function to generate PDF content
-function generateDeliveryChallanPDF(challan: any): Buffer {
-  // This is a placeholder - you would use a proper PDF library here
-  // Example with jsPDF or puppeteer to generate actual PDF content
+// Helper function to generate PDF content with proper typing
+function generateDeliveryChallanPDF(challan: DeliveryChallanWithRelations): Buffer {
+  // Calculate total value
+  const totalValue = challan.items.reduce((sum: number, item: DeliveryChallanItem & { product: Product }) => {
+    return sum + Number(item.totalPrice)
+  }, 0)
   
   const htmlContent = `
     <!DOCTYPE html>
@@ -80,12 +109,14 @@ function generateDeliveryChallanPDF(challan: any): Buffer {
         <p><strong>Client:</strong> ${challan.clientName}</p>
         <p><strong>Delivery Address:</strong> ${challan.deliveryAddress}</p>
         <p><strong>Dispatch Method:</strong> ${challan.dispatchMethod}</p>
+        ${challan.purchaseOrder ? `<p><strong>PO Number:</strong> ${challan.purchaseOrder.poNumber}</p>` : ''}
       </div>
 
       <table class="table">
         <thead>
           <tr>
             <th>Product</th>
+            <th>Description</th>
             <th>Quantity</th>
             <th>Unit</th>
             <th>Unit Price</th>
@@ -93,32 +124,33 @@ function generateDeliveryChallanPDF(challan: any): Buffer {
           </tr>
         </thead>
         <tbody>
-          ${challan.items.map((item: any) => `
+          ${challan.items.map((item: DeliveryChallanItem & { product: Product }) => `
             <tr>
               <td>${item.product.name}</td>
+              <td>${item.description || '-'}</td>
               <td>${item.quantity}</td>
               <td>${item.unit}</td>
-              <td>${item.unitPrice.toFixed(2)}</td>
-              <td>${item.totalPrice.toFixed(2)}</td>
+              <td>${Number(item.unitPrice).toFixed(2)}</td>
+              <td>${Number(item.totalPrice).toFixed(2)}</td>
             </tr>
           `).join('')}
         </tbody>
         <tfoot>
           <tr class="total-row">
-            <td colspan="4">Total Items: ${challan.totalQuantity}</td>
-            <td>${challan.items.reduce((sum: number, item: any) => sum + item.totalPrice, 0).toFixed(2)}</td>
+            <td colspan="5">Total Items: ${challan.totalQuantity}</td>
+            <td>${totalValue.toFixed(2)}</td>
           </tr>
         </tfoot>
       </table>
       
       <div style="margin-top: 50px;">
         <div style="float: left; width: 45%;">
-          <p>Delivered By: _________________</p>
+          <p>Delivered By: ${challan.deliveredBy || '_________________'}</p>
           <p>Signature: ___________________</p>
           <p>Date: ______________________</p>
         </div>
         <div style="float: right; width: 45%;">
-          <p>Received By: _________________</p>
+          <p>Received By: ${challan.receivedBy || '_________________'}</p>
           <p>Signature: ___________________</p>
           <p>Date: ______________________</p>
         </div>

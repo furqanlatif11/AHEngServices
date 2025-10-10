@@ -260,7 +260,6 @@ model DeliveryChallan {
   @@index([challanNumber])
   @@index([clientId])
   @@index([purchaseOrderId])
-  @@index([status])
   @@index([challanDate])
 }
 
