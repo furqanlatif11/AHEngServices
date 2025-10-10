@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { PrismaClient, DeliveryChallan, DeliveryChallanItem, Client, Product, PurchaseOrder, Quotation } from '@prisma/client'
+import { PrismaClient, DeliveryChallan, DeliveryChallanItem, Client, Product } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
