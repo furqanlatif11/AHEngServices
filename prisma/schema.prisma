@@ -152,7 +152,7 @@ model Payment {
 }
 
 model DeliveryChallan {
-  id                  String                @id
+ id                  String                @id @default(uuid())  // ← Add default
   challanNumber       String                @unique
   challanDate         DateTime              @default(now())
   orderDate           DateTime?
@@ -199,7 +199,7 @@ model DeliveryChallan {
 }
 
 model DeliveryChallanItem {
-  id                String          @id
+  id                String          @id @default(uuid())  // ← Add default
   deliveryChallanId String
   productId         String
   quantity          Int
