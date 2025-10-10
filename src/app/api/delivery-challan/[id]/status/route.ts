@@ -1,14 +1,17 @@
-
+// src/app/api/delivery-challan/[id]/status/route.ts
 import { NextRequest, NextResponse } from 'next/server'
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
-// app/api/delivery-challans/[id]/status/route.ts
+
+// ✅ Fixed with Promise params
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    // ✅ Await the params
+    const { id } = await params
     const { status } = await request.json()
 
     if (!status) {
@@ -35,8 +38,9 @@ export async function PATCH(
       )
     }
 
+    // ✅ Use the awaited id
     const updatedChallan = await prisma.deliveryChallan.update({
-      where: { id: params.id },
+      where: { id },
       data: { status }
     })
 
