@@ -1,192 +1,209 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { ArrowLeft, Plus, Trash2, Search, Calendar, MapPin, Truck, User } from 'lucide-react'
-import Link from 'next/link'
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import {
+  ArrowLeft,
+  Plus,
+  Trash2,
+  Search,
+  Calendar,
+  MapPin,
+  Truck,
+  User,
+} from "lucide-react";
+import Link from "next/link";
 
 interface Client {
-  id: string
-  clientName: string
-  contactPerson?: string
-  email?: string
-  phone?: string
-  address?: string
-  city?: string
-  country?: string
-  siteAddress?: string
-  sitePersonContact?: string
+  id: string;
+  clientName: string;
+  contactPerson?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  country?: string;
+  siteAddress?: string;
+  sitePersonContact?: string;
 }
 
 interface Product {
-  id: string
-  name: string
-  price: number
-  unit: string
-  stockQuantity: number
-  productCode?: string
-  description?: string
+  id: string;
+  name: string;
+  price: number;
+  unit: string;
+  stockQuantity: number;
+  productCode?: string;
+  description?: string;
 }
 
 interface PurchaseOrder {
-  id: string
-  poNumber: string
-  poDate: string
-  client: Client
-  grandTotal: number
-  status: string
+  id: string;
+  poNumber: string;
+  poDate: string;
+  client: Client;
+  grandTotal: number;
+  status: string;
 }
 
 interface Quotation {
-  id: string
-  quoteNo: string
-  quoteDate: string
-  client: Client
-  grandTotal: number
-  status: string
+  id: string;
+  quoteNo: string;
+  quoteDate: string;
+  client: Client;
+  grandTotal: number;
+  status: string;
 }
 
 interface DeliveryChallanItem {
-  id?: string
-  productId: string
-  product?: Product
-  quantity: number
-  unit: string
-  unitPrice: number
-  totalPrice: number
-  description?: string
+  id?: string;
+  productId: string;
+  product?: Product;
+  quantity: number;
+  unit: string;
+  unitPrice: number;
+  totalPrice: number;
+  description?: string;
 }
 
 interface DeliveryChallanForm {
-  challanNumber: string
-  challanDate: string
-  orderDate?: string
-  orderNumber?: string
-  referenceNumber?: string
-  purchaseOrderId?: string
-  quotationId?: string
-  dispatchDate?: string
-  dispatchMethod: 'SELF' | 'CARGO' | 'DAEWOO' | 'TCS' | 'CUSTOM_TRANSPORT'
-  clientId: string
-  clientName: string
-  clientContact?: string
-  clientAddress?: string
-  deliveryAddress: string
-  deliveryDate?: string
-  deliveryTime?: string
-  deliveredBy?: string
-  receivedBy?: string
-  items: DeliveryChallanItem[]
-  totalQuantity: number
+  challanNumber: string;
+  challanDate: string;
+  orderDate?: string;
+  orderNumber?: string;
+  referenceNumber?: string;
+  purchaseOrderId?: string;
+  quotationId?: string;
+  dispatchDate?: string;
+  dispatchMethod: "SELF" | "CARGO" | "DAEWOO" | "TCS" | "CUSTOM_TRANSPORT";
+  clientId: string;
+  clientName: string;
+  clientContact?: string;
+  clientAddress?: string;
+  deliveryAddress: string;
+  deliveryDate?: string;
+  deliveryTime?: string;
+  deliveredBy?: string;
+  receivedBy?: string;
+  items: DeliveryChallanItem[];
+  totalQuantity: number;
 }
 
 interface Props {
-  challanId?: string
-  mode: 'create' | 'edit'
+  challanId?: string;
+  mode: "create" | "edit";
 }
 
 export default function DeliveryChallanForm({ challanId, mode }: Props) {
-  const router = useRouter()
-  const [loading, setLoading] = useState(false)
-  const [clients, setClients] = useState<Client[]>([])
-  const [products, setProducts] = useState<Product[]>([])
-  const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([])
-  const [quotations, setQuotations] = useState<Quotation[]>([])
-  const [showProductSelector, setShowProductSelector] = useState(false)
-  const [productSearch, setProductSearch] = useState('')
-  const [referenceType, setReferenceType] = useState<'none' | 'po' | 'quotation'>('none')
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [clients, setClients] = useState<Client[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([]);
+  const [quotations, setQuotations] = useState<Quotation[]>([]);
+  const [showProductSelector, setShowProductSelector] = useState(false);
+  const [productSearch, setProductSearch] = useState("");
+  const [referenceType, setReferenceType] = useState<
+    "none" | "po" | "quotation"
+  >("none");
 
   const [formData, setFormData] = useState<DeliveryChallanForm>({
-    challanNumber: '',
-    challanDate: new Date().toISOString().split('T')[0],
-    dispatchMethod: 'SELF',
-    clientId: '',
-    clientName: '',
-    deliveryAddress: '',
+    challanNumber: "",
+    challanDate: new Date().toISOString().split("T")[0],
+    dispatchMethod: "SELF",
+    clientId: "",
+    clientName: "",
+    deliveryAddress: "",
     items: [],
-    totalQuantity: 0
-  })
+    totalQuantity: 0,
+  });
 
   useEffect(() => {
-    fetchInitialData()
-    if (mode === 'edit' && challanId) {
-      fetchChallanData()
+    fetchInitialData();
+    if (mode === "edit" && challanId) {
+      fetchChallanData();
     } else {
-      generateChallanNumber()
+      generateChallanNumber();
     }
-  }, [challanId, mode])
+  }, [challanId, mode]);
 
   const fetchInitialData = async () => {
     try {
-      const [clientsRes, productsRes, poRes, quotationsRes] = await Promise.all([
-        fetch('/api/clients'),
-        fetch('/api/products'),
-        fetch('/api/purchase-orders'),
-        fetch('/api/quotations')
-      ])
+      const [clientsRes, productsRes, poRes, quotationsRes] = await Promise.all(
+        [
+          fetch("/api/clients"),
+          fetch("/api/products"),
+          fetch("/api/purchase-orders"),
+          fetch("/api/quotations"),
+        ]
+      );
 
-      const [clientsData, productsData, poData, quotationsData] = await Promise.all([
-        clientsRes.json(),
-        productsRes.json(),
-        poRes.json(),
-        quotationsRes.json()
-      ])
+      const [clientsData, productsData, poData, quotationsData] =
+        await Promise.all([
+          clientsRes.json(),
+          productsRes.json(),
+          poRes.json(),
+          quotationsRes.json(),
+        ]);
 
-      setClients(clientsData)
-      setProducts(productsData)
-      setPurchaseOrders(poData)
-      setQuotations(quotationsData)
+      setClients(clientsData);
+      setProducts(productsData);
+      setPurchaseOrders(poData);
+      setQuotations(quotationsData);
     } catch (error) {
-      console.error('Error fetching initial data:', error)
+      console.error("Error fetching initial data:", error);
     }
-  }
+  };
 
   const fetchChallanData = async () => {
     try {
-      const response = await fetch(`/api/delivery-challans/${challanId}`)
+      const response = await fetch(`/api/delivery-challans/${challanId}`);
       if (response.ok) {
-        const data = await response.json()
-        setFormData(data)
-        if (data.purchaseOrderId) setReferenceType('po')
-        else if (data.quotationId) setReferenceType('quotation')
+        const data = await response.json();
+        setFormData(data);
+        if (data.purchaseOrderId) setReferenceType("po");
+        else if (data.quotationId) setReferenceType("quotation");
       }
     } catch (error) {
-      console.error('Error fetching challan data:', error)
+      console.error("Error fetching challan data:", error);
     }
-  }
+  };
 
   const generateChallanNumber = async () => {
     try {
-      const response = await fetch('/api/delivery-challans/next-number')
+      const response = await fetch("/api/delivery-challans/next-number");
       if (response.ok) {
-        const { challanNumber } = await response.json()
-        setFormData(prev => ({ ...prev, challanNumber }))
+        const { challanNumber } = await response.json();
+        setFormData((prev) => ({ ...prev, challanNumber }));
       }
     } catch (error) {
-      console.error('Error generating challan number:', error)
+      console.error("Error generating challan number:", error);
     }
-  }
+  };
 
-  const handleReferenceChange = (type: 'none' | 'po' | 'quotation', id?: string) => {
-    setReferenceType(type)
-    
-    if (type === 'none') {
-      setFormData(prev => ({
+  const handleReferenceChange = (
+    type: "none" | "po" | "quotation",
+    id?: string
+  ) => {
+    setReferenceType(type);
+
+    if (type === "none") {
+      setFormData((prev) => ({
         ...prev,
         purchaseOrderId: undefined,
         quotationId: undefined,
-        orderNumber: '',
-        clientId: '',
-        clientName: '',
-        clientContact: '',
-        clientAddress: '',
-        deliveryAddress: '',
-        items: []
-      }))
-    } else if (type === 'po' && id) {
-      const po = purchaseOrders.find(p => p.id === id)
+        orderNumber: "",
+        clientId: "",
+        clientName: "",
+        clientContact: "",
+        clientAddress: "",
+        deliveryAddress: "",
+        items: [],
+      }));
+    } else if (type === "po" && id) {
+      const po = purchaseOrders.find((p) => p.id === id);
       if (po) {
-        setFormData(prev => ({
+        setFormData((prev) => ({
           ...prev,
           purchaseOrderId: id,
           quotationId: undefined,
@@ -194,14 +211,14 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
           clientId: po.client.id,
           clientName: po.client.clientName,
           clientContact: po.client.phone,
-          clientAddress: po.client.address || '',
-          deliveryAddress: po.client.siteAddress || po.client.address || ''
-        }))
+          clientAddress: po.client.address || "",
+          deliveryAddress: po.client.siteAddress || po.client.address || "",
+        }));
       }
-    } else if (type === 'quotation' && id) {
-      const quotation = quotations.find(q => q.id === id)
+    } else if (type === "quotation" && id) {
+      const quotation = quotations.find((q) => q.id === id);
       if (quotation) {
-        setFormData(prev => ({
+        setFormData((prev) => ({
           ...prev,
           quotationId: id,
           purchaseOrderId: undefined,
@@ -209,32 +226,35 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
           clientId: quotation.client.id,
           clientName: quotation.client.clientName,
           clientContact: quotation.client.phone,
-          clientAddress: quotation.client.address || '',
-          deliveryAddress: quotation.client.siteAddress || quotation.client.address || ''
-        }))
+          clientAddress: quotation.client.address || "",
+          deliveryAddress:
+            quotation.client.siteAddress || quotation.client.address || "",
+        }));
       }
     }
-  }
+  };
 
   const handleClientChange = (clientId: string) => {
-    const client = clients.find(c => c.id === clientId)
+    const client = clients.find((c) => c.id === clientId);
     if (client) {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
         clientId: client.id,
         clientName: client.clientName,
         clientContact: client.phone,
-        clientAddress: client.address || '',
-        deliveryAddress: client.siteAddress || client.address || ''
-      }))
+        clientAddress: client.address || "",
+        deliveryAddress: client.siteAddress || client.address || "",
+      }));
     }
-  }
+  };
 
   const addProduct = (product: Product) => {
-    const existingItem = formData.items.find(item => item.productId === product.id)
-    
+    const existingItem = formData.items.find(
+      (item) => item.productId === product.id
+    );
+
     if (existingItem) {
-      updateItemQuantity(existingItem.id || '', existingItem.quantity + 1)
+      updateItemQuantity(existingItem.id || "", existingItem.quantity + 1);
     } else {
       const newItem: DeliveryChallanItem = {
         id: Date.now().toString(),
@@ -244,120 +264,122 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
         unit: product.unit,
         unitPrice: product.price,
         totalPrice: product.price,
-        description: product.description
-      }
-      
-      setFormData(prev => ({
+        description: product.description,
+      };
+
+      setFormData((prev) => ({
         ...prev,
         items: [...prev.items, newItem],
-        totalQuantity: prev.totalQuantity + 1
-      }))
+        totalQuantity: prev.totalQuantity + 1,
+      }));
     }
-    
-    setShowProductSelector(false)
-    setProductSearch('')
-  }
+
+    setShowProductSelector(false);
+    setProductSearch("");
+  };
 
   const updateItemQuantity = (itemId: string, quantity: number) => {
     if (quantity <= 0) {
-      removeItem(itemId)
-      return
+      removeItem(itemId);
+      return;
     }
 
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      items: prev.items.map(item => {
+      items: prev.items.map((item) => {
         if (item.id === itemId) {
           return {
             ...item,
             quantity,
-            totalPrice: quantity * item.unitPrice
-          }
+            totalPrice: quantity * item.unitPrice,
+          };
         }
-        return item
+        return item;
       }),
       totalQuantity: prev.items.reduce((sum, item) => {
-        return sum + (item.id === itemId ? quantity : item.quantity)
-      }, 0)
-    }))
-  }
+        return sum + (item.id === itemId ? quantity : item.quantity);
+      }, 0),
+    }));
+  };
 
   const updateItemPrice = (itemId: string, unitPrice: number) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      items: prev.items.map(item => {
+      items: prev.items.map((item) => {
         if (item.id === itemId) {
           return {
             ...item,
             unitPrice,
-            totalPrice: item.quantity * unitPrice
-          }
+            totalPrice: item.quantity * unitPrice,
+          };
         }
-        return item
-      })
-    }))
-  }
+        return item;
+      }),
+    }));
+  };
 
   const removeItem = (itemId: string) => {
-    setFormData(prev => {
-      const itemToRemove = prev.items.find(item => item.id === itemId)
+    setFormData((prev) => {
+      const itemToRemove = prev.items.find((item) => item.id === itemId);
       return {
         ...prev,
-        items: prev.items.filter(item => item.id !== itemId),
-        totalQuantity: prev.totalQuantity - (itemToRemove?.quantity || 0)
-      }
-    })
-  }
+        items: prev.items.filter((item) => item.id !== itemId),
+        totalQuantity: prev.totalQuantity - (itemToRemove?.quantity || 0),
+      };
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    
+    e.preventDefault();
+
     if (!formData.clientId || formData.items.length === 0) {
-      alert('Please select a client and add at least one item.')
-      return
+      alert("Please select a client and add at least one item.");
+      return;
     }
 
-    setLoading(true)
+    setLoading(true);
 
     try {
-      const url = mode === 'create' 
-        ? '/api/delivery-challans'
-        : `/api/delivery-challans/${challanId}`
-      
-      const method = mode === 'create' ? 'POST' : 'PUT'
+      const url =
+        mode === "create"
+          ? "/api/delivery-challans"
+          : `/api/delivery-challans/${challanId}`;
+
+      const method = mode === "create" ? "POST" : "PUT";
 
       const response = await fetch(url, {
         method,
         headers: {
-          'Content-Type': 'application/json'
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData)
-      })
+        body: JSON.stringify(formData),
+      });
 
       if (response.ok) {
-        router.push('/delivery-challans')
+        router.push("/delivery-challans");
       } else {
-        const error = await response.json()
-        alert(`Error: ${error.message}`)
+        const error = await response.json();
+        alert(`Error: ${error.message}`);
       }
     } catch (error) {
-      console.error('Error saving delivery challan:', error)
-      alert('Error saving delivery challan')
+      console.error("Error saving delivery challan:", error);
+      alert("Error saving delivery challan");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
-  const filteredProducts = products.filter(product =>
-    product.name.toLowerCase().includes(productSearch.toLowerCase()) ||
-    product.productCode?.toLowerCase().includes(productSearch.toLowerCase())
-  )
+  const filteredProducts = products.filter(
+    (product) =>
+      product.name.toLowerCase().includes(productSearch.toLowerCase()) ||
+      product.productCode?.toLowerCase().includes(productSearch.toLowerCase())
+  );
 
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
-        <Link 
+        <Link
           href="/delivery-challans"
           className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
         >
@@ -365,13 +387,14 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
         </Link>
         <div>
           <h1 className="text-3xl font-bold text-gray-900">
-            {mode === 'create' ? 'New Delivery Challan' : 'Edit Delivery Challan'}
+            {mode === "create"
+              ? "New Delivery Challan"
+              : "Edit Delivery Challan"}
           </h1>
           <p className="text-gray-600 mt-2">
-            {mode === 'create' 
-              ? 'Create a new delivery challan for your products'
-              : 'Update delivery challan details'
-            }
+            {mode === "create"
+              ? "Create a new delivery challan for your products"
+              : "Update delivery challan details"}
           </p>
         </div>
       </div>
@@ -383,7 +406,7 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
             <Calendar className="h-5 w-5 text-blue-600" />
             Basic Information
           </h2>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -392,7 +415,12 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               <input
                 type="text"
                 value={formData.challanNumber}
-                onChange={(e) => setFormData(prev => ({ ...prev, challanNumber: e.target.value }))}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    challanNumber: e.target.value,
+                  }))
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               />
@@ -405,7 +433,12 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               <input
                 type="date"
                 value={formData.challanDate}
-                onChange={(e) => setFormData(prev => ({ ...prev, challanDate: e.target.value }))}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    challanDate: e.target.value,
+                  }))
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               />
@@ -417,8 +450,13 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               </label>
               <input
                 type="text"
-                value={formData.referenceNumber || ''}
-                onChange={(e) => setFormData(prev => ({ ...prev, referenceNumber: e.target.value }))}
+                value={formData.referenceNumber || ""}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    referenceNumber: e.target.value,
+                  }))
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 placeholder="DC reference number"
               />
@@ -444,8 +482,8 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
                   type="radio"
                   name="referenceType"
                   value="none"
-                  checked={referenceType === 'none'}
-                  onChange={() => handleReferenceChange('none')}
+                  checked={referenceType === "none"}
+                  onChange={() => handleReferenceChange("none")}
                   className="mr-2"
                 />
                 Direct (No Reference)
@@ -455,8 +493,8 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
                   type="radio"
                   name="referenceType"
                   value="po"
-                  checked={referenceType === 'po'}
-                  onChange={() => handleReferenceChange('po')}
+                  checked={referenceType === "po"}
+                  onChange={() => handleReferenceChange("po")}
                   className="mr-2"
                 />
                 From Purchase Order
@@ -466,8 +504,8 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
                   type="radio"
                   name="referenceType"
                   value="quotation"
-                  checked={referenceType === 'quotation'}
-                  onChange={() => handleReferenceChange('quotation')}
+                  checked={referenceType === "quotation"}
+                  onChange={() => handleReferenceChange("quotation")}
                   className="mr-2"
                 />
                 From Quotation
@@ -477,19 +515,19 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Reference Selection */}
-            {referenceType === 'po' && (
+            {referenceType === "po" && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Purchase Order *
                 </label>
                 <select
-                  value={formData.purchaseOrderId || ''}
-                  onChange={(e) => handleReferenceChange('po', e.target.value)}
+                  value={formData.purchaseOrderId || ""}
+                  onChange={(e) => handleReferenceChange("po", e.target.value)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  required={referenceType === 'po'}
+                  required={referenceType === "po"}
                 >
                   <option value="">Select Purchase Order</option>
-                  {purchaseOrders.map(po => (
+                  {purchaseOrders.map((po) => (
                     <option key={po.id} value={po.id}>
                       {po.poNumber} - {po.client.clientName} (${po.grandTotal})
                     </option>
@@ -498,28 +536,31 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               </div>
             )}
 
-            {referenceType === 'quotation' && (
+            {referenceType === "quotation" && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Quotation *
                 </label>
                 <select
-                  value={formData.quotationId || ''}
-                  onChange={(e) => handleReferenceChange('quotation', e.target.value)}
+                  value={formData.quotationId || ""}
+                  onChange={(e) =>
+                    handleReferenceChange("quotation", e.target.value)
+                  }
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  required={referenceType === 'quotation'}
+                  required={referenceType === "quotation"}
                 >
                   <option value="">Select Quotation</option>
-                  {quotations.map(quote => (
+                  {quotations.map((quote) => (
                     <option key={quote.id} value={quote.id}>
-                      {quote.quoteNo} - {quote.client.clientName} (${quote.grandTotal})
+                      {quote.quoteNo} - {quote.client.clientName} ($
+                      {quote.grandTotal})
                     </option>
                   ))}
                 </select>
               </div>
             )}
 
-            {referenceType === 'none' && (
+            {referenceType === "none" && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Client *
@@ -531,7 +572,7 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
                   required
                 >
                   <option value="">Select Client</option>
-                  {clients.map(client => (
+                  {clients.map((client) => (
                     <option key={client.id} value={client.id}>
                       {client.clientName} - {client.city}
                     </option>
@@ -547,8 +588,13 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               </label>
               <input
                 type="date"
-                value={formData.orderDate || ''}
-                onChange={(e) => setFormData(prev => ({ ...prev, orderDate: e.target.value }))}
+                value={formData.orderDate || ""}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    orderDate: e.target.value,
+                  }))
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
@@ -557,16 +603,18 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
           {/* Client Information Display */}
           {formData.clientName && (
             <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-              <h3 className="text-sm font-medium text-gray-700 mb-2">Client Details</h3>
+              <h3 className="text-sm font-medium text-gray-700 mb-2">
+                Client Details
+              </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
                 <div>
                   <strong>Name:</strong> {formData.clientName}
                 </div>
                 <div>
-                  <strong>Contact:</strong> {formData.clientContact || 'N/A'}
+                  <strong>Contact:</strong> {formData.clientContact || "N/A"}
                 </div>
                 <div className="md:col-span-2">
-                  <strong>Address:</strong> {formData.clientAddress || 'N/A'}
+                  <strong>Address:</strong> {formData.clientAddress || "N/A"}
                 </div>
               </div>
             </div>
@@ -587,7 +635,17 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               </label>
               <select
                 value={formData.dispatchMethod}
-                onChange={(e) => setFormData(prev => ({ ...prev, dispatchMethod: e.target.value as any }))}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    dispatchMethod: e.target.value as
+                      | "SELF"
+                      | "CARGO"
+                      | "DAEWOO"
+                      | "TCS"
+                      | "CUSTOM_TRANSPORT",
+                  }))
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               >
@@ -605,8 +663,13 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               </label>
               <input
                 type="date"
-                value={formData.dispatchDate || ''}
-                onChange={(e) => setFormData(prev => ({ ...prev, dispatchDate: e.target.value }))}
+                value={formData.dispatchDate || ""}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    dispatchDate: e.target.value,
+                  }))
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
@@ -617,7 +680,12 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               </label>
               <textarea
                 value={formData.deliveryAddress}
-                onChange={(e) => setFormData(prev => ({ ...prev, deliveryAddress: e.target.value }))}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    deliveryAddress: e.target.value,
+                  }))
+                }
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 rows={3}
                 required
@@ -631,8 +699,13 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               </label>
               <input
                 type="date"
-                value={formData.deliveryDate || ''}
-                onChange={(e) => setFormData(prev => ({ ...prev, deliveryDate: e.target.value }))}
+                value={formData.deliveryDate || ""}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    deliveryDate: e.target.value,
+                  }))
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
@@ -643,8 +716,13 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               </label>
               <input
                 type="time"
-                value={formData.deliveryTime || ''}
-                onChange={(e) => setFormData(prev => ({ ...prev, deliveryTime: e.target.value }))}
+                value={formData.deliveryTime || ""}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    deliveryTime: e.target.value,
+                  }))
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
@@ -655,8 +733,13 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               </label>
               <input
                 type="text"
-                value={formData.deliveredBy || ''}
-                onChange={(e) => setFormData(prev => ({ ...prev, deliveredBy: e.target.value }))}
+                value={formData.deliveredBy || ""}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    deliveredBy: e.target.value,
+                  }))
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 placeholder="Name of person delivering"
               />
@@ -668,8 +751,13 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
               </label>
               <input
                 type="text"
-                value={formData.receivedBy || ''}
-                onChange={(e) => setFormData(prev => ({ ...prev, receivedBy: e.target.value }))}
+                value={formData.receivedBy || ""}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    receivedBy: e.target.value,
+                  }))
+                }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 placeholder="Name of person receiving"
               />
@@ -698,7 +786,10 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
           {formData.items.length > 0 ? (
             <div className="space-y-4">
               {formData.items.map((item) => (
-                <div key={item.id} className="border border-gray-200 rounded-lg p-4">
+                <div
+                  key={item.id}
+                  className="border border-gray-200 rounded-lg p-4"
+                >
                   <div className="flex justify-between items-start">
                     <div className="flex-1">
                       <h4 className="text-lg font-medium text-gray-900">
@@ -733,7 +824,12 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
                         type="number"
                         min="1"
                         value={item.quantity}
-                        onChange={(e) => updateItemQuantity(item.id!, parseInt(e.target.value) || 0)}
+                        onChange={(e) =>
+                          updateItemQuantity(
+                            item.id!,
+                            parseInt(e.target.value) || 0
+                          )
+                        }
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       />
                     </div>
@@ -745,12 +841,16 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
                       <input
                         type="text"
                         value={item.unit}
-                        onChange={(e) => setFormData(prev => ({
-                          ...prev,
-                          items: prev.items.map(i => 
-                            i.id === item.id ? { ...i, unit: e.target.value } : i
-                          )
-                        }))}
+                        onChange={(e) =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            items: prev.items.map((i) =>
+                              i.id === item.id
+                                ? { ...i, unit: e.target.value }
+                                : i
+                            ),
+                          }))
+                        }
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       />
                     </div>
@@ -764,7 +864,12 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
                         min="0"
                         step="0.01"
                         value={item.unitPrice}
-                        onChange={(e) => updateItemPrice(item.id!, parseFloat(e.target.value) || 0)}
+                        onChange={(e) =>
+                          updateItemPrice(
+                            item.id!,
+                            parseFloat(e.target.value) || 0
+                          )
+                        }
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       />
                     </div>
@@ -787,7 +892,9 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
           ) : (
             <div className="text-center py-12 border-2 border-dashed border-gray-300 rounded-lg">
               <MapPin className="mx-auto h-12 w-12 text-gray-400" />
-              <h3 className="mt-2 text-sm font-medium text-gray-900">No items added</h3>
+              <h3 className="mt-2 text-sm font-medium text-gray-900">
+                No items added
+              </h3>
               <p className="mt-1 text-sm text-gray-500">
                 Get started by adding products to this delivery challan.
               </p>
@@ -816,7 +923,11 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
             disabled={loading}
             className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? 'Saving...' : (mode === 'create' ? 'Create Delivery Challan' : 'Update Delivery Challan')}
+            {loading
+              ? "Saving..."
+              : mode === "create"
+              ? "Create Delivery Challan"
+              : "Update Delivery Challan"}
           </button>
         </div>
       </form>
@@ -825,7 +936,10 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
       {showProductSelector && (
         <div className="fixed inset-0 z-50 overflow-y-auto">
           <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-            <div className="fixed inset-0 transition-opacity" onClick={() => setShowProductSelector(false)}>
+            <div
+              className="fixed inset-0 transition-opacity"
+              onClick={() => setShowProductSelector(false)}
+            >
               <div className="absolute inset-0 bg-gray-500 opacity-75"></div>
             </div>
 
@@ -841,8 +955,18 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
                     className="text-gray-400 hover:text-gray-600"
                   >
                     <span className="sr-only">Close</span>
-                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    <svg
+                      className="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -868,12 +992,17 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
                       onClick={() => addProduct(product)}
                     >
                       <div className="flex-1">
-                        <h4 className="font-medium text-gray-900">{product.name}</h4>
+                        <h4 className="font-medium text-gray-900">
+                          {product.name}
+                        </h4>
                         {product.productCode && (
-                          <p className="text-sm text-gray-500">Code: {product.productCode}</p>
+                          <p className="text-sm text-gray-500">
+                            Code: {product.productCode}
+                          </p>
                         )}
                         <p className="text-sm text-gray-600">
-                          ${product.price} per {product.unit} • Stock: {product.stockQuantity}
+                          ${product.price} per {product.unit} • Stock:{" "}
+                          {product.stockQuantity}
                         </p>
                       </div>
                       <Plus className="h-5 w-5 text-blue-600" />
@@ -892,5 +1021,5 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
         </div>
       )}
     </div>
-  )
+  );
 }

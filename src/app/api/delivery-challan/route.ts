@@ -1,9 +1,40 @@
 // app/api/delivery-challans/route.ts
 import { NextRequest, NextResponse } from 'next/server'
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient, Prisma } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
+// Define interfaces for the request data
+interface DeliveryChallanItem {
+  productId: string
+  quantity: number
+  unit: string
+  unitPrice: number
+  totalPrice: number
+  description?: string
+}
+
+interface CreateDeliveryChallanData {
+  challanNumber: string
+  challanDate: string
+  orderDate?: string
+  orderNumber?: string
+  referenceNumber?: string
+  purchaseOrderId?: string
+  quotationId?: string
+  dispatchDate?: string
+  dispatchMethod: string
+  clientId: string
+  clientName: string
+  clientContact?: string
+  clientAddress?: string
+  deliveryAddress: string
+  deliveryDate?: string
+  deliveryTime?: string
+  deliveredBy?: string
+  receivedBy?: string
+  items: DeliveryChallanItem[]
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -13,10 +44,11 @@ export async function GET(request: NextRequest) {
     const dateFrom = searchParams.get('dateFrom')
     const dateTo = searchParams.get('dateTo')
 
-    const where: any = {}
+    // Use Prisma's type-safe where clause
+    const where: Prisma.DeliveryChallanWhereInput = {}
     
     if (status && status !== 'all') {
-      where.status = status
+      where.status = status as Prisma.EnumDeliveryChallanStatusFilter
     }
     
     if (clientId) {
@@ -72,7 +104,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const data = await request.json()
+    const data: CreateDeliveryChallanData = await request.json()
 
     // Validate required fields
     if (!data.clientId || !data.items || data.items.length === 0) {
@@ -82,8 +114,11 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Calculate total quantity
-    const totalQuantity = data.items.reduce((sum: number, item: any) => sum + item.quantity, 0)
+    // Calculate total quantity with proper typing
+    const totalQuantity = data.items.reduce(
+      (sum: number, item: DeliveryChallanItem) => sum + item.quantity, 
+      0
+    )
 
     const challan = await prisma.deliveryChallan.create({
       data: {
@@ -108,7 +143,7 @@ export async function POST(request: NextRequest) {
         totalQuantity,
         status: 'DRAFT',
         items: {
-          create: data.items.map((item: any) => ({
+          create: data.items.map((item: DeliveryChallanItem) => ({
             productId: item.productId,
             quantity: item.quantity,
             unit: item.unit,
@@ -139,6 +174,3 @@ export async function POST(request: NextRequest) {
     )
   }
 }
-
-
-

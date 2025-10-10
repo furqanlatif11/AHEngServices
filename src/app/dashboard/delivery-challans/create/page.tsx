@@ -527,7 +527,7 @@ export default function CreateDeliveryChallanPage() {
       })
 
       if (response.ok) {
-        const createdChallan = await response.json()
+        // const createdChallan = await response.json()
         router.push(`/dashboard/delivery-challans/`)
       } else {
         const error = await response.json()
