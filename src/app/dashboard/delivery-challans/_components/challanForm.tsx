@@ -132,7 +132,7 @@ export default function DeliveryChallanForm({ challanId, mode }: Props) {
       const [clientsRes, productsRes, poRes, quotationsRes] = await Promise.all(
         [
           fetch("/api/clients"),
-          fetch("/api/products"),
+          fetch("/api/products/create"),
           fetch("/api/purchase-orders"),
           fetch("/api/quotations"),
         ]
