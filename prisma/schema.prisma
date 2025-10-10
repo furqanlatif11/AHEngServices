@@ -181,7 +181,7 @@ model DeliveryChallan {
   notes               String?
   specialInstructions String?
   internalRemarks     String?
-  totalQuantity       Int                   @default(0)
+  totalQuantity       Int                   @default( 0)
   totalValue          Float                 @default(0)
   totalWeight         Float?
   createdAt           DateTime              @default(now())
@@ -218,7 +218,7 @@ model DeliveryChallanItem {
   inspectionNotes   String?
   createdAt         DateTime        @default(now())
   DeliveryChallan   DeliveryChallan @relation(fields: [deliveryChallanId], references: [id], onDelete: Cascade)
-  Product           Product         @relation(fields: [productId], references: [id])
+  product           Product         @relation(fields: [productId], references: [id])
 
   @@index([deliveryChallanId])
   @@index([productId])
