@@ -511,7 +511,7 @@ function EditPOModal({
   }>({
     poNumber: "",
     poDate: "",
-    status: PurchaseOrderStatus.APPROVED,
+    status: PurchaseOrderStatus.COMPLETED,
     description: "",
     deliveryDate: "",
     subTotal: 0,
@@ -535,7 +535,7 @@ function EditPOModal({
       const initialData = {
         poNumber: po.poNumber || "",
         poDate: formatDateForInput(po.poDate),
-        status: po.status, // ✅ now compatible
+        status: po.status as PurchaseOrderStatus,
         description: po.description || "",
         deliveryDate: formatDateForInput(po.deliveryDate),
         subTotal: po.subTotal || 0,

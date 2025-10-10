@@ -133,7 +133,7 @@ export default function PurchaseOrdersPage() {
                 onCreated={(po) => {
                   const client = clients.find(c => c.id === po.clientId);
                   if (!client) return;
-                  setPurchaseOrders((prev) => [{...po, client, poDate: new Date(po.poDate).toISOString(), createdAt: new Date(po.createdAt).toISOString()}, ...prev]);
+                  setPurchaseOrders((prev) => [{...po, client, poDate: new Date(po.poDate).toISOString(), createdAt: new Date(po.createdAt).toISOString(), status: po.status as "PENDING" | "APPROVED" | "REJECTED" | "COMPLETED"}, ...prev]);
                 }}
               />
             </div>
