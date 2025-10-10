@@ -1,15 +1,15 @@
 // app/api/delivery-challan/[id]/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import { PrismaClient, Prisma } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
-interface DeliveryChallanItemUpdate {
-  id?: string;
-  productId: string;
-  quantity: number | string;
-  unit: string;
-  description?: string | null;
-}
+// interface DeliveryChallanItemUpdate {
+//   id?: string;
+//   productId: string;
+//   quantity: number | string;
+//   unit: string;
+//   description?: string | null;
+// }
 // interface DeliveryChallanUpdateInput {
 //   challanNumber: string
 //   challanDate?: string
