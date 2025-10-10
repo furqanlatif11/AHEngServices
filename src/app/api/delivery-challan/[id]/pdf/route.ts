@@ -1,36 +1,47 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { PrismaClient, DeliveryChallan, DeliveryChallanItem, Client, Product } from '@prisma/client'
+import { NextRequest, NextResponse } from "next/server";
+import {
+  PrismaClient,
+  DeliveryChallan,
+  DeliveryChallanItem,
+  Client,
+  Product,
+} from "@prisma/client";
 
-const prisma = new PrismaClient()
+const prisma = new PrismaClient();
 
 // Define the complete type for the challan with all relations
 type DeliveryChallanWithRelations = DeliveryChallan & {
-  client: Client | null
+  client: Client | null;
   purchaseOrder: {
-    id: string
-    poNumber: string
-    poDate: Date
-    grandTotal: number
-  } | null
+    id: string;
+    poNumber: string;
+    poDate: Date;
+    grandTotal: number;
+  } | null;
   quotation: {
-    id: string
-    quoteNo: string
-    quoteDate: Date
-    grandTotal: number
-  } | null
+    id: string;
+    quoteNo: string;
+    quoteDate: Date;
+    grandTotal: number;
+  } | null;
   items: (DeliveryChallanItem & {
-    product: Product
-  })[]
-}
+    product: Product;
+  })[];
+};
 
 // ✅ Change params type to Promise
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } } // <-- use non-Promise params
+  context: { params: Promise<{ id?: string | string[] | undefined }> } // match Next generated
 ) {
   try {
-    const { id } = params // <-- no await
-
+    // params is a Promise in the generated types; await it to get the real params object
+    const resolvedParams = await context.params;
+    const rawId = resolvedParams?.id;
+    const id = Array.isArray(rawId) ? rawId[0] : rawId;
+    if (!id) {
+      return NextResponse.json({ error: "Missing id" }, { status: 400 });
+    }
     const challan = await prisma.deliveryChallan.findUnique({
       where: { id },
       include: {
@@ -57,33 +68,44 @@ export async function GET(
           },
         },
       },
-    })
+    });
 
     if (!challan) {
-      return NextResponse.json({ error: "Delivery challan not found" }, { status: 404 })
+      return NextResponse.json(
+        { error: "Delivery challan not found" },
+        { status: 404 }
+      );
     }
 
-    const pdfContent = generateDeliveryChallanPDF(challan)
+    const pdfContent = generateDeliveryChallanPDF(challan);
 
     return new NextResponse(new Uint8Array(pdfContent), {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="delivery-challan-${challan.challanNumber}.pdf"`,
       },
-    })
- } catch (error) {
-    console.error("[v0] Error generating delivery challan PDF:", error)
-    return NextResponse.json({ error: "Failed to generate PDF" }, { status: 500 })
+    });
+  } catch (error) {
+    console.error("[v0] Error generating delivery challan PDF:", error);
+    return NextResponse.json(
+      { error: "Failed to generate PDF" },
+      { status: 500 }
+    );
   }
 }
 
 // Helper function to generate PDF content with proper typing
-function generateDeliveryChallanPDF(challan: DeliveryChallanWithRelations): Buffer {
+function generateDeliveryChallanPDF(
+  challan: DeliveryChallanWithRelations
+): Buffer {
   // Calculate total value
-  const totalValue = challan.items.reduce((sum: number, item: DeliveryChallanItem & { product: Product }) => {
-    return sum + Number(item.totalPrice)
-  }, 0)
-  
+  const totalValue = challan.items.reduce(
+    (sum: number, item: DeliveryChallanItem & { product: Product }) => {
+      return sum + Number(item.totalPrice);
+    },
+    0
+  );
+
   const htmlContent = `
     <!DOCTYPE html>
     <html>
@@ -106,11 +128,17 @@ function generateDeliveryChallanPDF(challan: DeliveryChallanWithRelations): Buff
       </div>
       
       <div class="info-section">
-        <p><strong>Date:</strong> ${new Date(challan.challanDate).toLocaleDateString()}</p>
+        <p><strong>Date:</strong> ${new Date(
+          challan.challanDate
+        ).toLocaleDateString()}</p>
         <p><strong>Client:</strong> ${challan.clientName}</p>
         <p><strong>Delivery Address:</strong> ${challan.deliveryAddress}</p>
         <p><strong>Dispatch Method:</strong> ${challan.dispatchMethod}</p>
-        ${challan.purchaseOrder ? `<p><strong>PO Number:</strong> ${challan.purchaseOrder.poNumber}</p>` : ''}
+        ${
+          challan.purchaseOrder
+            ? `<p><strong>PO Number:</strong> ${challan.purchaseOrder.poNumber}</p>`
+            : ""
+        }
       </div>
 
       <table class="table">
@@ -125,16 +153,20 @@ function generateDeliveryChallanPDF(challan: DeliveryChallanWithRelations): Buff
           </tr>
         </thead>
         <tbody>
-          ${challan.items.map((item: DeliveryChallanItem & { product: Product }) => `
+          ${challan.items
+            .map(
+              (item: DeliveryChallanItem & { product: Product }) => `
             <tr>
               <td>${item.product.name}</td>
-              <td>${item.description || '-'}</td>
+              <td>${item.description || "-"}</td>
               <td>${item.quantity}</td>
               <td>${item.unit}</td>
               <td>${Number(item.unitPrice).toFixed(2)}</td>
               <td>${Number(item.totalPrice).toFixed(2)}</td>
             </tr>
-          `).join('')}
+          `
+            )
+            .join("")}
         </tbody>
         <tfoot>
           <tr class="total-row">
@@ -146,12 +178,12 @@ function generateDeliveryChallanPDF(challan: DeliveryChallanWithRelations): Buff
       
       <div style="margin-top: 50px;">
         <div style="float: left; width: 45%;">
-          <p>Delivered By: ${challan.deliveredBy || '_________________'}</p>
+          <p>Delivered By: ${challan.deliveredBy || "_________________"}</p>
           <p>Signature: ___________________</p>
           <p>Date: ______________________</p>
         </div>
         <div style="float: right; width: 45%;">
-          <p>Received By: ${challan.receivedBy || '_________________'}</p>
+          <p>Received By: ${challan.receivedBy || "_________________"}</p>
           <p>Signature: ___________________</p>
           <p>Date: ______________________</p>
         </div>
@@ -159,9 +191,9 @@ function generateDeliveryChallanPDF(challan: DeliveryChallanWithRelations): Buff
       </div>
     </body>
     </html>
-  `
-  
+  `;
+
   // In a real implementation, you would convert this HTML to PDF
   // For now, returning the HTML as a placeholder
-  return Buffer.from(htmlContent)
+  return Buffer.from(htmlContent);
 }
