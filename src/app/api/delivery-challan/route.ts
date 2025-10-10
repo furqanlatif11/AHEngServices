@@ -39,7 +39,7 @@ interface CreateDeliveryChallanData {
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
-    const status = searchParams.get('status')
+    // const status = searchParams.get('status')
     const clientId = searchParams.get('clientId')
     const dateFrom = searchParams.get('dateFrom')
     const dateTo = searchParams.get('dateTo')
