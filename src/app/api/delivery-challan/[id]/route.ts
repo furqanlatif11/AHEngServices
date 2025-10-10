@@ -10,24 +10,24 @@ interface DeliveryChallanItemUpdate {
   unit: string
   description?: string | null
 }
-interface DeliveryChallanUpdateInput {
-  challanNumber: string
-  challanDate?: string
-  status: string
-  dispatchMethod: string
-  deliveryAddress: string
-  deliveredBy?: string | null
-  receivedBy?: string | null
-  deliveryTime?: string | null
-  referenceNumber?: string | null
-  orderNumber?: string | null
-  deliveryDate?: string | null
-  orderDate?: string | null
-  dispatchDate?: string | null
-  purchaseOrderId?: string | null
-  totalQuantity: number
-  items?: DeliveryChallanItemUpdate[]
-}
+// interface DeliveryChallanUpdateInput {
+//   challanNumber: string
+//   challanDate?: string
+//   status: string
+//   dispatchMethod: string
+//   deliveryAddress: string
+//   deliveredBy?: string | null
+//   receivedBy?: string | null
+//   deliveryTime?: string | null
+//   referenceNumber?: string | null
+//   orderNumber?: string | null
+//   deliveryDate?: string | null
+//   orderDate?: string | null
+//   dispatchDate?: string | null
+//   purchaseOrderId?: string | null
+//   totalQuantity: number
+//   items?: DeliveryChallanItemUpdate[]
+// }
 // GET single delivery challan by ID
 export async function GET(
   request: NextRequest,

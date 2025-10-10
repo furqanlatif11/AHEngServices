@@ -4,7 +4,8 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
-export async function GET(request: NextRequest) {
+// Change 'request' to '_request'
+export async function GET(_request: NextRequest) {
   try {
     // Get the current year and month for the challan number format
     const currentDate = new Date()
