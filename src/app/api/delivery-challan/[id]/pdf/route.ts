@@ -6,12 +6,18 @@ const prisma = new PrismaClient()
 // Define the complete type for the challan with all relations
 type DeliveryChallanWithRelations = DeliveryChallan & {
   client: Client | null
-  purchaseOrder: (PurchaseOrder & { grandTotal: number | null }) | null
-  quotation: (Quotation & { 
+  purchaseOrder: {
+    id: string
+    poNumber: string
+    poDate: Date
+    grandTotal: number
+  } | null
+  quotation: {
+    id: string
     quoteNo: string
     quoteDate: Date
     grandTotal: number
-  }) | null
+  } | null
   items: (DeliveryChallanItem & {
     product: Product
   })[]
@@ -19,12 +25,11 @@ type DeliveryChallanWithRelations = DeliveryChallan & {
 
 // ✅ Change params type to Promise
 export async function GET(
-  request: NextRequest, 
-  { params }: { params: Promise<{ id: string }> }
+  request: NextRequest,
+  { params }: { params: { id: string } } // <-- use non-Promise params
 ) {
   try {
-    // ✅ Await the params
-    const { id } = await params
+    const { id } = params // <-- no await
 
     const challan = await prisma.deliveryChallan.findUnique({
       where: { id },
@@ -60,13 +65,13 @@ export async function GET(
 
     const pdfContent = generateDeliveryChallanPDF(challan)
 
-    return new NextResponse(pdfContent, {
+    return new NextResponse(new Uint8Array(pdfContent), {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="delivery-challan-${challan.challanNumber}.pdf"`,
       },
     })
-  } catch (error) {
+ } catch (error) {
     console.error("[v0] Error generating delivery challan PDF:", error)
     return NextResponse.json({ error: "Failed to generate PDF" }, { status: 500 })
   }
