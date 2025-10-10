@@ -189,7 +189,7 @@ model DeliveryChallan {
   client              Client                @relation(fields: [clientId], references: [id])
   purchaseOrder       PurchaseOrder?        @relation(fields: [purchaseOrderId], references: [id])
   quotation           Quotation?            @relation(fields: [quotationId], references: [id])
-  DeliveryChallanItem DeliveryChallanItem[]
+  items DeliveryChallanItem[]
 
   @@index([challanDate])
   @@index([challanNumber])
