@@ -17,10 +17,14 @@ type DeliveryChallanWithRelations = DeliveryChallan & {
   })[]
 }
 
-// app/api/delivery-challans/[id]/pdf/route.ts
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+// ✅ Change params type to Promise
+export async function GET(
+  request: NextRequest, 
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
-    const { id } = params
+    // ✅ Await the params
+    const { id } = await params
 
     const challan = await prisma.deliveryChallan.findUnique({
       where: { id },
