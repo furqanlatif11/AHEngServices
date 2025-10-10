@@ -47,9 +47,9 @@ export async function GET(request: NextRequest) {
     // Use Prisma's type-safe where clause
     const where: Prisma.DeliveryChallanWhereInput = {}
     
-    if (status && status !== 'all') {
-      where.status = status as Prisma.EnumDeliveryChallanStatusFilter
-    }
+    // if (status && status !== 'all') {
+    //   where.status = status as Prisma.EnumDeliveryChallanStatusFilter
+    // }
     
     if (clientId) {
       where.clientId = clientId
@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
         purchaseOrderId: data.purchaseOrderId || null,
         quotationId: data.quotationId || null,
         dispatchDate: data.dispatchDate ? new Date(data.dispatchDate) : null,
-        dispatchMethod: data.dispatchMethod,
+        // dispatchMethod: data.dispatchMethod,
         clientId: data.clientId,
         clientName: data.clientName,
         clientContact: data.clientContact,
@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
         deliveredBy: data.deliveredBy,
         receivedBy: data.receivedBy,
         totalQuantity,
-        status: 'DRAFT',
+        // status: 'DRAFT',
         items: {
           create: data.items.map((item: DeliveryChallanItem) => ({
             productId: item.productId,
