@@ -185,7 +185,7 @@ model DeliveryChallan {
   totalValue          Float                 @default(0)
   totalWeight         Float?
   createdAt           DateTime              @default(now())
-  updatedAt           DateTime
+  updatedAt           DateTime              @updatedAt  // ← Add @updatedAt here
   client              Client                @relation(fields: [clientId], references: [id])
   purchaseOrder       PurchaseOrder?        @relation(fields: [purchaseOrderId], references: [id])
   quotation           Quotation?            @relation(fields: [quotationId], references: [id])
