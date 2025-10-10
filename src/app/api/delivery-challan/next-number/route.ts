@@ -1,11 +1,10 @@
 // app/api/delivery-challans/next-number/route.ts
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
-// Change 'request' to '_request'
-export async function GET(_request: NextRequest) {
+export async function GET() {
   try {
     // Get the current year and month for the challan number format
     const currentDate = new Date()
