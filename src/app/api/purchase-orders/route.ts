@@ -249,8 +249,10 @@ export async function POST(req: Request) {
         status: status as PurchaseOrderStatus,
         // Create attachments
         attachments: attachments.length > 0 ? {
+          
           create: attachments.map((url: string) => ({
             url: url.trim(),
+            filename: url.split('/').pop() || 'attachment', // Use URL part as filename if name not provided
           })),
         } : undefined,
         // Create payments
