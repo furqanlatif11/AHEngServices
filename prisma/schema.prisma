@@ -187,8 +187,8 @@ model DeliveryChallan {
   createdAt           DateTime              @default(now())
   updatedAt           DateTime
   client              Client                @relation(fields: [clientId], references: [id])
-  PurchaseOrder       PurchaseOrder?        @relation(fields: [purchaseOrderId], references: [id])
-  Quotation           Quotation?            @relation(fields: [quotationId], references: [id])
+  purchaseOrder       PurchaseOrder?        @relation(fields: [purchaseOrderId], references: [id])
+  quotation           Quotation?            @relation(fields: [quotationId], references: [id])
   DeliveryChallanItem DeliveryChallanItem[]
 
   @@index([challanDate])
