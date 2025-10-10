@@ -30,51 +30,36 @@ type DeliveryChallanWithRelations = DeliveryChallan & {
 };
 
 // ✅ Change params type to Promise
-export async function GET(
-  request: NextRequest,
-  context: { params: Promise<{ id?: string | string[] | undefined }> } // match Next generated
-) {
+export async function GET(request: NextRequest, context: unknown) {
   try {
-    // params is a Promise in the generated types; await it to get the real params object
-    const resolvedParams = await context.params;
+    // Support both shapes: params may be a Promise or a plain object depending on Next's generated types.
+    const paramsMaybe = (context as { params?: unknown } | undefined)?.params;
+    const resolvedParams = (await Promise.resolve(paramsMaybe)) as
+      | { id?: string | string[] | undefined }
+      | undefined;
+
     const rawId = resolvedParams?.id;
     const id = Array.isArray(rawId) ? rawId[0] : rawId;
     if (!id) {
       return NextResponse.json({ error: "Missing id" }, { status: 400 });
     }
+
     const challan = await prisma.deliveryChallan.findUnique({
       where: { id },
       include: {
         client: true,
         purchaseOrder: {
-          select: {
-            id: true,
-            poNumber: true,
-            poDate: true,
-            grandTotal: true,
-          },
+          select: { id: true, poNumber: true, poDate: true, grandTotal: true },
         },
         quotation: {
-          select: {
-            id: true,
-            quoteNo: true,
-            quoteDate: true,
-            grandTotal: true,
-          },
+          select: { id: true, quoteNo: true, quoteDate: true, grandTotal: true },
         },
-        items: {
-          include: {
-            product: true,
-          },
-        },
+        items: { include: { product: true } },
       },
     });
 
     if (!challan) {
-      return NextResponse.json(
-        { error: "Delivery challan not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Delivery challan not found" }, { status: 404 });
     }
 
     const pdfContent = generateDeliveryChallanPDF(challan);
@@ -87,10 +72,7 @@ export async function GET(
     });
   } catch (error) {
     console.error("[v0] Error generating delivery challan PDF:", error);
-    return NextResponse.json(
-      { error: "Failed to generate PDF" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Failed to generate PDF" }, { status: 500 });
   }
 }
 
