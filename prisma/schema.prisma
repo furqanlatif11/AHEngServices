@@ -204,7 +204,7 @@ model DeliveryChallanItem {
   productId         String
   quantity          Int?
   unit              String          @default("Nos")
-  unitPrice         Float?
+  unitPrice         Float?          
   totalPrice        Float?
   description       String?
   itemCondition     String?         @default("New")

@@ -553,9 +553,8 @@ export default function CreateDeliveryChallanPage() {
     const itemErrors = formData.items.some(
       (item) =>
         !item.quantity ||
-        item.quantity <= 0 ||
-        !item.unitPrice ||
-        item.unitPrice < 0
+        item.quantity <= 0
+       
     );
 
     if (itemErrors) {
@@ -1171,7 +1170,7 @@ export default function CreateDeliveryChallanPage() {
                         placeholder="e.g., Nos, Kg, Meter"
                       />
                     </div>
-                     <div >
+                     <div className="hidden">
                       <label className="block text-sm font-medium text-gray-700 mb-1">
                         Unit Price *
                       </label>
@@ -1182,8 +1181,7 @@ export default function CreateDeliveryChallanPage() {
                         value={item.unitPrice}
                         onChange={(e) => updateItemPrice(item.id!, parseFloat(e.target.value) || 1)}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        required
-                        
+                        disabled
                       />
                     </div>
 
