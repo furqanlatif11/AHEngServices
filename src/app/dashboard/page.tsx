@@ -87,8 +87,11 @@ export default function DashboardPage() {
   const { quotations, loading } = useQuotations();
   const [products, setProducts] = useState<Product[]>([]);
   const [clients, setClients] = useState<Client[]>([]);
+  const [purchaseOrders, setPurchaseOrders] = useState<Client[]>([]);
   const [loadingProducts, setLoadingProducts] = useState(false);
   const [loadingClients, setLoadingClients] = useState(false);
+  const [loadingPurchaseOrders, setLoadingPurchaseOrders] = useState(false);
+
 
   // Enhanced UI states
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -149,9 +152,24 @@ export default function DashboardPage() {
     }
   };
 
+    const fetchPurchaseOrders = async () => {
+    setLoadingPurchaseOrders(true);
+    try {
+      const res = await fetch("/api/purchase-orders");
+      if (!res.ok) throw new Error("Failed to fetch purchase orders");
+      const data: Client[] = await res.json();
+      setPurchaseOrders(data);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoadingClients(false);
+    }
+  };
+
   useEffect(() => {
     fetchProducts();
     fetchClients();
+    fetchPurchaseOrders();
   }, []);
 
   // Enhanced calculations
@@ -223,7 +241,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Enhanced Stats Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
           {/* Total Revenue */}
           {/* <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 text-white shadow-lg hover:shadow-xl transition-shadow">
@@ -287,6 +305,20 @@ export default function DashboardPage() {
             <div className="mt-4">
               <h3 className="text-sm font-medium text-purple-100">Active Clients</h3>
               <p className="text-5xl font-bold mt-1">{loadingClients ? "..." : clients.length}</p>
+            </div>
+          </div>
+
+           {/* Purchase Orders */}
+          <div className="bg-gradient-to-br from-blue-800 to-blue-900 rounded-2xl p-6 text-white shadow-lg hover:shadow-xl transition-shadow">
+            <div className="flex items-center justify-between">
+              <div className="p-3 bg-white/20 rounded-xl">
+                <Users size={24} />
+              </div>
+              <TrendingUp size={20} className="text-purple-200" />
+            </div>
+            <div className="mt-4">
+              <h3 className="text-sm font-medium text-purple-100">Purchase Orders</h3>
+              <p className="text-5xl font-bold mt-1">{ purchaseOrders.length}</p>
             </div>
           </div>
         </div>

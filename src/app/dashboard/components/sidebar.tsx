@@ -11,6 +11,7 @@ import {
   File,
   User,
   Plus,
+  Truck,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,9 +19,9 @@ import { usePathname } from "next/navigation";
 const menuItems = [
   { name: "Dashboard", href: ["/dashboard"], icon: LayoutDashboard },
   { name: "Products", href: ["/dashboard/products"], icon: Package },
-  { name: "Purchase Orders", href: ["/dashboard/purchase-orders"], icon: File },
-  { name: "Delivery Challans", href: ["/dashboard/delivery-challans"], icon: FileText },
   { name: "Quotations", href: ["/dashboard/quotations", "/dashboard/quotations/all-quotations"], icon: FileText },
+  { name: "Purchase Orders", href: ["/dashboard/purchase-orders"], icon: File },
+  { name: "Delivery Challans", href: ["/dashboard/delivery-challans"], icon: Truck },
   { name: "Clients", href: ["/dashboard/clients"], icon: User },
   { name: "Add Puchase Order", href: ["/dashboard/purchase-orders/create"], icon: Plus },
   { name: "Create New Quotation", href: ["/dashboard/quotations/create-quotation"], icon: Plus },
@@ -62,7 +63,7 @@ export default function Sidebar() {
                   collapsed ? "justify-center" : "space-x-2",
                   isActive
                     ? "bg-blue-100 text-blue-700 font-normal"
-                    : "hover:bg-gray-100 hover:text-black"
+                    : "hover:bg-blue-100 hover:text-blue-700"
                 )}
               >
                 <item.icon
