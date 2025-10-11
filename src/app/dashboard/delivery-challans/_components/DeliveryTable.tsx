@@ -2,7 +2,7 @@
 
 import { Eye, Edit, Trash2, Truck, Plus } from 'lucide-react'
 import Link from 'next/link'
-import { DeliveryChallan, statusColors, dispatchMethodLabels } from '@/types'
+import { DeliveryChallan, dispatchMethodLabels } from '@/types'
 
 interface DeliveryTableProps {
   challans: DeliveryChallan[]
