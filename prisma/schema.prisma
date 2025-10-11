@@ -28,8 +28,8 @@ model Product {
   condition           String?
   location            String?
   supplier            String?
-  productCode         String?               @unique
   stockQuantity       Int                   @default(0)
+  productCode         String?               @unique
   unit                String                @default("Nos")
   DeliveryChallanItem DeliveryChallanItem[]
   quotationItems      QuotationItem[]
@@ -152,7 +152,7 @@ model Payment {
 }
 
 model DeliveryChallan {
- id                  String                @id @default(uuid())  // ← Add default
+  id                  String                @id @default(uuid())
   challanNumber       String                @unique
   challanDate         DateTime              @default(now())
   orderDate           DateTime?
@@ -181,15 +181,15 @@ model DeliveryChallan {
   notes               String?
   specialInstructions String?
   internalRemarks     String?
-  totalQuantity       Int                   @default( 0)
+  totalQuantity       Int                   @default(0)
   totalValue          Float                 @default(0)
   totalWeight         Float?
   createdAt           DateTime              @default(now())
-  updatedAt           DateTime              @updatedAt  // ← Add @updatedAt here
+  updatedAt           DateTime              @updatedAt
   client              Client                @relation(fields: [clientId], references: [id])
   purchaseOrder       PurchaseOrder?        @relation(fields: [purchaseOrderId], references: [id])
   quotation           Quotation?            @relation(fields: [quotationId], references: [id])
-  items DeliveryChallanItem[]
+  items               DeliveryChallanItem[]
 
   @@index([challanDate])
   @@index([challanNumber])
@@ -199,7 +199,7 @@ model DeliveryChallan {
 }
 
 model DeliveryChallanItem {
-  id                String          @id @default(uuid())  // ← Add default
+  id                String          @id @default(uuid())
   deliveryChallanId String
   productId         String
   quantity          Int?
@@ -225,15 +225,15 @@ model DeliveryChallanItem {
 }
 
 enum PurchaseOrderStatus {
-  APPROVED        // ← Keep old value
-  REJECTED        // ← Keep old value
   PENDING
+  APPROVED
+  REJECTED
+  COMPLETED
   CONFIRMED
   IN_PROGRESS
   READY_FOR_DISPATCH
   DISPATCHED
   DELIVERED
-  COMPLETED
   CANCELLED
 }
 
