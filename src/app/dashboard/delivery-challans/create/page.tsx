@@ -475,21 +475,21 @@ export default function CreateDeliveryChallanPage() {
     }));
   };
 
-  const updateItemPrice = (itemId: string, unitPrice: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      items: prev.items.map((item) => {
-        if (item.id === itemId) {
-          return {
-            ...item,
-            unitPrice,
-            totalPrice: item.quantity * unitPrice,
-          };
-        }
-        return item;
-      }),
-    }));
-  };
+  // const updateItemPrice = (itemId: string, unitPrice: number) => {
+  //   setFormData((prev) => ({
+  //     ...prev,
+  //     items: prev.items.map((item) => {
+  //       if (item.id === itemId) {
+  //         return {
+  //           ...item,
+  //           unitPrice,
+  //           totalPrice: item.quantity * unitPrice,
+  //         };
+  //       }
+  //       return item;
+  //     }),
+  //   }));
+  // };
 
   const updateItemUnit = (itemId: string, unit: string) => {
     setFormData((prev) => ({
@@ -613,10 +613,10 @@ export default function CreateDeliveryChallanPage() {
       )
     : [];
 
-  const totalValue = formData.items.reduce(
-    (sum, item) => sum + item.totalPrice,
-    0
-  );
+  // const totalValue = formData.items.reduce(
+  //   (sum, item) => sum + item.totalPrice,
+  //   0
+  // );
 
   return (
     <div className="container mx-auto px-4 py-4">
