@@ -475,21 +475,21 @@ export default function CreateDeliveryChallanPage() {
     }));
   };
 
-  // const updateItemPrice = (itemId: string, unitPrice: number) => {
-  //   setFormData((prev) => ({
-  //     ...prev,
-  //     items: prev.items.map((item) => {
-  //       if (item.id === itemId) {
-  //         return {
-  //           ...item,
-  //           unitPrice,
-  //           totalPrice: item.quantity * unitPrice,
-  //         };
-  //       }
-  //       return item;
-  //     }),
-  //   }));
-  // };
+  const updateItemPrice = (itemId: string, unitPrice: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      items: prev.items.map((item) => {
+        if (item.id === itemId) {
+          return {
+            ...item,
+            unitPrice,
+            totalPrice: item.quantity * unitPrice,
+          };
+        }
+        return item;
+      }),
+    }));
+  };
 
   const updateItemUnit = (itemId: string, unit: string) => {
     setFormData((prev) => ({
@@ -1171,6 +1171,33 @@ export default function CreateDeliveryChallanPage() {
                         placeholder="e.g., Nos, Kg, Meter"
                       />
                     </div>
+                     <div className="hidden">
+                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Unit Price *
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        step="1"
+                        value={item.unitPrice}
+                        onChange={(e) => updateItemPrice(item.id!, parseFloat(e.target.value) || 1)}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        required
+                        disabled
+                      />
+                    </div>
+
+                    <div className="hidden">
+                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Total Price
+                      </label>
+                      <input
+                        type="number"
+                        value={item.totalPrice}
+                        readOnly
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700"
+                      />
+                    </div>
 
                     {/* Stock */}
                     <div className="md:col-span-1">
@@ -1221,7 +1248,7 @@ export default function CreateDeliveryChallanPage() {
         {/* Form Actions */}
         <div className="flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-4">
           <Link
-            href="/delivery-challans"
+            href="/dashboard/delivery-challans"
             className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors text-center"
           >
             Cancel
