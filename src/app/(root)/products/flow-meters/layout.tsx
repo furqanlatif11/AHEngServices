@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
-    icon: "/assets/images/Favicon_AHE.svg",
+    icon: "/assets/images/favicon_AHE_N.png",
   },
   alternates: {
     canonical: "https://ahengineeringservices.com/products/flow-meters",

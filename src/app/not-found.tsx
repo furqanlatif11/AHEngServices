@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <main className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-6 text-center">
       <Image
-        src="/assets/images/Favicon_AHE.svg"
+        src="/assets/images/favicon_AHE_N.png"
         alt="A. H. Engineering Services"
         width={64}
         height={64}
