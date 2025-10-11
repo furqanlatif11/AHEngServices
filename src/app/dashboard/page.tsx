@@ -318,7 +318,7 @@ export default function DashboardPage() {
             </div>
             <div className="mt-4">
               <h3 className="text-sm font-medium text-purple-100">Purchase Orders</h3>
-              <p className="text-5xl font-bold mt-1">{ purchaseOrders.length}</p>
+              <p className="text-5xl font-bold mt-1">{ loadingPurchaseOrders ? "..." : purchaseOrders.length}</p>
             </div>
           </div>
         </div>
