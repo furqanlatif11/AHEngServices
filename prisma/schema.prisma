@@ -202,10 +202,10 @@ model DeliveryChallanItem {
   id                String          @id @default(uuid())  // ← Add default
   deliveryChallanId String
   productId         String
-  quantity          Int
+  quantity          Int?
   unit              String          @default("Nos")
-  unitPrice         Float
-  totalPrice        Float
+  unitPrice         Float?
+  totalPrice        Float?
   description       String?
   itemCondition     String?         @default("New")
   serialNumbers     String?

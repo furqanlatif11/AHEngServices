@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     canonical: "https://ahengineeringservices.com/products/gauges",
   },
   icons: {
-    icon: "/assets/images/Favicon_AHE.svg",
+    icon: "/assets/images/favicon_AHE_N.png",
   },
 };
 
