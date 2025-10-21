@@ -11,16 +11,19 @@ interface Quotation {
   grandTotal: number;
   status: string;
   createdAt: string;
+  
 }
+type TimeFilterType = "all" | "today" | "week" | "month";
 
 interface QuotationsSectionProps {
   quotations: Quotation[];
   loading: boolean;
+  
 }
 
 export function QuotationsSection({ quotations, loading }: QuotationsSectionProps) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [timeFilter, setTimeFilter] = useState<'all' | 'today' | 'week' | 'month'>('all');
+  const [timeFilter, setTimeFilter] = useState<TimeFilterType>("all");
 
   const filteredQuotations = quotations.filter(q => {
     const matchesSearch = q.quoteTo.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -81,7 +84,7 @@ export function QuotationsSection({ quotations, loading }: QuotationsSectionProp
           </div>
           <select
             value={timeFilter}
-            onChange={(e) => setTimeFilter(e.target.value as any)}
+            onChange={(e) => setTimeFilter(e.target.value as TimeFilterType)}
             className="px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             <option value="all">All Time</option>
