@@ -105,7 +105,7 @@ export default function DashboardPage() {
     (q) => q.status !== "approved"
   ).length;
   const inStockProducts = products.filter((p) => p.inStock).length;
-  const outOfStockProducts = products.filter((p) => !p.inStock).length;
+  // const outOfStockProducts = products.filter((p) => !p.inStock).length;
 
   return (
     <div className="min-h-screen bg-gray-50">
