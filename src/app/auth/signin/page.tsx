@@ -29,7 +29,14 @@ export default function SignInPage() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-secondaryBlue px-4">
+   <div
+  className="flex items-center justify-center min-h-screen  bg-cover bg-center bg-no-repeat px-4"
+  style={{
+    backgroundImage: "url('/assets/images/authBackground.png')",
+    backgroundBlendMode: "overlay", // optional for better text contrast
+  }}
+>
+
       <div className="bg-white rounded-2xl shadow-lg w-full max-w-md p-8 border border-gray-200">
         {/* Logo */}
         <div className="flex justify-center mb-6">
