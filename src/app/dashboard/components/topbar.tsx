@@ -3,13 +3,8 @@
 import { useState, useRef, useEffect } from "react";
 import { 
   LogOut, 
-  Bell, 
-  Search, 
   Calendar,
   Clock,
-  Settings,
-  User,
-  HelpCircle,
   ChevronDown
 } from "lucide-react";
 import { signOut } from "next-auth/react";
@@ -19,7 +14,6 @@ export default function Topbar() {
   const [open, setOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
-  const [notifications, setNotifications] = useState(3);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Update clock every second
