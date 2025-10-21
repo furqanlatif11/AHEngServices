@@ -19,7 +19,7 @@ export interface Quotation {
   discountPercent?: number;
   subtotal?: number;
   discountAmount?: number;
-  grandTotal?: number;
+  grandTotal: number;
   message?: string;
   status: string;
   items: QuotationItem[];
