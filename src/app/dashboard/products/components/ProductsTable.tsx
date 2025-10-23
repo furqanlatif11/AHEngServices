@@ -13,16 +13,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
-interface Product {
-  id: string;
-  name: string;
-  category?: string | null;
-  price: number;
-  location?: string;
-  inStock: boolean;
-  description?: string | null; // ✅ Added description field
-}
+import { Product } from "@/types/products";
 
 interface ProductsTableProps {
   products: Product[];
@@ -62,7 +53,10 @@ export default function ProductsTable({
   // 🧮 Pagination Logic
   const totalPages = Math.ceil(filteredProducts.length / pageSize);
   const startIndex = (currentPage - 1) * pageSize;
-  const currentProducts = filteredProducts.slice(startIndex, startIndex + pageSize);
+  const currentProducts = filteredProducts.slice(
+    startIndex,
+    startIndex + pageSize
+  );
 
   const handlePrev = () => setCurrentPage((p) => Math.max(p - 1, 1));
   const handleNext = () => setCurrentPage((p) => Math.min(p + 1, totalPages));
@@ -86,9 +80,30 @@ export default function ProductsTable({
         </div>
 
         <div className="flex gap-2">
-          <FilterButton label="All" active={filterStock === "all"} onClick={() => { setFilterStock("all"); setCurrentPage(1); }} />
-          <FilterButton label="In Stock" active={filterStock === "in"} onClick={() => { setFilterStock("in"); setCurrentPage(1); }} />
-          <FilterButton label="Out of Stock" active={filterStock === "out"} onClick={() => { setFilterStock("out"); setCurrentPage(1); }} />
+          <FilterButton
+            label="All"
+            active={filterStock === "all"}
+            onClick={() => {
+              setFilterStock("all");
+              setCurrentPage(1);
+            }}
+          />
+          <FilterButton
+            label="In Stock"
+            active={filterStock === "in"}
+            onClick={() => {
+              setFilterStock("in");
+              setCurrentPage(1);
+            }}
+          />
+          <FilterButton
+            label="Out of Stock"
+            active={filterStock === "out"}
+            onClick={() => {
+              setFilterStock("out");
+              setCurrentPage(1);
+            }}
+          />
         </div>
       </div>
 
@@ -124,7 +139,10 @@ export default function ProductsTable({
                         <Package className="h-5 w-5" />
                       </div>
                       <div className="flex flex-col">
-                        <p className="font-medium text-gray-900 truncate max-w-[200px]" title={p.name}>
+                        <p
+                          className="font-medium text-gray-900 truncate max-w-[200px]"
+                          title={p.name}
+                        >
                           {p.name}
                         </p>
                         {p.description && (
@@ -177,9 +195,24 @@ export default function ProductsTable({
                   {/* Actions */}
                   <td className="px-6 py-3 text-center">
                     <div className="flex justify-center gap-2">
-                      <IconButton title="View" icon={<Eye className="h-4 w-4" />} color="text-blue-600 hover:bg-blue-100" onClick={() => onView(p)} />
-                      <IconButton title="Edit" icon={<Edit className="h-4 w-4" />} color="text-indigo-600 hover:bg-indigo-100" onClick={() => onEdit(p)} />
-                      <IconButton title="Delete" icon={<Trash2 className="h-4 w-4" />} color="text-red-600 hover:bg-red-100" onClick={() => onDelete(p)} />
+                      <IconButton
+                        title="View"
+                        icon={<Eye className="h-4 w-4" />}
+                        color="text-blue-600 hover:bg-blue-100"
+                        onClick={() => onView(p)}
+                      />
+                      <IconButton
+                        title="Edit"
+                        icon={<Edit className="h-4 w-4" />}
+                        color="text-indigo-600 hover:bg-indigo-100"
+                        onClick={() => onEdit(p)}
+                      />
+                      <IconButton
+                        title="Delete"
+                        icon={<Trash2 className="h-4 w-4" />}
+                        color="text-red-600 hover:bg-red-100"
+                        onClick={() => onDelete(p)}
+                      />
                     </div>
                   </td>
                 </motion.tr>
