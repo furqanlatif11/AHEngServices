@@ -6,7 +6,6 @@ import {
   Edit,
   Trash2,
   Search,
-  Filter,
   Package,
   MapPin,
   Tag,
