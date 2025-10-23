@@ -9,7 +9,6 @@ import {
   Package,
   Tag,
   Boxes,
-  Layers,
 } from "lucide-react";
 
 interface Product {
