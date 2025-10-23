@@ -11,18 +11,8 @@ import {
   Layers,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { Product } from "@/types/products"
 
-interface Product {
-  id: string;
-  name: string;
-  category?: string | null;
-  price: number;
-  description?: string;
-  supplier?: string;
-  location?: string;
-  condition?: string;
-  inStock: boolean;
-}
 
 interface ViewProductModalProps {
   product: Product;

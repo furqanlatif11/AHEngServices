@@ -10,18 +10,8 @@ import { ProductsEmptyState } from "./components/productEmptyState";
 import ProductsTable from "./components/ProductsTable";
 import { ProductsCardGrid } from "./components/productCardGrid";
 import { ProductsFooter } from "./components/productsFooter";
+import { Product } from "@/types/products";
 
-interface Product {
-  id: string;
-  name: string;
-  category?: string | null;
-  price: number;
-  description?: string;
-  supplier?: string;
-  location?: string;
-  condition?: string;
-  inStock: boolean;
-}
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
