@@ -493,7 +493,7 @@ export default function POFormRedesigned({ clients, onCreated }: Props) {
                     No payments added yet
                   </p>
                   <p className="text-xs text-slate-500 mt-1">
-                    Click "Add Payment" to add payment details
+                    Click &quot;Add Payment&quot; to add payment details
                   </p>
                 </div>
               ) : (
