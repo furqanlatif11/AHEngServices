@@ -119,14 +119,7 @@ export default function PurchaseOrdersPage() {
         <div className="w-full gap-8">
           <div className="lg:col-span-2">
             <div className="rounded-2xl bg-white p-8 shadow-lg border border-slate-200">
-              {/* <div className="mb-8 flex items-center gap-3">
-                <div className="rounded-lg bg-blue-100 p-2">
-                  <Plus className="h-5 w-5 text-blue-600" />
-                </div>
-                <h2 className="text-xl font-semibold text-slate-800">
-                  Create New Purchase Order
-                </h2>
-              </div> */}
+             
 
               <POForm
                 clients={clients}
@@ -139,59 +132,7 @@ export default function PurchaseOrdersPage() {
             </div>
           </div>
 
-          {/* <div className="space-y-6">
-            <SummaryCards
-              total={purchaseOrders.length}
-              pending={
-                purchaseOrders.filter((po) => po.status === "PENDING").length
-              }
-            />
-
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-slate-800">
-                  Recent Purchase Orders
-                </h3>
-                <button className="text-sm text-blue-600 hover:text-blue-700 font-medium">
-                  View All
-                </button>
-              </div>
-              <div className="space-y-3">
-                {purchaseOrders.slice(0, 5).map((po) => (
-                  <div
-                    key={po.id}
-                    className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100 hover:bg-slate-100 transition-colors"
-                  >
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-slate-800 truncate">
-                        {po.poNumber}
-                      </p>
-                      <p className="text-xs text-slate-500 truncate mt-1">
-                        {po.client.clientName}
-                      </p>
-                      <p className="text-xs text-slate-400 mt-1">
-                        {pk(po.grandTotal)}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2 ml-4">
-                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium border">
-                        {po.status}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-                {purchaseOrders.length === 0 && (
-                  <div className="text-center py-8 text-slate-500">
-                    <FileText className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-                    <p className="font-medium">No purchase orders yet</p>
-                    <p className="text-sm">
-                      Create your first purchase order above
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div> */}
+        
         </div>
 
       </div>
