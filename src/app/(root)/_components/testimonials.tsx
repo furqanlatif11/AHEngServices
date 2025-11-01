@@ -136,7 +136,7 @@ export default function Testimonial() {
 
           {/* Description */}
           <p className="text-gray-500 text-sm sm:text-base max-w-2xl mx-auto">
-            Real feedback from real clients across Pakistan's industrial sector
+            Real feedback from real clients across Pakistan&quot;s industrial sector
           </p>
         </motion.div>
 
@@ -199,7 +199,7 @@ export default function Testimonial() {
 
                     {/* Review Text */}
                     <p className="text-lg sm:text-xl md:text-2xl text-gray-700 leading-relaxed mb-8 font-light">
-                      "{currentTestimonial.review}"
+                      &quot;{currentTestimonial.review}&quot;
                     </p>
 
                     {/* Client Info */}
