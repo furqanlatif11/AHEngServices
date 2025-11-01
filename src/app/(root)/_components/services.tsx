@@ -58,8 +58,9 @@ const Services: React.FC = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="sectionHeading font-bold text-gray-900">
-            INDUSTRIAL AUTOMATION SERVICES
+           <h2 className="sectionHeading font-light text-primaryBlue mb-4">
+            Industrial{" "}
+            <span className="font-normal text-gray-700">Automation Services</span>
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-gray-700">
             Delivering cutting-edge industrial automation services to enhance

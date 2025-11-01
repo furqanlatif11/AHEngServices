@@ -1,121 +1,287 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, Quote, Star, Building2, Award } from "lucide-react";
 
-const testimonials = [
+// ==================== CONSTANTS ====================
+const TESTIMONIALS = [
   {
+    id: 1,
     name: "Engr. Adeel Hassan",
-    role: "Plant Manager, Sunrise Textile Mills",
+    role: "Plant Manager",
+    company: "Sunrise Textile Mills",
+    industry: "Textile Manufacturing",
     review:
       "A. H. Engineering Services delivered an outstanding automation solution that increased our efficiency by 30%. Their professionalism and technical expertise are unmatched.",
+    rating: 5,
+    projectType: "Complete Automation",
+    image: "/api/placeholder/80/80",
   },
   {
+    id: 2,
     name: "Zubair Ahmed",
-    role: "Maintenance Head, Zeenat Sugar Industries",
+    role: "Maintenance Head",
+    company: "Zeenat Sugar Industries",
+    industry: "Sugar Processing",
     review:
       "Their on-site PLC troubleshooting and SCADA integration was a game changer. We now experience minimum downtime and quicker diagnostics. Highly recommended!",
+    rating: 5,
+    projectType: "SCADA Integration",
+    image: "/api/placeholder/80/80",
   },
   {
+    id: 3,
     name: "Maria Bashir",
-    role: "Procurement Lead, National Foods Ltd.",
+    role: "Procurement Lead",
+    company: "National Foods Ltd.",
+    industry: "Food & Beverage",
     review:
-      "Reliable and quick service! AH Engineering’s team sourced and installed top-notch instrumentation within our deadline. Their post-installation support is truly impressive.",
+      "Reliable and quick service! AH Engineering's team sourced and installed top-notch instrumentation within our deadline. Their post-installation support is truly impressive.",
+    rating: 5,
+    projectType: "Instrumentation Supply",
+    image: "/api/placeholder/80/80",
   },
 ];
 
-export default function Testimonial() {
-  const [index, setIndex] = useState(0);
-  const testimonial = testimonials[index];
+const STATS = [
+  { label: "Success Rate", value: "98%", icon: Award },
+  { label: "Projects", value: "200+", icon: Building2 },
+  { label: "Client Rating", value: "4.9/5", icon: Star },
+];
 
-  // Auto-play every 6 seconds
+// ==================== TYPES ====================
+interface Testimonial {
+  id: number;
+  name: string;
+  role: string;
+  company: string;
+  industry: string;
+  review: string;
+  rating: number;
+  projectType: string;
+  image: string;
+}
+
+// ==================== MAIN COMPONENT ====================
+export default function Testimonial() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
+  const currentTestimonial = TESTIMONIALS[currentIndex];
+
+  // Auto-play
   useEffect(() => {
     const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
+      handleNext();
+    }, 7000);
     return () => clearInterval(interval);
-  }, []);
+  }, [currentIndex]);
 
-  const next = () => setIndex((prev) => (prev + 1) % testimonials.length);
-  const prev = () =>
-    setIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  const handleNext = () => {
+    setDirection(1);
+    setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+  };
+
+  const handlePrev = () => {
+    setDirection(-1);
+    setCurrentIndex(
+      (prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+    );
+  };
+
+  const slideVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 1000 : -1000,
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+    },
+    exit: (direction: number) => ({
+      x: direction < 0 ? 1000 : -1000,
+      opacity: 0,
+    }),
+  };
 
   return (
-    <section className="w-full py-20 px-6 md:px-12 bg-white">
-      <h2 className="sectionHeading font-bold text-center text-primaryBlue mb-16">
-        What Our Clients Say
-      </h2>
+    <section className="relative py-16 sm:py-20 md:py-24 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
+        <div className="absolute inset-0" style={{
+          backgroundImage: `repeating-linear-gradient(0deg, #000 0px, #000 1px, transparent 1px, transparent 40px),
+                           repeating-linear-gradient(90deg, #000 0px, #000 1px, transparent 1px, transparent 40px)`,
+        }} />
+      </div>
 
-      <div className="max-w-6xl mx-auto grid grid-cols-12 gap-8">
-        {/* Testimonial Card */}
-        <div className="col-span-12 md:col-span-8 min-h-[340px] bg-sky-900 rounded-3xl p-10 flex flex-col justify-center relative overflow-hidden text-white shadow-lg">
-          {/* Background Shapes */}
-          <div className="absolute -top-10 -left-10 w-40 h-40 bg-cyan-500/20 rounded-full blur-2xl z-0"></div>
-          <div className="absolute -bottom-12 -right-8 w-32 h-32 bg-blue-400/20 rotate-45 blur-xl rounded-xl z-0"></div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-12 sm:mb-16"
+        >
+        
 
-          {/* Slide Number */}
-          <div className="absolute top-5 right-5 text-sm text-white/60 font-semibold z-10">
-            {index + 1} / {testimonials.length}
-          </div>
+          {/* Title */}
+          <h2 className="sectionHeading font-light text-primaryBlue mb-4">
+            Reviews from{" "}
+            <span className="font-normal text-gray-700">Industry Leaders</span>
+          </h2>
 
-          {/* Review Text */}
-          <div className="z-10 text-center">
-            <p className="text-xl md:text-2xl font-medium leading-relaxed">
-              “{testimonial.review}”
-            </p>
+          {/* Divider */}
+          <div className="h-px w-16 bg-gray-300 mx-auto mb-4" />
 
-            <div className="mt-6 text-center">
-              <p className="text-lg font-semibold tracking-wide font-serif">
-                {testimonial.name}
-              </p>
-              <p className="text-sm text-white/80">{testimonial.role}</p>
+          {/* Description */}
+          <p className="text-gray-500 text-sm sm:text-base max-w-2xl mx-auto">
+            Real feedback from real clients across Pakistan's industrial sector
+          </p>
+        </motion.div>
+
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          {/* Testimonial Card - Takes 2 columns */}
+          <div className="lg:col-span-2">
+            <div className="relative bg-white rounded-2xl border border-gray-200 p-8 sm:p-10 md:p-12 min-h-[400px] sm:min-h-[450px] flex flex-col">
+              {/* Quote Icon */}
+              <div className="absolute top-6 right-6 text-primaryBlue">
+                <Quote size={48} strokeWidth={1.5} />
+              </div>
+
+              {/* Counter */}
+              <div className="absolute top-6 left-6 flex items-center gap-2">
+                
+                <div className="flex gap-1">
+                  {TESTIMONIALS.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => {
+                        setDirection(idx > currentIndex ? 1 : -1);
+                        setCurrentIndex(idx);
+                      }}
+                      className={`h-1 rounded-full transition-all duration-300 ${
+                        idx === currentIndex
+                          ? "w-6 bg-primaryBlue"
+                          : "w-1 bg-gray-300 hover:bg-gray-400"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Animated Content */}
+              <div className="flex-1 flex flex-col justify-center mt-12">
+                <AnimatePresence initial={false} custom={direction} mode="wait">
+                  <motion.div
+                    key={currentTestimonial.id}
+                    custom={direction}
+                    variants={slideVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{
+                      x: { type: "spring", stiffness: 300, damping: 30 },
+                      opacity: { duration: 0.2 },
+                    }}
+                  >
+                    {/* Rating Stars */}
+                    <div className="flex gap-1 mb-6">
+                      {[...Array(currentTestimonial.rating)].map((_, i) => (
+                        <Star
+                          key={i}
+                          size={18}
+                          className="fill-yellow-400 text-yellow-400"
+                        />
+                      ))}
+                    </div>
+
+                    {/* Review Text */}
+                    <p className="text-lg sm:text-xl md:text-2xl text-gray-700 leading-relaxed mb-8 font-light">
+                      "{currentTestimonial.review}"
+                    </p>
+
+                    {/* Client Info */}
+                    <div className="flex items-start gap-4">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span className="text-xl sm:text-2xl font-medium text-gray-600">
+                          {currentTestimonial.name.charAt(0)}
+                        </span>
+                      </div>
+                      <div>
+                        <h4 className="text-base sm:text-lg font-medium text-gray-900">
+                          {currentTestimonial.name}
+                        </h4>
+                        <p className="text-sm text-gray-600">
+                          {currentTestimonial.role}
+                        </p>
+                        <p className="text-sm text-gray-500">
+                          {currentTestimonial.company}
+                        </p>
+                        <div className="flex flex-wrap gap-2 mt-2">
+                          <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded">
+                            {currentTestimonial.industry}
+                          </span>
+                          <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded">
+                            {currentTestimonial.projectType}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Navigation Buttons */}
+              <div className="flex justify-end gap-2 mt-6">
+                <button
+                  onClick={handlePrev}
+                  className="w-10 h-10 rounded-full border border-gray-300 hover:border-gray-400 hover:bg-gray-50 flex items-center justify-center transition-all duration-200"
+                  aria-label="Previous testimonial"
+                >
+                  <ChevronLeft size={20} className="text-gray-600" />
+                </button>
+                <button
+                  onClick={handleNext}
+                  className="w-10 h-10 rounded-full border border-gray-300 hover:border-gray-400 hover:bg-gray-50 flex items-center justify-center transition-all duration-200"
+                  aria-label="Next testimonial"
+                >
+                  <ChevronRight size={20} className="text-gray-600" />
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Arrows */}
-          <div className="absolute bottom-6 right-6 flex gap-3 z-10">
-            <button
-              onClick={prev}
-              className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition"
-            >
-              <ChevronLeft />
-            </button>
-            <button
-              onClick={next}
-              className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition"
-            >
-              <ChevronRight />
-            </button>
+          {/* Sidebar */}
+          <div className="lg:col-span-1 space-y-6">
+            {/* Stats Cards */}
+            {STATS.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
+                className="bg-white rounded-2xl border border-gray-200 p-6 hover:border-gray-300 transition-colors duration-200"
+              >
+                <div className="flex items-center justify-between mb-3">
+                 <div className="bg-primaryBlue/10 p-3 rounded-xl flex-shrink-0">
+                    <stat.icon size={24} className="text-primaryBlue" strokeWidth={1.5} />
+                  </div>
+                  <span className="text-2xl sm:text-3xl font-light text-gray-900">
+                    {stat.value}
+                  </span>
+                </div>
+                <p className="text-sm text-gray-600">{stat.label}</p>
+              </motion.div>
+            ))}
+
+           
           </div>
         </div>
 
-        {/* Right Side Note */}
-        <div className="col-span-12 md:col-span-4 rounded-3xl bg-sky-800 text-white p-8 flex flex-col justify-center items-center shadow-xl">
-          <p className="text-center text-lg leading-relaxed font-light">
-            Businesses across Pakistan trust{" "}
-            <span className="font-semibold">A. H. Engineering Services</span> for
-            reliable automation, instrumentation, and industrial excellence.
-          </p>
-          <div className="mt-6 flex items-center gap-2 text-sm text-white/80 font-medium">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-5 h-5 text-green-400"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-            <span className="bg-green-500/20 text-green-200 px-2 py-1 rounded-full">
-              Verified by A. H. Engineering Services
-            </span>
-          </div>
-        </div>
+      
       </div>
     </section>
   );

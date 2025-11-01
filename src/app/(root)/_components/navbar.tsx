@@ -250,7 +250,7 @@ const DesktopNav: React.FC<{
           ? "bg-primaryBlue text-white"
           : isScrolled || pathname === "/about"
           ? "text-black hover:text-primaryBlue"
-          : "text-white hover:text-gray-200"
+          : "text-black hover:text-gray-200"
       }`;
     },
     [pathname, isScrolled]
@@ -283,7 +283,7 @@ const DesktopNav: React.FC<{
                 className={`relative group ${
                   isScrolled || pathname === "/about"
                     ? "text-black"
-                    : "text-white"
+                    : "text-black"
                 }`}
                 onMouseEnter={onMegaMenuEnter}
                 onMouseLeave={onMegaMenuLeave}
@@ -295,7 +295,7 @@ const DesktopNav: React.FC<{
                       ? "bg-primaryBlue text-white"
                       : isScrolled || pathname === "/about"
                       ? "text-black hover:text-primaryBlue"
-                      : "text-white hover:text-gray-200"
+                      : "text-black hover:text-gray-200"
                   }`}
                   aria-expanded={isMegaMenuOpen}
                 >

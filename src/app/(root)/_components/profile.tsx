@@ -1,9 +1,9 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion"; // Import framer motion
+import { motion, useAnimation } from "framer-motion";
 import ButtonLink from "@/app/_components/ui/button";
 
-// Achievement Data
+// Stats Data
 const stats = [
   { title: "Clients Served", value: 100, suffix: "+", icon: "" },
   { title: "Projects Completed", value: 1200, suffix: "+", icon: "" },
@@ -11,123 +11,150 @@ const stats = [
   { title: "Stock Inventory", value: 3000, suffix: "+", icon: "" },
 ];
 
+// Animation Variants
+const textVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.2, duration: 0.6, ease: "easeOut" },
+  }),
+};
+
 const ProfileSection: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const controls = useAnimation();
 
-  // Function to start counting animation when section comes into view
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
           setIsVisible(true);
+          controls.start("visible");
         }
       },
-      { threshold: 0.5 } // Trigger when 50% is visible
+      { threshold: 0.3 }
     );
-
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
-  }, []);
+  }, [controls]);
 
   return (
     <motion.section
       ref={ref}
-      className=" px-6 md:px-0 bg-secondaryBlue"
-      initial={{ opacity: 0, y: 50 }} // Initial state (hidden and slightly moved down)
-      whileInView={{ opacity: 1, y: 0 }} // Reveals the element when in view
-      transition={{ duration: 0.8 }} // Duration of the animation
+      className="relative bg-secondaryBlue py-12 md:py-20 overflow-hidden"
+      initial="hidden"
+      animate={controls}
     >
-      {/* Full-width Background Container */}
-      <div className="relative w-full">
-        {/* Content Wrapper with Custom Width */}
-        <div className="mx-auto md:px-0 grid grid-cols-1 md:grid-cols-2 max-md:mt-10">
-          {/* Left Side - Text Section (White Background) */}
-          <div className="md:flex md:justify-end">
-            <div className="md:w-3/4 space-y-6 md:p-6">
-              {/* <h4 className="text-lg md:text-2xl font-bold text-primaryBlue">
-                Greetings From A.H. Engineering Services
-              </h4> */}
-              <h2 className="sectionHeading font-bold text-primaryDark">
-                Simplifying Automation and Industrial Solutions
-              </h2>
-              <p className="paragraph ">
-                A. H. Engineering Services is dedicated to providing advanced
-                automation and industrial solutions that drive efficiency and
-                innovation. With a team of highly skilled engineers and a deep
-                understanding of various industries, we specialize in offering
-                tailored services that help businesses streamline their
-                operations, enhance safety, and boost productivity.
-              </p>
-              <p className="paragraph ">
-                We offer a wide range of solutions, including process automation
-                for manufacturing, cutting-edge smart manufacturing systems, and
-                energy optimization services. Our expertise in oil & gas, power
-                & energy, and process automation industries enables us to design
-                systems that ensure reliability, safety, and cost-efficiency.
-              </p>
-              {/* <p className="paragraph text-primaryDark">
-              Our team takes pride in developing customized solutions for every client, taking into account their unique business challenges and objectives. Whether you're looking to implement predictive maintenance systems, automate complex operations, or enhance energy efficiency in your facility, A. H. Engineering Services is your trusted partner for transforming industrial operations.
-              </p> */}
-             <ButtonLink label="Know More" link="/about" variant="outline" />
-            </div>
-          </div>
-          {/* Right Side - Achievement Stats (Blue Background) */}
-          <div className="bg-primaryBlue p-6 mt-4 md:mt-0">
-            <div className="w-full h-full flex justify-center  md:justify-start  items-center">
-              <div className="w-3/4">
-                <div className="flex justify-center items-center">
-                  <div className="grid grid-cols-2 gap-6">
-                    {stats.map((stat, index) => (
-                      <div
-                        key={index}
-                        className="flex flex-col items-center py-10"
-                      >
-                        <h3 className="text-5xl md:text-7xl font-bold text-white">
-                          {isVisible ? (
-                            <CountUp
-                              end={stat.value}
-                              suffix={stat.suffix}
-                              duration={3}
-                            />
-                          ) : (
-                            "0"
-                          )}
-                        </h3>
-                        <p className="text-lg text-white mt-4">{stat.title}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div className="customWidth px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        {/* Left Side */}
+        <div className="text-center md:text-left flex flex-col justify-center">
+          <h2 className="sectionHeading font-light text-primaryBlue mb-4">
+            Simplifying Automation{" "}
+            <span className="font-normal text-gray-700">& Industrial Solutions</span>
+          </h2>
+
+          <motion.p
+            variants={textVariants}
+            custom={1}
+            className="mt-5 text-gray-700 leading-relaxed text-base md:text-lg max-w-xl mx-auto md:mx-0"
+          >
+            A. H. Engineering Services delivers cutting-edge automation and
+            industrial solutions that drive efficiency, reliability, and
+            innovation. Our expert team specializes in designing systems that
+            enhance safety, optimize operations, and boost productivity.
+          </motion.p>
+
+          <motion.p
+            variants={textVariants}
+            custom={2}
+            className="mt-4 text-gray-700 leading-relaxed text-base md:text-lg max-w-xl mx-auto md:mx-0"
+          >
+            From process automation to smart manufacturing, we provide
+            customized services across oil & gas, power, and process industries
+            — ensuring performance, cost-efficiency, and long-term reliability.
+          </motion.p>
+
+          <motion.div
+            variants={textVariants}
+            custom={3}
+            className="mt-6 flex justify-center md:justify-start"
+          >
+            <ButtonLink label="Know More" link="/about" variant="outline" />
+          </motion.div>
         </div>
+
+        {/* Right Side - Stats */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="bg-primaryBlue rounded-2xl p-6 md:p-10 flex justify-center items-center"
+        >
+          <div className="grid grid-cols-2 gap-6 md:gap-10 w-full max-w-md">
+            {stats.map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={isVisible ? { opacity: 1, scale: 1 } : {}}
+                transition={{ delay: i * 0.2, duration: 0.6 }}
+                className="flex flex-col items-center justify-center bg-white/10 backdrop-blur-lg rounded-xl py-6 md:py-8 shadow-md border border-white/20"
+              >
+                <h3 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
+                  {isVisible ? (
+                    <CountUp
+                      end={stat.value}
+                      suffix={stat.suffix}
+                      duration={3}
+                    />
+                  ) : (
+                    "0"
+                  )}
+                </h3>
+                <p className="text-white mt-2 text-center text-sm md:text-base font-medium">
+                  {stat.title}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </motion.section>
   );
 };
 
-// CountUp Component for Smooth Counting Animation
+// Smooth Counting Animation
 const CountUp: React.FC<{ end: number; suffix: string; duration: number }> = ({
   end,
   suffix,
   duration,
 }) => {
   const [count, setCount] = useState(0);
-
   useEffect(() => {
     let start = 0;
-    const stepTime = (duration * 1000) / end;
-    const timer = setInterval(() => {
-      start += 1;
-      setCount(start);
-      if (start >= end) clearInterval(timer);
-    }, stepTime);
-    return () => clearInterval(timer);
+    const step = end / (duration * 60);
+    const interval = setInterval(() => {
+      start += step;
+      if (start >= end) {
+        setCount(end);
+        clearInterval(interval);
+      } else setCount(Math.floor(start));
+    }, 1000 / 60);
+    return () => clearInterval(interval);
   }, [end, duration]);
 
-  return <>{count + suffix}</>;
+  return (
+    <motion.span
+      key={count}
+      initial={{ scale: 1 }}
+      animate={{ scale: [1, 1.05, 1] }}
+      transition={{ duration: 0.4 }}
+    >
+      {count}
+      {suffix}
+    </motion.span>
+  );
 };
 
 export default ProfileSection;

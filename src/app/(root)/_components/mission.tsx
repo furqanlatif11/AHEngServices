@@ -1,61 +1,73 @@
 "use client";
+import { motion } from "framer-motion";
+import { Target, Eye } from "lucide-react";
 
-import React from "react";
-
-
-const MissionVision = () => {
+export default function MissionVision() {
   return (
-    <section className="relative bg-white text-gray-800 py-24 px-6 md:px-10 lg:px-0">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-16 relative">
-        {/* Mission */}
-        <div className="w-full md:w-1/2 text-center md:text-right space-y-5">
-          <h2 className="text-3xl font-bold uppercase tracking-wide text-gray-900">
-            Our Mission
+    <section className="relative py-20 bg-gradient-to-b ">
+      <div className="customWidth  text-center">
+         <h2 className="sectionHeading font-light text-primaryBlue mb-4">
+           Our Mission{" "}
+            <span className="font-normal text-gray-700">& Vision</span>
           </h2>
-          <p className="text-base md:text-lg text-gray-600 leading-relaxed max-w-md ml-auto">
-            At{" "}
-            <span className="text-blue-600 font-semibold">
-              A. H. Engineering Services
-            </span>
-            , our mission is to deliver innovative, reliable, and efficient
-            automation and instrumentation solutions that empower industries to
-            achieve maximum productivity, enhanced safety, and operational
-            excellence.
-            <br />
-            <br />
-            We commit to building lasting partnerships through cutting-edge
-            technology, expert engineering, and personalized service—setting new
-            standards in industrial automation across Pakistan and beyond.
-          </p>
-          <blockquote className="italic text-gray-500 border-l-4 border-blue-500 pl-4">
-            “Driven by precision, powered by trust.”
-          </blockquote>
-        </div>
 
-        {/* Divider Line */}
-        <div className="hidden md:block w-px h-64 bg-blue-500 rounded-full origin-center"></div>
+        <div className="relative grid md:grid-cols-2 gap-10 md:gap-20">
+          {/* Central divider line */}
+          <div className="hidden md:block absolute top-0 bottom-0 left-1/2 w-[2px] bg-gradient-to-b from-blue-400 via-blue-500 to-blue-400 rounded-full" />
 
-        {/* Vision */}
-        <div className="w-full md:w-1/2 text-center md:text-left space-y-5">
-          <h2 className="text-3xl font-bold uppercase tracking-wide text-gray-900">
-            Our Vision
-          </h2>
-          <p className="text-base md:text-lg text-gray-600 leading-relaxed max-w-md mr-auto">
-            To become the most trusted name in industrial automation and
-            instrumentation across South Asia by delivering exceptional value
-            through innovation, reliability, and service excellence.
-            <br />
-            <br />
-            We envision a future where every industry operates with precision,
-            safety, and confidence—powered by solutions we provide.
-          </p>
-          <blockquote className="italic text-gray-500 border-l-4 border-blue-500 pl-4">
-            “Empowering industries, inspiring innovation.”
-          </blockquote>
+          {/* Mission Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
+            viewport={{ once: true }}
+            className="relative bg-white border border-gray-200 rounded-3xl p-10 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all"
+          >
+            <div className="flex flex-col items-center md:items-end text-center md:text-right space-y-4">
+              <div className="p-3 bg-blue-100 rounded-full">
+                <Target className="text-blue-600 w-8 h-8" />
+              </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-primaryDark uppercase">
+                Our Mission
+              </h3>
+              <p className="text-gray-700 leading-relaxed max-w-md">
+                To deliver innovative, reliable, and efficient automation and
+                instrumentation solutions that empower industries to achieve
+                productivity, safety, and operational excellence.
+              </p>
+              <blockquote className="text-blue-600 italic font-medium border-r-4 border-blue-600 pr-4">
+                “Driven by precision, powered by trust.”
+              </blockquote>
+            </div>
+          </motion.div>
+
+          {/* Vision Card */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
+            viewport={{ once: true }}
+            className="relative bg-blue-600 text-white rounded-3xl p-10 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all"
+          >
+            <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-4">
+              <div className="p-3 bg-white/20 rounded-full">
+                <Eye className="w-8 h-8" />
+              </div>
+              <h3 className="text-2xl md:text-3xl font-bold uppercase">
+                Our Vision
+              </h3>
+              <p className="text-white/90 leading-relaxed max-w-md">
+                To become South Asia’s most trusted name in industrial
+                automation—empowering industries through innovation, reliability,
+                and service excellence.
+              </p>
+              <blockquote className="italic text-white/90 border-l-4 border-white/70 pl-4">
+                “Empowering industries, inspiring innovation.”
+              </blockquote>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
   );
-};
-
-export default MissionVision;
+}
