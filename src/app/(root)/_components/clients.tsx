@@ -22,11 +22,7 @@ const CLIENT_LOGOS = [
   { id: 15, name: "Macca", src: "/assets/images/macca-logo.png" },
 ];
 
-const STATS = [
-  { value: "200+", label: "Global Clients" },
-  { value: "98%", label: "Retention Rate" },
-  { value: "25+", label: "Years Experience" },
-];
+
 
 const ANIMATION_CONFIG = {
   normal: { duration: 40 },
@@ -117,25 +113,7 @@ const ScrollRow: React.FC<ScrollRowProps> = ({ logos, direction, speed, rowId })
   );
 };
 
-// ==================== STAT CARD COMPONENT ====================
-const StatCard: React.FC<StatCardProps> = ({ value, label, index }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      className="text-center min-w-[120px] sm:min-w-[140px]"
-    >
-      <div className="text-3xl sm:text-4xl font-light text-gray-900 mb-1">
-        {value}
-      </div>
-      <div className="text-xs sm:text-sm text-gray-500 font-normal">
-        {label}
-      </div>
-    </motion.div>
-  );
-};
+
 
 // ==================== MAIN COMPONENT ====================
 const TopClients: React.FC = () => {
