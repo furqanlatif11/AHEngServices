@@ -21,7 +21,10 @@ const Faq: React.FC<FAQProps> = ({ data }) => {
 
   return (
     <div className="customWidth mx-auto py-20 px-4 sm:px-6 lg:px-8">
-      <h2 className="sectionHeading text-center mb-10 pt-14">FREQUENTLY ASKED QUESTIONS</h2>
+       <h2 className="sectionHeading font-light text-primaryBlue mb-8 text-center ">
+            FREQUENTLY ASKED{" "}
+            <span className="font-normal text-gray-700">QUESTIONS</span>
+          </h2>
 
       <div className="space-y-4">
         {data.map((item, index) => {

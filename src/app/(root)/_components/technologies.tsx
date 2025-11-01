@@ -17,14 +17,10 @@ const TechnologiesMarquee: React.FC = () => {
   return (
     <section className="py-10">
       <div className="text-center">
-        <motion.h2
-          className="sectionHeading font-bold text-primaryDark"
-          whileInView={{ opacity: 1, y: 0 }}
-          initial={{ opacity: 0, y: -50 }}
-          transition={{ duration: 0.8 }}
-        >
-          TECHNOLOGIES WE DEAL WITH
-        </motion.h2>
+         <h2 className="sectionHeading font-light text-primaryBlue mb-4">
+            Technologies{" "}
+            <span className="font-normal text-gray-700">We Are Expert In</span>
+          </h2>
         <motion.p
           className="mt-4 text-primaryDark max-w-2xl mx-auto"
           whileInView={{ opacity: 1, y: 0 }}

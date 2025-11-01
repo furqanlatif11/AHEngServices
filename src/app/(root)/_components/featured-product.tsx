@@ -1,16 +1,21 @@
+// FeaturedProductsSpotlight.tsx
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
-import QuoteRequestModal from "../products/_components/product-modal";
 import Slider from "react-slick";
+import { motion, AnimatePresence } from "framer-motion";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import QuoteRequestModal from "../products/_components/product-modal";
 import { Product } from "./products";
 import { getProductsBySerials } from "./getProductsBySerials";
 
-// Define categories
+/* ---------------------------
+  Category definitions — change / extend as needed
+----------------------------*/
 const categorySerials: { name: string; serials: string[] }[] = [
   {
     name: "Transmitters",
@@ -28,149 +33,219 @@ const categorySerials: { name: string; serials: string[] }[] = [
   { name: "Gauges", serials: ["PGW-14", "TGW-15", "SSCGW-19", "VPGW-20"] },
   {
     name: "Valves",
-    serials: ["SSBVK-25", "BVY-26", "BVY-27", "BVY-27", "CVY-28", "ACVM-29"],
+    serials: ["SSBVK-25", "BVY-26", "BVY-27", "CVY-28", "ACVM-29"],
   },
-  {
-    name: "Controllers",
-    serials: ["PCY-43", "PCY-44", "UMIW-71", "IBWCS-47"],
-  },
-  { name: "Positioners", serials: ["EPPR-41", "EPPL-42"] },
-  { name: "RTDs", serials: ["RDPR-54", "RTD-TR-55", "RTDPTW-56"] },
+  { name: "Controllers", serials: ["PCY-43", "PCY-44", "UMIW-71", "IBWCS-47"] },
   { name: "Flow Meters", serials: ["VFMF-57", "EMFMS-63"] },
 ];
 
-const ProductSection: React.FC = () => {
+/* ---------------------------
+  Utility: Framer variants
+----------------------------*/
+const cardVariants = {
+  hidden: { opacity: 0, y: 20, scale: 0.98 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45 } },
+  exit: { opacity: 0, y: -20, scale: 0.98, transition: { duration: 0.35 } },
+};
+
+const textItem = {
+  hidden: { opacity: 0, y: 8 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay, duration: 0.45, ease: "easeOut" },
+  }),
+};
+
+/* ---------------------------
+  Main Component
+----------------------------*/
+const FeaturedProductsSpotlight: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState(categorySerials[0].name);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [showModal, setShowModal] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const sliderRef = useRef<Slider | null>(null);
 
   const currentSerials =
     categorySerials.find((c) => c.name === activeCategory)?.serials || [];
 
+  // products come from your central product store by serials
   const filteredProducts = useMemo(
     () => getProductsBySerials(currentSerials),
     [activeCategory]
   );
 
+  // Slick config tuned for single centered spotlight
   const sliderSettings = {
     dots: true,
     infinite: filteredProducts.length > 1,
-    speed: 500,
-    slidesToShow: Math.min(3, filteredProducts.length),
+    speed: 650,
+    autoplay: false,
+    centerMode: true,
+    centerPadding: "160px", // big padding on desktop to show spotlight
+    slidesToShow: 1,
     slidesToScroll: 1,
     arrows: false,
-    autoplay: false,
+    beforeChange: (_: number, next: number) => setActiveSlide(next),
     responsive: [
       {
         breakpoint: 1280,
-        settings: {
-          slidesToShow: Math.min(3, filteredProducts.length),
-          slidesToScroll: 1,
-        },
+        settings: { centerPadding: "120px" },
       },
       {
         breakpoint: 1024,
-        settings: {
-          slidesToShow: Math.min(2, filteredProducts.length),
-          slidesToScroll: 1,
-        },
+        settings: { centerPadding: "80px" },
       },
       {
         breakpoint: 768,
         settings: {
-          slidesToShow: Math.min(2, filteredProducts.length),
-          slidesToScroll: 1,
-          dots: true,
+          centerPadding: "40px",
         },
       },
       {
-        breakpoint: 640,
+        breakpoint: 480,
         settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          dots: true,
+          centerPadding: "24px",
         },
       },
     ],
   };
 
   return (
-    <section className="w-full bg-primaryDark text-white py-12 sm:py-16 lg:py-20 px-3 sm:px-4 md:px-6 lg:px-12">
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-10 lg:mb-12 px-2">
-        Featured Products
-      </h2>
-
-      <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-8">
-        {/* Category Tabs */}
-        <div className="lg:col-span-3">
-          {/* Mobile: Horizontal scroll */}
-          <div className="flex lg:hidden gap-2 overflow-x-auto pb-2 scrollbar-hide">
-            {categorySerials.map(({ name }) => (
-              <button
-                key={name}
-                onClick={() => setActiveCategory(name)}
-                className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                  activeCategory === name
-                    ? "bg-gradient-to-r from-blue-500 to-primaryBlue text-white shadow-lg"
-                    : "bg-white/10 text-white hover:bg-white/20"
-                }`}
-              >
-                {name}
-              </button>
-            ))}
+    <section className="relative py-12 md:py-16 lg:py-20 px-4 md:px-8 lg:px-12">
+      {/* Outer dashboard panel */}
+      <div className="customWidth  rounded-3xl overflow-hidden border border-white/6 bg-primaryBlue shadow-2xl p-6 md:p-8 lg:p-12">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0 mb-8">
+          <div className="text-left">
+            <h3 className="text-white sectionHeading font-extrabold">
+              Featured Products
+            </h3>
+            <p className="text-sm text-white/70 mt-1 max-w-xl">
+              Explore our top industrial solutions — spotlight view for detailed
+              inspection. Filter categories to discover relevant products.
+            </p>
           </div>
 
-          {/* Desktop: Vertical stack */}
-          <div className="hidden lg:flex flex-col gap-3">
-            {categorySerials.map(({ name }) => (
-              <button
-                key={name}
-                onClick={() => setActiveCategory(name)}
-                className={`flex items-center justify-between px-5 py-3 rounded-full font-semibold transition-all duration-300 ${
-                  activeCategory === name
-                    ? "bg-gradient-to-r from-blue-500 to-primaryBlue text-white shadow-lg"
-                    : "bg-white/10 text-white hover:bg-white/20"
-                }`}
-              >
-                <span>{name}</span>
-                {activeCategory === name && (
-                  <ChevronRight className="ml-2 w-4 h-4" />
-                )}
-              </button>
-            ))}
+          {/* Controls (desktop) */}
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              aria-label="Prev"
+              onClick={() => sliderRef.current?.slickPrev()}
+              className="p-2 rounded-full bg-white/6 hover:bg-white/10 transition"
+            >
+              <ChevronLeft className="w-5 h-5 text-white/90" />
+            </button>
+            <button
+              aria-label="Next"
+              onClick={() => sliderRef.current?.slickNext()}
+              className="p-2 rounded-full bg-white/6 hover:bg-white/10 transition"
+            >
+              <ChevronRight className="w-5 h-5 text-white/90" />
+            </button>
           </div>
         </div>
 
-        {/* Product Cards */}
-        <div className="lg:col-span-9">
-          {filteredProducts.length > 0 ? (
-            <>
-              {/* Use slider on all screen sizes for consistent experience */}
-              <div className="product-slider">
-                <Slider {...sliderSettings}>
-                  {filteredProducts.map((product, index) => (
-                    <div key={index} className="px-1 sm:px-2">
-                      <ProductCard
-                        product={product}
-                        onRequestQuote={() => {
-                          setSelectedProduct(product);
-                          setShowModal(true);
-                        }}
-                      />
-                    </div>
-                  ))}
-                </Slider>
-              </div>
-            </>
-          ) : (
-            <div className="text-center text-white/70 py-10 px-4">
-              <p className="text-base sm:text-lg">No products found in this category.</p>
-            </div>
-          )}
+        {/* Category Tabs */}
+        <div className="mb-6">
+          <div className="flex flex-wrap gap-2 md:gap-3 justify-start">
+            {categorySerials.map(({ name }) => {
+              const active = name === activeCategory;
+              return (
+                <button
+                  key={name}
+                  onClick={() => {
+                    setActiveCategory(name);
+                    // reset slide index when category changes
+                    setTimeout(() => {
+                      sliderRef.current?.slickGoTo(0);
+                    }, 40);
+                  }}
+                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition ${
+                    active
+                      ? "bg-white text-primaryBlue shadow"
+                      : "bg-white/6 text-white/75 hover:bg-white/10"
+                  }`}
+                >
+                  {name}
+                  {active && (
+                    <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-blue-400 rounded" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Spotlight area */}
+        <div className="relative">
+          {/* radial spotlight effect behind slides */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-10 -translate-x-1/2 w-[720px] h-[420px] rounded-2xl"
+            style={{
+              filter: "blur(80px)",
+              background:
+                "radial-gradient(closest-side, rgba(59,130,246,0.16), transparent 40%)",
+              zIndex: 0,
+            }}
+          />
+
+          <div className="relative z-10">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCategory} // re-mounts when category changes for fresh animation
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.45 }}
+              >
+                {filteredProducts.length > 0 ? (
+                  <Slider ref={(c) => (sliderRef.current = c)} {...sliderSettings}>
+                    {filteredProducts.map((product, idx) => {
+                      // compute whether this slide is the active/centered
+                      const isActive = idx === activeSlide;
+
+                      return (
+                        <div key={product.serial} className="px-2 md:px-4">
+                          <motion.div
+                            variants={cardVariants}
+                            initial="hidden"
+                            animate={isActive ? "visible" : "hidden"}
+                            exit="exit"
+                            className="relative rounded-2xl overflow-hidden"
+                          >
+                            <SpotlightCard
+                              product={product}
+                              isActive={isActive}
+                              onRequestQuote={() => {
+                                setSelectedProduct(product);
+                                setShowModal(true);
+                              }}
+                            />
+                          </motion.div>
+                        </div>
+                      );
+                    })}
+                  </Slider>
+                ) : (
+                  <div className="py-12 text-center text-white/70">
+                    No products found in this category.
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Dots area styling: placed below slider */}
+          <div className="mt-6">
+            {/* slick renders dots automatically; we style via global style below */}
+          </div>
         </div>
       </div>
 
-      {/* Quote Modal */}
+      {/* Quote modal */}
       {showModal && selectedProduct && (
         <QuoteRequestModal
           showModal={showModal}
@@ -182,27 +257,35 @@ const ProductSection: React.FC = () => {
         />
       )}
 
+      {/* local styles for slick dots and small responsive tweaks */}
       <style jsx global>{`
-        .product-slider .slick-dots {
-          bottom: -40px;
+        .slick-slider {
+          /* allow smooth cropping of center-mode slides */
         }
-        
-        .product-slider .slick-dots li button:before {
-          color: rgba(255, 255, 255, 0.5);
+        .slick-dots {
+          display: flex !important;
+          justify-content: center;
+          gap: 8px;
+          padding: 0;
+        }
+        .slick-dots li {
+          width: 8px;
+          height: 8px;
+          margin: 0 4px;
+        }
+        .slick-dots li button:before {
           font-size: 8px;
+          color: rgba(255, 255, 255, 0.28);
+          opacity: 1;
         }
-        
-        .product-slider .slick-dots li.slick-active button:before {
+        .slick-dots li.slick-active button:before {
           color: white;
         }
-        
-        @media (max-width: 640px) {
-          .product-slider .slick-dots {
-            bottom: -30px;
-          }
-          
-          .product-slider .slick-dots li {
-            margin: 0 2px;
+
+        /* center mode slide clipping fix on small screens */
+        @media (max-width: 768px) {
+          .slick-list {
+            padding: 0 8px !important;
           }
         }
       `}</style>
@@ -210,53 +293,110 @@ const ProductSection: React.FC = () => {
   );
 };
 
-export default ProductSection;
+export default FeaturedProductsSpotlight;
 
-// Enhanced ProductCard component for better mobile responsiveness
-const ProductCard: React.FC<{
+/* ---------------------------
+  Spotlight Card — large centered product presentation
+----------------------------*/
+const SpotlightCard: React.FC<{
   product: Product;
+  isActive: boolean;
   onRequestQuote: () => void;
-}> = ({ product, onRequestQuote }) => (
-  <div className="group relative bg-white/5 border border-white/10 backdrop-blur-lg rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 flex flex-col h-full mx-1">
-    {/* Badges */}
-    {product.badges && (
-      <div className="absolute top-2 sm:top-3 left-2 sm:left-3 z-10 flex flex-wrap gap-1 sm:gap-2">
-        {product.badges.map((badge, i) => (
-          <span
-            key={i}
-            className="bg-gradient-to-br from-yellow-400 to-yellow-600 text-xs font-bold text-black px-2 py-1 rounded-full shadow text-[10px] sm:text-xs"
-          >
-            {badge}
-          </span>
-        ))}
-      </div>
-    )}
-
-    {/* Image */}
-    <div className="relative w-full h-80 sm:h-80 md:h-80 overflow-hidden">
-      <Image
-        src={product.imageUrl ?? "/placeholder.jpg"}
-        alt={product.name}
-        layout="fill"
-        className="object-cover group-hover:scale-105 transition-transform duration-500"
-      />
-    </div>
-
-    {/* Content */}
-    <div className="p-3 sm:p-4 flex flex-col flex-grow">
-      <h3 className="text-lg sm:text-xl font-semibold mb-2 line-clamp-2 min-h-[3rem] sm:min-h-[4rem]">
-        {product.name}
-      </h3>
-      <p className="text-xs sm:text-sm text-white/70 mb-3 sm:mb-4 line-clamp-2 flex-grow">
-        {product.description}
-      </p>
-
-      <button
-        className="w-full bg-gradient-to-r from-primaryBlue to-blue-600 text-white text-xs sm:text-sm font-medium py-2 sm:py-2.5 rounded-full shadow hover:from-primaryBlue hover:to-blue-700 transition-all duration-200 active:scale-95"
-        onClick={onRequestQuote}
+}> = ({ product, isActive, onRequestQuote }) => {
+  return (
+    <div className="relative w-full flex items-center justify-center">
+      {/* Card shell */}
+      <div
+        className={`relative w-full md:w-[880px] lg:w-[980px] mx-auto rounded-2xl overflow-hidden border border-white/6 bg-gradient-to-b from-white/3 to-transparent shadow-lg`}
+        style={{ backgroundBlendMode: "overlay" }}
       >
-        Request a Quote
-      </button>
+        {/* Left: large image / right: info on desktop.
+            On mobile it stacks vertically. */}
+        <div className="grid grid-cols-1 md:grid-cols-12">
+          {/* Image area */}
+          <div className="col-span-7 md:col-span-6 relative h-64 md:h-[420px]">
+            <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-transparent z-0" />
+            <Image
+              src={product.imageUrl ?? "/placeholder.jpg"}
+              alt={product.name}
+              fill
+              sizes="(min-width:1024px) 60vw, (min-width:640px) 80vw, 100vw"
+              className={`object-cover transition-transform duration-700 ${
+                isActive ? "scale-100" : "scale-95 blur-[.2px]"
+              }`}
+            />
+            {/* subtle label in corner */}
+            <div className="absolute top-4 left-4 bg-white text-primaryBlue px-3 py-1 rounded-full text-xs font-semibold">
+              {product.serial }
+            </div>
+          </div>
+
+          {/* Info area */}
+          <div className="col-span-5 md:col-span-6 p-6 md:p-10 flex flex-col justify-between bg-gradient-to-r from-transparent to-black/10">
+            <div>
+              <motion.h4
+                initial="hidden"
+                animate={isActive ? "visible" : "hidden"}
+                variants={{
+                  hidden: { opacity: 0, y: 8 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+                }}
+                className="text-white text-xl md:text-2xl font-bold leading-tight"
+              >
+                {product.name}
+              </motion.h4>
+
+              <motion.p
+                initial="hidden"
+                animate={isActive ? "visible" : "hidden"}
+                variants={textItem}
+                custom={0.08}
+                className="text-white/80 mt-3 text-sm md:text-base "
+              >
+                {product.description}
+              </motion.p>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {product.brand && (
+                  <span className="text-xs px-2 py-1 rounded-full bg-white text-black">
+                    {product.brand}
+                  </span>
+                )}
+                {product.industry && (
+                  <span className="text-xs px-2 py-1 rounded-full bg-white text-black">
+                    {product.industry}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-4 flex gap-3 items-center">
+              <button
+                onClick={() => onRequestQuote()}
+                className="rounded-full bg-white text-primaryBlue px-4 py-2 text-sm font-semibold shadow hover:bg-white/70 transition"
+              >
+                Request Quote
+              </button>
+
+             
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* subtle spotlight ring when active */}
+      {isActive && (
+        <div
+          aria-hidden
+          className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[520px] h-12 rounded-full pointer-events-none"
+          style={{
+            filter: "blur(30px)",
+            background:
+              "linear-gradient(90deg, rgba(59,130,246,0.12), rgba(99,102,241,0.06), transparent)",
+            zIndex: -1,
+          }}
+        />
+      )}
     </div>
-  </div>
-);
+  );
+};
