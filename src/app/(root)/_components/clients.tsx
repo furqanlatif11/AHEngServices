@@ -48,11 +48,7 @@ interface ScrollRowProps {
   rowId: string;
 }
 
-interface StatCardProps {
-  value: string;
-  label: string;
-  index: number;
-}
+
 
 // ==================== LOGO CARD COMPONENT ====================
 const LogoCard: React.FC<LogoCardProps> = ({ client, index }) => {
