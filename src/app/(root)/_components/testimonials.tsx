@@ -144,7 +144,7 @@ export default function Testimonial() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {/* Testimonial Card - Takes 2 columns */}
           <div className="lg:col-span-2">
-            <div className="relative bg-white rounded-2xl border border-gray-200 p-8 sm:p-10 md:p-12 min-h-[400px] sm:min-h-[450px] flex flex-col">
+            <div className="relative bg-white rounded-2xl border border-primaryBlue p-8 sm:p-10 md:p-12 min-h-[400px] sm:min-h-[450px] flex flex-col">
               {/* Quote Icon */}
               <div className="absolute top-6 right-6 text-primaryBlue">
                 <Quote size={48} strokeWidth={1.5} />
