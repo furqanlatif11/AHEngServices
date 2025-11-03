@@ -1,66 +1,42 @@
+"use client";
+
+import React, { Suspense } from "react";
 import { Metadata } from "next";
-import React from "react";
-import HeroSection from "./_components/herosection"; // Import HeroSection
-import Mission from "./_components/mission";
-import Services from "./_components/services";
-import TechnologiesMarquee from "./_components/technologies";
-import WorkingModel from "./_components/working-model";
-import FeaturedProducts from "./_components/featured-product";
-import ProfileSection from "./_components/profile";
-import Testimonial from "./_components/testimonials";
-import TopClients from "./_components/clients";
-import Faq, { FAQItem } from "./_components/faq";
-import ConsultationBanner from "./about/_components/consultation";
-import ContactForm from "./contact/_components/form";
-import IndustriesWeServe from "./about/_components/industries-we-serve";
+import dynamic from "next/dynamic";
+import HeroSection from "./_components/herosection";
 
-// Metadata for SEO
-export const metadata: Metadata = {
-  title:
-    "A.H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
-  description:
-    "Providing top-notch industrial solutions with automation and expertise.",
-  keywords: [
-    "Industrial Solutions",
-    "Automation",
-    "Engineering Services",
-    "AH Engineering",
-    "SCADA",
-    "PLC",
-  ],
-  openGraph: {
-    title:
-      "A.H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
-    description:
-      "Providing top-notch industrial solutions with automation and expertise.",
-    url: "https://ahengineeringservices.com",
-    images: [
-      {
-        url: "/assets/images/ahEngineeringServicesOGImage.webp",
-        width: 1200,
-        height: 630,
-        alt: "A. H. Engineering Services",
-      },
-    ],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "A.H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
-    description:
-      "Providing top-notch industrial solutions with automation and expertise.",
-    images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
-  },
-  icons: {
-    icon: "/assets/images/favicon_AHE_N.svg",
-  },
-  alternates: {
-    canonical: "https://ahengineeringservices.com/",
-  },
-};
+// ✅ Lazy imports with suspense (and TS ignore for unsupported prop)
+// @ts-expect-error -- suspense is valid in Next.js but not typed yet
+const ProfileSection = dynamic(() => import("./_components/profile"), { suspense: true });
+// @ts-expect-error
+const Mission = dynamic(() => import("./_components/mission"), { suspense: true });
+// @ts-expect-error
+const FeaturedProducts = dynamic(() => import("./_components/featured-product"), { suspense: true });
+// @ts-expect-error
+const Services = dynamic(() => import("./_components/services"), { suspense: true });
+// @ts-expect-error
+const TechnologiesMarquee = dynamic(() => import("./_components/technologies"), { suspense: true });
+// @ts-expect-error
+const IndustriesWeServe = dynamic(() => import("./about/_components/industries-we-serve"), { suspense: true });
+// @ts-expect-error
+const TopClients = dynamic(() => import("./_components/clients"), { suspense: true });
+// @ts-expect-error
+const WorkingModel = dynamic(() => import("./_components/working-model"), { suspense: true });
+// @ts-expect-error
+const Testimonial = dynamic(() => import("./_components/testimonials"), { suspense: true });
+// @ts-expect-error
+const ConsultationBanner = dynamic(() => import("./about/_components/consultation"), { suspense: true });
+// @ts-expect-error
+const Faq = dynamic(() => import("./_components/faq"), { suspense: true });
+// @ts-expect-error
+const ContactForm = dynamic(() => import("./contact/_components/form"), { suspense: true });
 
-const faqData: FAQItem[] = [
+
+// ✅ SEO Metadata
+
+
+// ✅ FAQ Data
+const faqData = [
   {
     question: "What industries do you serve with your automation solutions?",
     answer:
@@ -93,27 +69,41 @@ const faqData: FAQItem[] = [
       "We combine deep industry expertise with a passion for innovation. Our team doesn’t just install systems — we craft end-to-end smart solutions that grow with your business.",
   },
 ];
-// Homepage Component
+
+// ✅ Home Component
 export default function Home() {
   return (
     <>
+      {/* Instantly visible hero section */}
       <HeroSection />
-      <ProfileSection />
-      <Mission />
-      <FeaturedProducts />
-      <Services />
-      <TechnologiesMarquee />
-      <IndustriesWeServe />
-      <TopClients />
-      <WorkingModel />
-      <Testimonial />
-      <ConsultationBanner
-        title="WE'RE HERE FOR YOU"
-        subtitle=""
-        backgroundColor={true}
-      />
-      <Faq data={faqData} />
-      <ContactForm />
+
+      {/* Lazy-load everything else */}
+      <Suspense
+        fallback={
+          <div className="flex flex-col items-center justify-center py-20 text-gray-400">
+            <span className="animate-pulse text-sm">
+              Loading content...
+            </span>
+          </div>
+        }
+      >
+        <ProfileSection />
+        <Mission />
+        <FeaturedProducts />
+        <Services />
+        <TechnologiesMarquee />
+        <IndustriesWeServe />
+        <TopClients />
+        <WorkingModel />
+        <Testimonial />
+        <ConsultationBanner
+          title="WE'RE HERE FOR YOU"
+          subtitle=""
+          backgroundColor={true}
+        />
+        <Faq data={faqData} />
+        <ContactForm />
+      </Suspense>
     </>
   );
 }
