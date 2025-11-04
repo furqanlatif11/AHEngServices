@@ -144,7 +144,7 @@ export default function HeroSection() {
                         variant="solid"
                         className="bg-primaryBlue hover:bg-secondaryBlue text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-base sm:text-lg shadow-lg hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all"
                       /> */}
-                        <MinimalArrowButton href="/about" />
+                        <MinimalArrowButton href={slide.link} />
 
 
                     </motion.div>
