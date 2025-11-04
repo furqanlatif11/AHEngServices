@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Wrench, BrainCircuit, Settings, BadgeCheck } from "lucide-react";
 import Link from "next/link";
+import ButtonLink from "@/app/_components/ui/button";
 
 const items = [
   {
@@ -54,12 +55,13 @@ const WhoWeAre: React.FC = () => {
             future. From automation to digital strategy, we deliver innovation
             with unmatched precision.
           </p>
-          <Link
-            href="/services"
-            className="inline-block mt-8 bg-primaryBlue hover:bg-primaryDark text-white px-6 py-3 rounded-lg font-semibold shadow-md hover:scale-105 transition-all"
+          <ButtonLink
+          label="Explore Our Services"
+            link="/services"
+            className="mt-2"
           >
-            Learn More About Our Services
-          </Link>
+            
+          </ButtonLink>
         </motion.div>
 
         {/* Right side: info cards */}

@@ -5,8 +5,11 @@ import { Target, Eye } from "lucide-react";
 
 export default function MissionVision() {
   return (
-    <section className="relative py-20 bg-white">
-      <div className="customWidth text-center">
+    <section className="relative py-24 bg-gradient-to-b from-secondaryBlue via-white to-secondaryBlue overflow-hidden">
+      {/* Subtle radial light overlay for depth */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,115,206,0.05)_0%,transparent_70%)] pointer-events-none" />
+
+      <div className="customWidth text-center relative z-10">
         {/* Heading */}
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -31,19 +34,16 @@ export default function MissionVision() {
 
         {/* Cards Grid */}
         <div className="relative grid md:grid-cols-2 gap-10 md:gap-20">
-          {/* Divider for large screens */}
-          <div className="hidden md:block absolute top-0 bottom-0 left-1/2 w-[1.5px] bg-gray-200 rounded-full" />
+          {/* Center Divider Line */}
+          <div className="hidden md:block absolute top-0 bottom-0 left-1/2 w-[1.5px] bg-gradient-to-b from-transparent via-gray-200 to-transparent" />
 
           {/* Mission Card */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="relative bg-white border border-gray-100 rounded-3xl p-10 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all"
+           
+            className="relative bg-white/90 border border-gray-100 rounded-3xl p-10 shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_25px_rgba(0,115,206,0.15)] hover:-translate-y-1 transition-all"
           >
             <div className="flex flex-col items-center md:items-end text-center md:text-right space-y-5">
-              <div className="p-3 bg-blue-50 rounded-full">
+              <div className="p-3 bg-primaryBlue/10 rounded-full">
                 <Target className="text-primaryBlue w-8 h-8" />
               </div>
 
@@ -65,11 +65,8 @@ export default function MissionVision() {
 
           {/* Vision Card */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="relative bg-gray-50 border border-gray-100 rounded-3xl p-10 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all"
+            
+            className="relative bg-white/90 border border-gray-100 rounded-3xl p-10 shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_25px_rgba(0,115,206,0.15)] hover:-translate-y-1 transition-all"
           >
             <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-5">
               <div className="p-3 bg-primaryBlue/10 rounded-full">
