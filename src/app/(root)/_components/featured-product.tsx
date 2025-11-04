@@ -7,9 +7,9 @@ import Slider from "react-slick";
 import { motion, AnimatePresence } from "framer-motion";
 // TypeScript doesn't have type declarations for these side-effect CSS imports,
 // suppress the error since these are global styles provided by the package.
-// @ts-ignore
+// @ts-expect-error
 import "slick-carousel/slick/slick.css";
-// @ts-ignore
+// @ts-expect-error
 import "slick-carousel/slick/slick-theme.css";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
