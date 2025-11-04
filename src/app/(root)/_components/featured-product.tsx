@@ -7,9 +7,9 @@ import Slider from "react-slick";
 import { motion, AnimatePresence } from "framer-motion";
 // TypeScript doesn't have type declarations for these side-effect CSS imports,
 // suppress the error since these are global styles provided by the package.
-// @ts-expect-error
+//  @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 import "slick-carousel/slick/slick.css";
-// @ts-expect-error
+//  @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 import "slick-carousel/slick/slick-theme.css";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
