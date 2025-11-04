@@ -4,32 +4,31 @@ import React, { Suspense } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 
-// ⏳ Lazy-loaded components
-// @ts-expect-error
+// ⏳ Lazy-loaded components with proper TS comments
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const ProfileSection = dynamic(() => import("./_components/profile"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const Mission = dynamic(() => import("./_components/mission"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const FeaturedProducts = dynamic(() => import("./_components/featured-product"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const Services = dynamic(() => import("./_components/services"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const TechnologiesMarquee = dynamic(() => import("./_components/technologies"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const IndustriesWeServe = dynamic(() => import("./about/_components/industries-we-serve"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const TopClients = dynamic(() => import("./_components/clients"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const WorkingModel = dynamic(() => import("./_components/working-model"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const Testimonial = dynamic(() => import("./_components/testimonials"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const ConsultationBanner = dynamic(() => import("./about/_components/consultation"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const Faq = dynamic(() => import("./_components/faq"), { suspense: true });
-// @ts-expect-error
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const ContactForm = dynamic(() => import("./contact/_components/form"), { suspense: true });
-
 // Direct import (instant)
 import HeroSection from "./_components/herosection";
 
