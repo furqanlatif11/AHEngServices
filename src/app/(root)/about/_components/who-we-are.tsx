@@ -3,7 +3,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Wrench, BrainCircuit, Settings, BadgeCheck } from "lucide-react";
-import Link from "next/link";
 import ButtonLink from "@/app/_components/ui/button";
 
 const items = [
