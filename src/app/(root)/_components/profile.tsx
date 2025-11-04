@@ -3,36 +3,37 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 import { Award, Users, Clock, TrendingUp, ArrowRight, Phone } from "lucide-react";
+import ButtonLink from '@/app/_components/ui/button';
 
 // Realistic Stats Data
 const stats = [
   { 
     icon: Users,
-    label: "Active Clients", 
-    value: 87, 
-    suffix: "",
-    description: "Manufacturing partners worldwide"
+    label: "Clients Served", 
+    value: 100, 
+    suffix: "+",
+    description: "Trusted industrial partners"
   },
   { 
     icon: Award,
-    label: "Certifications", 
-    value: 12, 
-    suffix: "",
-    description: "ISO & industry standards"
+    label: "Projects", 
+    value: 1200, 
+    suffix: "+",
+    description: "Projects completed successfully"
   },
   { 
     icon: Clock,
-    label: "Average Response", 
-    value: 4, 
-    suffix: "h",
-    description: "Technical support availability"
+    label: "Years of Serving", 
+    value: 25, 
+    suffix: "",
+    description: "Dedicated service years logged"
   },
   { 
     icon: TrendingUp,
-    label: "Uptime Rate", 
-    value: 99.7, 
-    suffix: "%",
-    description: "System reliability achieved"
+    label: "Stock INventory", 
+    value: 3000, 
+    suffix: "+",
+    description: "Instruments in stock for quick delivery"
   },
 ];
 
@@ -58,7 +59,7 @@ const CountUp: React.FC<{ end: number; suffix: string; duration: number; decimal
   }, [end, duration, decimals]);
 
   return (
-    <span className="font-semibold text-4xl text-gray-900">
+    <span className="font-normal text-4xl text-gray-900">
       {decimals > 0 ? count.toFixed(decimals) : count}{suffix}
     </span>
   );
@@ -96,11 +97,7 @@ const ProfileSection: React.FC = () => {
             animate={isVisible ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7 }}
           >
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 w-fit px-4 py-2 bg-white border border-gray-200 rounded-full mb-6">
-              <div className="w-2 h-2 bg-primaryBlue rounded-full"></div>
-              <span className="text-sm font-medium text-gray-700">Trusted Since 1998</span>
-            </div>
+          
 
             {/* Headline */}
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
@@ -117,44 +114,20 @@ const ProfileSection: React.FC = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4">
-              <motion.a
-                href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-primaryBlue text-white rounded-lg hover:bg-opacity-90 transition-all font-medium shadow-sm"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Learn More About Us
-                <ArrowRight className="w-4 h-4" />
-              </motion.a>
+             <ButtonLink
+                label="Learn More About Us"
+                link="/about"
+                variant="solid"
+                />
 
-              <motion.a
-                href="tel:+31174123456"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-primaryBlue border-2 border-primaryBlue rounded-lg hover:bg-primaryBlue hover:text-white transition-all font-medium"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <Phone className="w-4 h-4" />
-                +31 174 123 456
-              </motion.a>
+              <ButtonLink
+                label="Contact Us"
+                link="/contact"
+                variant="outline"
+                />
             </div>
 
-            {/* Certifications Bar */}
-            <div className="mt-10 pt-6 border-t border-gray-200">
-              <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
-                <span className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-primaryBlue rounded-full"></div>
-                  EN ISO 9001:2015
-                </span>
-                <span className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-primaryBlue rounded-full"></div>
-                  IEC 61508 SIL 3
-                </span>
-                <span className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-primaryBlue rounded-full"></div>
-                  CE Certified
-                </span>
-              </div>
-            </div>
+            
           </motion.div>
 
           {/* Right Column - Stats Grid */}
@@ -200,30 +173,7 @@ const ProfileSection: React.FC = () => {
 
         </div>
 
-        {/* Bottom Availability Bar */}
-        <motion.div
-          className="mt-12 p-4 bg-white border border-gray-200 rounded-lg"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="relative flex items-center justify-center">
-                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                <div className="absolute w-3 h-3 bg-green-500 rounded-full animate-ping opacity-75"></div>
-              </div>
-              <span className="text-sm font-medium text-gray-700">Available for consultation</span>
-              <span className="text-sm text-gray-500">Monday-Friday, 8AM-6PM CET</span>
-            </div>
-            <a 
-              href="/contact" 
-              className="text-sm font-medium text-primaryBlue hover:underline"
-            >
-              Schedule a consultation →
-            </a>
-          </div>
-        </motion.div>
+        
 
       </div>
     </section>

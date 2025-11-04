@@ -1,6 +1,9 @@
-// components/ui/ButtonLink.tsx
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 interface ButtonLinkProps {
   label: string;
@@ -13,32 +16,36 @@ export default function ButtonLink({
   label,
   link,
   variant = "solid",
+  className = "",
 }: ButtonLinkProps) {
-  const baseClasses =
-    "font-sans flex justify-center gap-2 items-center shadow-xl text-base backdrop-blur-md px-4 py-2 overflow-hidden border-2 rounded-full relative z-10 group";
+  const base =
+    "relative inline-flex items-center justify-center gap-2 font-medium px-6 py-2.5 text-base tracking-wide overflow-hidden transition-all duration-300 rounded-full focus:outline-none";
 
-  const solid =
-    "text-gray-50 bg-primaryBlue isolation-auto border-gray-50 before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-[#FFFFFF] hover:text-primaryBlue before:-z-10 before:aspect-square before:hover:scale-200 before:hover:duration-500";
+  const solid = `
+    ${base}
+    bg-[#004C97] text-white border border-transparent
+    hover:bg-gradient-to-r hover:from-[#004C97] hover:to-[#0072CE]
+    hover:shadow-[0_0_15px_rgba(0,115,206,0.4)]
+    before:absolute before:inset-0 before:bg-gradient-to-r before:from-[#ffffff20] before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity
+  `;
 
-  const outline =
-    "text-primaryBlue border-primaryBlue hover:bg-primaryBlue hover:text-white transition-colors duration-300 w-40";
+  const outline = `
+    ${base}
+    text-[#0072CE] border-2 border-[#0072CE] bg-transparent
+    hover:bg-gradient-to-r hover:from-[#004C97] hover:to-[#0072CE] hover:text-white
+    hover:shadow-[0_0_12px_rgba(0,115,206,0.3)]
+  `;
 
   return (
-    <Link
-      href={link}
-      className={`${baseClasses} ${variant === "solid" ? solid : outline} mt-6`}
-    >
-      {label}
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 16 19"
-        className="w-8 h-8 justify-end bg-gray-50 group-hover:rotate-90 group-hover:bg-gray-50 text-gray-50 ease-linear duration-300 rounded-full border border-gray-700 group-hover:border-gray-700 p-2 rotate-45"
+    <Link href={link} className={`${variant === "solid" ? solid : outline} ${className}`}>
+      <span>{label}</span>
+      <motion.span
+        initial={{ x: 0 }}
+        whileHover={{ x: 4 }}
+        transition={{ type: "tween", duration: 0.3 }}
       >
-        <path
-          className="fill-gray-800 group-hover:fill-gray-800"
-          d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z"
-        ></path>
-      </svg>
+        <ArrowRight className="w-5 h-5" />
+      </motion.span>
     </Link>
   );
 }

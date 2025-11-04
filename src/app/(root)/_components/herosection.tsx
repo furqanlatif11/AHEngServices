@@ -36,9 +36,9 @@ const MinimalArrowButton = ({ href }: { href: string }) => {
       <motion.div
         whileHover={{ scale: 1.1, rotate: 3 }}
         whileTap={{ scale: 0.95 }}
-        className="flex items-center justify-center w-14 h-14 rounded-full border border-gray-400 hover:border-primaryBlue transition-all duration-300 group"
+        className="flex items-center justify-center w-14 h-14 rounded-full border border-gray-400 hover:bg-primaryBlue transition-all duration-300 group"
       >
-        <ArrowUpRight className="w-6 h-6 stroke-1 text-white group-hover:text-primaryBlue transition-all duration-300" />
+        <ArrowUpRight className="w-6 h-6 stroke-1 text-white e group-hover:text-white transition-all duration-300" />
       </motion.div>
     </Link>
   );
