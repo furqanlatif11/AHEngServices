@@ -5,7 +5,11 @@ import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Slider from "react-slick";
 import { motion, AnimatePresence } from "framer-motion";
+// TypeScript doesn't have type declarations for these side-effect CSS imports,
+// suppress the error since these are global styles provided by the package.
+// @ts-ignore
 import "slick-carousel/slick/slick.css";
+// @ts-ignore
 import "slick-carousel/slick/slick-theme.css";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -202,7 +206,7 @@ const FeaturedProductsSpotlight: React.FC = () => {
                 transition={{ duration: 0.45 }}
               >
                 {filteredProducts.length > 0 ? (
-                  <Slider ref={(c) => (sliderRef.current = c)} {...sliderSettings}>
+                  <Slider ref={(c) => { sliderRef.current = c; }} {...sliderSettings}>
                     {filteredProducts.map((product, idx) => {
                       // compute whether this slide is the active/centered
                       const isActive = idx === activeSlide;
