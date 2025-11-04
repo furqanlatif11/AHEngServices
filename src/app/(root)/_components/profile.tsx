@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
-import { Award, Users, Clock, TrendingUp, ArrowRight, Phone } from "lucide-react";
+import { Award, Users, Clock, TrendingUp } from "lucide-react";
 import ButtonLink from '@/app/_components/ui/button';
 
 // Realistic Stats Data
