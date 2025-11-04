@@ -103,6 +103,14 @@ const IndustryCard: React.FC<IndustryCardProps> = ({
   onInquiry,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const checkWidth = () => setIsDesktop(window.innerWidth >= 768);
+    checkWidth(); // initial check
+    window.addEventListener("resize", checkWidth);
+    return () => window.removeEventListener("resize", checkWidth);
+  }, []);
 
   return (
     <div className="px-3 md:px-4">
@@ -154,8 +162,8 @@ const IndustryCard: React.FC<IndustryCardProps> = ({
             className="text-blue-100 text-sm mb-4 md:overflow-hidden"
             initial={{ opacity: 1, height: "auto" }}
             animate={{
-              opacity: window.innerWidth >= 768 ? (isHovered ? 1 : 0) : 1,
-              height: window.innerWidth >= 768 ? (isHovered ? "auto" : 0) : "auto",
+              opacity: isDesktop ? (isHovered ? 1 : 0) : 1,
+              height: isDesktop ? (isHovered ? "auto" : 0) : "auto",
             }}
             transition={{ duration: 0.3 }}
           >
@@ -169,8 +177,8 @@ const IndustryCard: React.FC<IndustryCardProps> = ({
             whileTap={{ scale: 0.98 }}
             initial={{ opacity: 1, y: 0 }}
             animate={{
-              opacity: window.innerWidth >= 768 ? (isHovered ? 1 : 0) : 1,
-              y: window.innerWidth >= 768 ? (isHovered ? 0 : 20) : 0,
+              opacity: isDesktop ? (isHovered ? 1 : 0) : 1,
+              height: isDesktop ? (isHovered ? "auto" : 0) : "auto",
             }}
             transition={{ duration: 0.3, delay: 0.1 }}
           >
@@ -338,9 +346,7 @@ const IndustriesWeServe: React.FC = () => {
               {/* Title */}
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 tracking-tight px-4">
                 Industries We{" "}
-                <span className="bg-clip-text text-white">
-                  Serve
-                </span>
+                <span className="bg-clip-text text-white">Serve</span>
               </h2>
 
               {/* Description */}
