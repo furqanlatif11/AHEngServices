@@ -68,14 +68,14 @@ export default function ClientPage() {
 
   return (
     <div className="space-y-6 bg-white rounded-2xl shadow min-h-full">
-      <div className="flex justify-between items-center bg-gradient-to-br from-purple-500 to-purple-600 text-white px-6 py-4 rounded-t-2xl">
+      <div className="flex justify-between items-center bg-primaryBlue text-white px-6 py-4 rounded-t-2xl">
         <h1 className="text-3xl font-bold">Clients</h1>
         <ClientSearch search={search} setSearch={setSearch}  />
         <button
           onClick={() => setOpen(true)}
           className="px-4 py-2 bg-white text-primaryBlue rounded-lg hover:bg-gray-100 transition"
         >
-          + Add Client
+          + Add New Client
         </button>
       </div>
 

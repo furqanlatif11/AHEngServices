@@ -72,7 +72,7 @@ function handleAddProduct() {
 
   return (
     <div className="min-h-screen">
-      <div className="max-w-7xl mx-auto">
+      <div className=" mx-auto">
         <ProductsHeader
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
