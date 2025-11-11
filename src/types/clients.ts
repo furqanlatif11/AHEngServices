@@ -14,4 +14,6 @@ export type Client = {
   sitePerson?: string | null;
   siteAddress?: string | null;
   sitePersonContact?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
 };
