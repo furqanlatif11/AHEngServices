@@ -1,11 +1,11 @@
 /* Navbar.scss */
 
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 2000;
+  z-index: 20000;
   padding: 4px 0;
   transition: background-color .3s, box-shadow .3s;
   background-color: #ffffff1c;

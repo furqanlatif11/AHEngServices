@@ -67,7 +67,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative w-full overflow-hidden">
+    <section className="relative w-full overflow-hidden mt-16">
       <div
         className="
           mx-2 md:mx-20 my-8 rounded-3xl overflow-hidden relative
@@ -114,7 +114,11 @@ export default function HeroSection() {
                       className="flex flex-wrap text-white text-2xl sm:text-3xl md:text-5xl font-extrabold leading-tight mb-3 sm:mb-4 drop-shadow-lg"
                     >
                       {slide.title.split(" ").map((word, i) => (
-                        <motion.span key={i} variants={wordAnim} className="mr-2">
+                        <motion.span
+                          key={i}
+                          variants={wordAnim}
+                          className="mr-2"
+                        >
                           {word}
                         </motion.span>
                       ))}
@@ -144,9 +148,7 @@ export default function HeroSection() {
                         variant="solid"
                         className="bg-primaryBlue hover:bg-secondaryBlue text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-base sm:text-lg shadow-lg hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all"
                       /> */}
-                        <MinimalArrowButton href={slide.link} />
-
-
+                      <MinimalArrowButton href={slide.link} />
                     </motion.div>
                   </div>
                 </motion.div>
