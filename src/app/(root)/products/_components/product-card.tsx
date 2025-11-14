@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Product } from "@/app/(root)/_components/products"; // Adjust path as needed
+import { Product } from "@/app/(root)/_components/products";
 
 type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 
@@ -27,7 +27,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
       const element = document.getElementById(`product-card-${index}`);
       if (element) {
         const rect = element.getBoundingClientRect();
-        const isOverflowingRight = rect.right + 320 > window.innerWidth; // Tooltip width approx
+        const isOverflowingRight = rect.right + 340 > window.innerWidth;
         setTooltipPosition(isOverflowingRight ? "left" : "right");
       }
     };
@@ -35,99 +35,127 @@ const ProductCard: React.FC<ProductCardProps> = ({
     calculateTooltipPosition();
     window.addEventListener("resize", calculateTooltipPosition);
 
-    return () => {
-      window.removeEventListener("resize", calculateTooltipPosition);
-    };
+    return () => window.removeEventListener("resize", calculateTooltipPosition);
   }, [index]);
 
   return (
-    <div
-      key={product.serial}
-      id={`product-card-${index}`}
-      className="relative group product-card"
-    >
-      {/* Main Card */}
-      <div className="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-all duration-300 flex flex-col">
-        <img
-          src={product.imageUrl}
-          alt={product.name || "Product Image"}
-          className="w-full h-64 object-cover rounded-lg mb-4"
-        />
+    <div id={`product-card-${index}`} className="relative group">
+      {/* CARD */}
+      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+        
+        {/* IMAGE SECTION */}
+        <div className="relative h-56 bg-gray-50">
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105"
+          />
 
-        <h2 className="text-xl font-semibold text-primaryDark mb-2">
-          {product.name}
-        </h2>
-
-        <p className="text-primaryDark whitespace-pre-line mb-4 line-clamp-2">
-          {product.description}
-        </p>
-
-        {product.brand && (
-          <p className="text-primaryDark mb-2">Brand: {product.brand}</p>
-        )}
-
-        <div className="text-sm text-gray-500 mb-3">
-          <span className="font-medium text-gray-700">Industry:</span>{" "}
-          {product.industry}
+          {/* BADGES */}
+          {product.deliveryStatus && (
+            <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+              {product.deliveryStatus.map((status, i) => (
+                <span
+                  key={i}
+                  className={`px-3 py-1 rounded-md text-xs font-semibold shadow-sm ${badgeColors[status as DeliveryStatus]}`}
+                >
+                  {status}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-4">
-          {product.deliveryStatus?.map((status, idx) => (
-            <span
-              key={idx}
-              className={`text-xs px-3 py-1 rounded-full font-medium ${
-                badgeColors[status as DeliveryStatus]
-              }`}
-            >
-              {status}
-            </span>
-          ))}
-        </div>
+        {/* CONTENT */}
+        <div className="p-4">
+          <h2 className="text-lg font-bold text-gray-900 mb-1">
+            {product.name}
+          </h2>
 
-        <button
-          className="mt-auto px-5 py-2 bg-primaryBlue hover:bg-blue-600 text-white text-sm font-semibold rounded-full transition-all"
-          onClick={() => onRequestQuote(product)}
-        >
-          Request a Quote
-        </button>
-      </div>
-
-      {/* Tooltip on Hover */}
-      <div
-        className={`absolute top-0 ${
-          tooltipPosition === "left" ? "right-full mr-4" : "left-full ml-4"
-        } z-50 hidden group-hover:block w-80 max-w-sm`}
-      >
-        <div className="relative bg-white border border-gray-200 shadow-lg rounded-lg p-4">
-          {/* Arrow */}
-          <div
-            className={`absolute ${
-              tooltipPosition === "left" ? "right-[-8px]" : "left-[-8px]"
-            } top-4 w-4 h-4 bg-white rotate-45 border-l border-t border-gray-200`}
-          ></div>
-
-          <h3 className="text-lg font-semibold mb-2">{product.name}</h3>
-          <h3 className="text-base font-semibold mb-2">Specifications:</h3>
-
-          <p className="whitespace-pre-line text-sm text-primaryDark mb-2">
+          <p className="text-sm text-gray-600 line-clamp-2 mb-4">
             {product.description}
           </p>
 
-          {product.brand && (
-            <p className="text-sm text-gray-500 mb-2">
-              <span className="font-medium text-gray-700">Brand:</span>{" "}
-              {product.brand}
-            </p>
-          )}
+          {/* SPEC INFO */}
+          <div className="flex items-center justify-between text-xs text-gray-500 border-t pt-3">
+            {product.brand && (
+              <span>
+                <b className="text-gray-800">Brand:</b> {product.brand}
+              </span>
+            )}
+            {product.industry && (
+              <span>
+                <b className="text-gray-800">Industry:</b> {product.industry}
+              </span>
+            )}
+          </div>
 
-          {product.industry && (
-            <p className="text-sm text-gray-500">
-              <span className="font-medium text-gray-700">Industry:</span>{" "}
-              {product.industry}
-            </p>
-          )}
+          {/* CTA BUTTON */}
+          <button
+            onClick={() => onRequestQuote(product)}
+            className="w-full mt-4 py-2 bg-primaryBlue text-white text-sm font-semibold rounded-full hover:bg-blue-600 transition-all"
+          >
+            Request a Quote
+          </button>
         </div>
       </div>
+
+      {/* TOOLTIP */}
+      <div
+        className={`absolute top-0 ${
+          tooltipPosition === "left" ? "right-full mr-4" : "left-full ml-4"
+        } w-80 z-50 hidden group-hover:block`}
+      >
+        <div className="relative bg-white border border-gray-200 rounded-xl shadow-xl p-4 backdrop-blur-sm animate-fadeIn">
+          
+          {/* ARROW */}
+          <div
+            className={`absolute top-5 w-4 h-4 bg-white rotate-45 border-l border-t border-gray-200 ${
+              tooltipPosition === "left" ? "right-[-8px]" : "left-[-8px]"
+            }`}
+          />
+
+          <h3 className="text-lg font-bold text-gray-900 mb-2">
+            {product.name}
+          </h3>
+
+          <p className="text-sm text-gray-700 whitespace-pre-line mb-3">
+            {product.description}
+          </p>
+
+          <div className="space-y-1 text-sm text-gray-600">
+            {product.brand && (
+              <p>
+                <b className="text-gray-800">Brand:</b> {product.brand}
+              </p>
+            )}
+            {product.industry && (
+              <p>
+                <b className="text-gray-800">Industry:</b> {product.industry}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* FADE-IN ANIMATION */}
+      <style jsx>
+        {`
+          .animate-fadeIn {
+            animation: fadeIn 0.25s ease-out forwards;
+          }
+          @keyframes fadeIn {
+            from {
+              opacity: 0;
+              transform: translateY(4px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+        `}
+      </style>
     </div>
   );
 };
