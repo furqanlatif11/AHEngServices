@@ -5,12 +5,12 @@ import type { Product } from "../../_components/products";
 
 interface QuoteRequestModalProps {
   showModal: boolean;
-  selectedProduct: Product;
+  selectedProduct: Product | null;
   closeModal: () => void;
 }
 
-const inputStyle =
-  "w-full px-4 py-2 border border-gray-300 rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-blue-500";
+const inputBase =
+  "w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition";
 
 const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
   showModal,
@@ -55,31 +55,25 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
     setFeedback(null);
 
     const formDataToSend = new FormData();
+    Object.entries(formData).forEach(([key, value]) =>
+      formDataToSend.append(key, value)
+    );
+
     formDataToSend.append("formType", "quote");
-    formDataToSend.append("name", formData.name);
-    formDataToSend.append("email", formData.email);
-    formDataToSend.append("phone", formData.phone);
-    formDataToSend.append("company", formData.company);
     formDataToSend.append("product", selectedProduct.name);
-    formDataToSend.append("quantity", formData.quantity);
-    formDataToSend.append("message", formData.message);
+
     if (attachment) {
       formDataToSend.append("attachment", attachment);
     }
 
     try {
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        body: formDataToSend,
-      });
-
+      const res = await fetch("/api/quote", { method: "POST", body: formDataToSend });
       const data = await res.json();
+
       if (!res.ok) throw new Error(data.message || "Failed to submit request");
 
-      setFeedback({
-        type: "success",
-        message: data.message || "Quote request sent successfully!",
-      });
+      setFeedback({ type: "success", message: "Quote request sent successfully!" });
+
       setFormData({
         name: "",
         email: "",
@@ -89,91 +83,81 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
         message: "",
       });
       setAttachment(null);
-    } catch (err: unknown) {
-      let errorMessage = "Something went wrong";
-      if (err instanceof Error) {
-        errorMessage = err.message;
-      }
-      setFeedback({
-        type: "error",
-        message: errorMessage,
-      });
+    } catch (err: any) {
+      setFeedback({ type: "error", message: err.message || "Something went wrong" });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-40 backdrop-blur-sm z-50 flex items-center justify-center px-4">
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="quoteModalTitle"
-        className="bg-white w-full max-w-3xl rounded-xl shadow-lg p-6 relative"
-      >
-        <h2
-          id="quoteModalTitle"
-          className="text-2xl font-semibold mb-4 text-white bg-primaryBlue p-2 rounded-md"
-        >
-          Request a Quote – {selectedProduct.name}
-        </h2>
+    <div className="fixed inset-0 z-[101] bg-black/40 backdrop-blur-sm flex items-center justify-center px-4">
+      <div className="bg-white w-full max-w-3xl rounded-xl border border-gray-200 shadow-sm p-6 relative animate-fadeIn">
+        
+        {/* HEADER */}
+        <div className="mb-6">
+          <h2 className="text-xl font-semibold text-gray-900">
+            Request a Quote
+          </h2>
+          <p className="text-sm text-gray-500 mt-1">
+            Product: <span className="font-medium text-gray-700">{selectedProduct.name}</span>
+          </p>
+        </div>
 
-        <form className="space-y-4" onSubmit={handleSubmit}>
-          {/* Contact Info */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {/* FORM */}
+        <form onSubmit={handleSubmit} className="space-y-6">
+          
+          {/* Contact Fields */}
+          <div className="grid sm:grid-cols-3 gap-4">
             <input
-              type="text"
               name="name"
-              placeholder="Your Name"
+              placeholder="Full Name *"
               required
-              className={inputStyle}
+              className={inputBase}
               value={formData.name}
               onChange={handleChange}
             />
             <input
-              type="tel"
               name="phone"
-              placeholder="Phone Number"
+              placeholder="Phone *"
               required
-              className={inputStyle}
+              className={inputBase}
               value={formData.phone}
               onChange={handleChange}
             />
             <input
-              type="email"
               name="email"
-              placeholder="Email"
+              type="email"
+              placeholder="Email *"
               required
-              className={inputStyle}
+              className={inputBase}
               value={formData.email}
               onChange={handleChange}
             />
           </div>
 
-          {/* Company & Product */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {/* Company & Product Info */}
+          <div className="grid sm:grid-cols-3 gap-4">
             <input
-              type="text"
               name="company"
-              placeholder="Company Name (optional)"
-              className={inputStyle}
+              placeholder="Company (optional)"
+              className={inputBase}
               value={formData.company}
               onChange={handleChange}
             />
             <input
-              type="text"
               name="product"
               value={selectedProduct.name}
               readOnly
-              className={`${inputStyle} text-gray-500 cursor-not-allowed`}
+              className={`${inputBase} bg-gray-100 text-gray-500 cursor-not-allowed`}
             />
             <input
-              type="number"
               name="quantity"
-              placeholder="Quantity"
+              type="number"
+              placeholder="Quantity *"
+              min={1}
               required
-              min="1"
-              className={inputStyle}
+              className={inputBase}
               value={formData.quantity}
               onChange={handleChange}
             />
@@ -181,16 +165,14 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
 
           {/* File Upload */}
           <div>
-            <label htmlFor="attachment" className="block text-gray-700 mb-1">
-              Upload File (optional)
+            <label className="block text-sm text-gray-700 mb-1">
+              Add Attachment (optional)
             </label>
             <input
               type="file"
-              name="attachment"
-              id="attachment"
-              accept="image/*,application/pdf"
-              className={inputStyle}
+              accept="image/*,.pdf"
               onChange={handleFileChange}
+              className={inputBase}
             />
           </div>
 
@@ -198,27 +180,34 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
           <textarea
             name="message"
             rows={4}
-            placeholder="Your Inquiry"
-            className={inputStyle}
+            placeholder="Message / Additional Details"
+            className={inputBase}
             value={formData.message}
             onChange={handleChange}
           ></textarea>
 
-          {/* Submit */}
-          <div className="flex gap-4">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-blue-600 text-white py-3 rounded-full  hover:bg-blue-700 transition disabled:opacity-50"
-            >
-              {isSubmitting ? "Submitting..." : "Submit Inquiry"}
-            </button>
+          {/* Submit + Close */}
+          <div className="flex gap-3 justify-end">
             <button
               type="button"
               onClick={closeModal}
-              className="w-1/4 bg-red-600 text-white py-3 rounded-full hover:bg-red-700 transition"
+              className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100 transition"
             >
-              Close
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="
+                px-6 py-2.5 rounded-lg 
+                bg-blue-600 text-white 
+                hover:bg-blue-700 
+                disabled:opacity-50
+                transition
+              "
+            >
+              {isSubmitting ? "Submitting..." : "Send Request"}
             </button>
           </div>
         </form>
@@ -226,7 +215,7 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
         {/* Feedback */}
         {feedback && (
           <div
-            className={`mt-4 text-center p-2 rounded-md ${
+            className={`mt-4 p-2 text-sm rounded-md ${
               feedback.type === "success"
                 ? "bg-green-100 text-green-700"
                 : "bg-red-100 text-red-700"
