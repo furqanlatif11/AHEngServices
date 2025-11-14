@@ -6,6 +6,9 @@ interface CustomQuoteFormProps {
   onClose: () => void;
 }
 
+const inputBase =
+  "w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition";
+
 const CustomQuoteForm: React.FC<CustomQuoteFormProps> = ({ onClose }) => {
   const [formData, setFormData] = useState({
     name: "",
@@ -56,112 +59,140 @@ const CustomQuoteForm: React.FC<CustomQuoteFormProps> = ({ onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl shadow-lg w-full max-w-4xl h-[80%] overflow-auto p-8 relative">
+    <div className="fixed inset-0 z-[101] bg-black/40 backdrop-blur-sm flex items-center justify-center px-4">
+      {/* MODAL */}
+      <div className="bg-white w-full max-w-3xl rounded-xl border border-gray-200 shadow-sm p-8 relative animate-slideUp">
+
+        {/* CLOSE BUTTON */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-500 hover:text-primaryDark text-2xl"
+          className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 transition text-xl"
         >
           ✕
         </button>
-        <h2 className="text-2xl font-bold mb-6 text-primaryBlue text-center">
-          Request a Custom Quotation
-        </h2>
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label className="block mb-1 font-medium">Full Name *</label>
-            <input
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2"
-            />
-            {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
+
+        {/* HEADER */}
+        <div className="text-center mb-8">
+          <h2 className="text-2xl font-semibold text-gray-900">
+            Request a Custom Quotation
+          </h2>
+          <div className="w-16 h-1 bg-blue-600 mx-auto mt-2 rounded-full" />
+        </div>
+
+        {/* FORM */}
+        <form onSubmit={handleSubmit} className="space-y-6">
+
+          {/* Row 1 */}
+          <div className="grid sm:grid-cols-3 gap-4">
+            <div>
+              <input
+                name="name"
+                placeholder="Full Name *"
+                value={formData.name}
+                onChange={handleChange}
+                className={inputBase}
+              />
+              {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
+            </div>
+
+            <div>
+              <input
+                name="email"
+                type="email"
+                placeholder="Email *"
+                value={formData.email}
+                onChange={handleChange}
+                className={inputBase}
+              />
+              {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+            </div>
+
+            <div>
+              <input
+                name="phone"
+                placeholder="Phone Number *"
+                value={formData.phone}
+                onChange={handleChange}
+                className={inputBase}
+              />
+              {errors.phone && <p className="text-red-500 text-sm">{errors.phone}</p>}
+            </div>
           </div>
 
-          <div>
-            <label className="block mb-1 font-medium">Email *</label>
-            <input
-              name="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2"
-            />
-            {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
-          </div>
-
-          <div>
-            <label className="block mb-1 font-medium">Phone Number *</label>
-            <input
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2"
-            />
-            {errors.phone && <p className="text-red-500 text-sm">{errors.phone}</p>}
-          </div>
-
-          <div>
-            <label className="block mb-1 font-medium">Company Name</label>
+          {/* Row 2 */}
+          <div className="grid sm:grid-cols-3 gap-4">
             <input
               name="company"
+              placeholder="Company (optional)"
               value={formData.company}
               onChange={handleChange}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2"
+              className={inputBase}
             />
+
+            <div>
+              <input
+                name="productType"
+                placeholder="Product Type *"
+                value={formData.productType}
+                onChange={handleChange}
+                className={inputBase}
+              />
+              {errors.productType && (
+                <p className="text-red-500 text-sm">{errors.productType}</p>
+              )}
+            </div>
+
+            <div>
+              <input
+                name="quantity"
+                placeholder="Quantity *"
+                value={formData.quantity}
+                onChange={handleChange}
+                className={inputBase}
+              />
+              {errors.quantity && (
+                <p className="text-red-500 text-sm">{errors.quantity}</p>
+              )}
+            </div>
           </div>
 
+          {/* Message */}
+          <textarea
+            name="message"
+            rows={4}
+            placeholder="Message / Additional Details"
+            value={formData.message}
+            onChange={handleChange}
+            className={inputBase}
+          />
+
+          {/* File Upload */}
           <div>
-            <label className="block mb-1 font-medium">Product Type *</label>
-            <input
-              name="productType"
-              value={formData.productType}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2"
-            />
-            {errors.productType && (
-              <p className="text-red-500 text-sm">{errors.productType}</p>
-            )}
-          </div>
-
-          <div>
-            <label className="block mb-1 font-medium">Quantity *</label>
-            <input
-              name="quantity"
-              value={formData.quantity}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2"
-            />
-            {errors.quantity && <p className="text-red-500 text-sm">{errors.quantity}</p>}
-          </div>
-
-          <div className="md:col-span-2">
-            <label className="block mb-1 font-medium">Additional Message</label>
-            <textarea
-              name="message"
-              rows={3}
-              value={formData.message}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2"
-            />
-          </div>
-
-          <div className="md:col-span-2">
-            <label className="block mb-1 font-medium">Upload File (optional)</label>
+            <label className="block text-sm text-gray-700 mb-1">
+              Upload File (optional)
+            </label>
             <input
               type="file"
               name="file"
-              accept=".pdf,.doc,.docx,.jpg,.png"
+              accept=".pdf,.jpg,.png,.doc,.docx"
               onChange={handleChange}
-              className="w-full"
+              className={inputBase}
             />
           </div>
 
-          <div className="md:col-span-2 text-center">
+          {/* ACTION BUTTONS */}
+          <div className="flex justify-end gap-3 pt-4">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100 transition"
+            >
+              Cancel
+            </button>
+
             <button
               type="submit"
-              className="bg-primaryBlue hover:bg-blue-700 text-white font-semibold px-8 py-2 rounded-lg"
+              className="px-6 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition"
             >
               Submit Request
             </button>
