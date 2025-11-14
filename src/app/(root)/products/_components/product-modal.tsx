@@ -67,12 +67,18 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
     }
 
     try {
-      const res = await fetch("/api/quote", { method: "POST", body: formDataToSend });
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        body: formDataToSend,
+      });
       const data = await res.json();
 
       if (!res.ok) throw new Error(data.message || "Failed to submit request");
 
-      setFeedback({ type: "success", message: "Quote request sent successfully!" });
+      setFeedback({
+        type: "success",
+        message: "Quote request sent successfully!",
+      });
 
       setFormData({
         name: "",
@@ -83,8 +89,12 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
         message: "",
       });
       setAttachment(null);
-    } catch (err: any) {
-      setFeedback({ type: "error", message: err.message || "Something went wrong" });
+    } catch (err) {
+      let errorMessage = "Something went wrong";
+      if (err instanceof Error) {
+        errorMessage = err.message;
+      }
+      setFeedback({ type: "error", message: errorMessage });
     } finally {
       setIsSubmitting(false);
     }
@@ -93,20 +103,21 @@ const QuoteRequestModal: React.FC<QuoteRequestModalProps> = ({
   return (
     <div className="fixed inset-0 z-[101] bg-black/40 backdrop-blur-sm flex items-center justify-center px-4">
       <div className="bg-white w-full max-w-3xl rounded-xl border border-gray-200 shadow-sm p-6 relative animate-fadeIn">
-        
         {/* HEADER */}
         <div className="mb-6">
           <h2 className="text-xl font-semibold text-gray-900">
             Request a Quote
           </h2>
           <p className="text-sm text-gray-500 mt-1">
-            Product: <span className="font-medium text-gray-700">{selectedProduct.name}</span>
+            Product:{" "}
+            <span className="font-medium text-gray-700">
+              {selectedProduct.name}
+            </span>
           </p>
         </div>
 
         {/* FORM */}
         <form onSubmit={handleSubmit} className="space-y-6">
-          
           {/* Contact Fields */}
           <div className="grid sm:grid-cols-3 gap-4">
             <input
