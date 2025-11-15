@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
-    icon: "/assets/images/favicon_AHE_N.svg",
+    icon: "/assets/images/favicon_AHE_N.png",
   },
   alternates: {
     canonical: "https://ahengineeringservices.com/",
