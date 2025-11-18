@@ -12,6 +12,8 @@ const Mission = dynamic(() => import("./_components/mission"), { suspense: true 
 // @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const FeaturedProducts = dynamic(() => import("./_components/featured-product"), { suspense: true });
 // @ts-expect-error suspense option not yet typed in Next.js dynamic imports
+const WhatsappPromo = dynamic(() => import("./_components/whatsapp-channel"), { suspense: true });
+// @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const Services = dynamic(() => import("./_components/services"), { suspense: true });
 // @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const TechnologiesMarquee = dynamic(() => import("./_components/technologies"), { suspense: true });
@@ -133,6 +135,7 @@ export default function Home() {
           <ProfileSection />
           <Mission />
           <FeaturedProducts />
+          <WhatsappPromo />
           <Services />
           <TechnologiesMarquee />
           <IndustriesWeServe />
