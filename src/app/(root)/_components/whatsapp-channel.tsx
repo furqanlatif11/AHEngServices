@@ -117,8 +117,9 @@ const WhatsAppPromo = () => {
                           />
                         </svg>
                         <svg
-                          className="w-4 h-4 text-white"
-                          viewBox="0 0 16 16"
+                          className="w-3.5 h-3.5 text-white"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
                         >
                           <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                           <g
@@ -128,10 +129,27 @@ const WhatsAppPromo = () => {
                           ></g>
                           <g id="SVGRepo_iconCarrier">
                             {" "}
-                            <path
-                              d="m 6.496094 1 c -0.792969 0 -0.78125 0.035156 -0.53125 1.03125 l 1.625 4.96875 h -4.5 l -1.21875 -1.78125 c -0.140625 -0.207031 -0.121094 -0.21875 -0.34375 -0.21875 h -0.21875 c -0.425782 0 -0.28125 0.4375 -0.28125 0.4375 l 0.28125 2.5625 l -0.28125 2.5625 s -0.140625 0.4375 0.25 0.4375 h 0.25 c 0.210937 0 0.203125 -0.007812 0.34375 -0.21875 l 1.21875 -1.78125 h 4.5 l -1.625 4.9375 c -0.261719 1.046875 -0.265625 1.0625 0.53125 1.0625 c 0.433594 0 0.433594 -0.011719 0.71875 -0.5 l 3.6875 -5.5 h 3.09375 c 0.554687 0 1 -0.445312 1 -1 s -0.445313 -1 -1 -1 h -3.09375 l -3.6875 -5.5 c -0.265625 -0.457031 -0.28125 -0.5 -0.65625 -0.5 z m 0 0"
-                              fill="#ffffff"
-                            ></path>{" "}
+                            <g clip-path="url(#clip0_30_48)">
+                              {" "}
+                              <path
+                                d="M20.7782 3.32233L13 21L10.7298 13.3707L3.10051 11.1005L20.7782 3.32233Z"
+                                stroke="#ffffff"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              ></path>{" "}
+                            </g>{" "}
+                            <defs>
+                              {" "}
+                              <clipPath id="clip0_30_48">
+                                {" "}
+                                <rect
+                                  width="24"
+                                  height="24"
+                                  fill="white"
+                                ></rect>{" "}
+                              </clipPath>{" "}
+                            </defs>{" "}
                           </g>
                         </svg>
                       </div>
@@ -184,7 +202,7 @@ const WhatsAppPromo = () => {
                             />
                           </svg>
                           <span className="text-xs font-medium">
-                            523 followers
+                            Public Channel
                           </span>
                         </div>
                       </div>
@@ -237,8 +255,8 @@ const WhatsAppPromo = () => {
                       <div className="relative h-full overflow-hidden p-4">
                         <div className="space-y-3">
                           {/* Date Divider */}
-                          <div className="flex justify-center my-4">
-                            <div className="bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-lg shadow-sm">
+                          <div className="flex justify-center my-2">
+                            <div className="bg-white/95 backdrop-blur-sm px-4  rounded-md shadow-sm">
                               <span className="text-[10px] text-gray-700 font-semibold tracking-wide">
                                 TODAY
                               </span>
@@ -318,10 +336,11 @@ const WhatsAppPromo = () => {
           <div className="lg:col-span-3 space-y-10">
             {/* Value Proposition */}
             <div className="space-y-6">
-              <h3 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
-                Join Pakistan's Leading Engineering Network
+              <h3 className="sectionHeading font-bold text-gray-900 leading-tight">
+                Join Pakistan's Leading{" "}
+                <span className="text-green-500">Engineering Network</span>
               </h3>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-base text-gray-600 leading-relaxed">
                 Stay ahead with instant notifications on industrial equipment,
                 automation solutions, technical case studies, and exclusive
                 member benefits—all delivered directly to your WhatsApp.
@@ -437,7 +456,7 @@ const WhatsAppPromo = () => {
                     Ready to Stay Informed?
                   </h4>
                   <p className="text-sm text-gray-600">
-                    Join 523+ engineering professionals already connected
+                    Join the engineering professionals community
                   </p>
                 </div>
                 <button
@@ -470,7 +489,7 @@ const WhatsAppPromo = () => {
             </div>
 
             {/* Trust Indicators */}
-            <div className="flex flex-wrap items-center gap-6 pt-4">
+            <div className="flex flex-wrap items-center gap-6">
               <div className="flex items-center gap-2 text-sm text-gray-600">
                 <svg
                   className="w-5 h-5 text-green-600"
