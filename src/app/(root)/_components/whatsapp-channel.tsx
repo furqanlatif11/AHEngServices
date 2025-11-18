@@ -1,3 +1,4 @@
+'use client';
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
 
@@ -52,7 +53,7 @@ const WhatsAppPromo = () => {
   };
 
   return (
-    <div className="w-full md:py-28">
+    <div className="w-full md:py-16">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         {/* Section Header */}
         {/* <div className="text-center mb-16 max-w-3xl mx-auto">
@@ -455,9 +456,7 @@ const WhatsAppPromo = () => {
                   <h4 className="text-xl font-bold text-gray-900 mb-2">
                     Ready to Stay Informed?
                   </h4>
-                  <p className="text-sm text-gray-600">
-                    Join the engineering professionals community
-                  </p>
+                 
                 </div>
                 <button
                   onClick={handleJoinChannel}
