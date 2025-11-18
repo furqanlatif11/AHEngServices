@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
-    icon: "/assets/images/favicon_AHE_N.png",
+    icon: "/assets/images/faviocn_Ahe_svg.svg",
   },
   alternates: {
     canonical: "https://ahengineeringservices.com/products/rtds-&-thermocouples",

@@ -338,7 +338,7 @@ const WhatsAppPromo = () => {
             {/* Value Proposition */}
             <div className="space-y-6">
               <h3 className="sectionHeading font-bold text-gray-900 leading-tight">
-                Join Pakistan's Leading{" "}
+                Join Pakistan&apos;s Leading{" "}
                 <span className="text-green-500">Engineering Network</span>
               </h3>
               <p className="text-base text-gray-600 leading-relaxed">
