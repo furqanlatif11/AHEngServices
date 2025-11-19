@@ -9,7 +9,6 @@ import Link from 'next/link'
 import { DeliveryChallan } from '@/types'
 
 // Import components
-import DeliveryStats from './_components/DeliveryStats'
 import DeliveryFilters from './_components/DeliveryFilters'
 import DeliveryTable from './_components/DeliveryTable'
 import ViewModal from './_components/ViewModal'
