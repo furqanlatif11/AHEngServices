@@ -110,18 +110,7 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className=" mx-auto space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Dashboard Overview
-            </h1>
-            <p className="text-gray-600 mt-1">
-              Welcome back, 👋 Here’s your business snapshot for today.
-            </p>
-          </div>
-
-         
-        </div>
+        
 
         {/* Statistics Grid */}
         <StatsGrid

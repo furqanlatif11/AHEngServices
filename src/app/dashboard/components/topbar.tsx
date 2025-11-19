@@ -63,9 +63,9 @@ export default function Topbar() {
           <h1 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
             <div className="hidden lg:flex items-center gap-2">
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              <span>A. H. Engineering Services</span>
+              <span>Dashboard Overview</span>
             </div>
-            <span className="lg:hidden">A.H. Engineering</span>
+            <span className="lg:hidden">Dashboard Overview</span>
           </h1>
           
        

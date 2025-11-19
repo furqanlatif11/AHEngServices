@@ -2,7 +2,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus, Truck } from 'lucide-react'
 import Link from 'next/link'
 
 // Import types
@@ -175,21 +175,40 @@ export default function DeliveryChallansPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4">
       {/* Header */}
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Delivery Challans</h1>
-          <p className="text-gray-600 mt-2">Manage your delivery challans and track deliveries</p>
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-8 text-white shadow-2xl">
+          <div className="relative z-10">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="rounded-xl bg-white/20 p-3 backdrop-blur-sm">
+                    <Truck className="h-8 w-8" />
+                  </div>
+                  <div>
+                    <h1 className="text-3xl font-bold">
+                      Delivery Challans
+                    </h1>
+                    <p className="text-blue-100">
+                      Create and manage your delivery challans efficiently
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/dashboard/delivery-challans/create"
+                  className="flex items-center  gap-2 bg-white/10 backdrop-blur-sm w-full px-10 py-2 border border-white/20 rounded-md hover:bg-white/20 transition-colors"
+                >
+                  <Plus className="h-4 w-4" />
+                  New Delivery Challan
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-white/10 backdrop-blur-3xl" />
+          <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-indigo-400/20 backdrop-blur-3xl" />
         </div>
-        <Link 
-          href="/dashboard/delivery-challans/create"
-          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg flex items-center gap-2 transition-colors"
-        >
-          <Plus className="h-5 w-5" />
-          New Delivery Challan
-        </Link>
-      </div>
 
       {/* Filters */}
       <DeliveryFilters
@@ -202,7 +221,6 @@ export default function DeliveryChallansPage() {
       />
 
       {/* Stats Cards */}
-      <DeliveryStats challans={challans} />
 
       {/* Data Table */}
       <DeliveryTable
