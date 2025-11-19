@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 
 // using clsx from the 'clsx' package
 
@@ -102,12 +103,12 @@ export default function Sidebar() {
             </div>
           ) : (
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center flex-shrink-0 shadow-md">
-                <span className="text-white font-bold text-base">AH</span>
+              <div className="w-10 h-10 rounded-xl  flex items-center justify-center flex-shrink-0 shadow-md">
+                <Image src='/assets/images/AHE_Whatsapp_DP.jpg' alt='A.H. Engineering' width={40} height={40} className="rounded-full" />
               </div>
               <div>
                 <span className="font-bold text-gray-800 text-base block leading-tight">
-                  A.H. Engineering
+                  A. H. Engineering
                 </span>
                 <span className="text-gray-500 text-xs font-medium">
                   Management System

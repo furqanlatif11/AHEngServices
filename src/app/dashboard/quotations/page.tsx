@@ -8,6 +8,8 @@ import QuotationTable from "./components/quotation-table";
 import ViewQuotationModal from "./components/view-quotation-modal";
 import EditQuotationModal from "./components/edit-quotation-modal";
 import DeleteQuotationModal from "./components/delete-quotation-modal";
+import Link from "next/link";
+import { FileText, Plus } from "lucide-react";
 
 export default function QuotationsPage() {
   const { quotations, loading, deleteQuotation, updateQuotation } =
@@ -63,8 +65,39 @@ export default function QuotationsPage() {
   };
 
   return (
-    <div className="p-6 bg-white rounded-2xl shadow">
-      <h1 className="text-3xl font-bold mb-4">Quotations</h1>
+    <div className="p-6 ">
+       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-8 text-white shadow-2xl">
+          <div className="relative z-10">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="rounded-xl bg-white/20 p-3 backdrop-blur-sm">
+                    <FileText className="h-8 w-8" />
+                  </div>
+                  <div>
+                    <h1 className="text-3xl font-bold">
+                      Quotations
+                    </h1>
+                    <p className="text-blue-100">
+                      Create and manage your quotations efficiently
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/dashboard/quotations/create-quotation"
+                  className="flex items-center  gap-2 bg-white/10 backdrop-blur-sm w-full px-10 py-2 border border-white/20 rounded-md hover:bg-white/20 transition-colors"
+                >
+                  <Plus className="h-4 w-4" />
+                  New Quotation
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-white/10 backdrop-blur-3xl" />
+          <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-indigo-400/20 backdrop-blur-3xl" />
+        </div>
       <QuotationSummaryCards quotations={filteredQuotations} />
 
       {/* Filters */}
