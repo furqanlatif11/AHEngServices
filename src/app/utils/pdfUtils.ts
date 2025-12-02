@@ -283,7 +283,7 @@ const tableStartY = metaY + metaH + 6;
     `This quotation is valid for ${quotation.validityDays} days from the date of issue.`,
     "Delivery starts after receipt of Purchase Order & advance (if applicable).",
     "Prices are in PKR and subject to change due to taxes or supplier pricing.",
-    "Payment terms: as agreed in the Purchase Order.",
+    "Payment terms: 100% Advance.",
     "Warranty and support as per company policy.",
   ];
   let ty = termsY + 14;
