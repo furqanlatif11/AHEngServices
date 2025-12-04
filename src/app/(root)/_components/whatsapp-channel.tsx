@@ -177,7 +177,7 @@ const WhatsAppPromo = () => {
                       <div className="relative">
                         <div className="w-10 h-10 bg-white rounded-full overflow-hidden border-2 border-white/20 shadow-lg">
                           <Image
-                            src="/assets/images/AHE_Whatsapp_DP.jpg"
+                            src="/assets/images/aheWhatsappCover.png"
                             alt="Profile Picture"
                             width={44}
                             height={44}

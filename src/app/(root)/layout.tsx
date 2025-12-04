@@ -70,7 +70,7 @@ export default function RootLayout({
         <>
           <link
             rel="icon"
-            href="/assets/images/Favicon_AHE.png"
+            href="/assets/images/Favicon_AHE.svg"
             sizes="32x32"
           />
 
