@@ -71,7 +71,7 @@ export default function HeroSection() {
       <div
         className="
           mx-2 md:mx-20 my-8 rounded-3xl overflow-hidden relative
-          h-[65dvh] sm:h-[75dvh] md:h-[70dvh] lg:h-[70dvh]
+          h-[65dvh] sm:h-[75dvh] md:h-[70dvh] lg:h-[75dvh]
         "
       >
         <AnimatePresence mode="wait">
