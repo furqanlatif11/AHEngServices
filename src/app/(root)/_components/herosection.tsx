@@ -71,7 +71,7 @@ export default function HeroSection() {
       <div
         className="
           mx-2 md:mx-20 my-8 rounded-3xl overflow-hidden relative
-          h-[65dvh] sm:h-[75dvh] md:h-[85dvh] lg:h-[90dvh]
+          h-[65dvh] sm:h-[75dvh] md:h-[85dvh] lg:h-[70dvh]
         "
       >
         <AnimatePresence mode="wait">
@@ -103,7 +103,6 @@ export default function HeroSection() {
 
                   {/* Text */}
                   <div className="absolute bottom-16 sm:bottom-20 md:bottom-24 left-6 sm:left-10 md:left-16 z-10 max-w-2xl flex flex-col items-start">
-                    <div className="w-1 h-16 sm:w-1.5 sm:h-24 bg-primaryBlue rounded-full mb-5 sm:mb-6" />
 
                     {/* Animated title */}
                     <motion.h1
