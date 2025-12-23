@@ -108,7 +108,7 @@ export default function DashboardPage() {
   // const outOfStockProducts = products.filter((p) => !p.inStock).length;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white p-4 rounded-2xl shadow-lg border border-gray-200">
       <div className=" mx-auto space-y-8">
         
 
@@ -133,6 +133,7 @@ export default function DashboardPage() {
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
           {/* Recent Quotations - Takes 2/3 width on large screens */}
+          
           <div className="xl:col-span-2">
             <QuotationsSection quotations={quotations} loading={loading} />
           </div>
