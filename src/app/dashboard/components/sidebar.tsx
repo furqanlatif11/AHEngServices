@@ -79,12 +79,13 @@ export default function Sidebar() {
       {/* Collapse/Expand button */}
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="absolute -right-3 top-24 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-white border border-gray-200 shadow-md hover:shadow-lg hover:scale-110 transition-all duration-200"
+        className="absolute  -right-8 top-28 z-20 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 border border-blue-600 shadow-md hover:shadow-lg hover:scale-110 transition-all duration-200"
+        title="Collapse Menu"
       >
         {collapsed ? (
-          <ChevronRight size={12} className="text-gray-600" />
+          <ChevronRight size={16} className="text-blue-600" />
         ) : (
-          <ChevronLeft size={12} className="text-gray-600" />
+          <ChevronLeft size={16} className="text-blue-600" />
         )}
       </button>
 
@@ -139,12 +140,12 @@ export default function Sidebar() {
                       key={item.name}
                       href={item.href[0]}
                       className={clsx(
-                        "group relative flex items-center rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
+                        "group relative flex items-center rounded-md px-4 py-3 text-sm font-medium transition-all duration-200",
                         collapsed ? "justify-center" : "gap-3",
                         isQuickAction
                           ? "bg-gradient-to-r flex  justify-center from-blue-600 to-blue-700 text-white shadow-md shadow-blue-200 hover:shadow-lg hover:shadow-blue-300 hover:scale-[1.02]"
                           : isActive
-                          ? "bg-blue-50 text-blue-700 shadow-sm"
+                          ? "bg-white text-blue-700 shadow-lg"
                           : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                       )}
                     >
