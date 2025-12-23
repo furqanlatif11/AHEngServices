@@ -128,7 +128,7 @@ export default function DashboardPage() {
         />
 
         {/* Quick Actions */}
-        <QuickActionsBar />
+        {/* <QuickActionsBar /> */}
 
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">

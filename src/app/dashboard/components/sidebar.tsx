@@ -92,41 +92,10 @@ export default function Sidebar() {
       {/* Sidebar content */}
       <div className="flex flex-col h-full">
         {/* Logo Section */}
-        <div
-          className={clsx(
-            "h-20 flex items-center border-b border-gray-100",
-            collapsed ? "px-4 justify-center" : "px-6"
-          )}
-        >
-          {collapsed ? (
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-md">
-              <span className="text-white font-bold text-base">AH</span>
-            </div>
-          ) : (
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl  flex items-center justify-center flex-shrink-0 shadow-md">
-                <Image
-                  src="/assets/images/AHE_Whatsapp_DP.jpg"
-                  alt="A.H. Engineering"
-                  width={40}
-                  height={40}
-                  className="rounded-full"
-                />
-              </div>
-              <div>
-                <span className="font-bold text-gray-800 text-base block leading-tight">
-                  A. H. Engineering
-                </span>
-                <span className="text-gray-500 text-xs font-medium">
-                  Management System
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
+      
 
         {/* Navigation Menu */}
-        <nav className="flex-1 py-6 overflow-y-auto">
+        <nav className="flex-1 py-2 overflow-y-auto">
           {menuItems.map((section, sectionIdx) => (
             <div key={sectionIdx} className="mb-4">
               {!collapsed && (
@@ -188,6 +157,38 @@ export default function Sidebar() {
             </div>
           ))}
         </nav>
+          <div
+          className={clsx(
+            "h-20 flex items-center border-b border-gray-100",
+            collapsed ? "px-4 justify-center" : "px-6"
+          )}
+        >
+          {collapsed ? (
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-md">
+              <span className="text-white font-bold text-base">AH</span>
+            </div>
+          ) : (
+            <div className="flex items-center gap-3  text-center">
+              <div className=" flex items-center justify-center flex-shrink-0 ">
+                <Image
+                  src="/assets/images/aheWhatsappCover.png"
+                  alt="A.H. Engineering"
+                  width={50}
+                  height={50}
+                  className="rounded-full"
+                />
+              </div>
+              <div className="text-center">
+                <p className=" text-gray-800 text-base block leading-tight">
+                  A. H. Engineering Servces
+                </p>
+                <p className="text-gray-500 text-xs font-medium">
+                  Management System
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

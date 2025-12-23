@@ -24,7 +24,10 @@ export function StatsGrid(props: MetricsGridProps) {
         icon={FileText}
         variant="primary"
         subtitle={`${props.approvedQuotes} approved • ${props.pendingQuotes} pending`}
-        loading={props.loadingQuotations}
+        quickAction={{
+          href: "/dashboard/quotations/create-quotation",
+          label: "Create quotation",
+        }}
       />
 
       <StatsCard
@@ -33,7 +36,10 @@ export function StatsGrid(props: MetricsGridProps) {
         icon={Package}
         variant="primary"
         subtitle={`${props.inStockProducts} in stock`}
-        loading={props.loadingProducts}
+        quickAction={{
+          href: "/dashboard/products/create",
+          label: "Add product",
+        }}
       />
 
       <StatsCard
@@ -43,6 +49,10 @@ export function StatsGrid(props: MetricsGridProps) {
         variant="primary"
         subtitle="Growing customer base"
         loading={props.loadingClients}
+        quickAction={{
+          href: "/dashboard/clients",
+          label: "Add client",
+        }}
       />
 
       <StatsCard
@@ -52,6 +62,10 @@ export function StatsGrid(props: MetricsGridProps) {
         variant="primary"
         subtitle="Active orders"
         loading={props.loadingPurchaseOrders}
+        quickAction={{
+          href: "/dashboard/purchase-orders",
+          label: "Add purchase order",
+        }}
       />
     </div>
   );
