@@ -72,7 +72,7 @@ export default function Sidebar() {
   return (
     <div
       className={clsx(
-        "relative h-screen bg-white border-r border-gray-100 transition-all duration-300 ease-in-out shadow-sm",
+        "relative h-screen  border-r border-gray-100 transition-all duration-300 ease-in-out shadow-sm",
         collapsed ? "w-20" : "w-72"
       )}
     >

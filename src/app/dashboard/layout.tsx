@@ -18,17 +18,17 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen ">
       {/* Sidebar */}
       <Sidebar />
 
       {/* Main content */}
       <div className="flex flex-col flex-1">
         {/* Topbar */}
-        <Topbar />
+        {/* <Topbar /> */}
 
         {/* Page content */}
-        <main className="flex-1 p-6 overflow-y-auto">{children}</main>
+        <main className="flex-1 p-4 overflow-y-auto">{children}</main>
         <Toaster position="bottom-right" reverseOrder={false} />
       </div>
     </div>

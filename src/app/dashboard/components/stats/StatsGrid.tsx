@@ -22,38 +22,34 @@ export function StatsGrid(props: MetricsGridProps) {
         title="Total Quotations"
         value={props.quotationsCount}
         icon={FileText}
-        colorScheme="blue"
-        trend={{ value: 12, isPositive: true }}
+        variant="primary"
         subtitle={`${props.approvedQuotes} approved • ${props.pendingQuotes} pending`}
         loading={props.loadingQuotations}
       />
-      
+
       <StatsCard
         title="Products"
         value={props.productsCount}
         icon={Package}
-        colorScheme="green"
-        trend={{ value: 8, isPositive: true }}
+        variant="primary"
         subtitle={`${props.inStockProducts} in stock`}
         loading={props.loadingProducts}
       />
-      
+
       <StatsCard
         title="Active Clients"
         value={props.clientsCount}
         icon={Users}
-        colorScheme="purple"
-        trend={{ value: 15, isPositive: true }}
+        variant="primary"
         subtitle="Growing customer base"
         loading={props.loadingClients}
       />
-      
+
       <StatsCard
         title="Purchase Orders"
         value={props.purchaseOrdersCount}
         icon={ShoppingCart}
-        colorScheme="indigo"
-        trend={{ value: 5, isPositive: true }}
+        variant="primary"
         subtitle="Active orders"
         loading={props.loadingPurchaseOrders}
       />

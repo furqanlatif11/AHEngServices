@@ -1,73 +1,118 @@
 "use client";
 
-import { Plus, FileText, Package, Users, ShoppingCart } from "lucide-react";
+import { Plus, FileText, Package, Users, ShoppingCart, LucideIcon } from "lucide-react";
 import Link from "next/link";
 
+/* -----------------------------
+   Types
+-------------------------------- */
+
+type ActionVariant = "primary" | "success" | "warning" | "info";
+
+interface ActionItem {
+  href: string;
+  icon: LucideIcon;
+  label: string;
+  variant: ActionVariant;
+}
+
+/* -----------------------------
+   Design Tokens
+-------------------------------- */
+
+const ACTION_VARIANTS: Record<
+  ActionVariant,
+  { iconBg: string; iconColor: string }
+> = {
+  primary: {
+    iconBg: "bg-blue-50",
+    iconColor: "text-blue-600",
+  },
+  success: {
+    iconBg: "bg-emerald-50",
+    iconColor: "text-emerald-600",
+  },
+  warning: {
+    iconBg: "bg-amber-50",
+    iconColor: "text-amber-600",
+  },
+  info: {
+    iconBg: "bg-indigo-50",
+    iconColor: "text-indigo-600",
+  },
+};
+
+/* -----------------------------
+   Component
+-------------------------------- */
+
 export function QuickActionsBar() {
-  const actions = [
+  const actions: ActionItem[] = [
     {
       href: "/dashboard/quotations/create-quotation",
       icon: FileText,
       label: "New Quote",
-      accent: "bg-blue-500/10 text-blue-100 hover:bg-blue-500/20",
+      variant: "primary",
     },
     {
       href: "/dashboard/products",
       icon: Package,
       label: "Add Product",
-      accent: "bg-emerald-500/10 text-emerald-100 hover:bg-emerald-500/20",
+      variant: "success",
     },
     {
       href: "/dashboard/clients",
       icon: Users,
       label: "New Client",
-      accent: "bg-purple-500/10 text-purple-100 hover:bg-purple-500/20",
+      variant: "info",
     },
     {
       href: "/dashboard/purchase-orders",
       icon: ShoppingCart,
       label: "Add PO",
-      accent: "bg-orange-500/10 text-orange-100 hover:bg-orange-500/20",
+      variant: "warning",
     },
   ];
 
   return (
-    <section className="bg-primaryBlue text-white rounded-2xl shadow-lg p-6 relative overflow-hidden">
-      {/* Background Accent Glow */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-700/30 via-primaryBlue to-indigo-800/40 pointer-events-none" />
-
+    <section>
       {/* Header */}
-      <div className="relative z-10 flex items-center justify-between mb-6">
-        <h3 className="text-sm font-semibold uppercase tracking-wider flex items-center gap-2 text-blue-100">
-          <Plus size={18} className="text-white/80" />
+      <div className="flex items-center gap-2 mb-4">
+        <Plus size={16} className="text-slate-500" />
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-600">
           Quick Actions
         </h3>
       </div>
 
-      {/* Action Buttons */}
-      <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
-        {actions.map(({ href, icon: Icon, label, accent }) => (
-          <Link key={href} href={href}>
-            <div
-              className={`
-                group flex flex-col items-center justify-center
-                gap-3 p-5 rounded-xl border border-white/10 
-                bg-white/10 hover:bg-white/15 backdrop-blur-sm
-                shadow-md hover:shadow-xl transition-all duration-300
-                hover:-translate-y-1
-              `}
-            >
+      {/* Actions */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        {actions.map(({ href, icon: Icon, label, variant }) => {
+          const styles = ACTION_VARIANTS[variant];
+
+          return (
+            <Link key={href} href={href}>
               <div
-                className={`flex items-center justify-center w-12 h-12 rounded-full ${accent} transition-all duration-300`}
+                className="
+                  group flex flex-col items-center justify-center
+                  gap-3 p-4 rounded-xl
+                  border border-slate-200 bg-white
+                  shadow-sm transition
+                  hover:shadow-md hover:ring-1 hover:ring-slate-200
+                "
               >
-                <Icon size={22} />
+                <div
+                  className={`w-11 h-11 rounded-lg flex items-center justify-center ${styles.iconBg}`}
+                >
+                  <Icon size={22} className={styles.iconColor} />
+                </div>
+
+                <span className="text-sm font-medium text-slate-700 group-hover:text-slate-900">
+                  {label}
+                </span>
               </div>
-              <span className="text-sm font-medium text-white group-hover:text-gray-100">
-                {label}
-              </span>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

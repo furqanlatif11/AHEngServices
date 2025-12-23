@@ -22,21 +22,21 @@ export function ProductsList({ products, loading, maxItems = 5 }: ProductsListPr
   const displayProducts = maxItems ? products.slice(0, maxItems) : products;
   return (
     <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-      <div className="flex items-center bg-green-600 justify-between px-6 py-4 border-b border-gray-100">
+      <div className="flex items-center bg-green-100 justify-between px-6 py-4 border-b border-gray-100">
         <div className="flex items-center gap-3 ">
           <div className="p-2 bg-green-50 rounded-lg">
             <Package size={18} className="text-green-600" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-white">Products</h2>
-            <p className="text-xs text-white">{products.length} items</p>
+            <h2 className="text-base font-bold text-black">Products</h2>
+            <p className="text-xs text-black">{products.length} items</p>
           </div>
         </div>
         <Link 
           href="/dashboard/products"
-          className="flex items-center gap-1 text-xs font-semibold text-white"
+          className="flex items-center gap-1 text-sm text-green-600"
         >
-          View All <ArrowUpRight size={12} />
+          View all <ArrowUpRight size={12} />
         </Link>
       </div>
 

@@ -21,21 +21,21 @@ export function ClientsList({ clients, loading, maxItems= 5 }: ClientsListProps)
   const displayClients = maxItems ? clients.slice(0, maxItems) : clients;
   return (
     <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-      <div className="flex items-center justify-between px-6 py-4 border-b bg-purple-600 border-gray-100">
+      <div className="flex items-center justify-between px-6 py-4 border-b bg-purple-100 border-gray-100">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-purple-50 rounded-lg">
             <Users size={18} className="text-purple-600" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-white">Clients</h2>
-            <p className="text-xs text-white">{clients.length} clients</p>
+            <h2 className="text-base font-bold text-black">Clients</h2>
+            <p className="text-xs text-black">{clients.length} clients</p>
           </div>
         </div>
         <Link 
           href="/dashboard/clients"
-          className="flex items-center gap-1 text-xs font-semibold text-white"
+          className="flex items-center gap-1 text-sm text-purple-600"
         >
-          View All <ArrowUpRight size={12} />
+          View all <ArrowUpRight size={12} />
         </Link>
       </div>
 
