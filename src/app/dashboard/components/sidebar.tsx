@@ -12,10 +12,12 @@ import {
   Plus,
   Truck,
   ShoppingCart,
+  LogOut,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { signOut } from "next-auth/react";
 
 // using clsx from the 'clsx' package
 
@@ -68,6 +70,7 @@ const menuItems = [
 export default function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   return (
     <div
@@ -92,7 +95,6 @@ export default function Sidebar() {
       {/* Sidebar content */}
       <div className="flex flex-col h-full">
         {/* Logo Section */}
-      
 
         {/* Navigation Menu */}
         <nav className="flex-1 py-2 overflow-y-auto">
@@ -121,7 +123,7 @@ export default function Sidebar() {
                           ? "bg-gradient-to-r flex  justify-center from-blue-600 to-blue-700 text-white shadow-md shadow-blue-200 hover:shadow-lg hover:shadow-blue-300 hover:scale-[1.02]"
                           : isActive
                           ? "bg-white text-blue-700 shadow-lg"
-                          : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                          : "text-gray-600 hover:bg-white hover:text-blue-600"
                       )}
                     >
                       {isActive && !isQuickAction && (
@@ -136,7 +138,7 @@ export default function Sidebar() {
                             ? "text-white"
                             : isActive
                             ? "text-blue-600"
-                            : "text-gray-400 group-hover:text-gray-600"
+                            : "text-gray-400 group-hover:text-blue-600"
                         )}
                       />
 
@@ -157,7 +159,7 @@ export default function Sidebar() {
             </div>
           ))}
         </nav>
-          <div
+        <div
           className={clsx(
             "h-20 flex items-center border-b border-gray-100",
             collapsed ? "px-4 justify-center" : "px-6"
@@ -168,7 +170,7 @@ export default function Sidebar() {
               <span className="text-white font-bold text-base">AH</span>
             </div>
           ) : (
-            <div className="flex items-center gap-3  text-center">
+            <div className="flex items-center gap-3  ">
               <div className=" flex items-center justify-center flex-shrink-0 ">
                 <Image
                   src="/assets/images/aheWhatsappCover.png"
@@ -178,13 +180,56 @@ export default function Sidebar() {
                   className="rounded-full"
                 />
               </div>
-              <div className="text-center">
+              <div className="">
                 <p className=" text-gray-800 text-base block leading-tight">
                   A. H. Engineering Servces
                 </p>
                 <p className="text-gray-500 text-xs font-medium">
                   Management System
                 </p>
+              </div>
+              <div className="py-2">
+                <button
+                  onClick={() => {
+                    setIsLoggingOut(true);
+                    signOut({ callbackUrl: "/auth/signin" });
+                  }}
+                  disabled={isLoggingOut}
+                  className={`flex items-center gap-3 w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors ${
+                    isLoggingOut ? "opacity-70 cursor-not-allowed" : ""
+                  }`}
+                >
+                  {isLoggingOut ? (
+                    <>
+                      <svg
+                        className="animate-spin h-4 w-4 text-red-600"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                        ></path>
+                      </svg>
+                      <span>Logging out...</span>
+                    </>
+                  ) : (
+                    <>
+                      <LogOut className="h-4 w-4" />
+                      <span>Logout</span>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
           )}
