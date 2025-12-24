@@ -37,7 +37,7 @@ export function StatsGrid(props: MetricsGridProps) {
         variant="primary"
         subtitle={`${props.inStockProducts} in stock`}
         quickAction={{
-          href: "/dashboard/products/create",
+          href: "/dashboard/products",
           label: "Add product",
         }}
       />
