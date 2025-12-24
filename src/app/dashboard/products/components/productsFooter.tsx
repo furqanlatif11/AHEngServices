@@ -5,7 +5,6 @@ interface ProductsFooterProps {
 }
 
 export function ProductsFooter({
-  filteredCount,
   totalCount,
   searchQuery,
 }: ProductsFooterProps) {

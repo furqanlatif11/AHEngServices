@@ -9,8 +9,6 @@ import {
   Package,
   MapPin,
   Tag,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Product } from "@/types/products";
@@ -33,7 +31,7 @@ export default function ProductsTable({
   const [filterStock, setFilterStock] = useState<"all" | "in" | "out">("all");
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 50;
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, ] = useState("");
 
   // 🔍 Filter Logic
   const filteredProducts = useMemo(() => {
@@ -53,15 +51,12 @@ export default function ProductsTable({
   }, [query, filterStock, products]);
 
   // 🧮 Pagination Logic
-  const totalPages = Math.ceil(filteredProducts.length / pageSize);
   const startIndex = (currentPage - 1) * pageSize;
   const currentProducts = filteredProducts.slice(
     startIndex,
     startIndex + pageSize
   );
 
-  const handlePrev = () => setCurrentPage((p) => Math.max(p - 1, 1));
-  const handleNext = () => setCurrentPage((p) => Math.min(p + 1, totalPages));
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white/80 backdrop-blur-xl shadow-lg overflow-hidden">

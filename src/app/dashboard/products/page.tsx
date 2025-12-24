@@ -9,7 +9,6 @@ import { ProductsLoader } from "./components/loader";
 import { ProductsEmptyState } from "./components/productEmptyState";
 import ProductsTable from "./components/ProductsTable";
 import { ProductsCardGrid } from "./components/productCardGrid";
-import { ProductsFooter } from "./components/productsFooter";
 import { Product } from "@/types/products";
 
 
