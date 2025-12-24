@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useQuotations } from "@/hooks/useQuotation";
 import { StatsGrid } from "./components/stats/StatsGrid";
-import { QuickActionsBar } from "./components/quick-actions/QuickActionsGrid";
 import { QuotationsSection } from "./components/quotations/QuotationsSection";
 import { ProductsList } from "./components/products/ProductsList";
 import { ClientsList } from "./components/clients/ClientsList";

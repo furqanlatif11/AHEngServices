@@ -1,5 +1,4 @@
 import Sidebar from "./components/sidebar";
-import Topbar from "./components/topbar";
 import { Toaster } from "react-hot-toast";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
