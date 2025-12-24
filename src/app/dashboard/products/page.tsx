@@ -71,7 +71,7 @@ function handleAddProduct() {
   );
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white p-4 rounded-2xl shadow-lg border border-gray-200">
       <div className=" mx-auto">
         <ProductsHeader
           searchQuery={searchQuery}
@@ -116,13 +116,7 @@ function handleAddProduct() {
           )}
         </div>
 
-        {!isLoading && filteredProducts.length > 0 && (
-          <ProductsFooter
-            filteredCount={filteredProducts.length}
-            totalCount={products.length}
-            searchQuery={searchQuery}
-          />
-        )}
+     
       </div>
 
       {isModalOpen && (

@@ -67,17 +67,43 @@ export default function ClientPage() {
   );
 
   return (
-    <div className="space-y-6 bg-white rounded-2xl shadow min-h-full">
-      <div className="flex justify-between items-center bg-primaryBlue text-white px-6 py-4 rounded-t-2xl">
-        <h1 className="text-3xl font-bold">Clients</h1>
-        <ClientSearch search={search} setSearch={setSearch}  />
-        <button
-          onClick={() => setOpen(true)}
-          className="px-4 py-2 bg-white text-primaryBlue rounded-lg hover:bg-gray-100 transition"
-        >
-          + Add New Client
-        </button>
-      </div>
+    <div className="bg-white p-4 rounded-2xl shadow-lg border border-gray-200 min-h-full">
+      <div className="flex flex-col gap-4 px-6 py-5 border-b border-gray-200">
+  {/* Top Row */}
+  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    
+    {/* Title */}
+    <div>
+      <h1 className="text-2xl md:text-3xl font-semibold text-gray-900 tracking-tight">
+        Clients
+      </h1>
+      <p className="text-sm text-gray-500">
+        Manage and track your customer relationships
+      </p>
+    </div>
+
+    {/* Actions */}
+    <div className="flex items-center gap-3">
+      <ClientSearch search={search} setSearch={setSearch} />
+
+      <button
+        onClick={() => setOpen(true)}
+        className="
+          flex items-center gap-2
+          px-4 py-2.5
+          bg-primaryBlue text-white
+          rounded-lg font-medium
+          shadow-sm hover:shadow-md
+          hover:bg-primaryBlue/90
+          transition-all
+        "
+      >
+        + Add Client
+      </button>
+    </div>
+  </div>
+</div>
+
 
       {/* Search */}
       {/* <ClientSearch search={search} setSearch={setSearch} /> */}

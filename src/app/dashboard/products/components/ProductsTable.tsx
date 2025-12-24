@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Product } from "@/types/products";
+import { ProductsFooter } from "./productsFooter";
 
 interface ProductsTableProps {
   products: Product[];
@@ -32,6 +33,7 @@ export default function ProductsTable({
   const [filterStock, setFilterStock] = useState<"all" | "in" | "out">("all");
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 50;
+  const [searchQuery, setSearchQuery] = useState("");
 
   // 🔍 Filter Logic
   const filteredProducts = useMemo(() => {
@@ -62,9 +64,9 @@ export default function ProductsTable({
   const handleNext = () => setCurrentPage((p) => Math.min(p + 1, totalPages));
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white/80 backdrop-blur-xl shadow-lg overflow-hidden">
+    <div className="rounded-xl border border-gray-200 bg-white/80 backdrop-blur-xl shadow-lg overflow-hidden">
       {/* ─── Toolbar ─────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row justify-between items-center gap-3 p-4 border-b bg-gradient-to-r from-gray-50 to-gray-100">
+      <div className="flex flex-col sm:flex-row justify-between items-center gap-3 p-4 border-b bg-blue-100">
         <div className="flex items-center w-full sm:w-1/2 bg-white border border-gray-200 rounded-lg px-3 py-2 shadow-sm focus-within:ring-2 focus-within:ring-blue-500">
           <Search className="h-4 w-4 text-gray-400 mr-2" />
           <input
@@ -78,7 +80,13 @@ export default function ProductsTable({
             className="w-full outline-none bg-transparent text-sm"
           />
         </div>
-
+       
+          <ProductsFooter
+            filteredCount={filteredProducts.length}
+            totalCount={products.length}
+            searchQuery={searchQuery}
+          />
+      
         <div className="flex gap-2">
           <FilterButton
             label="All"
@@ -108,9 +116,9 @@ export default function ProductsTable({
       </div>
 
       {/* ─── Data Grid ─────────────────────────────────────────── */}
-      <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300">
-        <table className="w-full border-collapse">
-          <thead className="bg-gray-100/90 text-gray-700 text-sm font-semibold uppercase tracking-wide">
+      <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 ">
+        <table className="w-full  border-collapse">
+          <thead className="sticky top-0 z-10 bg-gray-100/95 backdrop-blur">
             <tr>
               <th className="px-6 py-3 text-left w-[25%]">Product</th>
               <th className="px-6 py-3 text-center">Category</th>
@@ -228,36 +236,7 @@ export default function ProductsTable({
         )}
       </div>
 
-      {/* ─── Pagination ─────────────────────────────────────────── */}
-      {filteredProducts.length > pageSize && (
-        <div className="flex justify-between items-center px-6 py-4 bg-gray-50 border-t">
-          <p className="text-sm text-gray-600">
-            Showing {startIndex + 1}–
-            {Math.min(startIndex + pageSize, filteredProducts.length)} of{" "}
-            {filteredProducts.length}
-          </p>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handlePrev}
-              disabled={currentPage === 1}
-              className="p-2 rounded-md border text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <span className="text-sm text-gray-700 font-medium">
-              Page {currentPage} of {totalPages}
-            </span>
-            <button
-              onClick={handleNext}
-              disabled={currentPage === totalPages}
-              className="p-2 rounded-md border text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      )}
+   
     </div>
   );
 }

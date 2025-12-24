@@ -40,149 +40,140 @@ export default function ProductsHeader({
   const totalProducts = products.length;
   const inStock = products.filter((p) => p.inStock).length;
   const outOfStock = totalProducts - inStock;
-  const categories = new Set(products.map((p) => p.category || "Uncategorized")).size;
+  const categories = new Set(
+    products.map((p) => p.category || "Uncategorized")
+  ).size;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="relative bg-gradient-to-br from-blue-600/90 to-indigo-700/90 backdrop-blur-xl rounded-2xl shadow-2xl overflow-hidden border border-white/10"
-    >
-      {/* Header Overlay */}
-      <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
-
-      <div className="relative p-6 md:p-8 space-y-8">
-        {/* Header Row */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
-          {/* Left: Title */}
+    <div className="">
+      {/* Header Section */}
+      <div className="p-6 space-y-6">
+        {/* Top Row */}
+        <div className="flex flex-col lg:flex-row justify-between gap-6">
+          {/* Title */}
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-white/15 rounded-2xl">
-              <Package className="h-7 w-7 text-white" />
+            <div className="p-3 rounded-xl bg-blue-50 border border-blue-100">
+              <Package className="h-6 w-6 text-blue-600" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
+              <h1 className="text-2xl font-semibold text-gray-900">
                 Product Inventory
               </h1>
-              <p className="text-blue-100/90 text-sm">
-                Track, manage, and control your stock efficiently.
+              <p className="text-sm text-gray-500">
+                Manage stock, pricing, and availability
               </p>
             </div>
           </div>
 
-          {/* Right: Controls */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          {/* Controls */}
+          <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
             {/* Search */}
             <div className="relative flex-1 sm:flex-none">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-500" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
               <input
                 type="text"
                 placeholder="Search products..."
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="pl-10 pr-4 py-2.5 rounded-lg border border-white/20 bg-white/90 text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none w-full sm:w-72"
+                className="pl-9 pr-4 py-2.5 w-full sm:w-72 rounded-lg border border-gray-300 text-sm
+                focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
 
             {/* View Toggle */}
-            <div className="flex bg-white/10 rounded-lg p-1 backdrop-blur-sm">
+            <div className="flex rounded-lg border border-gray-300 overflow-hidden">
               <button
                 onClick={() => setViewMode("table")}
-                className={`p-2 rounded-md transition-all ${
+                className={`p-2.5 ${
                   viewMode === "table"
-                    ? "bg-white text-blue-600 shadow-sm"
-                    : "text-white hover:bg-white/10"
+                    ? "bg-blue-600 text-white"
+                    : "bg-white text-gray-600 hover:bg-gray-50"
                 }`}
                 title="Table View"
               >
-                <List className="h-5 w-5" />
+                <List className="h-4 w-4" />
               </button>
               <button
                 onClick={() => setViewMode("cards")}
-                className={`p-2 rounded-md transition-all ${
+                className={`p-2.5 ${
                   viewMode === "cards"
-                    ? "bg-white text-blue-600 shadow-sm"
-                    : "text-white hover:bg-white/10"
+                    ? "bg-blue-600 text-white"
+                    : "bg-white text-gray-600 hover:bg-gray-50"
                 }`}
                 title="Card View"
               >
-                <Grid className="h-5 w-5" />
+                <Grid className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Add Button */}
+            {/* Primary CTA */}
             <button
               onClick={onAddProduct}
-              className="flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white px-5 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all"
+              className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700
+              text-white px-4 py-2.5 rounded-lg text-sm font-medium shadow-sm"
             >
-              <Plus className="h-5 w-5" /> Add Product
+              <Plus className="h-4 w-4" />
+              Add Product
             </button>
           </div>
         </div>
 
         {/* Stats Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4"
-        >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard
-            icon={<Package className="h-5 w-5" />}
+            icon={<Package className="h-4 w-4" />}
             label="Total Products"
             value={totalProducts}
-            color="from-indigo-500 to-blue-500"
           />
           <StatCard
-            icon={<Boxes className="h-5 w-5" />}
+            icon={<Boxes className="h-4 w-4" />}
             label="In Stock"
             value={inStock}
-            color="from-green-500 to-emerald-500"
           />
           <StatCard
-            icon={<Boxes className="h-5 w-5" />}
+            icon={<Boxes className="h-4 w-4" />}
             label="Out of Stock"
             value={outOfStock}
-            color="from-red-500 to-rose-500"
           />
           <StatCard
-            icon={<Tag className="h-5 w-5" />}
+            icon={<Tag className="h-4 w-4" />}
             label="Categories"
             value={categories}
-            color="from-yellow-500 to-orange-500"
           />
-        </motion.div>
+        </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
+
+/* ----------------------------- */
+/* Stat Card Component */
+/* ----------------------------- */
 
 function StatCard({
   icon,
   label,
   value,
-  color,
 }: {
   icon: React.ReactNode;
   label: string;
   value: number;
-  color: string;
 }) {
   return (
     <motion.div
-      whileHover={{ scale: 1.03 }}
-      transition={{ type: "spring", stiffness: 200 }}
-      className="flex items-center gap-4 bg-white/10 border border-white/10 backdrop-blur-lg rounded-xl p-4 shadow-lg"
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.2 }}
+      className="flex items-center gap-4 rounded-xl border border-gray-200 bg-gray-50 p-4"
     >
-      <div
-        className={`p-3 rounded-lg bg-gradient-to-br ${color} text-white shadow-md`}
-      >
+      <div className="p-2.5 rounded-lg bg-white border border-gray-200 text-gray-700">
         {icon}
       </div>
       <div>
-        <p className="text-xl font-bold text-white">{value}</p>
-        <p className="text-sm text-blue-100/80">{label}</p>
+        <p className="text-lg font-semibold text-gray-900">{value}</p>
+        <p className="text-xs text-gray-500">{label}</p>
       </div>
     </motion.div>
+
+    
   );
 }
