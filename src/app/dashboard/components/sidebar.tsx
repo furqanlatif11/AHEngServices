@@ -170,8 +170,8 @@ export default function Sidebar() {
               <span className="text-white font-bold text-base">AH</span>
             </div>
           ) : (
-            <div className="flex items-center gap-3  ">
-              <div className=" flex items-center justify-center flex-shrink-0 ">
+            <div className="relative items-center gap-3">
+              <div className=" flex items-center justify-center flex-shrink-0 gap-4">
                 <Image
                   src="/assets/images/aheWhatsappCover.png"
                   alt="A.H. Engineering"
@@ -179,15 +179,16 @@ export default function Sidebar() {
                   height={50}
                   className="rounded-full"
                 />
+                <div className="">
+                  <p className=" text-gray-800 text-base block leading-tight">
+                    A. H. Engineering Servces
+                  </p>
+                  <p className="text-gray-500 text-xs font-medium">
+                    Management System
+                  </p>
+                </div>
               </div>
-              <div className="">
-                <p className=" text-gray-800 text-base block leading-tight">
-                  A. H. Engineering Servces
-                </p>
-                <p className="text-gray-500 text-xs font-medium">
-                  Management System
-                </p>
-              </div>
+
               <div className="py-2">
                 <button
                   onClick={() => {
@@ -195,7 +196,7 @@ export default function Sidebar() {
                     signOut({ callbackUrl: "/auth/signin" });
                   }}
                   disabled={isLoggingOut}
-                  className={`flex items-center gap-3 w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors ${
+                  className={` absolute -right-8 top-0 rounded-md flex gap-3  px-3 py-2.5 text-sm bg-red-600  text-white hover:bg-red-700 transition-colors ${
                     isLoggingOut ? "opacity-70 cursor-not-allowed" : ""
                   }`}
                 >
@@ -226,7 +227,6 @@ export default function Sidebar() {
                   ) : (
                     <>
                       <LogOut className="h-4 w-4" />
-                      <span>Logout</span>
                     </>
                   )}
                 </button>
