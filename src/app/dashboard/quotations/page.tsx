@@ -65,7 +65,7 @@ export default function QuotationsPage() {
   };
 
   return (
-    <div className="p-6 ">
+    <div className="p-6 bg-white rounded-2xl">
        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-8 text-white shadow-2xl">
           <div className="relative z-10">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
