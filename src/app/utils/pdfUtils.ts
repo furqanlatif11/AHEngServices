@@ -246,8 +246,12 @@ const tableStartY = metaY + metaH + 6;
   }
 
   const totalsX = PAGE_W - MARGIN_X - 85;
+  // Show discount row only when a discount is actually applied
+  const showDiscount = discountAmount > 0;
+  const totalsHeight = showDiscount ? 34 : 24;
+
   doc.setFillColor(...GRAY_100);
-  doc.roundedRect(totalsX, blockY, 85, 34, 3, 3, "F");
+  doc.roundedRect(totalsX, blockY, 85, totalsHeight, 3, 3, "F");
 
   doc
     .setFont("times", "normal")
@@ -258,14 +262,19 @@ const tableStartY = metaY + metaH + 6;
   const valueX = totalsX + 79; // align to right edge
   doc.text("Sub Total:", labelX, blockY + 10);
   doc.text(currency(subTotal), valueX, blockY + 10, { align: "right" });
-  doc.text(`Discount (${discountPercent}%):`, labelX, blockY + 18);
-  doc.text(currency(discountAmount), valueX, blockY + 18, { align: "right" });
+
+  if (showDiscount) {
+    doc.text(`Discount (${discountPercent}%):`, labelX, blockY + 18);
+    doc.text(currency(discountAmount), valueX, blockY + 18, { align: "right" });
+  }
+
   doc.setFont("times", "bold").setFontSize(11);
-  doc.text("Grand Total:", labelX, blockY + 27);
-  doc.text(currency(grandTotal), valueX, blockY + 27, { align: "right" });
+  const grandY = showDiscount ? blockY + 27 : blockY + 18;
+  doc.text("Grand Total:", labelX, grandY);
+  doc.text(currency(grandTotal), valueX, grandY, { align: "right" });
 
   // ---------------- Terms ----------------
-  let termsY = blockY + 44;
+  let termsY = blockY + totalsHeight + 10;
   if (termsY + 35 > PAGE_H - FOOTER_H - 10) {
     doc.addPage();
     termsY = HEADER_H + 10;

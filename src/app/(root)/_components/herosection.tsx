@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -29,19 +29,29 @@ const slides = [
     link: "/service/commissioning",
   },
 ];
-const MinimalArrowButton = ({ href }: { href: string }) => {
-  return (
-    <Link href={href} aria-label="Know more about A.H. Engineering">
-      <motion.div
-        whileHover={{ scale: 1.1, rotate: 3 }}
-        whileTap={{ scale: 0.95 }}
-        className="flex items-center justify-center w-14 h-14 rounded-full border border-gray-400 hover:bg-primaryBlue transition-all duration-300 group"
-      >
-        <ArrowUpRight className="w-6 h-6 stroke-1 text-white e group-hover:text-white transition-all duration-300" />
-      </motion.div>
-    </Link>
-  );
-};
+
+// Glass Button with arrow
+const GlassButtonWithArrow = ({ href }: { href: string }) => (
+  <Link href={href} aria-label="Explore More">
+    <motion.div
+      whileHover={{ scale: 1.01 }}
+      whileTap={{ scale: 0.95 }}
+      className="
+        flex items-center justify-between
+        bg-white/20 backdrop-blur-md border border-white/30
+        text-white px-5 sm:px-4 py-1 sm:py-2 rounded-full
+        shadow-md hover:bg-white/30 hover:shadow-lg
+        transition-all duration-300 max-w-max
+      "
+    >
+      <span className="mr-3 font-medium text-sm sm:text-base">Explore More</span>
+      <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primaryBlue transition-all duration-300 group-hover:bg-secondaryBlue">
+        <ArrowUpRight className="w-6 h-6 stroke-2 text-white" />
+      </div>
+    </motion.div>
+  </Link>
+);
+
 // Animation variants
 const textContainer = {
   hidden: { opacity: 0 },
@@ -55,16 +65,23 @@ const wordAnim = {
 
 export default function HeroSection() {
   const [current, setCurrent] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length);
+  const nextSlide = () =>
+    setCurrent((prev) => (prev + 1) % slides.length);
   const prevSlide = () =>
     setCurrent((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
 
-  // Auto-slide every 6s
+  // Autoplay with pause on hover
   useEffect(() => {
-    const timer = setInterval(nextSlide, 6000);
-    return () => clearInterval(timer);
-  }, []);
+    if (!isHovered) {
+      timeoutRef.current = setTimeout(nextSlide, 6000);
+    }
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, [current, isHovered]);
 
   return (
     <section className="relative w-full overflow-hidden mt-16">
@@ -73,6 +90,8 @@ export default function HeroSection() {
           mx-2 md:mx-20 my-8 rounded-3xl overflow-hidden relative
           h-[65dvh] sm:h-[75dvh] md:h-[70dvh] lg:h-[75dvh]
         "
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
         <AnimatePresence mode="wait">
           {slides.map(
@@ -103,8 +122,6 @@ export default function HeroSection() {
 
                   {/* Text */}
                   <div className="absolute bottom-16 sm:bottom-20 md:bottom-24 left-6 sm:left-10 md:left-16 z-10 max-w-2xl flex flex-col items-start">
-
-                    {/* Animated title */}
                     <motion.h1
                       key={`title-${index}`}
                       variants={textContainer}
@@ -113,17 +130,12 @@ export default function HeroSection() {
                       className="flex flex-wrap text-white text-2xl sm:text-3xl md:text-5xl font-extrabold leading-tight mb-3 sm:mb-4 drop-shadow-lg"
                     >
                       {slide.title.split(" ").map((word, i) => (
-                        <motion.span
-                          key={i}
-                          variants={wordAnim}
-                          className="mr-2"
-                        >
+                        <motion.span key={i} variants={wordAnim} className="mr-2">
                           {word}
                         </motion.span>
                       ))}
                     </motion.h1>
 
-                    {/* Description */}
                     <motion.p
                       key={`desc-${index}`}
                       initial={{ opacity: 0, y: 20 }}
@@ -134,20 +146,13 @@ export default function HeroSection() {
                       {slide.description}
                     </motion.p>
 
-                    {/* Button */}
                     <motion.div
                       key={`btn-${index}`}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 1.1, duration: 0.6 }}
                     >
-                      {/* <ButtonLink
-                        label="Explore More"
-                        link={slide.link}
-                        variant="solid"
-                        className="bg-primaryBlue hover:bg-secondaryBlue text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-base sm:text-lg shadow-lg hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all"
-                      /> */}
-                      <MinimalArrowButton href={slide.link} />
+                      <GlassButtonWithArrow href={slide.link} />
                     </motion.div>
                   </div>
                 </motion.div>
@@ -157,20 +162,34 @@ export default function HeroSection() {
 
         {/* Navigation Arrows */}
         <div className="absolute bottom-6 sm:bottom-10 right-6 sm:right-10 md:right-14 flex gap-3 sm:gap-4 z-20">
-          <button
+          <motion.button
             onClick={prevSlide}
-            className="bg-white/10 backdrop-blur-md border border-white/30 hover:bg-white/20 p-2 sm:p-3 rounded-full transition-all hover:scale-110"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="
+              p-2 sm:p-3 rounded-full
+              bg-white/20 backdrop-blur-md border border-white/30
+              text-white shadow-md transition-all duration-300
+              hover:bg-white/30 hover:shadow-lg
+            "
             aria-label="Previous Slide"
           >
-            <ChevronLeft className="text-white w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
-          <button
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+          </motion.button>
+          <motion.button
             onClick={nextSlide}
-            className="bg-white text-primaryBlue p-2 sm:p-3 rounded-full shadow-md hover:bg-secondaryBlue hover:scale-110 transition-all"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="
+              p-2 sm:p-3 rounded-full
+              bg-white/20 backdrop-blur-md border border-white/30
+              text-white shadow-md transition-all duration-300
+              hover:bg-white/30 hover:shadow-lg
+            "
             aria-label="Next Slide"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
+          </motion.button>
         </div>
       </div>
     </section>
