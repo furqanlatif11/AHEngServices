@@ -33,7 +33,7 @@ const getProductsBySerials = (serials: string[]): UIProduct[] => {
       // Normalize image fields (some products use `imageUrl`, others `img`)
       const imageUrl =
         found.imageUrl ||
-        (found as any).img ||
+        (found as UIProduct).img ||
         "/assets/images/Transmitters.png";
       return {
         ...found,
