@@ -2,9 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiCheck, FiSend, FiUpload, FiX, FiArrowRight } from "react-icons/fi";
+import { FiCheck, FiSend, FiUpload, FiX } from "react-icons/fi";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 // ==================== CONSTANTS ====================
 const INDUSTRIES_DATA = [
@@ -371,7 +370,7 @@ const IndustriesWeServe: React.FC = () => {
                   Industry Not Listed?
                 </h3>
                 <p className="text-blue-100 mb-6 text-base md:text-lg max-w-2xl mx-auto">
-                  We serve many more sectors. Let's discuss how we can help your
+                  We serve many more sectors. Let&apos;s discuss how we can help your
                   business.
                 </p>
                 <div className="flex justify-center">
