@@ -64,7 +64,7 @@ const categorySerials = [
   },
   { name: "Controllers", serials: ["PCY-43", "PCY-44", "UMIW-71", "IBWCS-47"] },
   { name: "Flow Meters", serials: ["VFMF-57", "EMFMS-63"] },
-  {name: "Positioners", serials: ["IPPY-22", "EPPY-59", "EPPY-60"]},
+  { name: "Positioners", serials: ["EPPY-59", "EPPY-60"] },
 ];
 
 const FeaturedProductsSection = () => {
@@ -75,7 +75,8 @@ const FeaturedProductsSection = () => {
   const [showModal, setShowModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-
+  const [successModal, setSuccessModal] = useState(false);
+  const [errorModal, setErrorModal] = useState(false);
   const currentSerials =
     categorySerials.find((c) => c.name === activeCategory)?.serials || [];
   const filteredProducts = useMemo(
@@ -94,7 +95,7 @@ const FeaturedProductsSection = () => {
   };
 
   return (
-    <section className="py-16 px-4 md:px-8 lg:px-12 bg-gradient-to-b from-gray-50 to-white">
+    <section className="py-16 px-4 md:px-8 lg:px-12 e">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -219,6 +220,34 @@ const FeaturedProductsSection = () => {
           product={selectedProduct}
           onClose={() => {
             setShowModal(false);
+            setSelectedProduct(null);
+          }}
+          onSuccess={() => {
+            setSuccessModal(true);
+            setShowModal(false);
+          }}
+          onError={() => {
+            setErrorModal(true);
+            setShowModal(false);
+          }}
+        />
+      )}
+
+      {/* Success Modal */}
+      {successModal && (
+        <SuccessModal
+          onClose={() => {
+            setSuccessModal(false);
+            setSelectedProduct(null);
+          }}
+        />
+      )}
+
+      {/* Error Modal */}
+      {errorModal && (
+        <ErrorModal
+          onClose={() => {
+            setErrorModal(false);
             setSelectedProduct(null);
           }}
         />
@@ -473,7 +502,9 @@ const ProductDetailsModal: React.FC<{
 const QuoteModal: React.FC<{
   product: UIProduct;
   onClose: () => void;
-}> = ({ product, onClose }) => {
+  onSuccess: () => void;
+  onError: () => void;
+}> = ({ product, onClose, onSuccess, onError }) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -481,15 +512,42 @@ const QuoteModal: React.FC<{
     phone: "",
     quantity: "1",
     message: "",
+    productName: product.name || "",
   });
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = () => {
-    if (!formData.name || !formData.email) {
-      alert("Please fill in required fields (Name and Email)");
-      return;
+  const handleSubmit = async (e: React.FormEvent) => {
+    // Handle form submission logic here
+    e.preventDefault();
+    setIsLoading(true);
+
+    //creating object to send via api
+    const payload = new FormData();
+    payload.append("formType", "quote");
+    payload.append("productSerial", product.serial || "");
+    payload.append("productName", product.name || "");
+    payload.append("name", formData.name);
+    payload.append("email", formData.email);
+    payload.append("company", formData.company);
+    payload.append("phone", formData.phone);
+    payload.append("quantity", formData.quantity);
+    payload.append("message", formData.message);
+
+    try {
+      const response = await fetch("api/quote", {
+        method: "POST",
+        body: payload,
+      });
+      if (response.ok) {
+        onSuccess();
+      } else {
+        onError();
+      }
+    } catch (error) {
+      onError();
+    } finally {
+      setIsLoading(false);
     }
-    alert(`Quote request submitted for ${product.name}!`);
-    onClose();
   };
 
   return (
@@ -504,23 +562,23 @@ const QuoteModal: React.FC<{
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
-        className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+        className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="border-b border-gray-200 p-6">
+        <div className="border-b bg-blue-600 border-gray-200 p-6">
           <div className="flex items-start justify-between">
             <div>
-              <h3 className="text-2xl font-bold text-gray-900">
+              <h3 className="text-2xl font-bold text-white">
                 Request Quote
               </h3>
-              <p className="text-gray-600 mt-1">
+              <p className="text-white mt-1">
                 Fill in your details to get a customized quote
               </p>
             </div>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 transition-colors"
+              className="text-white hover:text-gray-300 transition-colors"
               aria-label="Close modal"
             >
               <svg
@@ -574,7 +632,7 @@ const QuoteModal: React.FC<{
                   setFormData({ ...formData, name: e.target.value })
                 }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-                placeholder="John Doe"
+                placeholder="Your Nmae"
               />
             </div>
             <div>
@@ -588,7 +646,7 @@ const QuoteModal: React.FC<{
                   setFormData({ ...formData, email: e.target.value })
                 }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-                placeholder="john@company.com"
+                placeholder="name@company.com"
               />
             </div>
           </div>
@@ -624,19 +682,35 @@ const QuoteModal: React.FC<{
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Quantity
-            </label>
-            <input
-              type="number"
-              min="1"
-              value={formData.quantity}
-              onChange={(e) =>
-                setFormData({ ...formData, quantity: e.target.value })
-              }
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-            />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Product Name
+              </label>
+              <input
+                type="text"
+                value={formData.productName}
+                onChange={(e) =>
+                  setFormData({ ...formData, productName: e.target.value })
+                }
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                placeholder="+1 (555) 000-0000"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Quantity
+              </label>
+              <input
+                type="number"
+                min="1"
+                value={formData.quantity}
+                onChange={(e) =>
+                  setFormData({ ...formData, quantity: e.target.value })
+                }
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+              />
+            </div>
           </div>
 
           <div>
@@ -657,18 +731,157 @@ const QuoteModal: React.FC<{
           <div className="flex gap-3 pt-4">
             <button
               onClick={onClose}
-              className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors"
+              disabled={isLoading}
+              className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Cancel
             </button>
             <button
               onClick={handleSubmit}
-              className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              disabled={isLoading}
+              className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-75 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
-              Submit Request
+              {isLoading ? (
+                <>
+                  <svg
+                    className="w-5 h-5 animate-spin"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    />
+                  </svg>
+                  Submitting...
+                </>
+              ) : (
+                "Submit Request"
+              )}
             </button>
           </div>
         </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+const SuccessModal: React.FC<{
+  onClose: () => void;
+}> = ({ onClose }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.9, opacity: 0 }}
+        className="bg-white rounded-2xl shadow-2xl max-w-md w-full text-center p-8"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Success Icon */}
+        <div className="mb-6 flex justify-center">
+          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+            <svg
+              className="w-8 h-8 text-green-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          </div>
+        </div>
+
+        {/* Message */}
+        <h3 className="text-2xl font-bold text-gray-900 mb-2">Success!</h3>
+        <p className="text-gray-600 mb-6">
+          Your quote request has been submitted successfully. We'll get back to
+          you soon!
+        </p>
+
+        {/* CTA */}
+        <button
+          onClick={onClose}
+          className="w-full px-6 py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition-colors"
+        >
+          Close
+        </button>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+const ErrorModal: React.FC<{
+  onClose: () => void;
+}> = ({ onClose }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.9, opacity: 0 }}
+        className="bg-white rounded-2xl shadow-2xl max-w-md w-full text-center p-8"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Error Icon */}
+        <div className="mb-6 flex justify-center">
+          <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center">
+            <svg
+              className="w-8 h-8 text-red-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </div>
+        </div>
+
+        {/* Message */}
+        <h3 className="text-2xl font-bold text-gray-900 mb-2">Error</h3>
+        <p className="text-gray-600 mb-6">
+          Failed to submit your quote request. Please try again later.
+        </p>
+
+        {/* CTA */}
+        <button
+          onClick={onClose}
+          className="w-full px-6 py-3 bg-red-600 text-white rounded-lg font-semibold hover:bg-red-700 transition-colors"
+        >
+          Close
+        </button>
       </motion.div>
     </motion.div>
   );
