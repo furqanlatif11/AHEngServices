@@ -543,7 +543,7 @@ const QuoteModal: React.FC<{
       } else {
         onError();
       }
-    } catch (error) {
+    } catch {
       onError();
     } finally {
       setIsLoading(false);
@@ -816,7 +816,7 @@ const SuccessModal: React.FC<{
         {/* Message */}
         <h3 className="text-2xl font-bold text-gray-900 mb-2">Success!</h3>
         <p className="text-gray-600 mb-6">
-          Your quote request has been submitted successfully. We'll get back to
+          Your quote request has been submitted successfully. We&apos;ll get back to
           you soon!
         </p>
 
