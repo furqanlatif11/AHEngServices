@@ -512,7 +512,7 @@ export default function PurchaseOrdersPage() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="mx-auto max-w-7xl space-y-6 ">
+      <div className="mx-auto  space-y-6 ">
         {/* Enhanced Header */}
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-8 text-white shadow-2xl">
           <div className="relative z-10">
