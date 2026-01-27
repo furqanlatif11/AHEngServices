@@ -123,7 +123,7 @@ const IndustriesWeServe: React.FC = () => {
   }, [isModalOpen]);
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -278,8 +278,8 @@ const IndustriesWeServe: React.FC = () => {
                           ? 3
                           : 1
                         : defaultIsBig
-                        ? 3
-                        : 1;
+                          ? 3
+                          : 1;
 
                       return (
                         <div
@@ -310,7 +310,7 @@ const IndustriesWeServe: React.FC = () => {
                               <span className="text-slate-600 text-sm font-bold">
                                 {String(rowIndex * 2 + colIdx + 1).padStart(
                                   2,
-                                  "0"
+                                  "0",
                                 )}
                               </span>
                             </div>
@@ -357,21 +357,21 @@ const IndustriesWeServe: React.FC = () => {
                     })}
                   </div>
                 );
-              }
+              },
             )}
           </div>
 
           {/* Bottom CTA */}
-          <div className="mt-20 text-center">
-            <div className="inline-block relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl blur-xl opacity-50" />
-              <div className="relative bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl px-10 py-8 md:px-16 md:py-12">
+          <div className="mt-4 text-center">
+            <div className="inline-block relative w-full">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-5xl blur-xl opacity-50" />
+              <div className="relative  bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl px-10 py-8 md:px-16 md:py-12">
                 <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
                   Industry Not Listed?
                 </h3>
-                <p className="text-blue-100 mb-6 text-base md:text-lg max-w-2xl mx-auto">
-                  We serve many more sectors. Let&apos;s discuss how we can help your
-                  business.
+                <p className="text-blue-100 mb-6 text-base md:text-lg max-w-4xl mx-auto">
+                  We serve many more sectors. Let&apos;s discuss how we can help
+                  your business.
                 </p>
                 <div className="flex justify-center">
                   <GlassButtonWithArrow href="/contact" />
