@@ -71,7 +71,6 @@ const ServiceFloatingNav: React.FC = () => {
         <div className="flex gap-6 bg-white border border-gray-200 rounded-full shadow-xl px-3 py-3 relative max-w-5xl justify-between">
           {services.map((service, idx) => {
             const isActive = pathname === service.link;
-            const isHovered = activeIndex === idx;
 
             return (
               <div
