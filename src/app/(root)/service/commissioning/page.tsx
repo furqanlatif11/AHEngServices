@@ -4,12 +4,14 @@ import WhyChooseUs from "../../services/_components/why-us";
 import Header from "./_components/header";
 import ServiceFloatingNav from "../../_components/sercviefloatingnav";
 import WhatWeDoInCommissioning from "./_components/what-we-do";
+import RiskAwarenessSection from "./_components/riskAwareness";
 
 
 export default function AboutPage() {
   return (
     <div className="bg-blue-50">
       <Header />
+      <RiskAwarenessSection/>
       <WhatWeDoInCommissioning/>
       <ConsultationBanner
         title="Need Market Leading Commisioning Services?"

@@ -21,7 +21,7 @@ const ServiceHeader: React.FC<ServiceHeaderProps> = ({
 }) => {
   return (
     <section
-      className="relative flex flex-col items-center justify-center min-h-[85vh] 
+      className="relative flex flex-col items-center justify-center min-h-[65vh] 
       mt-24 mx-6 sm:mx-10 lg:mx-16 rounded-3xl overflow-hidden 
       text-white"
       style={{
@@ -37,7 +37,7 @@ const ServiceHeader: React.FC<ServiceHeaderProps> = ({
       <div className="relative z-10 text-center px-6 py-16 max-w-4xl mx-auto">
         {/* Title */}
         <motion.h1
-          className="text-4xl sm:text-5xl md:text-6xl font-semibold mb-6 leading-tight"
+          className="text-2xl sm:text-5xl md:text-5xl font-semibold mb-6 leading-tight"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
@@ -47,7 +47,7 @@ const ServiceHeader: React.FC<ServiceHeaderProps> = ({
 
         {/* Description */}
         <motion.p
-          className="text-base sm:text-lg md:text-xl mb-10 text-gray-200 leading-relaxed"
+          className="text-sm sm:text-lg md:text-lg mb-10 text-gray-200 leading-relaxed"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.4 }}

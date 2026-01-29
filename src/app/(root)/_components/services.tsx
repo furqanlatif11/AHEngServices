@@ -1,8 +1,10 @@
 "use client";
+
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 // Define TypeScript type for services
 type Service = {
@@ -10,45 +12,53 @@ type Service = {
   image: string;
   number: string | number;
   label: string;
+  description: string;
   link: string;
 };
-const Services: React.FC = () => {
-  // const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Services Data
+const Services: React.FC = () => {
+  // Services Data (Risk & Reliability Focused)
   const services: Service[] = [
     {
-      title: "INSTALLATION",
+      title: "SYSTEM INSTALLATION",
       image: "/assets/images/Installation.png",
       number: "1.",
-      label: "Expert Setup",
+      label: "Built to Run Reliably",
+      description:
+        "Installed with proper loop integrity, grounding, and industrial safety standards to avoid early failures.",
       link: "/service/installation",
     },
     {
-      title: "COMMISSIONING",
+      title: "COMMISSIONING & STARTUP",
       image: "/assets/images/Commionisng.png",
       number: "2.",
-      label: "Seamless Integration",
+      label: "Preventing Trips & Failures",
+      description:
+        "Thorough loop checking, interlock verification, and alarm testing before the system goes live.",
       link: "/service/commissioning",
     },
     {
-      title: "PLC PROGRAMMING",
+      title: "PLC & CONTROL LOGIC",
       image: "/assets/images/PLC Programming.png",
       number: "3.",
-      label: "Advanced Automation",
+      label: "Safe & Tested Automation",
+      description:
+        "Control logic engineered to avoid false trips, unsafe states, and operator confusion during operations.",
       link: "/service/plc-programming",
     },
     {
-      title: "PRODUCTS SUPPLIER",
+      title: "INSTRUMENTS & SYSTEMS",
       image: "/assets/images/supplier.png",
       number: "4.",
-      label: "Wide Products Range",
+      label: "Proven in Plant Conditions",
+      description:
+        "Instruments selected based on temperature, vibration, and real industrial operating environments.",
       link: "/products",
     },
   ];
 
   return (
-    <section className="py-10 ">
+    <section className="py-20 bg-white">
       <div className="customWidth mx-auto px-6 lg:px-0">
         {/* Header Section */}
         <motion.div
@@ -58,18 +68,23 @@ const Services: React.FC = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-           <h2 className="sectionHeading font-light text-primaryBlue mb-4">
-            Industrial{" "}
-            <span className="font-normal text-gray-700">Automation Services</span>
+          <h2 className="sectionHeading font-light text-primaryBlue mb-4">
+            Engineering Services for{" "}
+            <span className="font-normal text-gray-700">
+              Stable Plant Operations
+            </span>
           </h2>
-          <p className="mt-4 max-w-2xl mx-auto text-gray-700">
-            Delivering cutting-edge industrial automation services to enhance
-            productivity, safety, and efficiency.
+
+          <p className="mt-4 max-w-3xl mx-auto text-gray-700 leading-relaxed">
+            Our services are designed for live industrial environments — where
+            downtime, unsafe startups, and poor integration can cost far more
+            than the system itself. We focus on reliability, safety, and
+            long-term operational stability.
           </p>
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
           {services.map((service, index) => (
             <ServiceCard key={index} service={service} />
           ))}
@@ -83,45 +98,59 @@ const Services: React.FC = () => {
 const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
   return (
     <motion.div
-      className="relative group overflow-hidden rounded-lg shadow-lg cursor-pointer"
-      initial={{ opacity: 0, y: 50 }}
+      className="relative group h-[500px] rounded-xl overflow-hidden cursor-pointer"
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 0.7 }}
       viewport={{ once: true }}
     >
-      {/* Background Image */}
       <Link href={service.link}>
+        {/* Background Image */}
         <Image
           src={service.image}
           alt={service.title}
-          width={500}
-          height={500}
-          className="w-full h-[500px] object-cover group-hover:scale-105 transition-transform duration-300"
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center p-6">
-          {/* Label Tag */}
-          <span className="text-white bg-primaryBlue px-3 py-1 rounded text-sm">
-            {service.label}
-          </span>
+        {/* Default Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
 
-          {/* Title */}
-          <h3 className="text-white text-2xl font-bold mt-3">
+        {/* DEFAULT CONTENT */}
+        <div className="absolute inset-0 flex flex-col text-center justify-center p-6 z-10 transition-opacity duration-300 group-hover:opacity-0">
+          <div>
+            <span className="text-center w-fit text-xs text-white bg-primaryBlue px-3 py-1 rounded-full mb-3">
+              {service.label}
+            </span>
+          </div>
+
+          <h3 className="text-white text-2xl font-bold leading-tight mt-3">
             {service.title}
           </h3>
+        </div>
 
-          {/* Learn More Button (Hidden Initially) */}
-          <p className="absolute bottom-2 left-20 w-full transform translate-y-full group-hover:translate-y-0 transition-transform duration-500  bg-opacity-70 py-3 text-white text-center font-semibold">
-            Learn More
-          </p>
+        {/* NUMBER */}
+        <span className="absolute bottom-4 left-4 text-white text-6xl font-medium z-10">
+          {service.number}
+        </span>
+
+        {/* HOVER OVERLAY */}
+        <div className="absolute inset-0 bg-black/70 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+          <div className="absolute bottom-0 w-full p-6 transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+            <h3 className="text-white text-xl font-semibold">
+              {service.title}
+            </h3>
+
+            <p className="mt-3 text-sm text-gray-200 leading-relaxed">
+              {service.description}
+            </p>
+
+            <button className="mt-5 inline-flex items-center gap-2 text-sm font-thin text-white bg-primaryBlue px-4 py-2 rounded-full hover:bg-primaryBlue/90 transition">
+              See How We Reduce Risk <ArrowUpRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </Link>
-
-      {/* Numbering at Bottom Left */}
-      <h5 className="absolute bottom-4 left-4 text-white text-6xl font-bold">
-        {service.number}
-      </h5>
     </motion.div>
   );
 };

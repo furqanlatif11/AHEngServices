@@ -2,132 +2,120 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { FaTools, FaIndustry, FaRobot, FaAward } from "react-icons/fa";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import { FiShield, FiZap, FiActivity, FiUsers } from "react-icons/fi";
 
 const stats = [
-  { id: 1, value: "1500+", label: "Projects Completed" },
-  { id: 2, value: "99%", label: "Client Retention" },
-  { id: 3, value: "20+", label: "Industries Covered" },
-  { id: 4, value: "25+", label: "Years in Business" },
+  { id: 1, value: "1000+", label: "Downtime Incidents Prevented" },
+  { id: 2, value: "99%", label: "Process Accuracy Achieved" },
+  { id: 3, value: "25+", label: "Industries Covered" },
+  { id: 4, value: "20+", label: "Years of Engineering Experience" },
 ];
 
-const features = [
+const riskCards = [
   {
     id: 1,
-    icon: <FaTools size={30} />,
-    title: "Certified Experts",
+    icon: <FiShield className="w-6 h-6 text-primaryBlue" />,
+    title: "Safety Risks",
     description:
-      "Engineers with deep domain knowledge and hands-on field experience.",
+      "We anticipate and eliminate potential safety hazards during commissioning to protect your team and equipment.",
   },
   {
     id: 2,
-    icon: <FaIndustry size={30} />,
-    title: "Industrial Edge",
+    icon: <FiZap className="w-6 h-6 text-primaryBlue" />,
+    title: "Control Failures",
     description:
-      "Built for industries with real-time automation and smart systems.",
+      "Engineers verify every PLC, SCADA, and automation sequence to prevent operational errors.",
   },
   {
     id: 3,
-    icon: <FaRobot size={30} />,
-    title: "Future-Ready Tech",
+    icon: <FiActivity className="w-6 h-6 text-primaryBlue" />,
+    title: "Process Deviations",
     description:
-      "We embrace AI, IoT, and ML for next-gen industrial intelligence.",
+      "We simulate real operating scenarios to ensure your processes run accurately and efficiently from day one.",
   },
   {
     id: 4,
-    icon: <FaAward size={30} />,
-    title: "Trust-Winning Legacy",
+    icon: <FiUsers className="w-6 h-6 text-primaryBlue" />,
+    title: "Operational Downtime",
     description:
-      "Recognized for quality, reliability, and impactful innovation.",
+      "Through structured commissioning, we minimize startup delays and maximize production uptime.",
   },
 ];
 
-const sliderSettings = {
-  dots: false,
-  infinite: true,
-  speed: 500,
-  autoplay: true,
-  autoplaySpeed: 3000,
-  pauseOnHover: true,
-  arrows: false,
-  slidesToShow: 2,
-  slidesToScroll: 1,
-};
-
 const WhyChooseUs = () => {
   return (
-    <section className="py-20 bg-primaryDark my-20">
-      <div className="customWidth  mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center ">
-        {/* Right: Heading and Stats */}
-        <div
-          className="space-y-10 "
-         
-        >
-          <div className="space-y-4">
-            <span className="uppercase text-sm tracking-widest text-primaryBlue block">
-              Trusted by Industries
-            </span>
-            <h2 className="text-4xl font-bold text-white leading-tight">
-              Why Businesses <span className="text-primaryBlue">Choose Us</span>
-            </h2>
-            <p className="text-white text-base max-w-lg">
-              We bring together innovation, real-world experience, and
-              industry-leading technology to drive measurable results.
-            </p>
-          </div>
-
-          {/* Stats Row */}
-          <div className="grid grid-cols-2 gap-6">
-            {stats.map((stat) => (
-              <div
-                key={stat.id}
-                className="bg-white border border-gray-200 rounded-xl shadow hover:shadow-lg transition p-6 text-center"
-              >
-                <h3 className="text-3xl font-extrabold text-primaryBlue">
-                  {stat.value}
-                </h3>
-                <p className="text-sm text-primaryDark mt-1">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        {/* Left: Feature Slider Styled Like Industries */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+    <section className="py-20 bg-gray-50">
+      <div className="customWidth mx-auto px-6 lg:px-0 text-center">
+        {/* Heading */}
+        <motion.h2
+          className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4"
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <Slider {...sliderSettings}>
-            {features.map((feature, index) => (
-              <div key={feature.id} className="p-2">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="bg-white/5  group text-white border border-primaryBlue rounded-2xl rounded-tr-[50px] p-6 backdrop-blur-md shadow-xl h-[430px] flex flex-col justify-between"
-                >
-                  <div className="flex items-start mb-4">
-                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-white/10 p-2 text-white text-xl">
-                      {feature.icon}
-                    </div>
-                  </div>
-                  <div className="mt-auto">
-                    <h4 className="text-lg font-semibold mb-2">
-                      {feature.title}
-                    </h4>
-                    <p className="text-sm text-gray-300">
-                      {feature.description}
-                    </p>
-                  </div>
-                </motion.div>
+          Why Plants Rely on Us
+        </motion.h2>
+        <motion.p
+          className="text-gray-700 max-w-2xl mx-auto mb-12 text-lg"
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          viewport={{ once: true }}
+        >
+          Every plant has risks — from control errors to downtime. Our engineers anticipate and prevent them, ensuring your operations run smoothly and safely.
+        </motion.p>
+
+        {/* Stats */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          {stats.map((stat) => (
+            <div
+              key={stat.id}
+              className="bg-white border border-gray-200 rounded-xl shadow hover:shadow-lg transition p-6 text-center"
+            >
+              <h3 className="text-3xl font-extrabold text-primaryBlue">
+                {stat.value}
+              </h3>
+              <p className="text-sm text-gray-700 mt-1">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Risk Prevention Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {riskCards.map((card, index) => (
+            <motion.div
+              key={card.id}
+              className="bg-white rounded-2xl shadow-md border border-gray-200 p-6 cursor-default overflow-hidden group relative"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+            >
+              {/* Icon */}
+              <div className="w-12 h-12 flex items-center justify-center bg-primaryBlue/10 rounded-full mb-4">
+                {card.icon}
               </div>
-            ))}
-          </Slider>
-        </motion.div>
+
+              {/* Title */}
+              <h4 className="text-lg font-semibold text-gray-900">{card.title}</h4>
+
+              {/* Short description (default view) */}
+              <p className="text-gray-600 text-sm mt-2 font-medium">
+                {card.description.split(".")[0]}.
+              </p>
+
+              {/* Full description overlay on hover */}
+              <motion.div
+                className="absolute inset-0 bg-white/95 backdrop-blur-sm p-6 flex flex-col justify-center items-center text-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              >
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">
+                  {card.title}
+                </h4>
+                <p className="text-gray-700 text-sm">{card.description}</p>
+              </motion.div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
