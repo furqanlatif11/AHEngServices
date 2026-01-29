@@ -3,8 +3,8 @@ import ServiceHeader from "@/app/(root)/services/_components/ServiceHeader";
 export default function InstallationServicePage() {
   return (
     <ServiceHeader
-      title="Commissioning Services for Industrial Automation"
-      description="At A. H. Engineering Services, we provide comprehensive commissioning services to ensure your industrial automation systems are installed, tested, and fully operational. Our expert engineers oversee the commissioning process from start to finish, ensuring your equipment meets operational, safety, and performance standards."
+      title="Commissioning Services for Live Industrial Environments"
+      description="Commissioning is where most automation failures begin — or are permanently prevented. At A. H. Engineering Services, we commission systems inside live plants, ensuring every signal, interlock, alarm, and control sequence behaves exactly as intended. Our engineers take responsibility for safe startups, stable operations, and a smooth transition from installation to production."
       backgroundImage="/assets/images/commissioningCoverImage.webp"
     />
   );

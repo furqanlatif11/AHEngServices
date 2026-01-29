@@ -11,7 +11,7 @@ interface ContactButtonProps {
 }
 
 const ContactButton: React.FC<ContactButtonProps> = ({
-  label = "Contact Us",
+  label = "Talk to an Engineer",
   dark = false,
   className = "",
 }) => {
@@ -21,46 +21,36 @@ const ContactButton: React.FC<ContactButtonProps> = ({
     <button
       onClick={() => router.push("/contact")}
       className={`
-        relative inline-flex items-center justify-center px-8 py-3 
-        rounded-full font-semibold group overflow-hidden
-        transition-all duration-500 text-base sm:text-lg
-        ${dark
-          ? "text-white border border-white/40 bg-white/10 hover:bg-white/20 shadow-[0_0_20px_rgba(255,255,255,0.15)]"
-          : "text-black border border-black/20 bg-gradient-to-r from-gray-100 to-white hover:from-black hover:to-gray-900 hover:text-white shadow-[0_0_20px_rgba(0,0,0,0.05)]"}
+        relative inline-flex items-center gap-2 px-7 py-3
+        rounded-full font-medium max-sm:text-sm tracking-wide
+        transition-all duration-300 ease-out
+        border
+        ${
+          dark
+            ? "bg-transparent text-white border-white/50 hover:bg-white/10"
+            : "bg-white text-gray-900 border-gray-300 hover:bg-gray-900 hover:text-white hover:border-gray-900"
+        }
         ${className}
       `}
     >
-      {/* Animated Background Glow */}
-      <span
+      <span className="relative z-10">{label}</span>
+
+      <FiArrowUpRight
         className={`
-          absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 
-          blur-xl rounded-full
-          ${dark
-            ? "bg-gradient-to-r from-blue-400/40 via-purple-400/40 to-pink-400/40"
-            : "bg-gradient-to-r from-blue-600/30 via-purple-600/30 to-pink-600/30"}
+          text-base transition-transform duration-300
+          group-hover:translate-x-0.5 group-hover:-translate-y-0.5
         `}
       />
 
-      {/* Button Label */}
-      <span className="relative z-10 flex items-center gap-2">
-        {label}
-        <FiArrowUpRight
-          className={`
-            text-lg transition-transform duration-300
-            ${dark ? "text-white" : "text-current"}
-            group-hover:translate-x-1 group-hover:-translate-y-1
-          `}
-        />
-      </span>
-
-      {/* Subtle top-right shine */}
+      {/* Hover underline accent */}
       <span
-        className="
-          absolute top-0 right-0 w-16 h-16 bg-white/30 rounded-full 
-          blur-2xl opacity-0 group-hover:opacity-40 transition-all duration-700 
-          translate-x-10 -translate-y-10 group-hover:translate-x-4 group-hover:-translate-y-4
-        "
-      ></span>
+        className={`
+          absolute bottom-1 left-1/2 h-px w-0
+          transition-all duration-300
+          ${dark ? "bg-white/70" : "bg-white"}
+          group-hover:w-2/3 group-hover:left-1/6
+        `}
+      />
     </button>
   );
 };

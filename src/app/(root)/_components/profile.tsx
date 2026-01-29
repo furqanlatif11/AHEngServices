@@ -2,14 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Users, Award, Clock, TrendingUp } from "lucide-react";
+import { Users, Award, Clock, ShieldAlert } from "lucide-react";
 import ButtonLink from "@/app/_components/ui/button";
 
 const stats = [
-  { icon: Users, label: "Clients Served", value: 100, suffix: "+" },
-  { icon: Award, label: "Projects Delivered", value: 1200, suffix: "+" },
-  { icon: Clock, label: "Years of Experience", value: 25, suffix: "" },
-  { icon: TrendingUp, label: "Instruments in Stock", value: 3000, suffix: "+" },
+  { icon: Users, label: "Industrial Clients Supported", value: 100, suffix: "+" },
+  { icon: Award, label: "Automation Projects Commissioned", value: 1200, suffix: "+" },
+  { icon: Clock, label: "Years in Live Plant Environments", value: 25, suffix: "" },
+  { icon: ShieldAlert, label: "Critical Systems Stabilized", value: 3000, suffix: "+" },
 ];
 
 const CountUp = ({ end, suffix }: { end: number; suffix: string }) => {
@@ -30,7 +30,8 @@ const CountUp = ({ end, suffix }: { end: number; suffix: string }) => {
 
   return (
     <span className="text-3xl font-semibold text-gray-900">
-      {count}{suffix}
+      {count}
+      {suffix}
     </span>
   );
 };
@@ -53,52 +54,64 @@ const ProfileSection = () => {
       <div className="customWidth mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-[2.2fr_1fr] gap-16 items-start">
 
-          {/* LEFT – CONTENT */}
+          {/* LEFT – ENGINEERING NARRATIVE */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={visible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
             <span className="text-sm font-medium text-primaryBlue uppercase tracking-wide">
-              About Our Company
+              Engineering-Led Automation
             </span>
 
             <h2 className="mt-4 text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-              Engineering Reliable Automation
+              Built for Plants Where
               <span className="block text-primaryBlue">
-                for Industrial Performance
+                Downtime Is Not an Option
               </span>
             </h2>
 
             <p className="mt-6 text-lg text-gray-600 max-w-2xl leading-relaxed">
-              We design and support industrial automation and instrumentation
-              systems that improve operational efficiency, safety, and long-term
-              reliability across manufacturing environments.
+              We work inside live industrial environments — where pressure,
+              temperature, safety, and production continuity matter every second.
+              Our role is not just to supply systems, but to ensure your plant
+              operates reliably, safely, and predictably.
             </p>
 
-            {/* Capability list */}
-            <ul className="mt-8 space-y-3 text-gray-600">
+            {/* Risk-focused capability list */}
+            <ul className="mt-8 space-y-4 text-gray-600">
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 mt-2 bg-primaryBlue rounded-full" />
-                PLC, SCADA & control system engineering
+                Designing PLC & SCADA systems that prevent false trips and
+                unplanned shutdowns
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 mt-2 bg-primaryBlue rounded-full" />
-                Industrial instrumentation supply & commissioning
+                Selecting and commissioning instruments proven in high-temperature,
+                high-vibration industrial conditions
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 mt-2 bg-primaryBlue rounded-full" />
-                System upgrades, diagnostics & lifecycle support
+                Supporting systems across their lifecycle — from commissioning
+                to troubleshooting and upgrades
               </li>
             </ul>
 
             <div className="mt-10 flex gap-4">
-              <ButtonLink label="Learn More" link="/about" variant="solid" />
-              <ButtonLink label="Contact Us" link="/contact" variant="outline" />
+              <ButtonLink
+                label="Discuss Your Plant Challenges"
+                link="/contact"
+                variant="solid"
+              />
+              <ButtonLink
+                label="How We Work"
+                link="/about"
+                variant="outline"
+              />
             </div>
           </motion.div>
 
-          {/* RIGHT – STATS RAIL */}
+          {/* RIGHT – TRUST & EXPERIENCE RAIL */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={visible ? { opacity: 1, y: 0 } : {}}
