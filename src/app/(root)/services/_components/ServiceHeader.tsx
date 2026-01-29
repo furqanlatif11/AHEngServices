@@ -31,7 +31,7 @@ const ServiceHeader: React.FC<ServiceHeaderProps> = ({
       }}
     >
       {/* Overlay */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px]" />
 
       {/* Content */}
       <div className="relative z-10 text-center px-6 py-16 max-w-4xl mx-auto">

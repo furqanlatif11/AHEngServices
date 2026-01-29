@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import {
   Terminal,
@@ -9,81 +11,98 @@ import {
   Loader2,
   Wrench,
 } from "lucide-react";
+import { motion } from "framer-motion";
 
 const services = [
   {
-    icon: <Cpu className="h-8 w-8 text-primaryDark" />,
+    icon: <Cpu className="h-10 w-10 text-primaryBlue" />,
     title: "PLC & HMI Installation",
     description:
-      "Installation and configuration of Programmable Logic Controllers and Human Machine Interfaces.",
+      "Safe installation and configuration of PLCs and HMIs to ensure precise control and risk-free operations.",
   },
   {
-    icon: <Terminal className="h-8 w-8 text-primaryDark" />,
+    icon: <Terminal className="h-10 w-10 text-primaryBlue" />,
     title: "SCADA System Setup",
     description:
-      "Setup and integration of SCADA systems for centralized monitoring and control.",
+      "Centralized monitoring with SCADA systems, minimizing operational errors and ensuring plant-wide visibility.",
   },
   {
-    icon: <SlidersHorizontal className="h-8 w-8 text-primaryDark" />,
+    icon: <SlidersHorizontal className="h-10 w-10 text-primaryBlue" />,
     title: "Field Instrument Wiring",
     description:
-      "Wiring of sensors, actuators, transmitters and loop checks for accurate signal flow.",
+      "Wiring and loop checks for sensors and actuators with full safety compliance and accurate signal flow.",
   },
   {
-    icon: <Settings className="h-8 w-8 text-primaryDark" />,
+    icon: <Settings className="h-10 w-10 text-primaryBlue" />,
     title: "Control Panel Fabrication",
     description:
-      "Fabrication and wiring of custom control panels to suit your process needs.",
+      "Custom panel fabrication with standardized wiring, risk-checked layouts, and compliance with safety standards.",
   },
   {
-    icon: <Cable className="h-8 w-8 text-primaryDark" />,
+    icon: <Cable className="h-10 w-10 text-primaryBlue" />,
     title: "Cable Tray & Termination",
     description:
-      "Cable laying, tray management, and termination with labeling and documentation.",
+      "Organized cable laying, labeling, and termination with documentation to prevent operational hazards.",
   },
   {
-    icon: <Wrench className="h-8 w-8 text-primaryDark" />,
+    icon: <Wrench className="h-10 w-10 text-primaryBlue" />,
     title: "Pneumatic & Hydraulic Setup",
     description:
-      "Installation of pneumatic and hydraulic control lines for industrial machinery.",
+      "Installation of pneumatic and hydraulic lines with leak-proof testing to maintain plant safety.",
   },
   {
-    icon: <Network className="h-8 w-8 text-primaryDark" />,
+    icon: <Network className="h-10 w-10 text-primaryBlue" />,
     title: "Industrial Networking",
     description:
-      "Networking solutions using Ethernet/IP, Modbus, Profibus, and industrial protocols.",
+      "Robust industrial network setup using Ethernet/IP, Modbus, and Profibus to ensure reliable communication.",
   },
   {
-    icon: <Loader2 className="h-8 w-8 text-primaryDark" />,
+    icon: <Loader2 className="h-10 w-10 text-primaryBlue" />,
     title: "Commissioning & Testing",
     description:
-      "Final system testing, loop checks, and commissioning to ensure operational readiness.",
+      "Final loop checks and commissioning with safety verification to guarantee operational readiness.",
   },
 ];
 
 const InstallationServices: React.FC = () => {
   return (
-    <section className="py-16 bg-white">
-      <div className="container mx-auto px-4 customWidth">
-        <h2 className="sectionHeading font-bold text-center text-primaryDark mb-4">
-          Our Installation Services
-        </h2>
-        <p className="text-center text-primaryDark mb-12 max-w-2xl mx-auto">
-          We offer a wide range of industrial automation installation services
-          tailored to your plant’s specific requirements.
-        </p>
+    <section className="py-20 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Heading */}
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold text-primaryDark mb-4">
+            Our Installation Services
+          </h2>
+          <p className="text-lg text-primaryDark max-w-2xl mx-auto">
+            We offer a comprehensive suite of industrial automation installation services,
+            designed to minimize risk and ensure smooth plant operations.
+          </p>
+        </div>
+
+        {/* Services Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((service, idx) => (
-            <div
+            <motion.div
               key={idx}
-              className="bg-gray-50 p-6 rounded-2xl border hover:shadow-md transition duration-300"
+              whileHover={{ y: -5, scale: 1.03 }}
+              transition={{ duration: 0.3 }}
+              className="relative bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg transition-all cursor-pointer flex flex-col h-full"
             >
-              <div className="mb-4">{service.icon}</div>
+              <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primaryBlue/10 mb-4">
+                {service.icon}
+              </div>
               <h3 className="text-xl font-semibold text-primaryDark mb-2">
                 {service.title}
               </h3>
-              <p className="text-primaryDark text-sm">{service.description}</p>
-            </div>
+              <p className="text-sm text-gray-600 flex-grow">{service.description}</p>
+
+              {/* Optional "Learn More" Micro CTA on hover */}
+              <div className="mt-4 text-right opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <span className="text-primaryBlue font-medium text-sm hover:underline cursor-pointer">
+                  Learn More →
+                </span>
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>
