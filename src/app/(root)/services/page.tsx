@@ -8,16 +8,20 @@ import ContactForm from "../contact/_components/form";
 import SolutionByIndustry from "./_components/solution-by-industry";
 
 export default function AboutPage() {
-  
   return (
     <div className="bg-blue-50">
-     <Header/>
-     <Services/>
-     <SolutionByIndustry/>
-     <ConsultationBanner title="Find Out How We Can Help Your Industry!"  subtitle="" btnText="Talk To Us" backgroundColor={true}/>
-     {/* <Details/> */}
-     <WhyChooseUs/>
-     <ContactForm/>
+      <Header />
+      <Services />
+      <SolutionByIndustry />
+      <ConsultationBanner
+        title="Maximize Your Industrial Efficiency Today!"
+        subtitle="Our experts provide tailored solutions in automation, commissioning, and system integration. Let’s analyze your needs and deliver results that improve productivity and reduce downtime."
+        btnText="Get Expert Advice"
+        backgroundColor={true}
+      />
+
+      <WhyChooseUs />
+      <ContactForm />
     </div>
   );
 }
