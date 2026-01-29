@@ -41,7 +41,7 @@ const services = [
 const ServiceFloatingNav: React.FC = () => {
   const pathname = usePathname();
   const [showBar, setShowBar] = useState(false);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [, setActiveIndex] = useState<number | null>(null);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const activeService = services.find((s) => s.link === pathname) || services[0];
