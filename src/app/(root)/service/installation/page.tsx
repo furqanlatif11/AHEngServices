@@ -6,15 +6,16 @@ import WhyChooseUs from "../../services/_components/why-us";
 import InstallationServices from "./_components/install-service";
 import ServiceFloatingNav from "../../_components/sercviefloatingnav";
 
+
 export default function AboutPage() {
   return (
     <div className="bg-blue-50">
       <Header />
       <InstallationServices/>
       <InstallationProcess />
-      <ConsultationBanner
-        title="Need Expert Installation Services?"
-        subtitle="Ensure a seamless and efficient installation process with our industry experts. Get professional support to set up your automation systems flawlessly. Book a consultation session today!"
+       <ConsultationBanner
+        title="Need Expert Installation Support?"
+        subtitle="Get professional assistance to deploy your automation systems safely and efficiently. Book a consultation today!"
         backgroundColor={false}
       />
       <WhyChooseUs />
