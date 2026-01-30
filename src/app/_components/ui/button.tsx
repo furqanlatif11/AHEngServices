@@ -19,7 +19,7 @@ export default function ButtonLink({
   className = "",
 }: ButtonLinkProps) {
   const base =
-    "relative inline-flex items-center justify-center gap-2 font-medium px-6 py-2.5 text-base tracking-wide overflow-hidden transition-all duration-300 rounded-full focus:outline-none";
+    "relative flex w-full sm:inline-flex sm:w-auto items-center justify-center gap-2 font-medium px-6 py-3 sm:py-2.5 text-base tracking-wide overflow-hidden transition-all duration-300 rounded-full focus:outline-none";
 
   const solid = `
     ${base}
@@ -37,9 +37,13 @@ export default function ButtonLink({
   `;
 
   return (
-    <Link href={link} className={`${variant === "solid" ? solid : outline} ${className}`}>
+    <Link
+      href={link}
+      className={`${variant === "solid" ? solid : outline} ${className}`}
+    >
       <span>{label}</span>
       <motion.span
+        className="hidden sm:inline-flex"
         initial={{ x: 0 }}
         whileHover={{ x: 4 }}
         transition={{ type: "tween", duration: 0.3 }}

@@ -25,7 +25,7 @@ export default function MissionVision() {
               Why We Exist
             </span>
 
-            <h2 className="text-5xl lg:text-5xl font-extrabold text-gray-900 leading-tight">
+            <h2 className="sectionHeading text-gray-900 leading-tight">
               Driven by Purpose.
               <span className="block text-primaryBlue">
                 Focused on Impact.

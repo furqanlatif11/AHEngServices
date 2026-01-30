@@ -6,10 +6,30 @@ import { Users, Award, Clock, ShieldAlert } from "lucide-react";
 import ButtonLink from "@/app/_components/ui/button";
 
 const stats = [
-  { icon: Users, label: "Industrial Clients Supported", value: 100, suffix: "+" },
-  { icon: Award, label: "Automation Projects Commissioned", value: 1200, suffix: "+" },
-  { icon: Clock, label: "Years in Live Plant Environments", value: 25, suffix: "" },
-  { icon: ShieldAlert, label: "Critical Systems Stabilized", value: 3000, suffix: "+" },
+  {
+    icon: Users,
+    label: "Industrial Clients Supported",
+    value: 100,
+    suffix: "+",
+  },
+  {
+    icon: Award,
+    label: "Automation Projects Commissioned",
+    value: 1200,
+    suffix: "+",
+  },
+  {
+    icon: Clock,
+    label: "Years in Live Plant Environments",
+    value: 25,
+    suffix: "",
+  },
+  {
+    icon: ShieldAlert,
+    label: "Critical Systems Stabilized",
+    value: 3000,
+    suffix: "+",
+  },
 ];
 
 const CountUp = ({ end, suffix }: { end: number; suffix: string }) => {
@@ -43,7 +63,7 @@ const ProfileSection = () => {
   useEffect(() => {
     const obs = new IntersectionObserver(
       ([e]) => e.isIntersecting && setVisible(true),
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
@@ -53,7 +73,6 @@ const ProfileSection = () => {
     <section ref={ref} className="bg-white py-24">
       <div className="customWidth mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-[2.2fr_1fr] gap-16 items-start">
-
           {/* LEFT – ENGINEERING NARRATIVE */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -73,9 +92,9 @@ const ProfileSection = () => {
 
             <p className="mt-6 text-lg text-gray-600 max-w-2xl leading-relaxed">
               We work inside live industrial environments — where pressure,
-              temperature, safety, and production continuity matter every second.
-              Our role is not just to supply systems, but to ensure your plant
-              operates reliably, safely, and predictably.
+              temperature, safety, and production continuity matter every
+              second. Our role is not just to supply systems, but to ensure your
+              plant operates reliably, safely, and predictably.
             </p>
 
             {/* Risk-focused capability list */}
@@ -87,8 +106,8 @@ const ProfileSection = () => {
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 mt-2 bg-primaryBlue rounded-full" />
-                Selecting and commissioning instruments proven in high-temperature,
-                high-vibration industrial conditions
+                Selecting and commissioning instruments proven in
+                high-temperature, high-vibration industrial conditions
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 mt-2 bg-primaryBlue rounded-full" />
@@ -97,17 +116,13 @@ const ProfileSection = () => {
               </li>
             </ul>
 
-            <div className="mt-10 flex gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-6">
               <ButtonLink
                 label="Discuss Your Plant Challenges"
                 link="/contact"
                 variant="solid"
               />
-              <ButtonLink
-                label="How We Work"
-                link="/about"
-                variant="outline"
-              />
+              <ButtonLink label="How We Work" link="/about" variant="outline" />
             </div>
           </motion.div>
 
@@ -134,15 +149,12 @@ const ProfileSection = () => {
 
                   <div>
                     <CountUp end={s.value} suffix={s.suffix} />
-                    <div className="text-sm text-gray-500 mt-1">
-                      {s.label}
-                    </div>
+                    <div className="text-sm text-gray-500 mt-1">{s.label}</div>
                   </div>
                 </motion.div>
               );
             })}
           </motion.div>
-
         </div>
       </div>
     </section>

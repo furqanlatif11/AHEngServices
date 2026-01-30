@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
-import "./technologies.scss";
 import { motion } from "framer-motion";
+import "./technologies.scss";
 
 const technologies = [
   { name: "Siemens", logo: "/assets/images/siemens.svg" },
@@ -15,52 +15,47 @@ const technologies = [
 
 const TechnologiesMarquee: React.FC = () => {
   return (
-    <section className="py-10">
-      <div className="text-center">
-         <h2 className="sectionHeading font-light text-primaryBlue mb-4">
-            Technologies{" "}
-            <span className="font-normal text-gray-700">We Are Expert In</span>
-          </h2>
+    <section className="tech-section py-16">
+      {/* Heading */}
+      <div className="tech-header text-center mb-12">
+        <h2 className="sectionHeading ">
+          Technologies{" "}
+          <span className="text-gray-600 font-normal block text-lg mt-1">
+            We Are Expert In
+          </span>
+        </h2>
         <motion.p
-          className="mt-4 text-primaryDark max-w-2xl mx-auto"
+          className="text-gray-700 max-w-2xl mx-auto mt-4 text-base"
+          initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          initial={{ opacity: 0, y: -30 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.8 }}
         >
-          We leverage cutting-edge technologies to deliver innovative solutions
-          and drive operational excellence.
+          Leveraging cutting-edge technologies, we deliver innovative solutions
+          to drive operational excellence across industries.
         </motion.p>
       </div>
 
-      <div className="marquee-container py-12">
+      {/* Marquee / Logo Strip */}
+      <div className="tech-marquee overflow-hidden relative">
         <motion.div
-          className="marquee"
-          whileInView={{ opacity: 1, y: 0 }}
-          initial={{ opacity: 0, y: 50 }}
-          transition={{ duration: 1 }}
+          className="tech-marquee-track flex gap-12"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{
+            repeat: Infinity,
+            repeatType: "loop",
+            duration: 25,
+            ease: "linear",
+          }}
         >
-          {technologies.map((tech, index) => (
-            <div key={index} className="marquee-item">
-              <motion.img
+          {technologies.concat(technologies).map((tech, index) => (
+            <div
+              key={index}
+              className="tech-marquee-item flex items-center justify-center"
+            >
+              <img
                 src={tech.logo}
                 alt={tech.name}
-                className="h-16 w-auto"
-                whileInView={{ opacity: 1, y: 0 }}
-                initial={{ opacity: 0, y: 20 }}
-                transition={{ duration: 1, delay: 0.3 + index * 0.1 }}
-              />
-            </div>
-          ))}
-          {/* Duplicate the list for a seamless loop */}
-          {technologies.map((tech, index) => (
-            <div key={`copy-${index}`} className="marquee-item">
-              <motion.img
-                src={tech.logo}
-                alt={tech.name}
-                className="h-16 w-auto"
-                whileInView={{ opacity: 1, y: 0 }}
-                initial={{ opacity: 0, y: 20 }}
-                transition={{ duration: 1, delay: 0.3 + index * 0.1 }}
+                className="h-16 w-auto filter grayscale opacity-70 transition-all hover:opacity-100 hover:scale-105"
               />
             </div>
           ))}
