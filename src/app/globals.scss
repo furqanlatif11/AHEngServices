@@ -653,3 +653,43 @@ p {
   transform: rotate(330deg) translate(0, -130%);
   animation-delay: -0.1s;
 }
+.tech-section {
+  position: relative;
+
+  .tech-header {
+    h2.tech-title {
+      color: #0d1b2a;
+    }
+    p {
+      line-height: 1.6;
+    }
+  }
+
+  .tech-marquee {
+    position: relative;
+    width: 100%;
+    padding: 1rem 0;
+  }
+
+  .tech-marquee-track {
+    display: flex;
+    gap: 4rem;
+    will-change: transform;
+  }
+
+  .tech-marquee-item {
+    flex: 0 0 auto;
+
+    img {
+      transition: all 0.3s ease;
+      filter: grayscale(60%);
+      opacity: 0.7;
+
+      &:hover {
+        filter: grayscale(0%);
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+  }
+}
