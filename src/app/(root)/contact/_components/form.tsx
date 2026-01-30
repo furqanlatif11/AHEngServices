@@ -102,8 +102,14 @@ const ContactForm: React.FC = () => {
     setIsSubmitting(true);
 
     const formPayload = new FormData();
-    Object.entries(formData).forEach(([key, value]) => {
-      if (value) formPayload.append(key, value as any);
+    (Object.keys(formData) as Array<keyof FormData>).forEach((key) => {
+      const value = formData[key];
+      if (value === null || value === "") return;
+      if (key === "file" && value instanceof File) {
+        formPayload.append("file", value);
+      } else {
+        formPayload.append(String(key), String(value));
+      }
     });
 
     try {
