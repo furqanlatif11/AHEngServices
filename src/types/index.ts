@@ -106,3 +106,6 @@ export const dispatchMethodLabels = {
   TCS: 'TCS Courier',
   CUSTOM_TRANSPORT: 'Custom Transport'
 }
+
+// Export projects types
+export * from './projects'
