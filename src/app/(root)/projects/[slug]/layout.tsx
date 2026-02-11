@@ -1,0 +1,53 @@
+import { Metadata } from "next";
+import { PROJECTS } from "../../_components/projects-data";
+
+interface Props {
+  params: {
+    slug: string;
+  };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = PROJECTS.find((p) => p.slug === params.slug);
+
+  if (!project) {
+    return {
+      title: "Project Not Found | AH Engineering Services",
+      description: "The project you're looking for could not be found.",
+    };
+  }
+
+  return {
+    title: `${project.title} | AH Engineering Services`,
+    description: project.shortDescription,
+    openGraph: {
+      title: project.title,
+      description: project.shortDescription,
+      type: "article",
+      images: project.images[0]
+        ? [
+            {
+              url: project.images[0].url,
+              width: 1200,
+              height: 630,
+              alt: project.images[0].alt,
+            },
+          ]
+        : [],
+    },
+  };
+}
+
+export function generateStaticParams() {
+  return PROJECTS.map((project) => ({
+    slug: project.slug,
+  }));
+}
+
+export default function ProjectDetailLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <>{children}</>;
+}

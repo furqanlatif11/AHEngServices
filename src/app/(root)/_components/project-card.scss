@@ -1,0 +1,17 @@
+.project-card {
+  background: white;
+  border-radius: 12px;
+  padding: 0;
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+
+  &:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+    border-color: #e0e0e0;
+  }
+
+  img {
+    transition: transform 0.5s cubic-bezier(0.33, 0.66, 0.66, 1);
+  }
+}
