@@ -103,7 +103,7 @@ const ProjectsPage: React.FC = () => {
                     {project.title}
                   </h2>
                   <p className="text-lg sm:text-xl text-white/80">
-                    {project.description || project.images[0]?.alt}
+                    {project.fullDescription || project.images[0]?.alt}
                   </p>
                 </div>
               )}
@@ -134,21 +134,7 @@ const ProjectsPage: React.FC = () => {
         </div>
 
 
-        {/* ================= PROJECT STATS OVERLAY ================= */}
-        <div className="absolute top-10 right-10 flex flex-col gap-4 z-10">
-          <div className="bg-white/20 backdrop-blur px-5 py-3 rounded-xl shadow-lg text-white">
-            <div className="text-3xl font-bold">{PROJECTS.length}+</div>
-            <div className="text-sm">Projects Completed</div>
-          </div>
-          <div className="bg-white/20 backdrop-blur px-5 py-3 rounded-xl shadow-lg text-white">
-            <div className="text-3xl font-bold">15+</div>
-            <div className="text-sm">Industries Served</div>
-          </div>
-          <div className="bg-white/20 backdrop-blur px-5 py-3 rounded-xl shadow-lg text-white">
-            <div className="text-3xl font-bold">$50M+</div>
-            <div className="text-sm">Client Savings</div>
-          </div>
-        </div>
+     
 
         <style jsx>{`
           .scrollbar-hide::-webkit-scrollbar { display: none; }
@@ -156,36 +142,12 @@ const ProjectsPage: React.FC = () => {
         `}</style>
       </section>
 
-      {/* Showcase Gallery - mobile friendly */}
-      {featuredProjects.length > 0 && (
-        <section className="max-w-7xl mx-auto px-6 lg:px-8 -mt-12">
-          <div className="">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h3 className="text-2xl font-bold">Project Showcase</h3>
-                <p className="text-sm text-gray-500">
-                  A visual journey through our most impactful projects
-                </p>
-              </div>
-              <div className="text-sm text-sky-600 font-semibold">
-                View selected case studies
-              </div>
-            </div>
-            <ProjectGallery projects={featuredProjects} />
-          </div>
-        </section>
-      )}
+    
 
       {/* Filters + Grid */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
         <div className="flex flex-col lg:items-center lg:justify-between gap-6 mb-6">
-          <div>
-            <h2 className="text-3xl font-extrabold">All Projects</h2>
-            <p className="text-gray-600 mt-1">
-              Explore our portfolio with filters to find work relevant to your
-              industry.
-            </p>
-          </div>
+        
 
           <div className="w-full ">
             <FilterBar
@@ -258,6 +220,26 @@ const ProjectsPage: React.FC = () => {
           </div>
         )}
       </section>
+
+        {/* Showcase Gallery - mobile friendly */}
+      {featuredProjects.length > 0 && (
+        <section className="max-w-7xl mx-auto px-6 lg:px-8 -mt-12">
+          <div className="">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h3 className="text-2xl font-bold">Project Showcase</h3>
+                <p className="text-sm text-gray-500">
+                  A visual journey through our most impactful projects
+                </p>
+              </div>
+              <div className="text-sm text-sky-600 font-semibold">
+                View selected case studies
+              </div>
+            </div>
+            <ProjectGallery projects={featuredProjects} />
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="bg-gradient-to-r from-sky-600 to-sky-800 py-16">
