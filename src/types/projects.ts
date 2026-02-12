@@ -17,6 +17,7 @@ export interface Project {
   shortDescription: string;
   fullDescription: string;
   industry: string;
+  keyImplementation?: string[];
   images: ProjectImage[];
   galleryImages: ProjectImage[];
   tags: ProjectTag[];

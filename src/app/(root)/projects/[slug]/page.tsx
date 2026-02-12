@@ -5,7 +5,17 @@ import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { PROJECTS } from "../../_components/projects-data";
-import { ArrowLeft, MapPin, Calendar, Building2, Code2, TrendingUp, X, ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  ArrowLeft,
+  MapPin,
+  Calendar,
+  Building2,
+  Code2,
+  TrendingUp,
+  X,
+  ArrowRight,
+  CheckCircle2,
+} from "lucide-react";
 
 interface FullscreenImage {
   url: string;
@@ -19,7 +29,8 @@ const ProjectDetailPage: React.FC = () => {
   const slug = typeof params.slug === "string" ? params.slug : params.slug?.[0];
 
   const project = PROJECTS.find((p) => p.slug === slug);
-  const [fullscreenImage, setFullscreenImage] = useState<FullscreenImage | null>(null);
+  const [fullscreenImage, setFullscreenImage] =
+    useState<FullscreenImage | null>(null);
 
   if (!project) {
     return (
@@ -27,7 +38,9 @@ const ProjectDetailPage: React.FC = () => {
         <div className="text-center max-w-md">
           <div className="mb-6">
             <div className="text-6xl mb-4">🔍</div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">Project Not Found</h1>
+            <h1 className="text-4xl font-bold text-gray-900 mb-3">
+              Project Not Found
+            </h1>
             <p className="text-lg text-gray-600 mb-8">
               Sorry, we couldn't find the project you're looking for.
             </p>
@@ -45,7 +58,7 @@ const ProjectDetailPage: React.FC = () => {
 
   // Get related projects (same industry, different project)
   const relatedProjects = PROJECTS.filter(
-    (p) => p.industry === project.industry && p.id !== project.id
+    (p) => p.industry === project.industry && p.id !== project.id,
   ).slice(0, 3);
 
   const closeFullscreen = () => {
@@ -92,35 +105,56 @@ const ProjectDetailPage: React.FC = () => {
               </div>
 
               {/* Project Meta Information */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6">
                 {project.client && (
                   <div className="flex items-start gap-3 p-4 bg-white rounded-lg border border-gray-200">
-                    <Building2 size={20} className="text-blue-600 flex-shrink-0 mt-1" />
+                    <Building2
+                      size={20}
+                      className="text-blue-600 flex-shrink-0 mt-1"
+                    />
                     <div>
-                      <p className="text-sm text-gray-500 font-medium">Client</p>
-                      <p className="text-gray-900 font-semibold">{project.client}</p>
+                      <p className="text-sm text-gray-500 font-medium">
+                        Client
+                      </p>
+                      <p className="text-gray-900 font-semibold">
+                        {project.client}
+                      </p>
                     </div>
                   </div>
                 )}
                 {project.duration && (
                   <div className="flex items-start gap-3 p-4 bg-white rounded-lg border border-gray-200">
-                    <Calendar size={20} className="text-blue-600 flex-shrink-0 mt-1" />
+                    <Calendar
+                      size={20}
+                      className="text-blue-600 flex-shrink-0 mt-1"
+                    />
                     <div>
-                      <p className="text-sm text-gray-500 font-medium">Duration</p>
-                      <p className="text-gray-900 font-semibold">{project.duration}</p>
-                    </div>
-                  </div>
-                )}
-                {project.location && (
-                  <div className="flex items-start gap-3 p-4 bg-white rounded-lg border border-gray-200">
-                    <MapPin size={20} className="text-blue-600 flex-shrink-0 mt-1" />
-                    <div>
-                      <p className="text-sm text-gray-500 font-medium">Location</p>
-                      <p className="text-gray-900 font-semibold">{project.location}</p>
+                      <p className="text-sm text-gray-500 font-medium">
+                        Duration
+                      </p>
+                      <p className="text-gray-900 font-semibold">
+                        {project.duration}
+                      </p>
                     </div>
                   </div>
                 )}
               </div>
+              {project.location && (
+                <div className="flex items-start gap-3 p-4 bg-white rounded-lg border border-gray-200">
+                  <MapPin
+                    size={20}
+                    className="text-blue-600 flex-shrink-0 mt-1"
+                  />
+                  <div>
+                    <p className="text-sm text-gray-500 font-medium">
+                      Location
+                    </p>
+                    <p className="text-gray-900 font-semibold">
+                      {project.location}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Hero Image */}
@@ -150,7 +184,9 @@ const ProjectDetailPage: React.FC = () => {
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-3 px-4 py-2 bg-red-50 rounded-lg">
                   <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                  <span className="text-sm font-semibold text-red-700">The Challenge</span>
+                  <span className="text-sm font-semibold text-red-700">
+                    The Challenge
+                  </span>
                 </div>
                 <h2 className="text-3xl lg:text-4xl font-bold text-gray-900">
                   Overcoming Project Obstacles
@@ -166,13 +202,27 @@ const ProjectDetailPage: React.FC = () => {
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-3 px-4 py-2 bg-green-50 rounded-lg">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm font-semibold text-green-700">The Solution</span>
+                  <span className="text-sm font-semibold text-green-700">
+                    The Solution
+                  </span>
                 </div>
                 <h2 className="text-3xl lg:text-4xl font-bold text-gray-900">
                   Our Innovative Approach
                 </h2>
                 <p className="text-lg text-gray-600 leading-relaxed">
                   {project.solution}
+                </p>
+                <h3 className="text-2xl font-bold text-gray-900 mt-8">
+                  Key Implementation
+                </h3>
+                <p className="text-lg text-gray-600 leading-relaxed">
+                  {project.keyImplementation && (
+                    <ul className="list-disc list-inside mt-4 space-y-2">
+                      {project.keyImplementation.map((point, idx) => (
+                        <li key={idx}>{point}</li>
+                      ))}
+                    </ul>
+                  )}
                 </p>
               </div>
             )}
@@ -181,30 +231,88 @@ const ProjectDetailPage: React.FC = () => {
       </section>
 
       {/* Results/Achievements Section */}
-      {project.results && project.results.length > 0 && (
-        <section className="py-16 lg:py-24 bg-gradient-to-br from-blue-600 to-blue-800">
+      {((project.technologies && project.technologies.length > 0) ||
+        (project.tags && project.tags.length > 0) ||
+        (project.results && project.results.length > 0)) && (
+        <section className="relative py-16 lg:py-24 bg-gradient-to-br from-blue-600 to-blue-800">
+          {/* <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.07)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div> */}
+          <svg
+            className="absolute top-0 left-0 w-full"
+            viewBox="0 0 1440 100"
+            preserveAspectRatio="none"
+          >
+            <polygon fill="white" points="0,0 0,60 1500,0" />
+          </svg>
+
+          <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+            {/* Your content */}
+          </div>
+
+          {/* Bottom Cut */}
+          <svg
+            className="absolute bottom-0 left-0 w-full"
+            viewBox="0 0 1440 100"
+            preserveAspectRatio="none"
+          >
+            <polygon fill="white" points="0,100 1440,40 1440,100" />
+          </svg>
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="mb-12">
-              <div className="inline-flex items-center gap-3 px-4 py-2 bg-white/20 rounded-lg backdrop-blur">
-                <TrendingUp size={18} className="text-white" />
-                <span className="text-sm font-semibold text-white">Results Achieved</span>
-              </div>
-              <h2 className="mt-4 text-3xl lg:text-4xl font-bold text-white">
-                Measurable Impact
+            {/* Section Header */}
+            <div className="mb-14 text-center lg:text-left">
+              <h2 className=" sectionHeading font-bold text-white text-center">
+                Implementation & Results
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {project.results.map((result, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-6 text-white hover:bg-white/20 transition-colors duration-300"
-                >
-                  <CheckCircle2 size={24} className="mb-3 text-green-300" />
-                  <p className="text-base leading-relaxed font-medium">{result}</p>
+            {/* Top Grid (Technologies + Tags) */}
+            <div className="grid grid-cols-1 gap-12 mb-16">
+              {/* Technologies */}
+              {project.technologies && project.technologies.length > 0 && (
+                <div>
+                  <div className="flex items-center gap-2 mb-6">
+                    <Code2 size={22} className="text-white" />
+                    <h3 className="text-2xl font-bold text-white">
+                      Technologies Used
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    {(project.technologies ?? []).map((tech, idx) => (
+                      <span
+                        key={idx}
+                        className="px-4 py-2 bg-white/15 text-white rounded-lg text-sm border border-white/20 hover:bg-white/25 transition-colors"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              ))}
+              )}
             </div>
+
+            {/* Results Section */}
+            {project.results && project.results.length > 0 && (
+              <div>
+                <div className="mb-10">
+                  <h3 className="text-2xl font-bold text-white">
+                    Measurable Impact
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {(project.results ?? []).map((result, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-6 text-white hover:bg-white/20 transition-all duration-300"
+                    >
+                      <CheckCircle2 size={24} className="mb-3 text-green-300" />
+                      <p className="text-base leading-relaxed font-medium">
+                        {result}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -213,10 +321,8 @@ const ProjectDetailPage: React.FC = () => {
       {project.images.length > 1 && (
         <section className="py-16 lg:py-24 bg-slate-50">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="mb-12">
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">
-                Project Gallery
-              </h2>
+            <div className="mb-12 text-center">
+              <h2 className="sectionHeading  mb-2">Project Gallery</h2>
               <p className="text-lg text-gray-600">
                 Visual documentation of our work and implementation
               </p>
@@ -257,29 +363,7 @@ const ProjectDetailPage: React.FC = () => {
       {/* Technologies & Tags Section */}
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Technologies */}
-            {project.technologies && project.technologies.length > 0 && (
-              <div>
-                <div className="flex items-center gap-2 mb-6">
-                  <Code2 size={24} className="text-blue-600" />
-                  <h3 className="text-2xl font-bold text-gray-900">
-                    Technologies Used
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  {project.technologies.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="px-4 py-2 bg-blue-50 text-blue-700 rounded-lg font-semibold text-sm border border-blue-200 hover:bg-blue-100 transition-colors"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
+          <div className="grid grid-cols-1  gap-12">
             {/* Tags */}
             {project.tags && project.tags.length > 0 && (
               <div>
@@ -346,7 +430,10 @@ const ProjectDetailPage: React.FC = () => {
                     </p>
                     <div className="flex items-center gap-2 text-blue-600 font-semibold text-sm">
                       View Project
-                      <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight
+                        size={16}
+                        className="group-hover:translate-x-1 transition-transform"
+                      />
                     </div>
                   </div>
                 </Link>
@@ -363,7 +450,8 @@ const ProjectDetailPage: React.FC = () => {
             Ready for Your Next Project?
           </h2>
           <p className="text-lg text-blue-100 mb-8">
-            Let's discuss how we can help transform your operations with innovative automation solutions.
+            Let's discuss how we can help transform your operations with
+            innovative automation solutions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
