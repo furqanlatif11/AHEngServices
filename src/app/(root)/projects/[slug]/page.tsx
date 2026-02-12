@@ -15,7 +15,11 @@ import {
   X,
   ArrowRight,
   CheckCircle2,
+  Search,
+  Settings,
+  Gauge,
 } from "lucide-react";
+import ConsultationBanner from "../../about/_components/consultation";
 
 interface FullscreenImage {
   url: string;
@@ -37,7 +41,9 @@ const ProjectDetailPage: React.FC = () => {
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 px-6">
         <div className="text-center max-w-md">
           <div className="mb-6">
-            <div className="text-6xl mb-4">🔍</div>
+            <div className="text-6xl mb-4">
+              <Search size={48} />
+            </div>
             <h1 className="text-4xl font-bold text-gray-900 mb-3">
               Project Not Found
             </h1>
@@ -65,6 +71,20 @@ const ProjectDetailPage: React.FC = () => {
     setFullscreenImage(null);
   };
 
+  const InfoRow = ({ icon, label, value }) => (
+    <div className="bg-slate-900/80 backdrop-blur-md border-x border-white/5 p-4 flex items-center gap-4 group hover:bg-slate-800 transition-colors">
+      <div className="text-blue-500 group-hover:scale-110 transition-transform">
+        {icon}
+      </div>
+      <div>
+        <p className="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">
+          {label}
+        </p>
+        <p className="text-white font-medium text-sm leading-tight">{value}</p>
+      </div>
+    </div>
+  );
+
   const industryLabel = project.industry
     .split("-")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
@@ -87,93 +107,157 @@ const ProjectDetailPage: React.FC = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 via-white to-slate-50 pt-12 pb-16 lg:pt-20 lg:pb-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Content */}
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">
-                  {industryLabel}
-                </div>
-                <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 leading-tight">
-                  {project.title}
-                </h1>
-                <p className="text-xl text-gray-600 leading-relaxed">
-                  {project.shortDescription}
-                </p>
+      <section className="relative h-[90vh] min-h-[700px] w-full bg-[#05070a] overflow-hidden flex items-end">
+        {/* 1. Cinematic Background Image */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={project.images[0]?.url}
+            alt={project.images[0]?.alt}
+            fill
+            className="object-cover opacity-60"
+            priority
+            quality={100}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#05070a] via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#05070a]/80 via-transparent to-[#05070a]/80"></div>
+        </div>
+       
+
+        {/* 2. Technical HUD */}
+        <div className="absolute inset-0 z-10 pointer-events-none opacity-30">
+          <div className="absolute top-10 left-10 w-32 h-32 border-l border-t border-blue-500/50"></div>
+          <div className="absolute top-10 right-10 w-32 h-32 border-r border-t border-blue-500/50"></div>
+          <div className="w-full h-[1px] bg-blue-500/20 absolute top-1/2 animate-scan"></div>
+        </div>
+
+        {/* 3. Main Content Overlay (label, title, description) */}
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 pb-16">
+          <div className="flex flex-col lg:flex-row items-end justify-between gap-8">
+            {/* Left Side: Title & Description */}
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3 mb-6">
+                <span className="h-[2px] w-12 bg-blue-600"></span>
+                <span className="text-blue-400 font-mono text-sm tracking-[0.2em] uppercase">
+                  Project Case Study / {industryLabel}
+                </span>
               </div>
 
-              {/* Project Meta Information */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6">
-                {project.client && (
-                  <div className="flex items-start gap-3 p-4 bg-white rounded-lg border border-gray-200">
-                    <Building2
-                      size={20}
-                      className="text-blue-600 flex-shrink-0 mt-1"
-                    />
-                    <div>
-                      <p className="text-sm text-gray-500 font-medium">
-                        Client
-                      </p>
-                      <p className="text-gray-900 font-semibold">
-                        {project.client}
-                      </p>
-                    </div>
-                  </div>
-                )}
-                {project.duration && (
-                  <div className="flex items-start gap-3 p-4 bg-white rounded-lg border border-gray-200">
-                    <Calendar
-                      size={20}
-                      className="text-blue-600 flex-shrink-0 mt-1"
-                    />
-                    <div>
-                      <p className="text-sm text-gray-500 font-medium">
-                        Duration
-                      </p>
-                      <p className="text-gray-900 font-semibold">
-                        {project.duration}
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-              {project.location && (
-                <div className="flex items-start gap-3 p-4 bg-white rounded-lg border border-gray-200">
-                  <MapPin
-                    size={20}
-                    className="text-blue-600 flex-shrink-0 mt-1"
-                  />
-                  <div>
-                    <p className="text-sm text-gray-500 font-medium">
-                      Location
-                    </p>
-                    <p className="text-gray-900 font-semibold">
-                      {project.location}
-                    </p>
-                  </div>
-                </div>
-              )}
+              <h1 className="sectionHeading font-black text-white mb-6 uppercase tracking-tighter italic">
+                {project.title}
+              </h1>
+
+              <p className="text-base md:text-xl text-slate-300 leading-relaxed border-l-4 border-blue-600 pl-6 bg-slate-900/40 backdrop-blur-md py-4 rounded-r-lg">
+                {project.shortDescription}
+              </p>
             </div>
 
-            {/* Hero Image */}
-            {project.images[0] && (
-              <div className="relative h-96 lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl group">
-                <Image
-                  src={project.images[0].url}
-                  alt={project.images[0].alt}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  quality={90}
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            {/* Right Side: Project Specs (desktop only) */}
+            <div className="w-full lg:w-80 space-y-[2px] hidden lg:flex flex-col">
+              <div className="bg-blue-600 p-3 rounded-t-xl flex justify-between items-center text-white">
+                <span className="text-[10px] font-bold uppercase tracking-widest">
+                  Project Specs
+                </span>
+                <Settings size={14} className="animate-spin-slow" />
               </div>
-            )}
+
+              <InfoRow
+                icon={<Building2 size={18} />}
+                label="Lead Client"
+                value={project.client}
+              />
+              <InfoRow
+                icon={<Calendar size={18} />}
+                label="Deployment"
+                value={project.duration}
+              />
+              <InfoRow
+                icon={<MapPin size={18} />}
+                label="Site Location"
+                value={project.location}
+              />
+
+              <div className="bg-white/10 backdrop-blur-xl p-4 rounded-b-xl border border-white/10 flex items-center gap-4">
+                <div className="p-2 bg-green-500/20 rounded-lg text-green-400">
+                  <Gauge size={24} />
+                </div>
+                <div>
+                  <p className="text-xs text-slate-400 uppercase font-bold">
+                    Performance
+                  </p>
+                  <p className="text-white font-mono text-lg">99.9% Uptime</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
+        {/* 4. Scroll Indicator */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2">
+          <span className="text-[10px] text-slate-500 uppercase tracking-widest">
+            Project Details
+          </span>
+          <div className="w-[1px] h-12 bg-gradient-to-b from-blue-600 to-transparent"></div>
+        </div>
+
+        <style jsx>{`
+          @keyframes scan {
+            0% {
+              top: 0%;
+              opacity: 0;
+            }
+            50% {
+              opacity: 1;
+            }
+            100% {
+              top: 100%;
+              opacity: 0;
+            }
+          }
+          .animate-scan {
+            animation: scan 8s linear infinite;
+          }
+        `}</style>
       </section>
+
+      {/* 5. Project Specs Section (mobile only, below hero) */}
+      <div className="w-full bg-[#05070a] px-6 lg:hidden py-12">
+        <div className="max-w-7xl mx-auto space-y-4">
+          <div className="bg-blue-600 p-3 rounded-t-xl flex justify-between items-center text-white">
+            <span className="text-[10px] font-bold uppercase tracking-widest">
+              Project Specs
+            </span>
+            <Settings size={14} className="animate-spin-slow" />
+          </div>
+
+          <InfoRow
+            icon={<Building2 size={18} />}
+            label="Lead Client"
+            value={project.client}
+          />
+          <InfoRow
+            icon={<Calendar size={18} />}
+            label="Deployment"
+            value={project.duration}
+          />
+          <InfoRow
+            icon={<MapPin size={18} />}
+            label="Site Location"
+            value={project.location}
+          />
+
+          <div className="bg-white/10 backdrop-blur-xl p-4 rounded-b-xl border border-white/10 flex items-center gap-4">
+            <div className="p-2 bg-green-500/20 rounded-lg text-green-400">
+              <Gauge size={24} />
+            </div>
+            <div>
+              <p className="text-xs text-slate-400 uppercase font-bold">
+                Performance
+              </p>
+              <p className="text-white font-mono text-lg">99.9% Uptime</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Challenge & Solution Section */}
       <section className="py-16 lg:py-24">
@@ -241,7 +325,7 @@ const ProjectDetailPage: React.FC = () => {
             viewBox="0 0 1440 100"
             preserveAspectRatio="none"
           >
-            <polygon fill="white" points="0,0 0,60 1500,0" />
+            <polygon fill="white" points="0,0 0,60 1600,0" />
           </svg>
 
           <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
@@ -341,6 +425,7 @@ const ProjectDetailPage: React.FC = () => {
                     fill
                     className="object-cover group-hover:scale-110 transition-transform duration-500"
                     quality={85}
+                    title="Click To Open"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                     <div className="text-white">
@@ -351,7 +436,9 @@ const ProjectDetailPage: React.FC = () => {
                     </div>
                   </div>
                   <div className="absolute top-4 right-4 bg-white/90 backdrop-blur w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="text-lg">🔍</span>
+                    <span className="text-lg" title="Click Image To Open">
+                      <Search size={20} />
+                    </span>
                   </div>
                 </div>
               ))}
@@ -444,37 +531,16 @@ const ProjectDetailPage: React.FC = () => {
       )}
 
       {/* CTA Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-r from-blue-600 to-blue-800">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-            Ready for Your Next Project?
-          </h2>
-          <p className="text-lg text-blue-100 mb-8">
-            Let's discuss how we can help transform your operations with
-            innovative automation solutions.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="mailto:sales@ahengineeringservices.com"
-              className="inline-flex items-center justify-center px-8 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              Request Consultation
-              <ArrowRight size={18} className="ml-2" />
-            </a>
-            <a
-              href="/projects"
-              className="inline-flex items-center justify-center px-8 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-colors"
-            >
-              View All Projects
-            </a>
-          </div>
-        </div>
-      </section>
+      <ConsultationBanner
+        title="Ready for Your Next Project?"
+        subtitle="Let's discuss how we can help transform your operations with innovative automation solutions."
+        backgroundColor={true}
+      />
 
       {/* Fullscreen Image Modal */}
       {fullscreenImage && (
         <div
-          className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
+          className="fixed inset-0 bg-black/95 z-[101] flex items-center justify-center p-4 backdrop-blur-sm"
           onClick={closeFullscreen}
         >
           <button
