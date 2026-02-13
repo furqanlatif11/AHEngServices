@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { PROJECTS } from "../_components/projects-data";
 import ProjectCard from "../_components/project-card";
-import ProjectGallery from "../_components/project-gallery";
+// import ProjectGallery from "../_components/project-gallery";
 import FilterBar from "../_components/filter-bar";
 import { ArrowRight } from "lucide-react";
 import ConsultationBanner from "../about/_components/consultation";
@@ -205,7 +205,7 @@ const ProjectsPage: React.FC = () => {
             <div className="text-6xl">🔍</div>
             <h3 className="text-2xl font-bold mt-4">No Projects Found</h3>
             <p className="text-gray-600 mt-2">
-              We don't have any projects in this category yet. Try another
+              We don&apos;t have any projects in this category yet. Try another
               filter or view all projects.
             </p>
             <button
