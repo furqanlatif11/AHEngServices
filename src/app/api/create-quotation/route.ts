@@ -40,38 +40,36 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const quotation = await prisma.$transaction(async (tx) => {
-      return await tx.quotation.create({
-        data: {
-          quoteNo,
-          quoteDate: new Date(quoteDate),
-          client: { connect: { id: clientId } }, // <- connect the relation
-          quoteTo,
-          validityDays: validityDays ?? 15,
-          deliveryDays: deliveryDays,
-          discountPercent: discountPercent ?? 0,
-          subtotal: subtotal ?? 0,
-          discountAmount: discountAmount ?? 0,
-          grandTotal: grandTotal ?? 0,
-          message: message ?? null,
-          status: "pending",
-          items: {
-            create: items.map((item) => ({
-              productId: item.productId,
-              name: item.name,
-              description: item.description ?? null,
-              quantity: item.quantity,
-              unit: item.unit ?? "Nos",
-              unitPrice: item.unitPrice,
-              totalPrice: item.quantity * item.unitPrice,
-            })),
-          },
+    const quotation = await prisma.quotation.create({
+      data: {
+        quoteNo,
+        quoteDate: new Date(quoteDate),
+        client: { connect: { id: clientId } }, // <- connect the relation
+        quoteTo,
+        validityDays: validityDays ?? 15,
+        deliveryDays: deliveryDays,
+        discountPercent: discountPercent ?? 0,
+        subtotal: subtotal ?? 0,
+        discountAmount: discountAmount ?? 0,
+        grandTotal: grandTotal ?? 0,
+        message: message ?? null,
+        status: "pending",
+        items: {
+          create: items.map((item) => ({
+            productId: item.productId,
+            name: item.name,
+            description: item.description ?? null,
+            quantity: item.quantity,
+            unit: item.unit ?? "Nos",
+            unitPrice: item.unitPrice,
+            totalPrice: item.quantity * item.unitPrice,
+          })),
         },
-        include: {
-          items: true,
-          client: true, // Include client details if needed
-        },
-      })
+      },
+      include: {
+        items: true,
+        client: true, // Include client details if needed
+      },
     })
 
     return NextResponse.json({
