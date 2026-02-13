@@ -31,8 +31,6 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ projects }) => {
     }))
   );
 
-  if (!allGalleryImages.length) return null;
-
   // ========================
   // FEATURED CAROUSEL AUTOPLAY
   // ========================
@@ -72,6 +70,8 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ projects }) => {
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
   }, [isPaused]);
+
+  if (!allGalleryImages.length) return null;
 
   const marqueeImages = [...allGalleryImages, ...allGalleryImages];
 
