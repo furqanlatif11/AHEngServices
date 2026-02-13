@@ -2,13 +2,14 @@ import { Metadata } from "next";
 import { PROJECTS } from "../../_components/projects-data";
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const project = PROJECTS.find((p) => p.slug === params.slug);
+  const { slug } = await params;
+  const project = PROJECTS.find((p) => p.slug === slug);
 
   if (!project) {
     return {
