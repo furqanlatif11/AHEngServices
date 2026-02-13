@@ -410,7 +410,7 @@ const ProjectDetailPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {project.images.map((image, idx) => (
+              {project.images.map((image) => (
                 <div
                   key={image.id}
                   onClick={() => setFullscreenImage(image)}
