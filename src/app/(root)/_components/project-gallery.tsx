@@ -35,6 +35,7 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ projects }) => {
   // FEATURED CAROUSEL AUTOPLAY
   // ========================
   useEffect(() => {
+    if (allGalleryImages.length === 0) return;
     const interval = setInterval(() => {
       setFeaturedIndex((prev) => (prev + 1) % allGalleryImages.length);
     }, 5000); // autoplay every 5s
