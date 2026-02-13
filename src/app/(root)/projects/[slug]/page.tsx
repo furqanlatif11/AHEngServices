@@ -11,7 +11,6 @@ import {
   Calendar,
   Building2,
   Code2,
-  TrendingUp,
   X,
   ArrowRight,
   CheckCircle2,
@@ -48,7 +47,7 @@ const ProjectDetailPage: React.FC = () => {
               Project Not Found
             </h1>
             <p className="text-lg text-gray-600 mb-8">
-              Sorry, we couldn't find the project you're looking for.
+              Sorry, we couldn&apos;t find the project you&apos;re looking for.
             </p>
           </div>
           <Link
@@ -71,7 +70,7 @@ const ProjectDetailPage: React.FC = () => {
     setFullscreenImage(null);
   };
 
-  const InfoRow = ({ icon, label, value }) => (
+  const InfoRow = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string | undefined }) => (
     <div className="bg-slate-900/80 backdrop-blur-md border-x border-white/5 p-4 flex items-center gap-4 group hover:bg-slate-800 transition-colors">
       <div className="text-blue-500 group-hover:scale-110 transition-transform">
         {icon}
