@@ -5,7 +5,7 @@ import { PROJECTS } from "../_components/projects-data";
 import ProjectCard from "../_components/project-card";
 // import ProjectGallery from "../_components/project-gallery";
 import FilterBar from "../_components/filter-bar";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import ConsultationBanner from "../about/_components/consultation";
 
 const ProjectsPage: React.FC = () => {
@@ -99,11 +99,11 @@ const ProjectsPage: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
               {/* Active Project Title & Description */}
               {index === activeIndex && (
-                <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 text-center max-w-3xl px-6 sm:px-12">
+                <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 text-center max-sm:w-full md:max-w-3xl px-6 sm:px-12">
                   <h2 className="text-4xl sm:text-5xl font-bold text-white mb-3">
                     {project.title}
                   </h2>
-                  <p className="text-lg sm:text-xl text-white/80">
+                  <p className="max-sm:hidden sm:text-xl text-white/80">
                     {project.fullDescription || project.images[0]?.alt}
                   </p>
                 </div>
@@ -202,7 +202,7 @@ const ProjectsPage: React.FC = () => {
           </>
         ) : (
           <div className="text-center py-16">
-            <div className="text-6xl">🔍</div>
+            <div className="text-6xl"><Search/></div>
             <h3 className="text-2xl font-bold mt-4">No Projects Found</h3>
             <p className="text-gray-600 mt-2">
               We don&apos;t have any projects in this category yet. Try another

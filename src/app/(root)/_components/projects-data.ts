@@ -63,7 +63,7 @@ export const PROJECTS: Project[] = [
     images: [
       {
         id: "5-1",
-        url: "/assets/projects_images/projectImage1.png",
+        url: "/assets/projects_images/projectImage1.webp",
         alt: "Site Overview & Challenges Analysis",
       },
       {
