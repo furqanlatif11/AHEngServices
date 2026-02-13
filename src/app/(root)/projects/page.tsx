@@ -6,6 +6,7 @@ import ProjectCard from "../_components/project-card";
 import ProjectGallery from "../_components/project-gallery";
 import FilterBar from "../_components/filter-bar";
 import { ArrowRight } from "lucide-react";
+import ConsultationBanner from "../about/_components/consultation";
 
 const ProjectsPage: React.FC = () => {
   const [selectedIndustries, setSelectedIndustries] = useState<string[]>([]);
@@ -222,7 +223,7 @@ const ProjectsPage: React.FC = () => {
       </section>
 
         {/* Showcase Gallery - mobile friendly */}
-      {featuredProjects.length > 0 && (
+      {/* {featuredProjects.length > 0 && (
         <section className="max-w-7xl mx-auto px-6 lg:px-8 -mt-12">
           <div className="">
             <div className="flex items-center justify-between mb-4">
@@ -239,34 +240,14 @@ const ProjectsPage: React.FC = () => {
             <ProjectGallery projects={featuredProjects} />
           </div>
         </section>
-      )}
+      )} */}
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-sky-600 to-sky-800 py-16">
-        <div className="max-w-4xl mx-auto px-6 text-center text-white">
-          <h3 className="text-3xl font-extrabold">
-            Ready to build something impactful?
-          </h3>
-          <p className="mt-4 text-lg text-sky-100">
-            Discuss your project with our experts and get a tailored solution
-            that delivers measurable results.
-          </p>
-          <div className="mt-6 flex justify-center gap-4">
-            <a
-              href="mailto:sales@ahengineeringservices.com"
-              className="inline-flex items-center gap-2 bg-white text-sky-700 px-6 py-3 rounded-lg font-semibold"
-            >
-              Request Consultation
-            </a>
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-2 border border-white text-white px-6 py-3 rounded-lg"
-            >
-              Contact Us
-            </a>
-          </div>
-        </div>
-      </section>
+     <ConsultationBanner
+             title="Ready for Your Next Project?"
+             subtitle="Let's discuss how we can help transform your operations with innovative automation solutions."
+             backgroundColor={true}
+           />
     </main>
   );
 };

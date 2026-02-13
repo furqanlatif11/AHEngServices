@@ -299,15 +299,13 @@ const ProjectDetailPage: React.FC = () => {
                 <h3 className="text-2xl font-bold text-gray-900 mt-8">
                   Key Implementation
                 </h3>
-                <p className="text-lg text-gray-600 leading-relaxed">
-                  {project.keyImplementation && (
-                    <ul className="list-disc list-inside mt-4 space-y-2">
-                      {project.keyImplementation.map((point, idx) => (
-                        <li key={idx}>{point}</li>
-                      ))}
-                    </ul>
-                  )}
-                </p>
+                {project.keyImplementation && project.keyImplementation.length > 0 ? (
+                  <ul className="text-lg text-gray-600 leading-relaxed list-disc list-inside mt-4 space-y-2">
+                    {project.keyImplementation.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             )}
           </div>
