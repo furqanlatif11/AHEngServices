@@ -53,12 +53,12 @@ export async function PUT(req: NextRequest, context: RouteContext) {
     const { id } = await context.params;
     const body = await req.json();
 
-    // Expecting body.items[] like:
-    // items: [
-    //   { id: "itemId1", productId: "p1", quantity: 5, unitPrice: 100, totalPrice: 500, name: "Valve" },
-    //   { id: "itemId2", productId: "p2", quantity: 2, unitPrice: 200, totalPrice: 400, name: "Transmitter" },
-    // ]
+    // First, delete all existing items
+    await prisma.quotationItem.deleteMany({
+      where: { quotationId: id },
+    });
 
+    // Then update quotation and recreate items in order
     const updated = await prisma.quotation.update({
       where: { id },
       data: {
@@ -74,26 +74,15 @@ export async function PUT(req: NextRequest, context: RouteContext) {
         message: body.message,
         status: body.status,
 
-        // Update QuotationItems
+        // Recreate items in the exact order they're sent
         items: {
-          upsert: body.items.map((item: QuotationItem) => ({
-            where: { id: item.id ?? "" }, // if new, no id
-            update: {
-              productId: item.productId,
-              quantity: item.quantity,
-              unitPrice: item.unitPrice,
-              totalPrice: item.totalPrice,
-              name: item.name,
-              description: item.description,
-            },
-            create: {
-              productId: item.productId,
-              quantity: item.quantity,
-              unitPrice: item.unitPrice,
-              totalPrice: item.totalPrice,
-              name: item.name,
-              description: item.description,
-            },
+          create: body.items.map((item: QuotationItem) => ({
+            productId: item.productId,
+            quantity: item.quantity,
+            unitPrice: item.unitPrice,
+            totalPrice: item.totalPrice,
+            name: item.name,
+            description: item.description,
           })),
         },
       },
