@@ -18,9 +18,9 @@ export const PROJECTS: Project[] = [
   title: "Petroleum Tank Level Automation System in Pakistan",
   slug: "petroleum-tank-level-automation-pakistan",
   shortDescription:
-    "Advanced radar-based petroleum tank level automation and monitoring system implemented at an oil depot in Pakistan.",
+    "Advanced petroleum tank level automation and monitoring system implemented at an oil depot in Pakistan.",
   fullDescription:
-    "Complete automation solution for petroleum storage tanks including high-accuracy radar level transmitters, PLC integration, and real-time monitoring system. This project eliminated manual dip measurements and improved tank level accuracy, safety, and inventory management for a petroleum depot in Pakistan.",
+    "Complete automation solution for petroleum storage tanks including high-accuracy level transmitters, PLC integration, and real-time monitoring system. This project eliminated manual dip measurements and improved tank level accuracy, safety, and inventory management for a petroleum depot in Pakistan.",
   industry: "Petroleum & Oil Storage",
   client: "ECHO Petroleum Depot",
   duration: "24 Days",
@@ -28,9 +28,9 @@ export const PROJECTS: Project[] = [
   challenge:
     "The client was manually measuring petroleum tank levels using traditional dip methods, resulting in inaccurate readings, delayed reporting, safety risks, and inefficient inventory management.",
   solution:
-    "Designed and deployed a fully automated tank level monitoring system using non-contact radar level transmitters integrated with PLC and live monitoring dashboard. The system provides real-time level measurement, automated data logging, high-accuracy calibration, and centralized supervision for improved operational control.",
+    "Designed and deployed a fully automated tank level monitoring system using non-contact level transmitters integrated with PLC and live monitoring dashboard. The system provides real-time level measurement, automated data logging, high-accuracy calibration, and centralized supervision for improved operational control.",
   keyImplementation: [
-    "Installation of high-precision Radar Level Transmitters",
+    "Installation of high-precision Level Transmitters",
     "PLC-based control and automation system",
     "SCADA / HMI live monitoring dashboard",
     "Real-time tank inventory tracking",
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
   tags: [
     { id: "t11", name: "Tank Automation Pakistan" },
     { id: "t12", name: "Petroleum Storage Monitoring" },
-    { id: "t13", name: "Radar Level Transmitter" },
+    { id: "t13", name: "Level Transmitter" },
     { id: "t14", name: "PLC SCADA Integration" },
     { id: "t15", name: "Oil Depot Automation" }
   ],
@@ -66,11 +66,11 @@ export const PROJECTS: Project[] = [
         url: "/assets/projects_images/projectImage1.webp",
         alt: "Site Overview & Challenges Analysis",
       },
-      {
-        id: "5-2",
-        url: "/assets/projects_images/petro_stats_img.jpeg",
-        alt: "Control and Live Monitoring",
-      },
+      // {
+      //   id: "5-2",
+      //   url: "/assets/projects_images/petro_stats_img.jpeg",
+      //   alt: "Control and Live Monitoring",
+      // },
        {
         id: "5-3",
         url: "/assets/projects_images/petro_tanks_image.jpeg",
@@ -81,11 +81,11 @@ export const PROJECTS: Project[] = [
         url: "/assets/projects_images/petro_pipe_cuting.jpeg",
         alt: "Pipe Cutting and Installation",
       },
-       {
-        id: "5-5",
-        url: "/assets/projects_images/petro_instrument.png",
-        alt: "Radar Instrumentation Setup",
-      },
+      //  {
+      //   id: "5-5",
+      //   url: "/assets/projects_images/petro_instrument.png",
+      //   alt: "Radar Instrumentation Setup",
+      // },
        {
         id: "5-6",
         url: "/assets/projects_images/petro_team_on_work.jpeg",
