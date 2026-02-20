@@ -26,6 +26,12 @@ interface ProductsHeaderProps {
   categoryFilter?: string;
   onCategoryChange?: (value: string) => void;
   categories?: string[];
+  supplierFilter?: string;
+  onSupplierChange?: (value: string) => void;
+  suppliers?: string[];
+  locationFilter?: string;
+  onLocationChange?: (value: string) => void;
+  locations?: string[];
   viewMode: "table" | "cards";
   setViewMode: (mode: "table" | "cards") => void;
   onAddProduct: () => void;
@@ -38,6 +44,12 @@ export default function ProductsHeader({
   categoryFilter = "",
   onCategoryChange,
   categories: categoryOptions = [],
+  supplierFilter = "",
+  onSupplierChange,
+  suppliers: supplierOptions = [],
+  locationFilter = "",
+  onLocationChange,
+  locations: locationOptions = [],
   viewMode,
   setViewMode,
   onAddProduct,
@@ -98,6 +110,44 @@ export default function ProductsHeader({
                   {categoryOptions.map((c) => (
                     <option key={c} value={c}>
                       {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* Supplier filter dropdown */}
+            {supplierOptions.length > 0 && onSupplierChange && (
+              <div className="relative">
+                <select
+                  value={supplierFilter || ""}
+                  onChange={(e) => onSupplierChange(e.target.value)}
+                  className="pl-3 pr-8 py-2.5 w-full sm:w-48 rounded-lg border border-gray-300 text-sm
+                    focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                >
+                  <option value="">All suppliers</option>
+                  {supplierOptions.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* Location filter dropdown */}
+            {locationOptions.length > 0 && onLocationChange && (
+              <div className="relative">
+                <select
+                  value={locationFilter || ""}
+                  onChange={(e) => onLocationChange(e.target.value)}
+                  className="pl-3 pr-8 py-2.5 w-full sm:w-48 rounded-lg border border-gray-300 text-sm
+                    focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                >
+                  <option value="">All locations</option>
+                  {locationOptions.map((l) => (
+                    <option key={l} value={l}>
+                      {l}
                     </option>
                   ))}
                 </select>
