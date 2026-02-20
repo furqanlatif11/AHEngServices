@@ -203,7 +203,7 @@ export default function AddProductModal({ onClose, onSuccess, product, categorie
                             setCatSearch("")
                           }}
                         >
-                          + Add "{catSearch}" as new category
+                          + Add &quot;{catSearch}&quot; as new category
                         </div>
                       )}
                     </div>
@@ -275,7 +275,7 @@ export default function AddProductModal({ onClose, onSuccess, product, categorie
                             setLocSearch("")
                           }}
                         >
-                          + Add "{locSearch}" as new location
+                          + Add &quot;{locSearch}&quot; as new location
                         </div>
                       )}
                     </div>
@@ -338,7 +338,7 @@ export default function AddProductModal({ onClose, onSuccess, product, categorie
                             setSupSearch("")
                           }}
                         >
-                          + Add "{supSearch}" as new supplier
+                          + Add &quot;{supSearch}&quot; as new supplier
                         </div>
                       )}
                     </div>
