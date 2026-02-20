@@ -29,16 +29,18 @@ export default function AddProductModal({ onClose, onSuccess, product, categorie
   })
   const [isLoading, setIsLoading] = useState(false)
   const [categoriesState, setCategoriesState] = useState<string[]>(categories ? [...categories] : [])
-  const [addingCategory, setAddingCategory] = useState(false)
   const [suppliersState, setSuppliersState] = useState<string[]>(suppliers ? [...suppliers] : ["From Market","China","Stock"])
-  const [addingSupplier, setAddingSupplier] = useState(false)
   const [locationsState, setLocationsState] = useState<string[]>(locations ? [...locations] : ["Office","Workshop"])
-  const [addingLocation, setAddingLocation] = useState(false)
 
   // dropdown open states
   const [catOpen, setCatOpen] = useState(false)
   const [supOpen, setSupOpen] = useState(false)
   const [locOpen, setLocOpen] = useState(false)
+  
+  // search queries for each dropdown
+  const [catSearch, setCatSearch] = useState("")
+  const [supSearch, setSupSearch] = useState("")
+  const [locSearch, setLocSearch] = useState("")
 
 
   useEffect(() => {
@@ -68,6 +70,17 @@ export default function AddProductModal({ onClose, onSuccess, product, categorie
   useEffect(() => {
     if (locations) setLocationsState(locations)
   }, [locations])
+
+  // filter functions for each dropdown
+  const filteredCategories = categoriesState.filter((c) =>
+    c.toLowerCase().includes(catSearch.toLowerCase())
+  )
+  const filteredSuppliers = suppliersState.filter((s) =>
+    s.toLowerCase().includes(supSearch.toLowerCase())
+  )
+  const filteredLocations = locationsState.filter((l) =>
+    l.toLowerCase().includes(locSearch.toLowerCase())
+  )
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -140,70 +153,63 @@ export default function AddProductModal({ onClose, onSuccess, product, categorie
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Category
               </label>
-              {addingCategory ? (
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    className="flex-1 px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
-                    value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    placeholder="New category name"
-                  />
-                  <button
-                    type="button"
-                    className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
-                    onClick={() => {
-                      const trimmed = formData.category.trim()
-                      if (!trimmed) return
-                      if (!categoriesState.includes(trimmed)) {
-                        setCategoriesState((prev) => [...prev, trimmed].sort())
-                      }
-                      setAddingCategory(false)
-                    }}
-                  >
-                    Add
-                  </button>
-                </div>
-              ) : (
-                <div className="relative">
-                  <button
-                    type="button"
-                    className="w-full text-left px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
-                    onClick={() => setCatOpen((o) => !o)}
-                  >
-                    {formData.category || "Select category"}
-                  </button>
-                  {catOpen && (
-                    <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg">
-                      {categoriesState.map((c) => (
-                        <div
-                          key={c}
-                          className="px-3 py-2 hover:bg-gray-100"
-                        >
-                          <span
-                            className="flex-1 cursor-pointer"
+              <div className="relative">
+                <button
+                  type="button"
+                  className="w-full text-left px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                  onClick={() => {
+                    setCatOpen((o) => !o)
+                    setCatSearch("")
+                  }}
+                >
+                  {formData.category || "Select category"}
+                </button>
+                {catOpen && (
+                  <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg">
+                    <input
+                      type="text"
+                      placeholder="Search categories..."
+                      value={catSearch}
+                      onChange={(e) => setCatSearch(e.target.value)}
+                      className="w-full px-3 py-2 border-b border-gray-300 rounded-t-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                      autoFocus
+                    />
+                    <div className="max-h-96 overflow-y-auto">
+                      {filteredCategories.length > 0 ? (
+                        filteredCategories.map((c) => (
+                          <div
+                            key={c}
+                            className="px-3 py-2 hover:bg-gray-100 cursor-pointer"
                             onClick={() => {
                               setFormData({ ...formData, category: c })
                               setCatOpen(false)
+                              setCatSearch("")
                             }}
                           >
                             {c}
-                          </span>
+                          </div>
+                        ))
+                      ) : catSearch.trim() ? (
+                        <div className="px-3 py-2 text-gray-500">No results</div>
+                      ) : null}
+                      {catSearch.trim() && !categoriesState.includes(catSearch.trim()) && (
+                        <div
+                          className="px-3 py-2 text-blue-600 cursor-pointer hover:bg-gray-100 border-t border-gray-200"
+                          onClick={() => {
+                            const trimmed = catSearch.trim()
+                            setCategoriesState((prev) => [...prev, trimmed].sort())
+                            setFormData({ ...formData, category: trimmed })
+                            setCatOpen(false)
+                            setCatSearch("")
+                          }}
+                        >
+                          + Add "{catSearch}" as new category
                         </div>
-                      ))}
-                      <div
-                        className="px-3 py-2 text-blue-600 cursor-pointer hover:bg-gray-100"
-                        onClick={() => {
-                          setAddingCategory(true)
-                          setCatOpen(false)
-                        }}
-                      >
-                        + Add new category
-                      </div>
+                      )}
                     </div>
-                  )}
-                </div>
-              )}
+                  </div>
+                )}
+              </div>
             </div>
 
             <FormField
@@ -219,140 +225,126 @@ export default function AddProductModal({ onClose, onSuccess, product, categorie
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Location
               </label>
-              {addingLocation ? (
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    className="flex-1 px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
-                    value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    placeholder="New location"
-                  />
-                  <button
-                    type="button"
-                    className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
-                    onClick={() => {
-                      const trimmed = formData.location.trim()
-                      if (!trimmed) return
-                      if (!locationsState.includes(trimmed)) {
-                        setLocationsState((prev) => [...prev, trimmed].sort())
-                      }
-                      setAddingLocation(false)
-                    }}
-                  >
-                    Add
-                  </button>
-                </div>
-              ) : (
-                <div className="relative">
-                  <button
-                    type="button"
-                    className="w-full text-left px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
-                    onClick={() => setLocOpen((o) => !o)}
-                  >
-                    {formData.location || "Select location"}
-                  </button>
-                  {locOpen && (
-                    <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg">
-                      <div
-                        className="px-3 py-2 text-blue-600 cursor-pointer hover:bg-gray-100"
-                        onClick={() => {
-                          setAddingLocation(true)
-                          setLocOpen(false)
-                        }}
-                      >
-                        + Add custom location
-                      </div>
-                      {locationsState.map((l) => (
-                        <div
-                          key={l}
-                          className="px-3 py-2 hover:bg-gray-100"
-                        >
-                          <span
-                            className="flex-1 cursor-pointer"
+              <div className="relative">
+                <button
+                  type="button"
+                  className="w-full text-left px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                  onClick={() => {
+                    setLocOpen((o) => !o)
+                    setLocSearch("")
+                  }}
+                >
+                  {formData.location || "Select location"}
+                </button>
+                {locOpen && (
+                  <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg">
+                    <input
+                      type="text"
+                      placeholder="Search locations..."
+                      value={locSearch}
+                      onChange={(e) => setLocSearch(e.target.value)}
+                      className="w-full px-3 py-2 border-b border-gray-300 rounded-t-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                      autoFocus
+                    />
+                    <div className="max-h-96 overflow-y-auto">
+                      {filteredLocations.length > 0 ? (
+                        filteredLocations.map((l) => (
+                          <div
+                            key={l}
+                            className="px-3 py-2 hover:bg-gray-100 cursor-pointer"
                             onClick={() => {
                               setFormData({ ...formData, location: l })
                               setLocOpen(false)
+                              setLocSearch("")
                             }}
                           >
                             {l}
-                          </span>
+                          </div>
+                        ))
+                      ) : locSearch.trim() ? (
+                        <div className="px-3 py-2 text-gray-500">No results</div>
+                      ) : null}
+                      {locSearch.trim() && !locationsState.includes(locSearch.trim()) && (
+                        <div
+                          className="px-3 py-2 text-blue-600 cursor-pointer hover:bg-gray-100 border-t border-gray-200"
+                          onClick={() => {
+                            const trimmed = locSearch.trim()
+                            setLocationsState((prev) => [...prev, trimmed].sort())
+                            setFormData({ ...formData, location: trimmed })
+                            setLocOpen(false)
+                            setLocSearch("")
+                          }}
+                        >
+                          + Add "{locSearch}" as new location
                         </div>
-                      ))}
+                      )}
                     </div>
-                  )}
-                </div>
-              )}
+                  </div>
+                )}
+              </div>
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Supplier
               </label>
-              {addingSupplier ? (
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    className="flex-1 px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
-                    value={formData.supplier}
-                    onChange={(e) => setFormData({ ...formData, supplier: e.target.value })}
-                    placeholder="New supplier"
-                  />
-                  <button
-                    type="button"
-                    className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
-                    onClick={() => {
-                      const trimmed = formData.supplier.trim()
-                      if (!trimmed) return
-                      if (!suppliersState.includes(trimmed)) {
-                        setSuppliersState((prev) => [...prev, trimmed].sort())
-                      }
-                      setAddingSupplier(false)
-                    }}
-                  >
-                    Add
-                  </button>
-                </div>
-              ) : (
-                <div className="relative">
-                  <button
-                    type="button"
-                    className="w-full text-left px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
-                    onClick={() => setSupOpen((o) => !o)}
-                  >
-                    {formData.supplier || "Select supplier"}
-                  </button>
-                  {supOpen && (
-                    <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg">
-                      <div
-                        className="px-3 py-2 text-blue-600 cursor-pointer hover:bg-gray-100"
-                        onClick={() => {
-                          setAddingSupplier(true)
-                          setSupOpen(false)
-                        }}
-                      >
-                        + Add custom supplier
-                      </div>
-                      {suppliersState.map((s) => (
-                        <div
-                          key={s}
-                          className="px-3 py-2 hover:bg-gray-100"
-                        >
-                          <span
-                            className="flex-1 cursor-pointer"
+              <div className="relative">
+                <button
+                  type="button"
+                  className="w-full text-left px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                  onClick={() => {
+                    setSupOpen((o) => !o)
+                    setSupSearch("")
+                  }}
+                >
+                  {formData.supplier || "Select supplier"}
+                </button>
+                {supOpen && (
+                  <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg">
+                    <input
+                      type="text"
+                      placeholder="Search suppliers..."
+                      value={supSearch}
+                      onChange={(e) => setSupSearch(e.target.value)}
+                      className="w-full px-3 py-2 border-b border-gray-300 rounded-t-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                      autoFocus
+                    />
+                    <div className="max-h-48 overflow-y-auto">
+                      {filteredSuppliers.length > 0 ? (
+                        filteredSuppliers.map((s) => (
+                          <div
+                            key={s}
+                            className="px-3 py-2 hover:bg-gray-100 cursor-pointer"
                             onClick={() => {
                               setFormData({ ...formData, supplier: s })
                               setSupOpen(false)
+                              setSupSearch("")
                             }}
                           >
                             {s}
-                          </span>
+                          </div>
+                        ))
+                      ) : supSearch.trim() ? (
+                        <div className="px-3 py-2 text-gray-500">No results</div>
+                      ) : null}
+                      {supSearch.trim() && !suppliersState.includes(supSearch.trim()) && (
+                        <div
+                          className="px-3 py-2 text-blue-600 cursor-pointer hover:bg-gray-100 border-t border-gray-200"
+                          onClick={() => {
+                            const trimmed = supSearch.trim()
+                            setSuppliersState((prev) => [...prev, trimmed].sort())
+                            setFormData({ ...formData, supplier: trimmed })
+                            setSupOpen(false)
+                            setSupSearch("")
+                          }}
+                        >
+                          + Add "{supSearch}" as new supplier
                         </div>
-                      ))}
+                      )}
                     </div>
-                  )}
-                </div>
-              )}
+                  </div>
+                )}
+              </div>
             </div>
 
             <div>

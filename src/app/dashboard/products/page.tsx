@@ -16,6 +16,8 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("");
+  const [supplierFilter, setSupplierFilter] = useState<string>("");
+  const [locationFilter, setLocationFilter] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -72,7 +74,13 @@ function handleAddProduct() {
     // category filter if selected
     const matchesCategory =
       !categoryFilter || p.category === categoryFilter;
-    return matchesSearch && matchesCategory;
+    // supplier filter if selected
+    const matchesSupplier =
+      !supplierFilter || p.supplier === supplierFilter;
+    // location filter if selected
+    const matchesLocation =
+      !locationFilter || p.location === locationFilter;
+    return matchesSearch && matchesCategory && matchesSupplier && matchesLocation;
   });
 
   const categories = useMemo(() => {
@@ -111,10 +119,16 @@ function handleAddProduct() {
           categoryFilter={categoryFilter}
           onCategoryChange={setCategoryFilter}
           categories={categories}
+          supplierFilter={supplierFilter}
+          onSupplierChange={setSupplierFilter}
+          suppliers={suppliers}
+          locationFilter={locationFilter}
+          onLocationChange={setLocationFilter}
+          locations={locations}
           viewMode={viewMode}
           setViewMode={setViewMode}
           onAddProduct={handleAddProduct}
-          products={products} // 🔹 pass products here
+          products={products}
         />
 
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
