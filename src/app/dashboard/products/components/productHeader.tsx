@@ -23,6 +23,9 @@ interface Product {
 interface ProductsHeaderProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
+  categoryFilter?: string;
+  onCategoryChange?: (value: string) => void;
+  categories?: string[];
   viewMode: "table" | "cards";
   setViewMode: (mode: "table" | "cards") => void;
   onAddProduct: () => void;
@@ -32,6 +35,9 @@ interface ProductsHeaderProps {
 export default function ProductsHeader({
   searchQuery,
   onSearchChange,
+  categoryFilter = "",
+  onCategoryChange,
+  categories: categoryOptions = [],
   viewMode,
   setViewMode,
   onAddProduct,
@@ -40,7 +46,7 @@ export default function ProductsHeader({
   const totalProducts = products.length;
   const inStock = products.filter((p) => p.inStock).length;
   const outOfStock = totalProducts - inStock;
-  const categories = new Set(
+  const categoryCount = new Set(
     products.map((p) => p.category || "Uncategorized")
   ).size;
 
@@ -67,7 +73,7 @@ export default function ProductsHeader({
 
           {/* Controls */}
           <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-            {/* Search */}
+              {/* Search */}
             <div className="relative flex-1 sm:flex-none">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
               <input
@@ -79,6 +85,24 @@ export default function ProductsHeader({
                 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
+            {/* Category filter dropdown */}
+            {categoryOptions.length > 0 && onCategoryChange && (
+              <div className="relative">
+                <select
+                  value={categoryFilter || ""}
+                  onChange={(e) => onCategoryChange(e.target.value)}
+                  className="pl-3 pr-8 py-2.5 w-full sm:w-48 rounded-lg border border-gray-300 text-sm
+                    focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                >
+                  <option value="">All categories</option>
+                  {categoryOptions.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             {/* View Toggle */}
             <div className="flex rounded-lg border border-gray-300 overflow-hidden">
@@ -138,7 +162,7 @@ export default function ProductsHeader({
           <StatCard
             icon={<Tag className="h-4 w-4" />}
             label="Categories"
-            value={categories}
+            value={categoryCount}
           />
         </div>
       </div>

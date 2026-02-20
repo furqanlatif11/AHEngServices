@@ -7,6 +7,8 @@ export interface QuotationItem {
   unit: string;
   unitPrice: number;
   totalPrice: number;
+  // optional serial number (index in the quotation)
+  serial?: number;
 }
 
 export interface Quotation {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import AddProductModal from "./components/product-modal";
 import ViewProductModal from "./components/view-product-modal";
 import DeleteProductModal from "./components/delete-product-modal";
@@ -15,6 +15,7 @@ import { Product } from "@/types/products";
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -63,11 +64,43 @@ function handleAddProduct() {
     }
   };
 
-  const filteredProducts = products.filter(
-    (p) =>
+  const filteredProducts = products.filter((p) => {
+    // search matches name or category text
+    const matchesSearch =
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (p.category?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false)
-  );
+      (p.category?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false);
+    // category filter if selected
+    const matchesCategory =
+      !categoryFilter || p.category === categoryFilter;
+    return matchesSearch && matchesCategory;
+  });
+
+  const categories = useMemo(() => {
+    const s = new Set<string>();
+    products.forEach((p) => {
+      const c = p.category?.trim();
+      if (c) s.add(c);
+    });
+    return Array.from(s).sort();
+  }, [products]);
+
+  const suppliers = useMemo(() => {
+    const s = new Set<string>(["China", "Stock"]);
+    products.forEach((p) => {
+      const sup = p.supplier?.trim();
+      if (sup) s.add(sup);
+    });
+    return Array.from(s).sort();
+  }, [products]);
+
+  const locations = useMemo(() => {
+    const s = new Set<string>(["Office", "Workshop"]);
+    products.forEach((p) => {
+      const loc = p.location?.trim();
+      if (loc) s.add(loc);
+    });
+    return Array.from(s).sort();
+  }, [products]);
 
   return (
     <div className="min-h-screen bg-white p-4 rounded-2xl shadow-lg border border-gray-200">
@@ -75,6 +108,9 @@ function handleAddProduct() {
         <ProductsHeader
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
+          categoryFilter={categoryFilter}
+          onCategoryChange={setCategoryFilter}
+          categories={categories}
           viewMode={viewMode}
           setViewMode={setViewMode}
           onAddProduct={handleAddProduct}
@@ -123,6 +159,9 @@ function handleAddProduct() {
           onClose={() => setIsModalOpen(false)}
           onSuccess={fetchProducts}
           product={editingProduct || undefined}
+          categories={categories}
+          suppliers={suppliers}
+          locations={locations}
         />
       )}
 

@@ -38,11 +38,14 @@ type Product = {
 type SelectedItem = {
   productId: string
   name: string
-  description?: string | null
+  // description can be edited per quotation; default from product
+  description: string
   unitPrice: number
   quantity: number
   unit: string
   category?: string | null
+  // serial number assigned when item is added (1-based index)
+  serial?: number
 }
 
 const UNITS = ["Nos.", "No.", "Feet", "Mtr", "Roll"] as const
@@ -214,6 +217,7 @@ export default function CreateQuotationPage() {
     setItems((prev) => {
       const exist = prev.find((i) => i.productId === p.id)
       if (exist) {
+        // preserve serial when just updating quantity
         return prev.map((i) => (i.productId === p.id ? { ...i, quantity: i.quantity + 1 } : i))
       }
       return [
@@ -221,10 +225,11 @@ export default function CreateQuotationPage() {
         {
           productId: p.id,
           name: p.name,
-          description: p.description ?? null,
+          description: p.description ?? "",
           unitPrice: Math.round(p.price) || 0,
           quantity: 1,
           unit: "Nos",
+          serial: prev.length + 1,
         },
       ]
     })
@@ -234,7 +239,11 @@ export default function CreateQuotationPage() {
 
   // Remove item
   function handleRemoveItem(productId: string) {
-    setItems((prev) => prev.filter((i) => i.productId !== productId))
+    setItems((prev) => 
+      prev
+        .filter((i) => i.productId !== productId)
+        .map((i, idx) => ({ ...i, serial: idx + 1 })) // re-index serials after removal
+    )
   }
 
   // Totals
@@ -275,7 +284,8 @@ export default function CreateQuotationPage() {
         discountAmount,
         grandTotal,
         message: "",
-        items: items.map((item) => ({
+        items: items.map((item, idx) => ({
+          serial: item.serial ?? idx + 1,
           productId: item.productId,
           name: item.name,
           description: item.description,
@@ -326,7 +336,7 @@ export default function CreateQuotationPage() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="mx-auto max-w-7xl space-y-8">
+      <div className="mx-auto max-w-full space-y-8">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-8 text-white shadow-2xl">
           <div className="relative z-10">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -529,6 +539,9 @@ export default function CreateQuotationPage() {
                 <table className="w-full">
                   <thead className="bg-gradient-to-r from-slate-50 to-slate-100">
                     <tr>
+                      <th className="px-6 py-4 text-center text-xs font-semibold uppercase tracking-wider text-slate-700">
+                        S/N
+                      </th>
                       <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-700">
                         Product Details
                       </th>
@@ -552,15 +565,31 @@ export default function CreateQuotationPage() {
                   <tbody className="divide-y divide-slate-100">
                     {items.map((i) => (
                       <tr key={i.productId} className="group hover:bg-blue-50/30 transition-all duration-200">
+                        <td className="px-6 py-5 text-center">
+                          <span className="text-sm font-semibold text-slate-700">{i.serial ?? (items.indexOf(i) + 1)}</span>
+                        </td>
                         <td className="px-6 py-5">
                           <div className="flex items-start gap-3">
                             <div className="rounded-lg bg-blue-100 p-2 group-hover:bg-blue-200 transition-colors">
                               <Package className="h-4 w-4 text-blue-600" />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="font-semibold text-slate-800 text-sm">
-                                {i.description?.trim() ? i.description : i.name}
-                              </p>
+                              <p className="font-semibold text-slate-800 text-sm">{i.name}</p>
+                              {/* editable description */}
+                              <textarea
+                                value={i.description}
+                                onChange={(e) =>
+                                  setItems((prev) =>
+                                    prev.map((x) =>
+                                      x.productId === i.productId
+                                        ? { ...x, description: e.target.value }
+                                        : x,
+                                    ),
+                                  )
+                                }
+                                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                                placeholder="Add/modify description"
+                              />
                               <p className="text-xs text-slate-500 mt-1">Name: {i.name}</p>
                             </div>
                           </div>
@@ -684,18 +713,23 @@ export default function CreateQuotationPage() {
                           <Package className="h-4 w-4 text-blue-600" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-slate-800 text-sm">
-                            {i.description?.trim() ? i.description : i.name}
-                          </p>
+                          <p className="font-semibold text-slate-800 text-sm">{i.name}</p>
+                          <textarea
+                            value={i.description}
+                            onChange={(e) =>
+                              setItems((prev) =>
+                                prev.map((x) =>
+                                  x.productId === i.productId ? { ...x, description: e.target.value } : x,
+                                ),
+                              )
+                            }
+                            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                            placeholder="Add/modify description"
+                          />
+                          <p className="text-xs text-slate-500 mt-1">S/N: {i.serial ?? (items.indexOf(i) + 1)}</p>
                           <p className="text-xs text-slate-500 mt-1">ID: {i.productId}</p>
                         </div>
                       </div>
-                      <button
-                        onClick={() => handleRemoveItem(i.productId)}
-                        className="rounded-lg p-2 text-red-600 hover:bg-red-50"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">

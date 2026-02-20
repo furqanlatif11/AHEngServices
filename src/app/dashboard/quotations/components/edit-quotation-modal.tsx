@@ -111,6 +111,15 @@ const handleSubmit = async (e: React.FormEvent) => {
     }
   };
 
+  // auto-resize textarea when items change
+  useEffect(() => {
+    const areas = document.querySelectorAll<HTMLTextAreaElement>("textarea.auto-resize");
+    areas.forEach((a) => {
+      a.style.height = "auto";
+      a.style.height = a.scrollHeight + "px";
+    });
+  }, [editQuotation.items]);
+
   return (
     <Modal title="Edit Quotation" onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -243,11 +252,17 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <td className="border px-2 py-1 text-center">{idx + 1}</td>
                   <td className="border px-2 py-1">
                     <textarea
-                      className="w-full resize-none border-none p-0 m-0"
+                      className="w-full resize-none border-none p-0 m-0 overflow-hidden auto-resize"
+                      rows={1}
                       value={item.description || ""}
-                      onChange={(e) =>
-                        updateItem(idx, "description", e.target.value)
-                      }
+                      onChange={(e) => {
+                        updateItem(idx, "description", e.target.value);
+                      }}
+                      onInput={(e) => {
+                        const t = e.currentTarget;
+                        t.style.height = "auto";
+                        t.style.height = t.scrollHeight + "px";
+                      }}
                     />
                   </td>
                   <td className="border px-2 py-1">
