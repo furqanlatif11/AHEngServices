@@ -10,9 +10,13 @@ interface AddProductModalProps {
   onClose: () => void
   onSuccess: () => void
   product?: Product
+  // list of existing categories derived from current products
+  categories?: string[]
+  suppliers?: string[]
+  locations?: string[]
 }
 
-export default function AddProductModal({ onClose, onSuccess, product }: AddProductModalProps) {
+export default function AddProductModal({ onClose, onSuccess, product, categories, suppliers, locations }: AddProductModalProps) {
   const [formData, setFormData] = useState({
     name: "",
     category: "",
@@ -24,6 +28,18 @@ export default function AddProductModal({ onClose, onSuccess, product }: AddProd
     inStock: true,
   })
   const [isLoading, setIsLoading] = useState(false)
+  const [categoriesState, setCategoriesState] = useState<string[]>(categories ? [...categories] : [])
+  const [addingCategory, setAddingCategory] = useState(false)
+  const [suppliersState, setSuppliersState] = useState<string[]>(suppliers ? [...suppliers] : ["From Market","China","Stock"])
+  const [addingSupplier, setAddingSupplier] = useState(false)
+  const [locationsState, setLocationsState] = useState<string[]>(locations ? [...locations] : ["Office","Workshop"])
+  const [addingLocation, setAddingLocation] = useState(false)
+
+  // dropdown open states
+  const [catOpen, setCatOpen] = useState(false)
+  const [supOpen, setSupOpen] = useState(false)
+  const [locOpen, setLocOpen] = useState(false)
+
 
   useEffect(() => {
     if (product) {
@@ -39,6 +55,19 @@ export default function AddProductModal({ onClose, onSuccess, product }: AddProd
       })
     }
   }, [product])
+
+  // keep categories list updated when prop changes
+  useEffect(() => {
+    if (categories) setCategoriesState(categories)
+  }, [categories])
+
+  useEffect(() => {
+    if (suppliers) setSuppliersState(suppliers)
+  }, [suppliers])
+
+  useEffect(() => {
+    if (locations) setLocationsState(locations)
+  }, [locations])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -107,12 +136,75 @@ export default function AddProductModal({ onClose, onSuccess, product }: AddProd
               placeholder="Enter product name"
             />
 
-            <FormField
-              label="Category"
-              value={formData.category}
-              onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              placeholder="Enter category"
-            />
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Category
+              </label>
+              {addingCategory ? (
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    className="flex-1 px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                    value={formData.category}
+                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                    placeholder="New category name"
+                  />
+                  <button
+                    type="button"
+                    className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                    onClick={() => {
+                      const trimmed = formData.category.trim()
+                      if (!trimmed) return
+                      if (!categoriesState.includes(trimmed)) {
+                        setCategoriesState((prev) => [...prev, trimmed].sort())
+                      }
+                      setAddingCategory(false)
+                    }}
+                  >
+                    Add
+                  </button>
+                </div>
+              ) : (
+                <div className="relative">
+                  <button
+                    type="button"
+                    className="w-full text-left px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                    onClick={() => setCatOpen((o) => !o)}
+                  >
+                    {formData.category || "Select category"}
+                  </button>
+                  {catOpen && (
+                    <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg">
+                      {categoriesState.map((c) => (
+                        <div
+                          key={c}
+                          className="px-3 py-2 hover:bg-gray-100"
+                        >
+                          <span
+                            className="flex-1 cursor-pointer"
+                            onClick={() => {
+                              setFormData({ ...formData, category: c })
+                              setCatOpen(false)
+                            }}
+                          >
+                            {c}
+                          </span>
+                        </div>
+                      ))}
+                      <div
+                        className="px-3 py-2 text-blue-600 cursor-pointer hover:bg-gray-100"
+                        onClick={() => {
+                          setAddingCategory(true)
+                          setCatOpen(false)
+                        }}
+                      >
+                        + Add new category
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
 
             <FormField
               label="Price (PKR) *"
@@ -123,19 +215,145 @@ export default function AddProductModal({ onClose, onSuccess, product }: AddProd
               placeholder="0.00"
             />
 
-            <FormField
-              label="Location"
-              value={formData.location}
-              onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-              placeholder="Warehouse / Site"
-            />
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Location
+              </label>
+              {addingLocation ? (
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    className="flex-1 px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                    value={formData.location}
+                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                    placeholder="New location"
+                  />
+                  <button
+                    type="button"
+                    className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                    onClick={() => {
+                      const trimmed = formData.location.trim()
+                      if (!trimmed) return
+                      if (!locationsState.includes(trimmed)) {
+                        setLocationsState((prev) => [...prev, trimmed].sort())
+                      }
+                      setAddingLocation(false)
+                    }}
+                  >
+                    Add
+                  </button>
+                </div>
+              ) : (
+                <div className="relative">
+                  <button
+                    type="button"
+                    className="w-full text-left px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                    onClick={() => setLocOpen((o) => !o)}
+                  >
+                    {formData.location || "Select location"}
+                  </button>
+                  {locOpen && (
+                    <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg">
+                      <div
+                        className="px-3 py-2 text-blue-600 cursor-pointer hover:bg-gray-100"
+                        onClick={() => {
+                          setAddingLocation(true)
+                          setLocOpen(false)
+                        }}
+                      >
+                        + Add custom location
+                      </div>
+                      {locationsState.map((l) => (
+                        <div
+                          key={l}
+                          className="px-3 py-2 hover:bg-gray-100"
+                        >
+                          <span
+                            className="flex-1 cursor-pointer"
+                            onClick={() => {
+                              setFormData({ ...formData, location: l })
+                              setLocOpen(false)
+                            }}
+                          >
+                            {l}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
 
-            <FormField
-              label="Supplier"
-              value={formData.supplier}
-              onChange={(e) => setFormData({ ...formData, supplier: e.target.value })}
-              placeholder="Supplier name"
-            />
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Supplier
+              </label>
+              {addingSupplier ? (
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    className="flex-1 px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                    value={formData.supplier}
+                    onChange={(e) => setFormData({ ...formData, supplier: e.target.value })}
+                    placeholder="New supplier"
+                  />
+                  <button
+                    type="button"
+                    className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                    onClick={() => {
+                      const trimmed = formData.supplier.trim()
+                      if (!trimmed) return
+                      if (!suppliersState.includes(trimmed)) {
+                        setSuppliersState((prev) => [...prev, trimmed].sort())
+                      }
+                      setAddingSupplier(false)
+                    }}
+                  >
+                    Add
+                  </button>
+                </div>
+              ) : (
+                <div className="relative">
+                  <button
+                    type="button"
+                    className="w-full text-left px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
+                    onClick={() => setSupOpen((o) => !o)}
+                  >
+                    {formData.supplier || "Select supplier"}
+                  </button>
+                  {supOpen && (
+                    <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg">
+                      <div
+                        className="px-3 py-2 text-blue-600 cursor-pointer hover:bg-gray-100"
+                        onClick={() => {
+                          setAddingSupplier(true)
+                          setSupOpen(false)
+                        }}
+                      >
+                        + Add custom supplier
+                      </div>
+                      {suppliersState.map((s) => (
+                        <div
+                          key={s}
+                          className="px-3 py-2 hover:bg-gray-100"
+                        >
+                          <span
+                            className="flex-1 cursor-pointer"
+                            onClick={() => {
+                              setFormData({ ...formData, supplier: s })
+                              setSupOpen(false)
+                            }}
+                          >
+                            {s}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -207,6 +425,7 @@ export default function AddProductModal({ onClose, onSuccess, product }: AddProd
             </button>
           </div>
         </form>
+
       </div>
     </div>
   )
