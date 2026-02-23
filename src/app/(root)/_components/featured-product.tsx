@@ -19,7 +19,7 @@ const getProductsBySerials = (serials: string[]): UIProduct[] => {
       const found = allProducts.find(
         (p) =>
           p.serial === serial ||
-          p.serial?.toUpperCase() === serial.toUpperCase()
+          p.serial?.toUpperCase() === serial.toUpperCase(),
       );
       if (!found) {
         return {
@@ -70,7 +70,7 @@ const categorySerials = [
 const FeaturedProductsSection = () => {
   const [activeCategory, setActiveCategory] = useState(categorySerials[0].name);
   const [selectedProduct, setSelectedProduct] = useState<UIProduct | null>(
-    null
+    null,
   );
   const [showModal, setShowModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
@@ -81,7 +81,7 @@ const FeaturedProductsSection = () => {
     categorySerials.find((c) => c.name === activeCategory)?.serials || [];
   const filteredProducts = useMemo(
     () => getProductsBySerials(currentSerials),
-    [activeCategory]
+    [activeCategory],
   );
 
   const scroll = (direction: "left" | "right") => {
@@ -270,6 +270,31 @@ const ProductCard: React.FC<{
 }> = ({ product, onViewDetails, onRequestQuote, delay }) => {
   const [isHovered, setIsHovered] = useState(false);
 
+  const handleWhatsApp = () => {
+    const phoneNumber = "+923218468477"; // 🔁 Replace with your number (without +)
+
+    const message = `
+Hello,
+
+I am interested in the following product:
+
+Product Name: ${product.name}
+Brand: ${product.brand ?? "N/A"}
+Description: ${product.description}
+
+
+Please share pricing, availability, and delivery timeline.
+
+Thank you.
+    `;
+
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+      message,
+    )}`;
+
+    window.open(url, "_blank");
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -339,9 +364,15 @@ const ProductCard: React.FC<{
           <div className="pt-4 border-t border-gray-100">
             <button
               onClick={onRequestQuote}
-              className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm"
+              className="w-full px-4 py-2 bg-blue-600 text-white rounded-full font-semibold hover:bg-blue-700 transition-colors text-sm"
             >
               Request Quote
+            </button>
+            <button
+              onClick={handleWhatsApp}
+              className="w-full mt-4 py-2 bg-white text-green-600 text-sm font-semibold rounded-full hover:bg-green-50 border border-green-600 transition-all"
+            >
+              Chat via WhatsApp
             </button>
           </div>
         </div>
@@ -569,9 +600,7 @@ const QuoteModal: React.FC<{
         <div className="border-b bg-blue-600 border-gray-200 p-6">
           <div className="flex items-start justify-between">
             <div>
-              <h3 className="text-2xl font-bold text-white">
-                Request Quote
-              </h3>
+              <h3 className="text-2xl font-bold text-white">Request Quote</h3>
               <p className="text-white mt-1">
                 Fill in your details to get a customized quote
               </p>
@@ -816,8 +845,8 @@ const SuccessModal: React.FC<{
         {/* Message */}
         <h3 className="text-2xl font-bold text-gray-900 mb-2">Success!</h3>
         <p className="text-gray-600 mb-6">
-          Your quote request has been submitted successfully. We&apos;ll get back to
-          you soon!
+          Your quote request has been submitted successfully. We&apos;ll get
+          back to you soon!
         </p>
 
         {/* CTA */}
