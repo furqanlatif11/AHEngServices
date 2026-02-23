@@ -19,8 +19,33 @@ const ProductCard: React.FC<ProductCardProps> = ({
   onRequestQuote,
 }) => {
   const [tooltipPosition, setTooltipPosition] = useState<"left" | "right">(
-    "right"
+    "right",
   );
+
+    const handleWhatsApp = () => {
+    const phoneNumber = "+923218468477"; // 🔁 Replace with your number (without +)
+
+    const message = `
+Hello,
+
+I am interested in the following product:
+
+Product Name: ${product.name}
+Brand: ${product.brand ?? "N/A"}
+Description: ${product.description}
+
+
+Please share pricing, availability, and delivery timeline.
+
+Thank you.
+    `;
+
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(url, "_blank");
+  };
 
   useEffect(() => {
     const calculateTooltipPosition = () => {
@@ -42,13 +67,12 @@ const ProductCard: React.FC<ProductCardProps> = ({
     <div id={`product-card-${index}`} className="relative group">
       {/* CARD */}
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-        
         {/* IMAGE SECTION */}
-        <div className="relative h-56 bg-gray-50">
+        <div className="relative h-64 bg-gray-50 p-3 ">
           <img
             src={product.imageUrl}
             alt={product.name}
-            className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105"
+            className="object-cover w-full h-full transition-transform rounded-md duration-700 group-hover:scale-105"
           />
 
           {/* BADGES */}
@@ -77,26 +101,34 @@ const ProductCard: React.FC<ProductCardProps> = ({
           </p>
 
           {/* SPEC INFO */}
-          <div className="flex items-center justify-between text-xs text-gray-500 border-t pt-3">
+          <div className="flex items-center justify-between text-sm text-gray-500 border-t pt-3">
             {product.brand && (
-              <span>
-                <b className="text-gray-800">Brand:</b> {product.brand}
+              <span className=" flex">
+                <p className="text-gray-800">Brand:</p> {product.brand}
               </span>
             )}
             {product.industry && (
-              <span>
-                <b className="text-gray-800">Industry:</b> {product.industry}
+              <span className="border-l pl-3 flex">
+                <p className="text-gray-800">Industry:</p> {product.industry}
               </span>
             )}
           </div>
 
           {/* CTA BUTTON */}
-          <button
-            onClick={() => onRequestQuote(product)}
-            className="w-full mt-4 py-2 bg-primaryBlue text-white text-sm font-semibold rounded-full hover:bg-blue-600 transition-all"
-          >
-            Request a Quote
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={() => onRequestQuote(product)}
+              className="w-full mt-4 py-2 bg-primaryBlue text-white text-sm font-semibold rounded-full hover:bg-blue-600 transition-all"
+            >
+              Request a Quote
+            </button>
+            <button
+              onClick={handleWhatsApp}
+              className="w-full mt-4 py-2 bg-white text-green-600 text-sm font-semibold rounded-full hover:bg-green-50 border border-green-600 transition-all"
+            >
+              Chat via WhatsApp
+            </button>
+          </div>
         </div>
       </div>
 
@@ -107,7 +139,6 @@ const ProductCard: React.FC<ProductCardProps> = ({
         } w-80 z-50 hidden group-hover:block`}
       >
         <div className="relative bg-white border border-gray-200 rounded-xl shadow-xl p-4 backdrop-blur-sm animate-fadeIn">
-          
           {/* ARROW */}
           <div
             className={`absolute top-5 w-4 h-4 bg-white rotate-45 border-l border-t border-gray-200 ${

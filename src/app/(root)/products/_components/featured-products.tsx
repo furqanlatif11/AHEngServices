@@ -123,7 +123,7 @@ const badgeColors: Record<DeliveryStatus, string> = {
           ))}
         </div>
         {urgentLimit < urgentProducts.length && (
-          <div className="text-center mt-4">
+          <div className="text-center my-8">
             <button
               onClick={() => setUrgentLimit((prev) => prev + 6)}
               className="px-6 py-2 bg-primaryBlue text-white rounded-full hover:bg-blue-700 disabled:bg-gray-400 "
