@@ -4,7 +4,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.ahengineeringservices.com";
   const lastModified = new Date();
 
-  const pages = [
+  const pages: Array<{
+    path: string;
+    priority?: number;
+    changeFrequency?: "weekly" | "monthly" | "always" | "hourly" | "daily" | "yearly" | "never";
+  }> = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" },
     { path: "/about", priority: 0.6, changeFrequency: "monthly" },
     { path: "/services", priority: 0.7, changeFrequency: "monthly" },
@@ -33,12 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return pages.map(({ path, changeFrequency, priority }) => {
-    const entry: any = {
+    const entry: MetadataRoute.Sitemap[number] = {
       url: `${baseUrl}${path}`,
       lastModified,
+      ...(changeFrequency && { changeFrequency }),
+      ...(priority !== undefined && { priority }),
     };
-    if (changeFrequency) entry.changeFrequency = changeFrequency;
-    if (priority !== undefined) entry.priority = priority;
     return entry;
   });
 }

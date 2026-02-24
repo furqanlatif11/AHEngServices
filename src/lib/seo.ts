@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 export const BASE_URL = "https://www.ahengineeringservices.com";
 
 export interface SeoOptions {
@@ -16,10 +18,10 @@ export function buildSeoMetadata({
   keywords = [],
   noindex = false,
   nofollow = false,
-}: SeoOptions) {
+}: SeoOptions): Metadata {
   const canonicalUrl = `${BASE_URL}${path}`;
 
-  const metadata: any = {
+  const metadata: Metadata = {
     title,
     description,
     keywords,
