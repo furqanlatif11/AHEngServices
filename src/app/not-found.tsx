@@ -1,7 +1,15 @@
 // app/not-found.tsx
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "404 - Page Not Found | A.H. Engineering Services",
+  description: "The requested page could not be found.",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "https://www.ahengineeringservices.com/" },
+};
 
 export default function NotFound() {
   return (

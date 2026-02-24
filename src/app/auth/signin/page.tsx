@@ -1,10 +1,18 @@
 "use client";
 
+import type { Metadata } from "next";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Mail, Lock } from "lucide-react";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "Sign In | A.H. Engineering Services",
+  description: "Access your account dashboard.",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "https://www.ahengineeringservices.com/auth/signin" },
+};
 
 export default function SignInPage() {
   const router = useRouter();
