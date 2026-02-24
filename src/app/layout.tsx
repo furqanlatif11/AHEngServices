@@ -14,10 +14,6 @@ export const metadata: Metadata = {
     "Client Portal",
     "A.H. Engineering Services",
   ],
-  robots: {
-    index: false,
-    follow: false,
-  },
   openGraph: {
     title:
       "Dashboard - A.H. Engineering Services",
