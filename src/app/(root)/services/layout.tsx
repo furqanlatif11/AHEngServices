@@ -1,33 +1,11 @@
-import type { Metadata } from "next";
+import { buildSeoMetadata } from "@/lib/seo";
 
-// Metadata for SEO & Social Sharing
-export const metadata: Metadata = {
-  title: "Services - A. H. Engineering Services",
-  description: "Discover A. H. Engineering Services - your trusted partner in industrial solutions.",
-  openGraph: {
-    title: "Services - A. H. Engineering Services",
-    description: "Discover A. H. Engineering Services - your trusted partner in industrial solutions.",
-    url: "https://yourdomain.com/about",
-    images: [
-      {
-        url: "/assets/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "A. H. Engineering Services",
-      },
-    ],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Services - A. H. Engineering Services",
-    description: "Discover A. H. Engineering Services - your trusted partner in industrial solutions.",
-    images: ["/assets/images/twitter-image.jpg"],
-  },
-  icons: {
-    icon: "/assets/images/faviocn_Ahe_svg.svg",
-  },
-};
+export const metadata = buildSeoMetadata({
+  title: "Our Services - A. H. Engineering Services",
+  description: "Explore the range of industrial automation and engineering services offered by A.H. Engineering Services.",
+  path: "/services",
+  keywords: ["Industrial Services", "Automation", "Engineering", "Commissioning", "Installation", "PLC"],
+});
 
 // **Remove <html> and <body> here**
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

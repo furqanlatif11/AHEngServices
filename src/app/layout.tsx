@@ -7,27 +7,29 @@ export const metadata: Metadata = {
   title:
     "Dashboard - A.H. Engineering Services | Manage Customers, Projects, and Invoices",
   description:
-    "Providing top-notch industrial solutions with automation and expertise.",
+    "Private dashboard for existing customers. Requires authentication.",
   keywords: [
-    "Industrial Solutions",
-    "Automation",
-    "Engineering Services",
-    "AH Engineering",
-    "SCADA",
-    "PLC",
+    "Dashboard",
+    "Admin",
+    "Client Portal",
+    "A.H. Engineering Services",
   ],
+  robots: {
+    index: false,
+    follow: false,
+  },
   openGraph: {
     title:
-      "A.H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
+      "Dashboard - A.H. Engineering Services",
     description:
-      "Providing top-notch industrial solutions with automation and expertise.",
-    url: "https://ahengineeringservices.com/",
+      "Private dashboard area for authenticated users.",
+    url: "https://www.ahengineeringservices.com/dashboard",
     images: [
       {
         url: "/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "A. H. Engineering Services",
+        alt: "Dashboard - A. H. Engineering Services",
       },
     ],
     type: "website",
@@ -35,16 +37,16 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "A. H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
+      "Dashboard - A.H. Engineering Services",
     description:
-      "Providing top-notch industrial solutions with automation and expertise.",
+      "Private dashboard area for authenticated users.",
     images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
   },
   icons: {
     icon: "/assets/images/faviocn_Ahe_svg.svg",
   },
   alternates: {
-    canonical: "https://ahengineeringservices.com/",
+    canonical: "https://www.ahengineeringservices.com/dashboard",
   },
 };
 export default function RootLayout({

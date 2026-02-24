@@ -4,85 +4,41 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.ahengineeringservices.com";
   const lastModified = new Date();
 
-  return [
-    {
-      url: `${baseUrl}/`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/services/installation`,
-      lastModified,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/services/commissioning`,
-      lastModified,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/services/plc-programming`,
-      lastModified,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/products`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/products/gauges`,
-      lastModified,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/products/transmitters`,
-      lastModified,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/products/valves`,
-      lastModified,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/products/positioners`,
-      lastModified,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/products/rtds-thermocouples`,
-      lastModified,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/products/flow-meters`,
-      lastModified,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/products/indicators-controllers`,
-      lastModified,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified,
-      priority: 0.5,
-    },
+  const pages = [
+    { path: "/", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/about", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/services", priority: 0.7, changeFrequency: "monthly" },
+    // service detail pages
+    { path: "/service/installation", priority: 0.6 },
+    { path: "/service/commissioning", priority: 0.6 },
+    { path: "/service/plc-programming", priority: 0.6 },
+    // product list and categories
+    { path: "/products", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/products/gauges", priority: 0.9 },
+    { path: "/products/transmitters", priority: 0.9 },
+    { path: "/products/valves", priority: 0.9 },
+    { path: "/products/positioners", priority: 0.8 },
+    { path: "/products/rtds-thermocouples", priority: 0.8 },
+    { path: "/products/flow-meters", priority: 0.8 },
+    { path: "/products/indicators-controllers", priority: 0.8 },
+    { path: "/products/rtds", priority: 0.8 },
+    { path: "/products/pressure-switches", priority: 0.8 },
+    { path: "/products/temperature-sensors", priority: 0.8 },
+    { path: "/products/level-sensors", priority: 0.8 },
+    { path: "/products/signal-converters", priority: 0.8 },
+    { path: "/products/control-valves", priority: 0.8 },
+    { path: "/products/indicators", priority: 0.8 },
+    { path: "/products/controllers", priority: 0.8 },
+    { path: "/contact", priority: 0.5 },
   ];
+
+  return pages.map(({ path, changeFrequency, priority }) => {
+    const entry: any = {
+      url: `${baseUrl}${path}`,
+      lastModified,
+    };
+    if (changeFrequency) entry.changeFrequency = changeFrequency;
+    if (priority !== undefined) entry.priority = priority;
+    return entry;
+  });
 }

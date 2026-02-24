@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     icon: "/assets/images/faviocn_Ahe_svg.svg",
   },
   alternates: {
-    canonical: "https://ahengineeringservices.com/",
+    canonical: "https://www.ahengineeringservices.com/",
   },
 };
 
@@ -115,6 +115,24 @@ export default function RootLayout({
       ]);
     `}  
           </Script>
+
+          {/* Organization Structured Data for SEO */}
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "A.H. Engineering Services",
+              url: "https://www.ahengineeringservices.com",
+              logo: "https://www.ahengineeringservices.com/assets/images/logo.svg",
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  telephone: "+92-21-111-244-244",
+                  contactType: "customer service",
+                },
+              ],
+            })}
+          </script>
         </>
       </head>
 
