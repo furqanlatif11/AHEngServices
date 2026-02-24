@@ -3,13 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { useState } from "react";
 
-export const metadata: Metadata = {
-  title: "Sign Up | A.H. Engineering Services",
-  description: "Create an account with A.H. Engineering Services.",
-  robots: { index: false, follow: false },
-  alternates: { canonical: "https://www.ahengineeringservices.com/auth/signup" },
-};
-
 export default function SignupForm() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
 
