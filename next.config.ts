@@ -2,42 +2,57 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+
   images: {
-    domains: ['images.unsplash.com'],
+    domains: ["images.unsplash.com"],
   },
+
   async redirects() {
     return [
+      // ✅ Force non-www → www
       {
-        source: '/aboutus.html',
-        destination: '/about',
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "ahengineeringservices.com",
+          },
+        ],
+        destination: "https://www.ahengineeringservices.com/:path*",
         permanent: true,
       },
+
+      // Existing HTML redirects
       {
-        source: '/products.html',
-        destination: '/products',
-        permanent: true,
-      },
-       {
-        source: '/allproducts.html',
-        destination: '/products',
-        permanent: true,
-      },
-       {
-        source: '/services.html',
-        destination: '/services',
-        permanent: true,
-      },
-      {
-        source: '/team.html',
-        destination: '/',
+        source: "/aboutus.html",
+        destination: "/about",
         permanent: true,
       },
       {
-        source: '/contactus.html',
-        destination: '/contact',
+        source: "/products.html",
+        destination: "/products",
         permanent: true,
       },
-      // Add more redirects as needed
+      {
+        source: "/allproducts.html",
+        destination: "/products",
+        permanent: true,
+      },
+      {
+        source: "/services.html",
+        destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/team.html",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/contactus.html",
+        destination: "/contact",
+        permanent: true,
+      },
     ];
   },
 };
