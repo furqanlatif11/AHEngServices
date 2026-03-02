@@ -70,7 +70,7 @@ const Header: React.FC = () => {
         </div>
       </section>
 
-      <section className="customWidth grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 justify-center gap-6 py-12 px-6 relative bottom-36 md:bottom-">
+      <section className="customWidth grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 justify-center gap-6 px-6 relative bottom-36 md:bottom-">
         {services.map((service, index) => (
           <motion.div
             key={index}

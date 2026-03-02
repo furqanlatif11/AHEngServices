@@ -7,6 +7,7 @@ import ProjectCard from "../_components/project-card";
 import FilterBar from "../_components/filter-bar";
 import { ArrowRight, Search } from "lucide-react";
 import ConsultationBanner from "../about/_components/consultation";
+import Breadcrumbs from "../_components/breadcrumbs";
 
 const ProjectsPage: React.FC = () => {
   const [selectedIndustries, setSelectedIndustries] = useState<string[]>([]);
@@ -67,7 +68,8 @@ const ProjectsPage: React.FC = () => {
   useEffect(() => {
     if (featuredProjects.length === 0) return;
     const id = setInterval(() => {
-      if (!isPaused) setActiveIndex((prev) => (prev + 1) % featuredProjects.length);
+      if (!isPaused)
+        setActiveIndex((prev) => (prev + 1) % featuredProjects.length);
     }, 5000);
     return () => clearInterval(id);
   }, [featuredProjects.length, isPaused]);
@@ -76,7 +78,7 @@ const ProjectsPage: React.FC = () => {
     <main className="bg-white">
       {/* Hero - Big visual, trust badges, quick CTAs */}
       <section
-        className="relative w-full h-screen bg-gradient-to-b from-sky-50 via-white to-slate-50 overflow-hidden"
+        className="relative w-full h-screen bg-gradient-to-b from-sky-50 via-white to-slate-50 overflow-hidden mb-20"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -88,7 +90,9 @@ const ProjectsPage: React.FC = () => {
               role="img"
               aria-label={project.title}
               className={`carousel-slide absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                index === activeIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                index === activeIndex
+                  ? "opacity-100 z-10"
+                  : "opacity-0 z-0 pointer-events-none"
               }`}
             >
               <img
@@ -120,12 +124,16 @@ const ProjectsPage: React.FC = () => {
               onClick={() => setActiveIndex(idx)}
               aria-label={`Show ${project.title}`}
               className={`thumbnail-slide flex items-center justify-center flex-shrink-0 w-20 h-12 sm:w-28 sm:h-16 rounded-lg border-2 transition-all duration-200 focus:outline-none ${
-                idx === activeIndex ? "border-white shadow-lg ring-2 ring-white/40" : "border-transparent"
+                idx === activeIndex
+                  ? "border-white shadow-lg ring-2 ring-white/40"
+                  : "border-transparent"
               }`}
             >
               <div className="w-full h-full p-1 bg-transparent flex items-center justify-center">
                 <img
-                  src={project.images[0]?.url || "/assets/images/placeholder.jpg"}
+                  src={
+                    project.images[0]?.url || "/assets/images/placeholder.jpg"
+                  }
                   alt={project.title}
                   className="w-full h-full object-cover rounded-md"
                 />
@@ -134,22 +142,21 @@ const ProjectsPage: React.FC = () => {
           ))}
         </div>
 
-
-     
-
         <style jsx>{`
-          .scrollbar-hide::-webkit-scrollbar { display: none; }
-          .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+          .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+          }
+          .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
         `}</style>
       </section>
-
-    
+      <Breadcrumbs />
 
       {/* Filters + Grid */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
         <div className="flex flex-col lg:items-center lg:justify-between gap-6 mb-6">
-        
-
           <div className="w-full ">
             <FilterBar
               selectedIndustries={selectedIndustries}
@@ -202,7 +209,9 @@ const ProjectsPage: React.FC = () => {
           </>
         ) : (
           <div className="text-center py-16">
-            <div className="text-6xl"><Search/></div>
+            <div className="text-6xl">
+              <Search />
+            </div>
             <h3 className="text-2xl font-bold mt-4">No Projects Found</h3>
             <p className="text-gray-600 mt-2">
               We don&apos;t have any projects in this category yet. Try another
@@ -222,7 +231,7 @@ const ProjectsPage: React.FC = () => {
         )}
       </section>
 
-        {/* Showcase Gallery - mobile friendly */}
+      {/* Showcase Gallery - mobile friendly */}
       {/* {featuredProjects.length > 0 && (
         <section className="max-w-7xl mx-auto px-6 lg:px-8 -mt-12">
           <div className="">
@@ -243,11 +252,11 @@ const ProjectsPage: React.FC = () => {
       )} */}
 
       {/* CTA */}
-     <ConsultationBanner
-             title="Ready for Your Next Project?"
-             subtitle="Let's discuss how we can help transform your operations with innovative automation solutions."
-             backgroundColor={true}
-           />
+      <ConsultationBanner
+        title="Ready for Your Next Project?"
+        subtitle="Let's discuss how we can help transform your operations with innovative automation solutions."
+        backgroundColor={true}
+      />
     </main>
   );
 };

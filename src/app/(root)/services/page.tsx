@@ -6,11 +6,13 @@ import WhyChooseUs from "./_components/why-us";
 import ConsultationBanner from "../about/_components/consultation";
 import ContactForm from "../contact/_components/form";
 import SolutionByIndustry from "./_components/solution-by-industry";
+import Breadcrumbs from "../_components/breadcrumbs";
 
 export default function AboutPage() {
   return (
-    <div className="bg-blue-50">
+    <div className="">
       <Header />
+      <Breadcrumbs/>
       <Services />
       <SolutionByIndustry />
       <ConsultationBanner

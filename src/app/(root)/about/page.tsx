@@ -7,10 +7,12 @@ import TestimonialCarousel from "../_components/testimonials";
 import IndustriesWeServe from "./_components/industries-we-serve";
 import ContactForm from "../contact/_components/form";
 import WhatsAppPromo from "../_components/whatsapp-channel";
+import Breadcrumbs from "../_components/breadcrumbs";
 export default function AboutPage() {
   return (
     <>
       <About />
+      <Breadcrumbs/>
       <WhoWeAre/>
       <History/>
       <WhatsAppPromo/>

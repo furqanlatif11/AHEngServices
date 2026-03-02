@@ -22,7 +22,7 @@ const ServiceHeader: React.FC<ServiceHeaderProps> = ({
   return (
     <section
       className="relative flex flex-col items-center justify-center min-h-[65vh] 
-      mt-24 mx-6 sm:mx-10 lg:mx-16 rounded-3xl overflow-hidden 
+      my-20 mx-6 sm:mx-10 lg:mx-16 rounded-3xl overflow-hidden 
       text-white"
       style={{
         backgroundImage: `url(${backgroundImage})`,

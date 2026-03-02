@@ -5,11 +5,13 @@ import WhyChooseUs from "../../services/_components/why-us";
 import ServiceFloatingNav from "../../_components/sercviefloatingnav";
 import PLCProgrammingSection from "./_components/about-plc";
 import PLCProgrammingServices from "./_components/plc-services";
+import Breadcrumbs from "../../_components/breadcrumbs";
 
 export default function AboutPage() {
   return (
     <div className="">
       <Header />
+      <Breadcrumbs />
       <PLCProgrammingSection />
       <PLCProgrammingServices />
       <ConsultationBanner
