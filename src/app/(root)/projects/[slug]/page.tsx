@@ -19,6 +19,7 @@ import {
   Gauge,
 } from "lucide-react";
 import ConsultationBanner from "../../about/_components/consultation";
+import Breadcrumbs from "../../_components/breadcrumbs";
 
 interface FullscreenImage {
   url: string;
@@ -106,7 +107,7 @@ const ProjectDetailPage: React.FC = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="relative h-[90vh] min-h-[700px] w-full bg-[#05070a] overflow-hidden flex items-end">
+      <section className="relative h-[90vh] min-h-[700px] w-full bg-[#05070a] overflow-hidden flex items-end mb-20">
         {/* 1. Cinematic Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -217,6 +218,7 @@ const ProjectDetailPage: React.FC = () => {
           }
         `}</style>
       </section>
+      <Breadcrumbs/>
 
       {/* 5. Project Specs Section (mobile only, below hero) */}
       <div className="w-full bg-[#05070a] px-6 lg:hidden py-12">

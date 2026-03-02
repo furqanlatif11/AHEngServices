@@ -31,7 +31,7 @@ const Header: React.FC<HeaderProps> = ({
 }) => {
   return (
     <section
-      className="relative flex flex-col items-center justify-center  max-h-[75vh] mt-20 sm:mt-24 mx-4 sm:mx-8 lg:mx-16 rounded-3xl overflow-hidden  text-white"
+      className="relative flex flex-col items-center justify-center  max-h-[75vh] my-20 sm:mt-24 mx-4 sm:mx-8 lg:mx-16 rounded-3xl overflow-hidden  text-white"
       style={{
         backgroundImage: `url('${backgroundImage}')`,
         backgroundSize: "cover",

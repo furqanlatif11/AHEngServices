@@ -5,12 +5,14 @@ import ConsultationBanner from "../../about/_components/consultation";
 import WhyChooseUs from "../../services/_components/why-us";
 import InstallationServices from "./_components/install-service";
 import ServiceFloatingNav from "../../_components/sercviefloatingnav";
+import Breadcrumbs from "../../_components/breadcrumbs";
 
 
 export default function AboutPage() {
   return (
-    <div className="bg-blue-50">
+    <div >
       <Header />
+      <Breadcrumbs />
       <InstallationServices/>
       <InstallationProcess />
        <ConsultationBanner
