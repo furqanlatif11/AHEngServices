@@ -1,11 +1,18 @@
 import { buildSeoMetadata } from "@/lib/seo";
 
 export const metadata = buildSeoMetadata({
-  title: "Products - A. H. Engineering Services",
+  title: "Industrial Automation Products Supplier in Pakistan | Valves & Transmitters",
   description:
-    "Get Quotation of the required products within 24 Hrs - your trusted partner in industrial solutions.",
+    "Supplier of industrial automation products in Pakistan including control valves, pressure & temperature transmitters, instrumentation equipment, and automation components. Fast quotation within 24 hours.",
   path: "/products",
-  keywords: ["Industrial Products", "Automation Components", "Transmitters", "Valves", "Engineering Solutions"],
+  keywords: [
+    "Industrial Automation Products Pakistan",
+    "Control Valves Supplier Pakistan",
+    "Pressure Transmitters Pakistan",
+    "Instrumentation Equipment Supplier",
+    "Automation Components Pakistan",
+    "Industrial Valves and Transmitters"
+  ],
 });
 
 

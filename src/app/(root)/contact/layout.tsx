@@ -1,11 +1,17 @@
 import { buildSeoMetadata } from "@/lib/seo";
 
 export const metadata = buildSeoMetadata({
-  title: "Contact Us | A. H. Engineering Services",
+  title: "Contact Industrial Automation Experts in Pakistan | A. H. Engineering Services",
   description:
-    "Get in touch with A. H. Engineering Services for expert industrial automation solutions, product inquiries, and service consultations.",
+    "Contact A. H. Engineering Services for industrial automation, control valves, transmitters, PLC & SCADA solutions across Pakistan. Get expert consultation within 24 hours.",
   path: "/contact",
-  keywords: ["Contact A.H. Engineering", "Get in touch", "Support"],
+  keywords: [
+    "Industrial Automation Pakistan",
+    "Contact Automation Company",
+    "Control Valves Supplier Pakistan",
+    "PLC SCADA Services Pakistan",
+    "Instrumentation Company Lahore"
+  ],
 });
 
 

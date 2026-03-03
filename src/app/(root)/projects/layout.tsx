@@ -1,13 +1,13 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Projects | AH Engineering Services",
+  title: "Industrial Automation Projects in Pakistan | PLC & SCADA Installations",
   description:
-    "Explore our portfolio of successful industrial automation and control system implementations across diverse industries.",
+    "View our completed industrial automation projects in Pakistan including PLC & SCADA integration, control panel installation, instrumentation, and plant commissioning for process industries.",
   openGraph: {
-    title: "Projects | AH Engineering Services",
+    title: "Industrial Automation Projects in Pakistan | A.H. Engineering Services",
     description:
-      "Explore our portfolio of successful industrial automation and control system implementations.",
+      "Portfolio of PLC, SCADA, instrumentation, and industrial automation projects successfully delivered across Pakistan.",
     type: "website",
   },
 };

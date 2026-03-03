@@ -1,15 +1,15 @@
 import { buildSeoMetadata } from "@/lib/seo";
 
 export const metadata = buildSeoMetadata({
-  title: "Installation Services | A. H. Engineering Services",
-  description: "Professional installation of automation control systems, instruments and electrical panels with skilled engineers and precise documentation.",
-  path: "/service/installation",
+  title: "Industrial Automation & Instrumentation Experts | A. H. Engineering",
+  description: "Top industrial automation company in Pakistan offering PLC, SCADA, instrumentation, and full system installation for sugar, textile, and flour mills.",
+  path: "/",
   keywords: [
-    "Automation Installation",
-    "Industrial Installations",
-    "Control System Setup",
+    "Industrial Automation Pakistan",
+    "PLC SCADA Installation",
+    "Instrumentation Suppliers",
     "Electrical Panel Installation",
-    "Instrument Installation",
+    "Automation Solutions for Mills",
   ],
 });
 

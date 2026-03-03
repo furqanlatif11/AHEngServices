@@ -1,14 +1,16 @@
 import { buildSeoMetadata } from "@/lib/seo";
 
 export const metadata = buildSeoMetadata({
-  title: "PLC Programming Services | A. H. Engineering Services",
-  description: "Custom PLC programming and automation logic development tailored to your industrial process requirements.",
+  title: "Industrial PLC Programming & Automation Solutions | A. H. Engineering",
+  description: "Expert PLC programming and automation logic development for sugar, textile, and flour mills in Pakistan. Reliable, custom control systems for industrial automation.",
   path: "/service/plc-programming",
   keywords: [
-    "PLC Programming",
-    "Automation Logic",
-    "Industrial Automation",
-    "Control Systems",
+    "Industrial PLC Programming Pakistan",
+    "Automation Logic Development",
+    "PLC Control Systems",
+    "Factory Automation Services",
+    "Custom PLC Solutions",
+    "Industrial Automation Pakistan",
   ],
 });
 

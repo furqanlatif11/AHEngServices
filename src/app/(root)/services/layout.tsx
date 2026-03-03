@@ -1,10 +1,18 @@
 import { buildSeoMetadata } from "@/lib/seo";
 
 export const metadata = buildSeoMetadata({
-  title: "Our Services - A. H. Engineering Services",
-  description: "Explore the range of industrial automation and engineering services offered by A.H. Engineering Services.",
+  title: "Industrial Automation & Commissioning Services in Pakistan | A. H. Engineering Services",
+  description:
+    "Professional industrial automation services in Pakistan including PLC & SCADA integration, control panel installation, field instrumentation, and plant commissioning for process industries.",
   path: "/services",
-  keywords: ["Industrial Services", "Automation", "Engineering", "Commissioning", "Installation", "PLC"],
+  keywords: [
+    "Industrial Automation Services Pakistan",
+    "PLC SCADA Integration",
+    "Commissioning Services Pakistan",
+    "Control Panel Installation",
+    "Instrumentation Services Lahore",
+    "Plant Automation Company Pakistan"
+  ],
 });
 
 // **Remove <html> and <body> here**
