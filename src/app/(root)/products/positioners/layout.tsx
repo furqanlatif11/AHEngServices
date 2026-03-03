@@ -2,27 +2,32 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Buy Valve Positioners - A. H. Engineering Services",
-  description: "Get a quotation for reliable valve positioners within 24 hours. A. H. Engineering Services - your trusted industrial automation partner.",
+  title: "Industrial Valve Positioners Supplier in Pakistan | A.H. Engineering Services",
+  description:
+    "Supplier of industrial valve positioners in Pakistan for precise control valve automation. Reliable, high-performance solutions for sugar, textile, and process industries. Fast quotation within 24 hours.",
   openGraph: {
-    title: "Valve Positioners - A. H. Engineering Services",
-    description: "Explore our range of high-performance valve positioners. Quick quotation and expert guidance from A. H. Engineering Services.",
+    title: "Industrial Valve Positioners Supplier in Pakistan | A.H. Engineering Services",
+    description:
+      "High-performance industrial valve positioners for accurate control valve operation. Request a fast quotation from A.H. Engineering Services.",
     url: "https://ahengineeringservices.com/products/positioners",
     images: [
       {
-        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webpp",
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "Valve Positioners by A. H. Engineering Services",
+        alt: "Industrial Valve Positioners Supplier in Pakistan",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Valve Positioners - A. H. Engineering Services",
-    description: "Request a quote for industrial valve positioners. Trusted solutions for control and automation.",
-    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
+    title: "Valve Positioners Supplier in Pakistan | A.H. Engineering Services",
+    description:
+      "Precision industrial valve positioners for automation systems. Expert technical support and fast quotations available.",
+    images: [
+      "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
+    ],
   },
   icons: {
     icon: "/assets/images/faviocn_Ahe_svg.svg",
@@ -31,7 +36,6 @@ export const metadata: Metadata = {
     canonical: "https://ahengineeringservices.com/products/positioners",
   },
 };
-
 
 // **Remove <html> and <body> here**
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

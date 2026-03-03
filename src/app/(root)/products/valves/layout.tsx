@@ -2,27 +2,32 @@ import type { Metadata } from "next";
 
 // Metadata for SEO & Social Sharing
 export const metadata: Metadata = {
-  title: "Buy Industrial Valves - A. H. Engineering Services",
-  description: "Request a quotation for high-quality control and isolation valves. Fast delivery and expert support within 24 hours.",
+  title: "Industrial Control & Isolation Valves Supplier in Pakistan | A. H. Engineering Services",
+  description:
+    "Leading supplier of industrial control and isolation valves in Pakistan. High-performance valves for sugar, textile, and process industries. Fast quotation and expert technical support.",
   openGraph: {
-    title: "Industrial Valves - A. H. Engineering Services",
-    description: "Explore durable and precision-engineered valves for industrial applications. Get a fast quotation from A. H. Engineering Services.",
+    title: "Industrial Control & Isolation Valves Supplier in Pakistan | A. H. Engineering Services",
+    description:
+      "High-quality industrial control and isolation valves for process industries in Pakistan. Request a fast quotation from A.H. Engineering Services.",
     url: "https://ahengineeringservices.com/products/valves",
     images: [
       {
         url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
         width: 1200,
         height: 630,
-        alt: "Industrial Valves by A. H. Engineering Services",
+        alt: "Industrial Control and Isolation Valves Supplier in Pakistan",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Buy Industrial Valves - A. H. Engineering Services",
-    description: "Precision control and isolation valves for your industry. Get a quote within 24 hours.",
-    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
+    title: "Industrial Valves Supplier in Pakistan | A. H. Engineering Services",
+    description:
+      "Premium control and isolation valves for industrial applications. Get expert consultation and fast quotation.",
+    images: [
+      "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
+    ],
   },
   icons: {
     icon: "/assets/images/faviocn_Ahe_svg.svg",
