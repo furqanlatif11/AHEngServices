@@ -1,7 +1,7 @@
-"use client"
-import type { Client } from "@/types/clients"
-import Select from "react-select"
-import { useEffect, useMemo, useState } from "react"
+"use client";
+import type { Client } from "@/types/clients";
+import Select from "react-select";
+import { useEffect, useMemo, useState } from "react";
 import {
   X,
   Info,
@@ -17,137 +17,142 @@ import {
   Package,
   Save,
   RotateCcw,
-} from "lucide-react"
-import type { StylesConfig } from "react-select"
-import toast from "react-hot-toast"
+} from "lucide-react";
+import type { StylesConfig } from "react-select";
+import toast from "react-hot-toast";
 
 type Product = {
-  id: string
-  name: string
-  category?: string | null
-  price: number
-  description?: string | null
-  supplier?: string | null
-  location?: string | null
-  condition?: string | null
-  inStock: boolean
-  createdAt?: string
-  updatedAt?: string
-}
+  id: string;
+  name: string;
+  category?: string | null;
+  price: number;
+  description?: string | null;
+  supplier?: string | null;
+  location?: string | null;
+  condition?: string | null;
+  inStock: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+};
 
 type SelectedItem = {
-  productId: string
-  name: string
+  productId: string;
+  name: string;
   // description can be edited per quotation; default from product
-  description: string
-  unitPrice: number
-  quantity: number
-  unit: string
-  category?: string | null
+  description: string;
+  unitPrice: number;
+  quantity: number;
+  unit: string;
+  category?: string | null;
   // serial number assigned when item is added (1-based index)
-  serial?: number
-}
+  serial?: number;
+};
 
-const UNITS = ["Nos.", "No.", "Feet", "Mtr", "Roll"] as const
+const UNITS = ["Nos.", "No.", "Feet", "Mtr", "Roll"] as const;
 
 const currency = new Intl.NumberFormat("en-PK", {
   style: "currency",
   currency: "PKR",
   maximumFractionDigits: 0,
-})
+});
 
 function pk(n: number) {
-  return currency.format(n)
+  return currency.format(n);
 }
 
 type ClientOption = {
-  value: string
-  label: string
-  client: Client
-}
+  value: string;
+  label: string;
+  client: Client;
+};
 
 function getTodayISO(): string {
-  const today = new Date()
-  return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+  const today = new Date();
+  return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 }
 
 function genQuoteNo(prefix = "QTN") {
-  const d = new Date()
-  const y = d.getFullYear()
-  const m = String(d.getMonth() + 1).padStart(2, "0")
-  const s = Math.floor(Math.random() * 900 + 100)
-  return `${prefix}-${y}${m}-${s}`
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const s = Math.floor(Math.random() * 900 + 100);
+  return `${prefix}-${y}${m}-${s}`;
 }
 
 export default function CreateQuotationPage() {
-  const [quoteDate, setQuoteDate] = useState<string>(getTodayISO())
-  const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo())
-  const [, setQuoteTo] = useState<string>("")
-  const [validityDays, setValidityDays] = useState<number>(15)
-  const [deliveryDays, setDeliveryDays] = useState<string>("")
-  const [discountPercent, setDiscountPercent] = useState<number>(0)
-  const [clients, setClients] = useState<Client[]>([])
-  const [selectedClient, setSelectedClient] = useState<ClientOption | null>(null)
+  const [quoteDate, setQuoteDate] = useState<string>(getTodayISO());
+  const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo());
+  const [, setQuoteTo] = useState<string>("");
+  const [validityDays, setValidityDays] = useState<number>(15);
+  const [deliveryDays, setDeliveryDays] = useState<string>("");
+  const [discountPercent, setDiscountPercent] = useState<number>(0);
+  const [clients, setClients] = useState<Client[]>([]);
+  const [selectedClient, setSelectedClient] = useState<ClientOption | null>(
+    null,
+  );
 
-  const [allProducts, setAllProducts] = useState<Product[]>([])
-  const [isLoading, setIsLoading] = useState<boolean>(false)
-  const [loadError, setLoadError] = useState<string | null>(null)
+  const [allProducts, setAllProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [showDrawer, setShowDrawer] = useState<boolean>(false)
-  const [search, setSearch] = useState<string>("")
-  const [categoryFilter, setCategoryFilter] = useState<string>("All")
-  const [page, setPage] = useState<number>(1)
-  const pageSize =20
+  const [showDrawer, setShowDrawer] = useState<boolean>(false);
+  const [search, setSearch] = useState<string>("");
+  const [categoryFilter, setCategoryFilter] = useState<string>("All");
+  const [page, setPage] = useState<number>(1);
+  const pageSize = 20;
 
-  const [items, setItems] = useState<SelectedItem[]>([])
-  const [isSaving, setIsSaving] = useState<boolean>(false)
-  const [viewProduct, setViewProduct] = useState<Product | null>(null)
+  const [items, setItems] = useState<SelectedItem[]>([]);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [viewProduct, setViewProduct] = useState<Product | null>(null);
 
   const [banner, setBanner] = useState<{
-    type: "success" | "error" | "info"
-    text: string
-  } | null>(null)
+    type: "success" | "error" | "info";
+    text: string;
+  } | null>(null);
 
   // Fetch products
   useEffect(() => {
-    let alive = true
+    let alive = true;
     async function run() {
-      setIsLoading(true)
-      setLoadError(null)
+      setIsLoading(true);
+      setLoadError(null);
       try {
-        const res = await fetch("/api/products/create", { cache: "no-store" })
+        const res = await fetch("/api/products/create", { cache: "no-store" });
         if (!res.ok) {
-          const txt = await res.text()
-          throw new Error(`Failed to fetch products: ${res.status} ${txt}`)
+          const txt = await res.text();
+          throw new Error(`Failed to fetch products: ${res.status} ${txt}`);
         }
-        const data = (await res.json()) as Product[]
-        if (alive) setAllProducts(data)
+        const data = (await res.json()) as Product[];
+        if (alive) setAllProducts(data);
       } catch (e: unknown) {
-        if (alive) setLoadError(e instanceof Error ? e.message : "Failed to fetch products")
+        if (alive)
+          setLoadError(
+            e instanceof Error ? e.message : "Failed to fetch products",
+          );
       } finally {
-        if (alive) setIsLoading(false)
+        if (alive) setIsLoading(false);
       }
     }
-    run()
+    run();
     return () => {
-      alive = false
-    }
-  }, [])
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     fetch("/api/clients")
       .then((res) => res.json())
       .then((data: Client[]) => setClients(data))
-      .catch((err) => console.error("Failed to fetch clients", err))
-  }, [])
+      .catch((err) => console.error("Failed to fetch clients", err));
+  }, []);
 
   const clientOptions = useMemo((): ClientOption[] => {
     return clients.map((client) => ({
       value: client.id,
       label: `${client.clientName}${client.contactPerson ? ` - ${client.contactPerson}` : ""}`,
       client: client,
-    }))
-  }, [clients])
+    }));
+  }, [clients]);
 
   const selectStyles: StylesConfig<ClientOption, false> = {
     control: (provided) => ({
@@ -167,7 +172,11 @@ export default function CreateQuotationPage() {
     option: (provided, state) => ({
       ...provided,
       fontSize: "0.875rem",
-      backgroundColor: state.isSelected ? "#2563eb" : state.isFocused ? "rgba(59, 130, 246, 0.1)" : "#ffffff",
+      backgroundColor: state.isSelected
+        ? "#2563eb"
+        : state.isFocused
+          ? "rgba(59, 130, 246, 0.1)"
+          : "#ffffff",
       color: state.isSelected ? "#ffffff" : "#1f2937",
     }),
     placeholder: (provided) => ({
@@ -175,50 +184,54 @@ export default function CreateQuotationPage() {
       color: "#6b7280",
       fontSize: "0.875rem",
     }),
-  }
+  };
 
   // Unique categories for drawer filter
   const categories = useMemo(() => {
-    const set = new Set<string>()
+    const set = new Set<string>();
     allProducts.forEach((p) => {
-      if (p.category && p.category.trim()) set.add(p.category.trim())
-    })
-    return ["All", ...Array.from(set).sort()]
-  }, [allProducts])
+      if (p.category && p.category.trim()) set.add(p.category.trim());
+    });
+    return ["All", ...Array.from(set).sort()];
+  }, [allProducts]);
 
   // Filter + search for drawer
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase()
+    const q = search.trim().toLowerCase();
     return allProducts.filter((p) => {
-      const matchesCat = categoryFilter === "All" || (p.category || "").toLowerCase() === categoryFilter.toLowerCase()
-      if (!matchesCat) return false
-      if (!q) return true
+      const matchesCat =
+        categoryFilter === "All" ||
+        (p.category || "").toLowerCase() === categoryFilter.toLowerCase();
+      if (!matchesCat) return false;
+      if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
         (p.category || "").toLowerCase().includes(q) ||
         (p.supplier || "").toLowerCase().includes(q) ||
         (p.description || "").toLowerCase().includes(q)
-      )
-    })
-  }, [allProducts, search, categoryFilter])
+      );
+    });
+  }, [allProducts, search, categoryFilter]);
 
   // Pagination for drawer
-  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   useEffect(() => {
-    if (page > pageCount) setPage(Math.max(1, pageCount))
-  }, [pageCount, page])
+    if (page > pageCount) setPage(Math.max(1, pageCount));
+  }, [pageCount, page]);
   const pageSlice = useMemo(() => {
-    const start = (page - 1) * pageSize
-    return filtered.slice(start, start + pageSize)
-  }, [filtered, page])
+    const start = (page - 1) * pageSize;
+    return filtered.slice(start, start + pageSize);
+  }, [filtered, page]);
 
   // Add product to selected items
   function handleAddProduct(p: Product) {
     setItems((prev) => {
-      const exist = prev.find((i) => i.productId === p.id)
+      const exist = prev.find((i) => i.productId === p.id);
       if (exist) {
         // preserve serial when just updating quantity
-        return prev.map((i) => (i.productId === p.id ? { ...i, quantity: i.quantity + 1 } : i))
+        return prev.map((i) =>
+          i.productId === p.id ? { ...i, quantity: i.quantity + 1 } : i,
+        );
       }
       return [
         ...prev,
@@ -231,46 +244,56 @@ export default function CreateQuotationPage() {
           unit: "Nos",
           serial: prev.length + 1,
         },
-      ]
-    })
-    setBanner({ type: "success", text: `"${p.name}" added to quotation.` })
-    setTimeout(() => setBanner(null), 1800)
+      ];
+    });
+    setBanner({ type: "success", text: `"${p.name}" added to quotation.` });
+    setTimeout(() => setBanner(null), 1800);
   }
 
   // Remove item
   function handleRemoveItem(productId: string) {
-    setItems((prev) => 
-      prev
-        .filter((i) => i.productId !== productId)
-        .map((i, idx) => ({ ...i, serial: idx + 1 })) // re-index serials after removal
-    )
+    setItems(
+      (prev) =>
+        prev
+          .filter((i) => i.productId !== productId)
+          .map((i, idx) => ({ ...i, serial: idx + 1 })), // re-index serials after removal
+    );
   }
 
   // Totals
 
-  const subtotal = useMemo(() => items.reduce((sum, i) => sum + i.quantity * i.unitPrice, 0), [items])
+  const subtotal = useMemo(
+    () => items.reduce((sum, i) => sum + i.quantity * i.unitPrice, 0),
+    [items],
+  );
 
-  const discountAmount = useMemo(() => Math.round((subtotal * discountPercent) / 100), [subtotal, discountPercent])
+  const discountAmount = useMemo(
+    () => Math.round((subtotal * discountPercent) / 100),
+    [subtotal, discountPercent],
+  );
 
-  const grandTotal = useMemo(() => subtotal - discountAmount, [subtotal, discountAmount])
+  const grandTotal = useMemo(
+    () => subtotal - discountAmount,
+    [subtotal, discountAmount],
+  );
 
   // Save (real API)
   async function handleSaveQuotation() {
     try {
-      setIsSaving(true)
+      setIsSaving(true);
       if (!selectedClient) {
         setBanner({
           type: "error",
           text: "Please select a client before saving.",
-        })
-        return
+        });
+        return;
       }
       if (!items.length) {
         setBanner({
           type: "error",
           text: "Please add at least one product to the quotation.",
-        })
-        return
+        });
+        return;
       }
       const quotationData = {
         quoteNo,
@@ -294,7 +317,7 @@ export default function CreateQuotationPage() {
           unitPrice: item.unitPrice,
           categories: item.category,
         })),
-      }
+      };
 
       const response = await fetch("/api/create-quotation", {
         method: "POST",
@@ -302,35 +325,35 @@ export default function CreateQuotationPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(quotationData),
-      })
+      });
 
-      const result = await response.json()
+      const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "Failed to save quotation")
+        throw new Error(result.error || "Failed to save quotation");
       }
 
       setBanner({
         type: "success",
         text: `Quotation ${quoteNo} saved successfully!`,
-      })
-      toast.success(`Quotation ${quoteNo} saved successfully!`)
+      });
+      toast.success(`Quotation ${quoteNo} saved successfully!`);
 
       setTimeout(() => {
-        setItems([])
-        setQuoteTo("")
-        setQuoteNo(genQuoteNo())
-        setBanner(null)
-      }, 2000)
+        setItems([]);
+        setQuoteTo("");
+        setQuoteNo(genQuoteNo());
+        setBanner(null);
+      }, 2000);
     } catch (e: unknown) {
       setBanner({
         type: "error",
         text: e instanceof Error ? e.message : "Failed to save quotation",
-      })
-      toast.error(e instanceof Error ? e.message : "Failed to save quotation")
-      setTimeout(() => setBanner(null), 3000)
+      });
+      toast.error(e instanceof Error ? e.message : "Failed to save quotation");
+      setTimeout(() => setBanner(null), 3000);
     } finally {
-      setIsSaving(false)
+      setIsSaving(false);
     }
   }
 
@@ -346,8 +369,12 @@ export default function CreateQuotationPage() {
                     <FileText className="h-8 w-8" />
                   </div>
                   <div>
-                    <h1 className="text-3xl font-bold text-balance">Create New Quotation</h1>
-                    <p className="text-blue-100">Build professional quotations with ease</p>
+                    <h1 className="text-3xl font-bold text-balance">
+                      Create New Quotation
+                    </h1>
+                    <p className="text-blue-100">
+                      Build professional quotations with ease
+                    </p>
                   </div>
                 </div>
               </div>
@@ -361,12 +388,12 @@ export default function CreateQuotationPage() {
                 </button>
                 <button
                   onClick={() => {
-                    setQuoteNo(genQuoteNo())
+                    setQuoteNo(genQuoteNo());
                     setBanner({
                       type: "info",
                       text: "Generated a new quote number.",
-                    })
-                    setTimeout(() => setBanner(null), 1400)
+                    });
+                    setTimeout(() => setBanner(null), 1400);
                   }}
                   className="flex items-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-medium text-white transition-all hover:bg-white/10 backdrop-blur-sm"
                 >
@@ -400,7 +427,9 @@ export default function CreateQuotationPage() {
             <div className="rounded-lg bg-blue-100 p-2">
               <User className="h-5 w-5 text-blue-600" />
             </div>
-            <h2 className="text-xl font-semibold text-slate-800">Quotation Details</h2>
+            <h2 className="text-xl font-semibold text-slate-800">
+              Quotation Details
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -444,23 +473,38 @@ export default function CreateQuotationPage() {
                 isSearchable
                 styles={selectStyles}
                 filterOption={(option, inputValue) => {
-                  if (!inputValue) return true
-                  const searchTerm = inputValue.toLowerCase()
+                  if (!inputValue) return true;
+                  const searchTerm = inputValue.toLowerCase();
                   return (
-                    option.data.client.clientName.toLowerCase().includes(searchTerm) ||
-                    (option.data.client.contactPerson?.toLowerCase().includes(searchTerm) ?? false) ||
-                    (option.data.client.email?.toLowerCase().includes(searchTerm) ?? false) ||
-                    (option.data.client.phone?.toLowerCase().includes(searchTerm) ?? false)
-                  )
+                    option.data.client.clientName
+                      .toLowerCase()
+                      .includes(searchTerm) ||
+                    (option.data.client.contactPerson
+                      ?.toLowerCase()
+                      .includes(searchTerm) ??
+                      false) ||
+                    (option.data.client.email
+                      ?.toLowerCase()
+                      .includes(searchTerm) ??
+                      false) ||
+                    (option.data.client.phone
+                      ?.toLowerCase()
+                      .includes(searchTerm) ??
+                      false)
+                  );
                 }}
                 noOptionsMessage={({ inputValue }) =>
-                  inputValue ? `No clients found matching "${inputValue}"` : "No clients available"
+                  inputValue
+                    ? `No clients found matching "${inputValue}"`
+                    : "No clients available"
                 }
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-600">Validity (Days)</label>
+              <label className="text-sm font-medium text-slate-600">
+                Validity (Days)
+              </label>
               <input
                 type="number"
                 min={1}
@@ -471,18 +515,24 @@ export default function CreateQuotationPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-600">Discount (%)</label>
+              <label className="text-sm font-medium text-slate-600">
+                Discount (%)
+              </label>
               <input
                 type="number"
                 min={0}
                 value={discountPercent}
-                onChange={(e) => setDiscountPercent(Number(e.target.value || 0))}
+                onChange={(e) =>
+                  setDiscountPercent(Number(e.target.value || 0))
+                }
                 className="w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:bg-white"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-slate-600">Delivery (Days)</label>
+              <label className="text-sm font-medium text-slate-600">
+                Delivery (Days)
+              </label>
               <input
                 type="text"
                 value={deliveryDays}
@@ -502,7 +552,9 @@ export default function CreateQuotationPage() {
               </div>
               <div>
                 <h2 className="text-lg font-semibold">Selected Products</h2>
-                <p className="text-sm text-blue-100">{items.length} items selected</p>
+                <p className="text-sm text-blue-100">
+                  {items.length} items selected
+                </p>
               </div>
             </div>
             {items.length > 0 && (
@@ -520,8 +572,12 @@ export default function CreateQuotationPage() {
                   <Package className="h-12 w-12 opacity-60" />
                 </div>
                 <div>
-                  <p className="text-xl font-semibold text-slate-700">No products selected</p>
-                  <p className="text-sm mt-1">Add products to start building your quotation</p>
+                  <p className="text-xl font-semibold text-slate-700">
+                    No products selected
+                  </p>
+                  <p className="text-sm mt-1">
+                    Add products to start building your quotation
+                  </p>
                 </div>
                 <button
                   onClick={() => setShowDrawer(true)}
@@ -564,9 +620,14 @@ export default function CreateQuotationPage() {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {items.map((i) => (
-                      <tr key={i.productId} className="group hover:bg-blue-50/30 transition-all duration-200">
+                      <tr
+                        key={i.productId}
+                        className="group hover:bg-blue-50/30 transition-all duration-200"
+                      >
                         <td className="px-6 py-5 text-center">
-                          <span className="text-sm font-semibold text-slate-700">{i.serial ?? (items.indexOf(i) + 1)}</span>
+                          <span className="text-sm font-semibold text-slate-700">
+                            {i.serial ?? items.indexOf(i) + 1}
+                          </span>
                         </td>
                         <td className="px-6 py-5">
                           <div className="flex items-start gap-3">
@@ -574,7 +635,9 @@ export default function CreateQuotationPage() {
                               <Package className="h-4 w-4 text-blue-600" />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="font-semibold text-slate-800 text-sm">{i.name}</p>
+                              <p className="font-semibold text-slate-800 text-sm">
+                                {i.name}
+                              </p>
                               {/* editable description */}
                               <textarea
                                 value={i.description}
@@ -590,7 +653,9 @@ export default function CreateQuotationPage() {
                                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                                 placeholder="Add/modify description"
                               />
-                              <p className="text-xs text-slate-500 mt-1">Name: {i.name}</p>
+                              <p className="text-xs text-slate-500 mt-1">
+                                Name: {i.name}
+                              </p>
                             </div>
                           </div>
                         </td>
@@ -600,14 +665,29 @@ export default function CreateQuotationPage() {
                               onClick={() =>
                                 setItems((prev) =>
                                   prev.map((x) =>
-                                    x.productId === i.productId ? { ...x, quantity: Math.max(1, x.quantity - 1) } : x,
+                                    x.productId === i.productId
+                                      ? {
+                                          ...x,
+                                          quantity: Math.max(1, x.quantity - 1),
+                                        }
+                                      : x,
                                   ),
                                 )
                               }
                               className="rounded-lg border border-slate-300 p-1 text-slate-600 hover:bg-slate-100 hover:border-slate-400 transition-all"
                             >
-                              <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+                              <svg
+                                className="h-3 w-3"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M20 12H4"
+                                />
                               </svg>
                             </button>
                             <input
@@ -618,7 +698,13 @@ export default function CreateQuotationPage() {
                                 setItems((prev) =>
                                   prev.map((x) =>
                                     x.productId === i.productId
-                                      ? { ...x, quantity: Math.max(1, Number(e.target.value || 1)) }
+                                      ? {
+                                          ...x,
+                                          quantity: Math.max(
+                                            1,
+                                            Number(e.target.value || 1),
+                                          ),
+                                        }
                                       : x,
                                   ),
                                 )
@@ -629,14 +715,26 @@ export default function CreateQuotationPage() {
                               onClick={() =>
                                 setItems((prev) =>
                                   prev.map((x) =>
-                                    x.productId === i.productId ? { ...x, quantity: x.quantity + 1 } : x,
+                                    x.productId === i.productId
+                                      ? { ...x, quantity: x.quantity + 1 }
+                                      : x,
                                   ),
                                 )
                               }
                               className="rounded-lg border border-slate-300 p-1 text-slate-600 hover:bg-slate-100 hover:border-slate-400 transition-all"
                             >
-                              <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                              <svg
+                                className="h-3 w-3"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M12 4v16m8-8H4"
+                                />
                               </svg>
                             </button>
                           </div>
@@ -646,7 +744,11 @@ export default function CreateQuotationPage() {
                             value={i.unit}
                             onChange={(e) =>
                               setItems((prev) =>
-                                prev.map((x) => (x.productId === i.productId ? { ...x, unit: e.target.value } : x)),
+                                prev.map((x) =>
+                                  x.productId === i.productId
+                                    ? { ...x, unit: e.target.value }
+                                    : x,
+                                ),
                               )
                             }
                             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
@@ -669,7 +771,13 @@ export default function CreateQuotationPage() {
                                 setItems((prev) =>
                                   prev.map((x) =>
                                     x.productId === i.productId
-                                      ? { ...x, unitPrice: Math.max(0, Number(e.target.value || 0)) }
+                                      ? {
+                                          ...x,
+                                          unitPrice: Math.max(
+                                            0,
+                                            Number(e.target.value || 0),
+                                          ),
+                                        }
                                       : x,
                                   ),
                                 )
@@ -713,41 +821,66 @@ export default function CreateQuotationPage() {
                           <Package className="h-4 w-4 text-blue-600" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-slate-800 text-sm">{i.name}</p>
+                          <p className="font-semibold text-slate-800 text-sm">
+                            {i.name}
+                          </p>
                           <textarea
                             value={i.description}
                             onChange={(e) =>
                               setItems((prev) =>
                                 prev.map((x) =>
-                                  x.productId === i.productId ? { ...x, description: e.target.value } : x,
+                                  x.productId === i.productId
+                                    ? { ...x, description: e.target.value }
+                                    : x,
                                 ),
                               )
                             }
                             className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                             placeholder="Add/modify description"
                           />
-                          <p className="text-xs text-slate-500 mt-1">S/N: {i.serial ?? (items.indexOf(i) + 1)}</p>
-                          <p className="text-xs text-slate-500 mt-1">ID: {i.productId}</p>
+                          <p className="text-xs text-slate-500 mt-1">
+                            S/N: {i.serial ?? items.indexOf(i) + 1}
+                          </p>
+                          <p className="text-xs text-slate-500 mt-1">
+                            ID: {i.productId}
+                          </p>
                         </div>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <label className="text-xs font-medium text-slate-600 uppercase tracking-wider">Quantity</label>
+                        <label className="text-xs font-medium text-slate-600 uppercase tracking-wider">
+                          Quantity
+                        </label>
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() =>
                               setItems((prev) =>
                                 prev.map((x) =>
-                                  x.productId === i.productId ? { ...x, quantity: Math.max(1, x.quantity - 1) } : x,
+                                  x.productId === i.productId
+                                    ? {
+                                        ...x,
+                                        quantity: Math.max(1, x.quantity - 1),
+                                      }
+                                    : x,
                                 ),
                               )
                             }
                             className="rounded-lg border border-slate-300 p-2 text-slate-600 hover:bg-slate-100"
                           >
-                            <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+                            <svg
+                              className="h-3 w-3"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M20 12H4"
+                              />
                             </svg>
                           </button>
                           <input
@@ -758,7 +891,13 @@ export default function CreateQuotationPage() {
                               setItems((prev) =>
                                 prev.map((x) =>
                                   x.productId === i.productId
-                                    ? { ...x, quantity: Math.max(1, Number(e.target.value || 1)) }
+                                    ? {
+                                        ...x,
+                                        quantity: Math.max(
+                                          1,
+                                          Number(e.target.value || 1),
+                                        ),
+                                      }
                                     : x,
                                 ),
                               )
@@ -768,25 +907,45 @@ export default function CreateQuotationPage() {
                           <button
                             onClick={() =>
                               setItems((prev) =>
-                                prev.map((x) => (x.productId === i.productId ? { ...x, quantity: x.quantity + 1 } : x)),
+                                prev.map((x) =>
+                                  x.productId === i.productId
+                                    ? { ...x, quantity: x.quantity + 1 }
+                                    : x,
+                                ),
                               )
                             }
                             className="rounded-lg border border-slate-300 p-2 text-slate-600 hover:bg-slate-100"
                           >
-                            <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                            <svg
+                              className="h-3 w-3"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M12 4v16m8-8H4"
+                              />
                             </svg>
                           </button>
                         </div>
                       </div>
 
                       <div className="space-y-2">
-                        <label className="text-xs font-medium text-slate-600 uppercase tracking-wider">Unit</label>
+                        <label className="text-xs font-medium text-slate-600 uppercase tracking-wider">
+                          Unit
+                        </label>
                         <select
                           value={i.unit}
                           onChange={(e) =>
                             setItems((prev) =>
-                              prev.map((x) => (x.productId === i.productId ? { ...x, unit: e.target.value } : x)),
+                              prev.map((x) =>
+                                x.productId === i.productId
+                                  ? { ...x, unit: e.target.value }
+                                  : x,
+                              ),
                             )
                           }
                           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
@@ -811,7 +970,13 @@ export default function CreateQuotationPage() {
                             setItems((prev) =>
                               prev.map((x) =>
                                 x.productId === i.productId
-                                  ? { ...x, unitPrice: Math.max(0, Number(e.target.value || 0)) }
+                                  ? {
+                                      ...x,
+                                      unitPrice: Math.max(
+                                        0,
+                                        Number(e.target.value || 0),
+                                      ),
+                                    }
                                   : x,
                               ),
                             )
@@ -825,7 +990,9 @@ export default function CreateQuotationPage() {
                           Total Amount
                         </label>
                         <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
-                          <p className="text-lg font-bold text-slate-800">{pk(Math.round(i.quantity * i.unitPrice))}</p>
+                          <p className="text-lg font-bold text-slate-800">
+                            {pk(Math.round(i.quantity * i.unitPrice))}
+                          </p>
                           <p className="text-xs text-slate-500">
                             {i.quantity} × {pk(i.unitPrice)}
                           </p>
@@ -841,22 +1008,36 @@ export default function CreateQuotationPage() {
                   <div className="w-full max-w-md space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between text-slate-600">
-                        <span className="font-medium">Subtotal ({items.length} items)</span>
-                        <span className="text-lg font-semibold">{pk(subtotal)}</span>
+                        <span className="font-medium">
+                          Subtotal ({items.length} items)
+                        </span>
+                        <span className="text-lg font-semibold">
+                          {pk(subtotal)}
+                        </span>
                       </div>
                       {discountPercent > 0 && (
                         <div className="flex items-center justify-between text-slate-600">
-                          <span className="font-medium">Discount ({discountPercent}%)</span>
-                          <span className="text-lg font-semibold text-green-600">-{pk(discountAmount)}</span>
+                          <span className="font-medium">
+                            Discount ({discountPercent}%)
+                          </span>
+                          <span className="text-lg font-semibold text-green-600">
+                            -{pk(discountAmount)}
+                          </span>
                         </div>
                       )}
                     </div>
                     <div className="border-t border-slate-300 pt-4">
                       <div className="flex items-center justify-between">
-                        <span className="text-xl font-bold text-slate-800">Grand Total</span>
+                        <span className="text-xl font-bold text-slate-800">
+                          Grand Total
+                        </span>
                         <div className="text-right">
-                          <span className="text-2xl font-bold text-blue-600">{pk(grandTotal)}</span>
-                          <p className="text-xs text-slate-500 mt-1">PKR (Pakistani Rupees)</p>
+                          <span className="text-2xl font-bold text-blue-600">
+                            {pk(grandTotal)}
+                          </span>
+                          <p className="text-xs text-slate-500 mt-1">
+                            PKR (Pakistani Rupees)
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -870,9 +1051,9 @@ export default function CreateQuotationPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
           <button
             onClick={() => {
-              setItems([])
-              setBanner({ type: "info", text: "Cleared selected items." })
-              setTimeout(() => setBanner(null), 1200)
+              setItems([]);
+              setBanner({ type: "info", text: "Cleared selected items." });
+              setTimeout(() => setBanner(null), 1200);
             }}
             className="flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-6 py-3 font-medium text-slate-600 transition-all hover:bg-slate-50"
           >
@@ -896,8 +1077,19 @@ export default function CreateQuotationPage() {
                   fill="none"
                   viewBox="0 0 24 24"
                 >
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                  />
                 </svg>
                 Saving...
               </>
@@ -913,51 +1105,62 @@ export default function CreateQuotationPage() {
 
       {showDrawer && (
         <div className="fixed inset-0 z-50">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowDrawer(false)} />
-          <div className="absolute right-0 top-0 h-full w-full bg-white shadow-2xl sm:w-[600px] lg:w-[800px] overflow-hidden">
+          {/* Overlay */}
+          <div
+            className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"
+            onClick={() => setShowDrawer(false)}
+          />
+
+          {/* Drawer */}
+          <div className="absolute right-0 top-0 h-full w-full bg-white shadow-2xl sm:w-[620px] lg:w-[820px] border-l border-slate-200">
             <div className="flex h-full flex-col">
-              {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 text-white">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-lg bg-white/20 p-2 backdrop-blur-sm">
-                    <Package className="h-5 w-5" />
-                  </div>
+              {/* Header */}
+              <div className="px-8 py-6 border-b border-slate-200 bg-white">
+                <div className="flex items-start justify-between">
                   <div>
-                    <h3 className="text-lg font-semibold">Available Products</h3>
-                    <p className="text-sm text-blue-100">{filtered.length} products available</p>
+                    <h3 className="text-xl font-semibold text-slate-900">
+                      Available Products
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-500">
+                      {filtered.length} products available
+                    </p>
                   </div>
+
+                  <button
+                    onClick={() => setShowDrawer(false)}
+                    className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 transition"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
                 </div>
-                <button
-                  onClick={() => setShowDrawer(false)}
-                  className="rounded-lg p-2 transition-colors hover:bg-white/10"
-                >
-                  <X className="h-5 w-5" />
-                </button>
               </div>
 
-              {/* Drawer Controls */}
-              <div className="border-b bg-slate-50 p-6">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+              {/* Controls */}
+              <div className="px-8 py-5 border-b border-slate-100 bg-slate-50/60">
+                <div className="flex flex-col gap-4 md:flex-row md:items-center">
+                  {/* Search */}
                   <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
                       placeholder="Search products..."
                       value={search}
                       onChange={(e) => {
-                        setSearch(e.target.value)
-                        setPage(1)
+                        setSearch(e.target.value);
+                        setPage(1);
                       }}
-                      className="w-full rounded-lg border border-slate-300 bg-white pl-10 pr-4 py-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none transition"
                     />
                   </div>
+
+                  {/* Category Filter */}
                   <select
                     value={categoryFilter}
                     onChange={(e) => {
-                      setCategoryFilter(e.target.value)
-                      setPage(1)
+                      setCategoryFilter(e.target.value);
+                      setPage(1);
                     }}
-                    className="rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 lg:w-48"
+                    className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none md:w-52"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>
@@ -968,78 +1171,95 @@ export default function CreateQuotationPage() {
                 </div>
               </div>
 
-              {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6">
+              {/* Content */}
+              <div className="flex-1 overflow-y-auto px-8 py-6">
                 {isLoading ? (
                   <div className="flex h-64 items-center justify-center">
-                    <div className="text-center">
-                      <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
-                      <p className="mt-4 text-slate-600">Loading products...</p>
-                    </div>
+                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-300 border-t-blue-600" />
                   </div>
                 ) : loadError ? (
-                  <div className="flex h-64 items-center justify-center">
-                    <div className="text-center text-red-600">
-                      <p className="font-medium">Error loading products</p>
-                      <p className="text-sm">{loadError}</p>
+                  <div className="flex h-64 items-center justify-center text-center">
+                    <div>
+                      <p className="font-medium text-red-600">
+                        Error loading products
+                      </p>
+                      <p className="text-sm text-slate-500">{loadError}</p>
                     </div>
                   </div>
                 ) : pageSlice.length === 0 ? (
-                  <div className="flex h-64 items-center justify-center">
-                    <div className="text-center text-slate-500">
-                      <Package className="mx-auto h-12 w-12 opacity-50" />
+                  <div className="flex h-64 items-center justify-center text-center text-slate-500">
+                    <div>
+                      <Package className="mx-auto h-12 w-12 opacity-40" />
                       <p className="mt-4 font-medium">No products found</p>
-                      <p className="text-sm">Try adjusting your search or filters</p>
+                      <p className="text-sm">
+                        Adjust filters or search keyword
+                      </p>
                     </div>
                   </div>
                 ) : (
-                  <div className="grid gap-4">
+                  <div className="space-y-4">
                     {pageSlice.map((p) => (
                       <div
                         key={p.id}
-                        className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md hover:border-blue-200"
+                        className="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-blue-300 hover:shadow-sm"
                       >
-                        <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-start justify-between gap-6">
+                          {/* Left */}
                           <div className="min-w-0 flex-1">
-                            <h4 className="font-semibold text-slate-800 text-balance">{p.name}</h4>
-                            <p className="mt-2 text-sm text-slate-600 text-pretty">
-                              {p.description?.trim() || "No description available"}
+                            <h4 className="text-base font-semibold text-slate-900">
+                              {p.name}
+                            </h4>
+
+                            <p className="mt-2 text-sm text-slate-600 line-clamp-2">
+                              {p.description?.trim() ||
+                                "No description available"}
                             </p>
-                            <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                              <span className="rounded-full bg-slate-100 px-2 py-1 text-slate-600">
+
+                            <div className="mt-4 flex flex-wrap gap-2 text-xs">
+                              <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-600">
                                 {p.category || "Uncategorized"}
                               </span>
-                              <span className="rounded-full bg-slate-100 px-2 py-1 text-slate-600">
+
+                              <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-600">
                                 {p.supplier || "Unknown supplier"}
                               </span>
+
                               <span
-                                className={`rounded-full px-2 py-1 ${
-                                  p.inStock ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"
+                                className={`rounded-full px-3 py-1 font-medium ${
+                                  p.inStock
+                                    ? "bg-emerald-50 text-emerald-700"
+                                    : "bg-red-50 text-red-600"
                                 }`}
                               >
-                                {p.inStock ? "In stock" : "Out of stock"}
+                                {p.inStock ? "In Stock" : "Out of Stock"}
                               </span>
                             </div>
                           </div>
-                          <div className="text-right">
-                            <p className="text-sm text-slate-500">Price</p>
-                            <p className="text-lg font-bold text-blue-600">{pk(Math.round(p.price || 0))}</p>
+
+                          {/* Right */}
+                          <div className="text-right shrink-0">
+                            <p className="text-xs uppercase tracking-wide text-slate-400">
+                              Price
+                            </p>
+                            <p className="mt-1 text-lg font-semibold text-slate-900">
+                              {pk(Math.round(p.price || 0))}
+                            </p>
                           </div>
                         </div>
 
-                        <div className="mt-4 flex gap-2">
+                        {/* Actions */}
+                        <div className="mt-6 flex gap-3">
                           <button
                             onClick={() => handleAddProduct(p)}
-                            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-all hover:bg-blue-700"
+                            className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
                           >
-                            <Plus className="h-4 w-4" />
                             Add to Quote
                           </button>
+
                           <button
                             onClick={() => setViewProduct(p)}
-                            className="flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium transition-all hover:bg-slate-50"
+                            className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
                           >
-                            <Eye className="h-4 w-4" />
                             View Details
                           </button>
                         </div>
@@ -1049,23 +1269,25 @@ export default function CreateQuotationPage() {
                 )}
               </div>
 
-              {/* Drawer Pagination */}
-              <div className="flex items-center justify-between border-t bg-slate-50 px-6 py-4">
-                <p className="text-sm text-slate-600">
-                  Page {page} of {pageCount} • {filtered.length} total items
+              {/* Pagination */}
+              <div className="flex items-center justify-between border-t border-slate-200 bg-white px-8 py-4">
+                <p className="text-sm text-slate-500">
+                  Page {page} of {pageCount} • {filtered.length} items
                 </p>
+
                 <div className="flex gap-2">
                   <button
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={page <= 1}
-                    className="rounded-lg border border-slate-300 p-2 transition-colors hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="rounded-lg border border-slate-200 p-2 hover:bg-slate-100 disabled:opacity-40"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
+
                   <button
                     onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
                     disabled={page >= pageCount}
-                    className="rounded-lg border border-slate-300 p-2 transition-colors hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="rounded-lg border border-slate-200 p-2 hover:bg-slate-100 disabled:opacity-40"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -1097,16 +1319,36 @@ export default function CreateQuotationPage() {
             <div className="p-6 space-y-6">
               <div className="grid gap-4">
                 <DetailRow label="Name" value={viewProduct.name} />
-                <DetailRow label="Category" value={viewProduct.category || "—"} />
-                <DetailRow label="Supplier" value={viewProduct.supplier || "—"} />
-                <DetailRow label="Location" value={viewProduct.location || "—"} />
-                <DetailRow label="Condition" value={viewProduct.condition || "—"} />
-                <DetailRow label="Stock Status" value={viewProduct.inStock ? "✓ In Stock" : "✗ Out of Stock"} />
-                <DetailRow label="Price" value={pk(Math.round(viewProduct.price || 0))} />
+                <DetailRow
+                  label="Category"
+                  value={viewProduct.category || "—"}
+                />
+                <DetailRow
+                  label="Supplier"
+                  value={viewProduct.supplier || "—"}
+                />
+                <DetailRow
+                  label="Location"
+                  value={viewProduct.location || "—"}
+                />
+                <DetailRow
+                  label="Condition"
+                  value={viewProduct.condition || "—"}
+                />
+                <DetailRow
+                  label="Stock Status"
+                  value={viewProduct.inStock ? "✓ In Stock" : "✗ Out of Stock"}
+                />
+                <DetailRow
+                  label="Price"
+                  value={pk(Math.round(viewProduct.price || 0))}
+                />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-2">Description</label>
+                <label className="block text-sm font-medium text-slate-600 mb-2">
+                  Description
+                </label>
                 <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800 min-h-[80px]">
                   {viewProduct.description || "No description available"}
                 </div>
@@ -1122,8 +1364,8 @@ export default function CreateQuotationPage() {
               </button>
               <button
                 onClick={() => {
-                  handleAddProduct(viewProduct)
-                  setViewProduct(null)
+                  handleAddProduct(viewProduct);
+                  setViewProduct(null);
                 }}
                 className="rounded-lg bg-blue-600 px-6 py-2 font-medium text-white transition-colors hover:bg-blue-700"
               >
@@ -1134,7 +1376,7 @@ export default function CreateQuotationPage() {
         </div>
       )}
     </div>
-  )
+  );
 }
 
 function DetailRow({ label, value }: { label: string; value: string }) {
@@ -1143,5 +1385,5 @@ function DetailRow({ label, value }: { label: string; value: string }) {
       <dt className="text-sm font-medium text-slate-600">{label}</dt>
       <dd className="col-span-2 text-sm text-slate-800 font-medium">{value}</dd>
     </div>
-  )
+  );
 }

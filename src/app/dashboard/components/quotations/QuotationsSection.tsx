@@ -11,17 +11,18 @@ interface Quotation {
   grandTotal: number;
   status: string;
   createdAt: string;
-  
 }
 type TimeFilterType = "all" | "today" | "week" | "month";
 
 interface QuotationsSectionProps {
   quotations: Quotation[];
   loading: boolean;
-  
 }
 
-export function QuotationsSection({ quotations, loading }: QuotationsSectionProps) {
+export function QuotationsSection({
+  quotations,
+  loading,
+}: QuotationsSectionProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [timeFilter, setTimeFilter] = useState<TimeFilterType>("all");
 
@@ -49,61 +50,62 @@ export function QuotationsSection({ quotations, loading }: QuotationsSectionProp
   });
 
   return (
-    <section className="bg-blue-100 rounded-xl border border-slate-200 shadow-sm">
+    <section className="bg-white rounded-2xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-blue-50">
+      <div className="flex items-center justify-between px-6 py-5">
+        <div className="flex items-center gap-4">
+          <div className="w-11 h-11 flex items-center justify-center rounded-xl bg-blue-50">
             <FileText size={18} className="text-blue-600" />
           </div>
 
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-lg font-semibold text-slate-900">
               Recent Quotations
             </h2>
-            <p className="text-xs text-slate-500">
-              {quotations.length} total
+            <p className="text-sm text-slate-500">
+              {quotations.length} total quotations
             </p>
           </div>
         </div>
 
         <Link
           href="/dashboard/quotations/all-quotations"
-          className="text-sm font-medium text-blue-600 hover:text-blue-700 flex items-center gap-1"
+          className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 transition"
         >
-          View all <ArrowUpRight size={14} />
+          View all
+          <ArrowUpRight size={14} />
         </Link>
       </div>
 
       {/* Controls */}
-      <div className="flex items-center gap-3 px-6 py-3 border-b bg-slate-50">
+      <div className="px-6 pb-5 flex flex-col md:flex-row md:items-center gap-3 border-t border-slate-100 pt-4">
         <div className="relative flex-1">
           <Search
-            size={14}
+            size={15}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
           />
           <input
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by quote # or client..."
-            className="w-full h-9 pl-9 pr-3 text-sm border border-slate-200 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="w-full h-10 pl-9 pr-3 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
           />
         </div>
 
         <select
           value={timeFilter}
           onChange={(e) => setTimeFilter(e.target.value as TimeFilterType)}
-          className="h-9 px-3 text-sm border border-slate-200 rounded-md bg-white focus:ring-2 focus:ring-blue-500"
+          className="h-10 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-2 focus:ring-blue-500 transition"
         >
-          <option value="all">All</option>
+          <option value="all">All time</option>
           <option value="today">Today</option>
-          <option value="week">7 days</option>
-          <option value="month">30 days</option>
+          <option value="week">Last 7 days</option>
+          <option value="month">Last 30 days</option>
         </select>
       </div>
 
       {/* List */}
-      <div className="divide-y">
+      <div className="border-t border-slate-100">
         {loading ? (
           <div className="p-6 space-y-4">
             {Array.from({ length: 4 }).map((_, i) => (
@@ -111,7 +113,7 @@ export function QuotationsSection({ quotations, loading }: QuotationsSectionProp
             ))}
           </div>
         ) : filteredQuotations.length === 0 ? (
-          <div className="p-6">
+          <div className="p-10">
             <EmptyState
               icon={FileText}
               title="No quotations found"
@@ -121,14 +123,16 @@ export function QuotationsSection({ quotations, loading }: QuotationsSectionProp
             />
           </div>
         ) : (
-          filteredQuotations.slice(0, 6).map((q) => (
-            <div
-              key={q.quoteNo}
-              className="hover:bg-slate-50 transition"
-            >
-              <QuotationCard {...q} />
-            </div>
-          ))
+          <div className="divide-y divide-slate-100">
+            {filteredQuotations.slice(0, 6).map((q) => (
+              <div
+                key={q.quoteNo}
+                className="px-6 py-4 hover:bg-slate-50 transition-colors duration-200"
+              >
+                <QuotationCard {...q} />
+              </div>
+            ))}
+          </div>
         )}
       </div>
     </section>
