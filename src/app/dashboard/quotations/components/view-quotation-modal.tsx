@@ -149,7 +149,7 @@ export default function ViewQuotationModal({
 }
 
 /* Reusable Info Card */
-function InfoCard({ label, value }: { label: string; value: any }) {
+function InfoCard({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm hover:shadow-md transition-shadow">
       <p className="text-xs text-gray-500 mb-1">{label}</p>
