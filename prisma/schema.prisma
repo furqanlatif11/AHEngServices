@@ -28,8 +28,8 @@ model Product {
   condition           String?
   location            String?
   supplier            String?
-  stockQuantity       Int                   @default(0)
   productCode         String?               @unique
+  stockQuantity       Int                   @default(0)
   unit                String                @default("Nos")
   DeliveryChallanItem DeliveryChallanItem[]
   quotationItems      QuotationItem[]
@@ -94,6 +94,91 @@ model Client {
   DeliveryChallan   DeliveryChallan[]
   purchaseOrders    PurchaseOrder[]
   quotations        Quotation[]
+}
+
+model Employee {
+  id                    String             @id @default(cuid())
+  employeeId            String             @unique
+  firstName             String
+  lastName              String
+  email                 String?            @unique
+  phone                 String?
+  cnic                  String?            @unique
+  address               String?
+  city                  String?
+  country               String             @default("Pakistan")
+  designation           String?
+  departmentId          String?
+  employmentType        String?
+  joiningDate           DateTime?
+  salary                Float?
+  bankName              String?
+  bankAccount           String?
+  emergencyContactName  String?
+  emergencyContactPhone String?
+  status                String             @default("active")
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  attendances           Attendance[]
+  department            Department?        @relation(fields: [departmentId], references: [id])
+  documents             EmployeeDocument[]
+  leaves                LeaveRequest[]
+  payrolls              Payroll[]
+}
+
+model EmployeeDocument {
+  id         String   @id @default(cuid())
+  employeeId String
+  name       String
+  type       String
+  fileUrl    String
+  uploadedAt DateTime @default(now())
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
+model Attendance {
+  id         String    @id @default(cuid())
+  employeeId String
+  date       DateTime
+  checkIn    DateTime?
+  checkOut   DateTime?
+  status     String
+  employee   Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, date])
+}
+
+model Payroll {
+  id          String    @id @default(cuid())
+  employeeId  String
+  month       Int
+  year        Int
+  basicSalary Float
+  bonus       Float?
+  deductions  Float?
+  netSalary   Float
+  paidDate    DateTime?
+  status      String    @default("pending")
+  employee    Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, month, year])
+}
+
+model LeaveRequest {
+  id         String   @id @default(cuid())
+  employeeId String
+  startDate  DateTime
+  endDate    DateTime
+  reason     String?
+  status     String   @default("pending")
+  createdAt  DateTime @default(now())
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
+model Department {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  employees Employee[]
 }
 
 model Setting {
@@ -204,7 +289,7 @@ model DeliveryChallanItem {
   productId         String
   quantity          Int?
   unit              String          @default("Nos")
-  unitPrice         Float?          
+  unitPrice         Float?
   totalPrice        Float?
   description       String?
   itemCondition     String?         @default("New")
@@ -226,15 +311,15 @@ model DeliveryChallanItem {
 
 enum PurchaseOrderStatus {
   PENDING
-  APPROVED
-  REJECTED
-  COMPLETED
   CONFIRMED
   IN_PROGRESS
   READY_FOR_DISPATCH
   DISPATCHED
   DELIVERED
+  COMPLETED
   CANCELLED
+  APPROVED
+  REJECTED
 }
 
 enum PaymentTerm {
