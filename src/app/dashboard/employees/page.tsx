@@ -9,6 +9,10 @@ import Link from "next/link";
 
 type StatusFilter = "all" | "active" | "inactive" | "on-leave" | "terminated";
 
+interface EmployeeWithPayroll extends Employee {
+  payrolls?: Array<{ status: string }>
+}
+
 const STATUS_CONFIG: Record<string, { label: string; bg: string; color: string; dot: string }> = {
   active:     { label: "Active",     bg: "bg-emerald-50", color: "text-emerald-700", dot: "bg-emerald-500" },
   inactive:   { label: "Inactive",   bg: "bg-gray-100",   color: "text-gray-500",    dot: "bg-gray-400"    },
@@ -36,14 +40,18 @@ export default function EmployeesPage() {
     setLoading(true);
     try {
       const res = await fetch("/api/employees");
-      const data = await res.json();
-      setEmployees(data);
+      const data: unknown[] = await res.json();
+      setEmployees(data as Employee[]);
       setStats({
         total: data.length,
-        active: data.filter((e: any) => e.status === "active").length,
-        payrollPending: data.filter((e: any) =>
-          e.payrolls?.some((p: any) => p.status === "pending")
-        ).length,
+        active: data.filter((e: unknown) => {
+          const emp = e as EmployeeWithPayroll;
+          return emp.status === "active";
+        }).length,
+        payrollPending: data.filter((e: unknown) => {
+          const emp = e as EmployeeWithPayroll;
+          return emp.payrolls?.some((p: { status: string }) => p.status === "pending");
+        }).length,
       });
     } finally {
       setLoading(false);
@@ -156,7 +164,7 @@ export default function EmployeesPage() {
         {(search || statusFilter !== "all") && (
           <div className="px-4 py-2 bg-gray-50 border-b border-gray-100 text-xs text-gray-500">
             Showing <span className="font-semibold text-gray-700">{filtered.length}</span> of {employees.length} employees
-            {search && <> matching <span className="font-semibold text-gray-700">"{search}"</span></>}
+            {search && <> matching <span className="font-semibold text-gray-700">&quot;{search}&quot;</span></>}
           </div>
         )}
 

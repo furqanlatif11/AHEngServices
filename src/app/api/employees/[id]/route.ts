@@ -1,6 +1,36 @@
 // app/api/employees/[id]/route.ts
 import { NextRequest, NextResponse } from "next/server"
+import { Prisma } from "@prisma/client"
 import { prisma } from "@/lib/prisma"
+
+// ── Types ─────────────────────────────────────────────────────────────────
+interface EmployeePatchRequest {
+  firstName?: string
+  lastName?: string
+  email?: string | null
+  phone?: string | null
+  cnic?: string | null
+  address?: string
+  city?: string
+  country?: string
+  designation?: string
+  departmentId?: string
+  employmentType?: string
+  joiningDate?: string | Date
+  salary?: number | null
+  bankName?: string
+  bankAccount?: string | null
+  emergencyContactName?: string
+  emergencyContactPhone?: string
+  status?: string
+}
+
+interface PrismaError extends Error {
+  code?: string
+  meta?: {
+    target?: string[]
+  }
+}
 
 // ── Field whitelist for PATCH ──────────────────────────────────────────────
 // employeeId is intentionally excluded — immutable after creation.
@@ -80,17 +110,24 @@ export async function PATCH(
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
   }
 
-  let body: any
+  let body: unknown
   try {
     body = await req.json()
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 })
   }
 
+  // Type guard for request body
+  if (typeof body !== "object" || body === null) {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 })
+  }
+
+  const requestBody = body as Record<string, unknown>
+
   // Only keep fields that are explicitly allowed to be patched
-  const safeData: Record<string, any> = {}
+  const safeData: Record<string, unknown> = {}
   for (const key of PATCHABLE_FIELDS) {
-    if (body[key] !== undefined) safeData[key] = body[key]
+    if (requestBody[key] !== undefined) safeData[key] = requestBody[key]
   }
 
   if (Object.keys(safeData).length === 0) {
@@ -98,18 +135,24 @@ export async function PATCH(
   }
 
   // Coerce types
-  if (safeData.joiningDate) safeData.joiningDate = new Date(safeData.joiningDate)
-  if (safeData.salary !== undefined) safeData.salary = Number(safeData.salary) || null
+  if (safeData.joiningDate && typeof safeData.joiningDate === "string") {
+    safeData.joiningDate = new Date(safeData.joiningDate)
+  }
+  if (safeData.salary !== undefined && safeData.salary !== null) {
+    safeData.salary = Number(safeData.salary) || null
+  }
 
   // Blank strings → null for optional unique fields
   for (const field of ["email", "cnic", "phone", "bankAccount"] as const) {
     if (safeData[field] === "") safeData[field] = null
   }
 
+  const updateData = safeData as Prisma.EmployeeUpdateInput
+
   try {
     const updated = await prisma.employee.update({
       where: { id: params.id },
-      data:  safeData,
+      data:  updateData,
       select: {
         id: true, employeeId: true, firstName: true, lastName: true,
         designation: true, status: true, salary: true, updatedAt: true,
@@ -117,12 +160,14 @@ export async function PATCH(
     })
 
     return NextResponse.json(updated)
-  } catch (err: any) {
-    if (err.code === "P2025") {
+  } catch (err: unknown) {
+    const prismaErr = err as PrismaError
+    
+    if (prismaErr.code === "P2025") {
       return NextResponse.json({ error: "Employee not found" }, { status: 404 })
     }
-    if (err.code === "P2002") {
-      const field = err.meta?.target?.[0] ?? "field"
+    if (prismaErr.code === "P2002") {
+      const field = prismaErr.meta?.target?.[0] ?? "field"
       const friendly: Record<string, string> = {
         email: "Email is already in use",
         cnic:  "CNIC is already registered",
