@@ -28,6 +28,8 @@ const menuItems = [
       { name: "Dashboard", href: ["/dashboard"], icon: LayoutDashboard },
       { name: "Products", href: ["/dashboard/products"], icon: Package },
       { name: "Clients", href: ["/dashboard/clients"], icon: User },
+      { name: "Employees", href: ["/dashboard/employees"], icon: User },
+
     ],
   },
   {
