@@ -4,26 +4,26 @@ import { Prisma } from "@prisma/client"
 import { prisma } from "@/lib/prisma"
 
 // ── Types ─────────────────────────────────────────────────────────────────
-interface EmployeePatchRequest {
-  firstName?: string
-  lastName?: string
-  email?: string | null
-  phone?: string | null
-  cnic?: string | null
-  address?: string
-  city?: string
-  country?: string
-  designation?: string
-  departmentId?: string
-  employmentType?: string
-  joiningDate?: string | Date
-  salary?: number | null
-  bankName?: string
-  bankAccount?: string | null
-  emergencyContactName?: string
-  emergencyContactPhone?: string
-  status?: string
-}
+// interface EmployeePatchRequest {
+//   firstName?: string
+//   lastName?: string
+//   email?: string | null
+//   phone?: string | null
+//   cnic?: string | null
+//   address?: string
+//   city?: string
+//   country?: string
+//   designation?: string
+//   departmentId?: string
+//   employmentType?: string
+//   joiningDate?: string | Date
+//   salary?: number | null
+//   bankName?: string
+//   bankAccount?: string | null
+//   emergencyContactName?: string
+//   emergencyContactPhone?: string
+//   status?: string
+// }
 
 interface PrismaError extends Error {
   code?: string
