@@ -143,6 +143,7 @@ model Attendance {
   checkIn    DateTime?
   checkOut   DateTime?
   status     String
+  notes      String?
   employee   Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
 
   @@unique([employeeId, date])
