@@ -48,15 +48,16 @@ const PATCHABLE_FIELDS = new Set([
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  if (!params.id) {
+  const { id } = await params
+  if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
   }
 
   try {
     const employee = await prisma.employee.findUnique({
-      where: { id: params.id },
+      where: { id },
       select: {
         id:                    true,
         employeeId:            true,
@@ -104,9 +105,10 @@ export async function GET(
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  if (!params.id) {
+  const { id } = await params
+  if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
   }
 
@@ -151,7 +153,7 @@ export async function PATCH(
 
   try {
     const updated = await prisma.employee.update({
-      where: { id: params.id },
+      where: { id },
       data:  updateData,
       select: {
         id: true, employeeId: true, firstName: true, lastName: true,
