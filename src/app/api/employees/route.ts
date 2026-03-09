@@ -14,10 +14,11 @@ export async function GET() {
       orderBy: { createdAt: "desc" },
     });
     return NextResponse.json(employees);
-  } catch (error) {
-    console.error(error);
+  } catch (error: unknown) {
+    const err = error as Error;
+    console.error("[GET /api/employees]", err.message, err.stack);
     return NextResponse.json(
-      { error: "Failed to fetch employees" },
+      { error: "Failed to fetch employees", details: err.message },
       { status: 500 },
     );
   }
@@ -52,10 +53,11 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json(employee);
-  } catch (error) {
-    console.error(error);
+  } catch (error: unknown) {
+    const err = error as Error;
+    console.error("[POST /api/employees]", err.message, err.stack);
     return NextResponse.json(
-      { error: "Failed to create employee" },
+      { error: "Failed to create employee", details: err.message },
       { status: 500 },
     );
   }

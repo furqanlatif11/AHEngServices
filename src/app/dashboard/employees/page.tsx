@@ -40,7 +40,20 @@ export default function EmployeesPage() {
     setLoading(true);
     try {
       const res = await fetch("/api/employees");
-      const data: unknown[] = await res.json();
+      if (!res.ok) {
+        console.error("Failed to fetch employees:", res.status);
+        setEmployees([]);
+        return;
+      }
+      const data: unknown = await res.json();
+      
+      // Validate that data is actually an array
+      if (!Array.isArray(data)) {
+        console.error("API returned invalid data format:", data);
+        setEmployees([]);
+        return;
+      }
+      
       setEmployees(data as Employee[]);
       setStats({
         total: data.length,
@@ -53,6 +66,9 @@ export default function EmployeesPage() {
           return emp.payrolls?.some((p: { status: string }) => p.status === "pending");
         }).length,
       });
+    } catch (err) {
+      console.error("Error loading employees:", err);
+      setEmployees([]);
     } finally {
       setLoading(false);
     }
