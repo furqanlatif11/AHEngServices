@@ -185,7 +185,7 @@ export default function CreateEmployee() {
   }
 
   // ── Progress ───────────────────────────────────────────────────────────
-  const progress = ((step - 1) / (STEPS.length - 1)) * 100;
+  // const progress = ((step - 1) / (STEPS.length - 1)) * 100;
 
   return (
     <div className="min-h-screen bg-gray-50 p-6">

@@ -113,7 +113,6 @@ export default function PayrollModal({
   const absentDays = attendanceSummary?.absent ?? 0
   const halfdayDays = attendanceSummary?.halfday ?? 0
   const presentDays = attendanceSummary?.present ?? 0
-  const totalMarkedDays = attendanceSummary?.totalDays ?? 0
 
   // Absence deduction: each absent = full rate, each halfday = half rate
   const absenceDeduction = absentDays * perAbsentDeduction + halfdayDays * (perAbsentDeduction / 2)
@@ -134,7 +133,7 @@ export default function PayrollModal({
       )
       if (res.ok) setAttendanceSummary(await res.json())
       else setAttendanceSummary(null)
-    } catch (e) { setAttendanceSummary(null) }
+    } catch { setAttendanceSummary(null) }
     finally { setLoadingAttendance(false) }
   }
 
@@ -143,7 +142,7 @@ export default function PayrollModal({
     try {
       const res = await fetch(`/api/payroll?employeeId=${employee.id}`)
       if (res.ok) setHistory(await res.json())
-    } catch (e) {} finally { setLoadingHistory(false) }
+    } catch { } finally { setLoadingHistory(false) }
   }
 
   async function generatePayroll() {
@@ -177,7 +176,7 @@ export default function PayrollModal({
         }),
       })
       if (res.ok) setShowSlip(true)
-    } catch (e) {} finally { setSaving(false) }
+    } catch { } finally { setSaving(false) }
   }
 
   async function markAsPaid(id: string) {

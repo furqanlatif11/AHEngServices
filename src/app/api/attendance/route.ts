@@ -2,6 +2,33 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 
+// ── Types ──────────────────────────────────────────────────────────────────
+
+interface AttendanceRecord {
+  employeeId: string
+  date: string
+  status: string
+  notes?: string | null
+}
+
+interface PostRequestBody {
+  records: AttendanceRecord[]
+}
+
+interface FormattedAttendanceRecord {
+  id: string
+  employeeId: string
+  date: string
+  status: string
+  notes: string | null
+  employee: {
+    firstName: string
+    lastName: string
+    employeeId: string
+    designation: string | null
+  }
+}
+
 // ── Helpers ────────────────────────────────────────────────────────────────
 
 /** Parse YYYY-MM-DD as UTC midnight — avoids timezone drift from new Date(str) */
@@ -25,7 +52,7 @@ const EMPLOYEE_SELECT = {
   designation: true,
 } as const
 
-const formatRecord = (r: any) => ({
+const formatRecord = (r: Omit<FormattedAttendanceRecord, 'date'> & { date: Date }): FormattedAttendanceRecord => ({
   ...r,
   date: r.date.toISOString().split("T")[0],
 })
@@ -89,14 +116,19 @@ export async function GET(req: NextRequest) {
 // ── POST ───────────────────────────────────────────────────────────────────
 
 export async function POST(req: NextRequest) {
-  let body: any
+  let body: unknown
   try {
     body = await req.json()
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 })
   }
 
-  const { records } = body
+  // Type guard for request body
+  if (typeof body !== "object" || body === null || !("records" in body)) {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 })
+  }
+
+  const { records } = body as PostRequestBody
 
   if (!Array.isArray(records) || records.length === 0) {
     return NextResponse.json({ error: "records must be a non-empty array" }, { status: 400 })
@@ -118,7 +150,7 @@ export async function POST(req: NextRequest) {
   // Build all upsert operations and run inside a single transaction.
   // This is a single round-trip to the DB instead of N sequential awaits —
   // critical for large teams (e.g. 50 employees = 50x faster than the old loop).
-  const ops = records.map((r: any) => {
+  const ops = records.map((r: AttendanceRecord) => {
     const date  = parseLocalDate(r.date)
     const notes = r.notes ?? null
 
