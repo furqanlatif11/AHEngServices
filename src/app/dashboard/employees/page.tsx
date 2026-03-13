@@ -1,6 +1,5 @@
 "use client";
 
-// eslint-disable-next-line react-hooks/exhaustive-deps is not needed — loadEmployees
 // is defined inside the component but never changes identity, so the empty dep
 // array is intentional and safe.
 import { useEffect, useState, useCallback } from "react";
