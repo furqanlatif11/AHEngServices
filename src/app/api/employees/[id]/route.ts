@@ -101,6 +101,41 @@ export async function GET(
   }
 }
 
+export async function DELETE(
+  _req: NextRequest,
+  { params }: { params: { id: string } },
+) {
+  const { id } = params;
+ 
+  if (!id) {
+    return NextResponse.json({ error: "Employee ID is required" }, { status: 400 });
+  }
+ 
+  try {
+    await prisma.employee.delete({
+      where: { id },
+    });
+ 
+    return NextResponse.json({ success: true }, { status: 200 });
+ 
+  } catch (error) {
+    // Employee not found
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2025"
+    ) {
+      return NextResponse.json({ error: "Employee not found" }, { status: 404 });
+    }
+ 
+    console.error("[DELETE /api/employees/:id]", error);
+    return NextResponse.json(
+      { error: "Failed to delete employee" },
+      { status: 500 },
+    );
+  }
+}
+ 
+
 // ── PATCH /api/employees/[id] ──────────────────────────────────────────────
 
 export async function PATCH(
