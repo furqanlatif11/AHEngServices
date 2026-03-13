@@ -109,7 +109,7 @@ export default function DepartmentSelect({
       {justCreated && (
         <div className="flex items-center gap-1.5 text-xs text-emerald-600 font-medium px-1">
           <Check className="w-3.5 h-3.5" />
-          "{justCreated}" created and selected
+          &quot;{justCreated}&quot; created and selected
         </div>
       )}
 
