@@ -1,16 +1,15 @@
-// app/api/employees/[id]/route.ts
+// src/app/api/employees/[id]/route.ts
 import { NextRequest, NextResponse } from "next/server"
 import { Prisma } from "@prisma/client"
 import { prisma } from "@/lib/prisma"
 
+// ── Prisma error type ──────────────────────────────────────────────────────
 interface PrismaError extends Error {
   code?: string
   meta?: { target?: string[] }
 }
 
-// ── Field whitelist for PATCH ──────────────────────────────────────────────
-// employeeId is intentionally excluded — immutable after creation.
-// id, createdAt, updatedAt are always excluded.
+// ── Fields allowed for PATCH ───────────────────────────────────────────────
 const PATCHABLE_FIELDS = new Set([
   "firstName", "lastName", "email", "phone", "cnic",
   "address", "city", "country", "designation", "departmentId",
@@ -21,10 +20,9 @@ const PATCHABLE_FIELDS = new Set([
 // ── GET /api/employees/[id] ────────────────────────────────────────────────
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { id: string } },
+  context: { params: Record<string, string> }
 ) {
-  const { id } = params
-
+  const { id } = context.params
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
   }
@@ -33,30 +31,28 @@ export async function GET(
     const employee = await prisma.employee.findUnique({
       where: { id },
       select: {
-        id:                    true,
-        employeeId:            true,
-        firstName:             true,
-        lastName:              true,
-        email:                 true,
-        phone:                 true,
-        cnic:                  true,
-        address:               true,
-        city:                  true,
-        country:               true,
-        designation:           true,
-        employmentType:        true,
-        joiningDate:           true,
-        salary:                true,
-        bankName:              true,
-        bankAccount:           true,
-        emergencyContactName:  true,
+        id: true,
+        employeeId: true,
+        firstName: true,
+        lastName: true,
+        email: true,
+        phone: true,
+        cnic: true,
+        address: true,
+        city: true,
+        country: true,
+        designation: true,
+        employmentType: true,
+        joiningDate: true,
+        salary: true,
+        bankName: true,
+        bankAccount: true,
+        emergencyContactName: true,
         emergencyContactPhone: true,
-        status:                true,
-        createdAt:             true,
-        departmentId:          true,
-        department: {
-          select: { id: true, name: true },
-        },
+        status: true,
+        createdAt: true,
+        departmentId: true,
+        department: { select: { id: true, name: true } },
         documents: {
           select: { id: true, name: true, type: true, fileUrl: true, uploadedAt: true },
           orderBy: { uploadedAt: "desc" },
@@ -78,10 +74,9 @@ export async function GET(
 // ── DELETE /api/employees/[id] ─────────────────────────────────────────────
 export async function DELETE(
   _req: NextRequest,
-  { params }: { params: { id: string } },
+  context: { params: Record<string, string> }
 ) {
-  const { id } = params
-
+  const { id } = context.params
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
   }
@@ -90,10 +85,8 @@ export async function DELETE(
     await prisma.employee.delete({ where: { id } })
     return NextResponse.json({ success: true })
   } catch (error) {
-    if (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === "P2025"
-    ) {
+    const prismaErr = error as PrismaError
+    if (prismaErr.code === "P2025") {
       return NextResponse.json({ error: "Employee not found" }, { status: 404 })
     }
     console.error("[DELETE /api/employees/:id]", error)
@@ -104,10 +97,9 @@ export async function DELETE(
 // ── PATCH /api/employees/[id] ──────────────────────────────────────────────
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } },
+  context: { params: Record<string, string> }
 ) {
-  const { id } = params
-
+  const { id } = context.params
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
   }
@@ -124,9 +116,9 @@ export async function PATCH(
   }
 
   const requestBody = body as Record<string, unknown>
-
-  // Only keep explicitly allowed fields
   const safeData: Record<string, unknown> = {}
+
+  // Only allow PATCHABLE_FIELDS
   for (const key of PATCHABLE_FIELDS) {
     if (requestBody[key] !== undefined) safeData[key] = requestBody[key]
   }
@@ -135,7 +127,7 @@ export async function PATCH(
     return NextResponse.json({ error: "No valid fields to update" }, { status: 400 })
   }
 
-  // Coerce types
+  // Type coercion
   if (safeData.joiningDate && typeof safeData.joiningDate === "string") {
     safeData.joiningDate = new Date(safeData.joiningDate)
   }
@@ -143,7 +135,7 @@ export async function PATCH(
     safeData.salary = safeData.salary !== null ? Number(safeData.salary) || null : null
   }
 
-  // Blank strings → null for optional unique/nullable fields
+  // Empty string → null
   for (const field of ["email", "cnic", "phone", "bankAccount", "departmentId"] as const) {
     if (safeData[field] === "") safeData[field] = null
   }
@@ -151,13 +143,18 @@ export async function PATCH(
   try {
     const updated = await prisma.employee.update({
       where: { id },
-      data:  safeData as Prisma.EmployeeUpdateInput,
+      data: safeData as Prisma.EmployeeUpdateInput,
       select: {
-        id: true, employeeId: true, firstName: true, lastName: true,
-        designation: true, status: true, salary: true, updatedAt: true,
+        id: true,
+        employeeId: true,
+        firstName: true,
+        lastName: true,
+        designation: true,
+        status: true,
+        salary: true,
+        updatedAt: true,
       },
     })
-
     return NextResponse.json(updated)
   } catch (err: unknown) {
     const prismaErr = err as PrismaError
@@ -169,11 +166,11 @@ export async function PATCH(
       const field = prismaErr.meta?.target?.[0] ?? "field"
       const friendly: Record<string, string> = {
         email: "Email is already in use",
-        cnic:  "CNIC is already registered",
+        cnic: "CNIC is already registered",
       }
       return NextResponse.json(
         { error: friendly[field] ?? `Duplicate value on ${field}` },
-        { status: 409 },
+        { status: 409 }
       )
     }
 
