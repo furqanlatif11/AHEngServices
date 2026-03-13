@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+// eslint-disable-next-line react-hooks/exhaustive-deps is not needed — loadEmployees
+// is defined inside the component but never changes identity, so the empty dep
+// array is intentional and safe.
+import { useEffect, useState, useCallback } from "react";
 import { Employee } from "@/types/employee";
 import EmployeeModal from "./components/employeeModal";
 import PayrollModal from "./components/payrollModal";
@@ -8,12 +11,15 @@ import AttendanceManager from "./components/attendanecManager";
 import Link from "next/link";
 import { Trash2, AlertTriangle, Loader2 } from "lucide-react";
 
+// ── Types ──────────────────────────────────────────────────────────────────
 type StatusFilter = "all" | "active" | "inactive" | "on-leave" | "terminated";
 
+// Use EmployeeWithPayroll everywhere so we never need to double-cast from Employee[].
 interface EmployeeWithPayroll extends Employee {
-  payrolls?: Array<{ status: string }>
+  payrolls?: Array<{ status: string }>;
 }
 
+// ── Config ─────────────────────────────────────────────────────────────────
 const STATUS_CONFIG: Record<string, { label: string; bg: string; color: string; dot: string }> = {
   active:     { label: "Active",     bg: "bg-emerald-50", color: "text-emerald-700", dot: "bg-emerald-500" },
   inactive:   { label: "Inactive",   bg: "bg-gray-100",   color: "text-gray-500",    dot: "bg-gray-400"    },
@@ -21,17 +27,23 @@ const STATUS_CONFIG: Record<string, { label: string; bg: string; color: string; 
   terminated: { label: "Terminated", bg: "bg-red-50",     color: "text-red-700",     dot: "bg-red-500"     },
 };
 
-// ── Delete confirmation modal ──────────────────────────────────────────────────
+const STATUS_FILTERS: StatusFilter[] = ["all", "active", "inactive", "on-leave", "terminated"];
+
+// ── Delete confirmation modal ──────────────────────────────────────────────
+// error prop added so failures show inside the modal — not in a floating toast
+// that disappears when deleteTarget is cleared.
 function DeleteConfirmModal({
   employee,
   onConfirm,
   onCancel,
   deleting,
+  error,
 }: {
-  employee: Employee;
+  employee: EmployeeWithPayroll;
   onConfirm: () => void;
   onCancel: () => void;
   deleting: boolean;
+  error: string;
 }) {
   return (
     <div
@@ -39,6 +51,7 @@ function DeleteConfirmModal({
       onClick={(e) => { if (e.target === e.currentTarget && !deleting) onCancel(); }}
     >
       <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+
         {/* Header */}
         <div className="bg-red-50 border-b border-red-100 px-6 py-5 flex items-start gap-4">
           <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
@@ -60,7 +73,6 @@ function DeleteConfirmModal({
             <span className="text-gray-400 font-mono text-xs">({employee.employeeId})</span>.
           </p>
 
-          {/* What gets deleted */}
           <div className="bg-red-50 border border-red-100 rounded-xl px-4 py-3 space-y-1.5">
             <p className="text-xs font-bold text-red-700 uppercase tracking-wider mb-2">
               The following data will be deleted:
@@ -78,6 +90,14 @@ function DeleteConfirmModal({
               </div>
             ))}
           </div>
+
+          {/* Error shown inline inside the modal so it persists while modal is open */}
+          {error && (
+            <div className="flex items-center gap-2.5 bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm text-red-700">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              {error}
+            </div>
+          )}
         </div>
 
         {/* Footer */}
@@ -94,11 +114,10 @@ function DeleteConfirmModal({
             disabled={deleting}
             className="flex items-center gap-2 px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {deleting ? (
-              <><Loader2 className="w-4 h-4 animate-spin" /> Deleting…</>
-            ) : (
-              <><Trash2 className="w-4 h-4" /> Delete Employee</>
-            )}
+            {deleting
+              ? <><Loader2 className="w-4 h-4 animate-spin" /> Deleting…</>
+              : <><Trash2 className="w-4 h-4" /> Delete Employee</>
+            }
           </button>
         </div>
       </div>
@@ -106,36 +125,36 @@ function DeleteConfirmModal({
   );
 }
 
-// ── Main page ──────────────────────────────────────────────────────────────────
+// ── Main page ──────────────────────────────────────────────────────────────
 export default function EmployeesPage() {
-  const [employees,        setEmployees]        = useState<Employee[]>([]);
+  // Use EmployeeWithPayroll[] so stats computation never needs double-casting.
+  const [employees,        setEmployees]        = useState<EmployeeWithPayroll[]>([]);
   const [search,           setSearch]           = useState("");
   const [statusFilter,     setStatusFilter]     = useState<StatusFilter>("all");
-  const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
-  const [payrollEmployee,  setPayrollEmployee]  = useState<Employee | null>(null);
-  const [deleteTarget,     setDeleteTarget]     = useState<Employee | null>(null);
+  const [selectedEmployee, setSelectedEmployee] = useState<EmployeeWithPayroll | null>(null);
+  const [payrollEmployee,  setPayrollEmployee]  = useState<EmployeeWithPayroll | null>(null);
+  const [deleteTarget,     setDeleteTarget]     = useState<EmployeeWithPayroll | null>(null);
   const [deleting,         setDeleting]         = useState(false);
   const [deleteError,      setDeleteError]      = useState("");
   const [loading,          setLoading]          = useState(true);
+  const [stats,            setStats]            = useState({ total: 0, active: 0, payrollPending: 0 });
 
-  const [stats, setStats] = useState({ total: 0, active: 0, payrollPending: 0 });
-
-  useEffect(() => { loadEmployees(); }, []);
-
-  async function loadEmployees() {
+  // useCallback so the stable reference satisfies exhaustive-deps in useEffect.
+  const loadEmployees = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch("/api/employees");
       if (!res.ok) { setEmployees([]); return; }
       const data: unknown = await res.json();
       if (!Array.isArray(data)) { setEmployees([]); return; }
-      setEmployees(data as Employee[]);
+
+      // Cast once here — all downstream code uses the typed array directly.
+      const list = data as EmployeeWithPayroll[];
+      setEmployees(list);
       setStats({
-        total:          data.length,
-        active:         data.filter((e: unknown) => (e as EmployeeWithPayroll).status === "active").length,
-        payrollPending: data.filter((e: unknown) =>
-          (e as EmployeeWithPayroll).payrolls?.some((p) => p.status === "pending")
-        ).length,
+        total:          list.length,
+        active:         list.filter((e) => e.status === "active").length,
+        payrollPending: list.filter((e) => e.payrolls?.some((p) => p.status === "pending")).length,
       });
     } catch (err) {
       console.error("Error loading employees:", err);
@@ -143,17 +162,21 @@ export default function EmployeesPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
+
+  useEffect(() => { loadEmployees(); }, [loadEmployees]);
 
   // ── Delete handler ─────────────────────────────────────────────────────
   async function handleDelete() {
     if (!deleteTarget) return;
     setDeleting(true);
     setDeleteError("");
+
     try {
       const res = await fetch(`/api/employees/${deleteTarget.id}`, { method: "DELETE" });
+
       if (res.ok) {
-        // Remove from local state immediately — no need to refetch
+        // Update local state immediately — avoids a full refetch round-trip.
         setEmployees((prev) => prev.filter((e) => e.id !== deleteTarget.id));
         setStats((prev) => ({
           ...prev,
@@ -161,9 +184,15 @@ export default function EmployeesPage() {
           active: deleteTarget.status === "active" ? prev.active - 1 : prev.active,
         }));
         setDeleteTarget(null);
+        setDeleteError("");
       } else {
-        const data = await res.json().catch(() => ({}));
-        setDeleteError(data?.error ?? `Delete failed (${res.status}). Please try again.`);
+        // Parse the `error` field our route always returns on failure.
+        let message = `Delete failed (${res.status}). Please try again.`;
+        try {
+          const body = await res.json() as { error?: string };
+          if (typeof body.error === "string" && body.error) message = body.error;
+        } catch { /* empty body — keep default */ }
+        setDeleteError(message);
       }
     } catch {
       setDeleteError("Network error — please check your connection and try again.");
@@ -172,19 +201,20 @@ export default function EmployeesPage() {
     }
   }
 
+  // ── Derived state ──────────────────────────────────────────────────────
   const filtered = employees.filter((e) => {
-    const matchesSearch =
+    const matchSearch =
       `${e.firstName} ${e.lastName} ${e.employeeId} ${e.designation ?? ""} ${e.email ?? ""}`
         .toLowerCase()
         .includes(search.toLowerCase());
-    const matchesStatus = statusFilter === "all" || e.status === statusFilter;
-    return matchesSearch && matchesStatus;
+    const matchStatus = statusFilter === "all" || e.status === statusFilter;
+    return matchSearch && matchStatus;
   });
 
-  const statusCounts = employees.reduce((acc, e) => {
+  const statusCounts = employees.reduce<Record<string, number>>((acc, e) => {
     acc[e.status] = (acc[e.status] ?? 0) + 1;
     return acc;
-  }, {} as Record<string, number>);
+  }, {});
 
   return (
     <div className="p-6 space-y-6">
@@ -220,8 +250,10 @@ export default function EmployeesPage() {
       {/* Attendance */}
       <AttendanceManager employees={employees} />
 
-      {/* Search + filters + table */}
+      {/* Table card */}
       <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+
+        {/* Toolbar */}
         <div className="px-4 py-3 border-b border-gray-100 flex flex-wrap gap-3 items-center">
 
           {/* Search */}
@@ -242,9 +274,9 @@ export default function EmployeesPage() {
             )}
           </div>
 
-          {/* Status filters */}
+          {/* Status filter pills */}
           <div className="flex gap-1.5 flex-wrap">
-            {(["all", "active", "inactive", "on-leave", "terminated"] as StatusFilter[]).map((s) => {
+            {STATUS_FILTERS.map((s) => {
               const count  = s === "all" ? employees.length : (statusCounts[s] ?? 0);
               const cfg    = s !== "all" ? STATUS_CONFIG[s] : null;
               const active = statusFilter === s;
@@ -271,7 +303,7 @@ export default function EmployeesPage() {
           </div>
         </div>
 
-        {/* Filter results bar */}
+        {/* Results info */}
         {(search || statusFilter !== "all") && (
           <div className="px-4 py-2 bg-gray-50 border-b border-gray-100 text-xs text-gray-500">
             Showing <span className="font-semibold text-gray-700">{filtered.length}</span> of {employees.length} employees
@@ -304,7 +336,7 @@ export default function EmployeesPage() {
                         </div>
                       </div>
                     </td>
-                    {[1,2,3,4].map(j => (
+                    {[1, 2, 3, 4].map((j) => (
                       <td key={j} className="px-4 py-3">
                         <div className="h-3 w-20 bg-gray-100 rounded animate-pulse" />
                       </td>
@@ -326,7 +358,7 @@ export default function EmployeesPage() {
                 </tr>
               ) : (
                 filtered.map((emp) => {
-                  const status = STATUS_CONFIG[emp.status] ?? STATUS_CONFIG["active"];
+                  const cfg = STATUS_CONFIG[emp.status] ?? STATUS_CONFIG["active"];
                   return (
                     <tr key={emp.id} className="hover:bg-gray-50/80 transition-colors group">
 
@@ -350,9 +382,9 @@ export default function EmployeesPage() {
 
                       {/* Status */}
                       <td className="px-4 py-3">
-                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${status.bg} ${status.color}`}>
-                          <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`} />
-                          {status.label}
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${cfg.bg} ${cfg.color}`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
+                          {cfg.label}
                         </span>
                       </td>
 
@@ -388,7 +420,7 @@ export default function EmployeesPage() {
                           <button
                             onClick={() => { setDeleteTarget(emp); setDeleteError(""); }}
                             className="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-red-200 text-red-600 bg-red-50 hover:bg-red-100 transition-colors flex items-center gap-1"
-                            title="Delete employee"
+                            title={`Delete ${emp.firstName} ${emp.lastName}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -402,7 +434,7 @@ export default function EmployeesPage() {
           </table>
         </div>
 
-        {/* Footer count */}
+        {/* Footer */}
         {!loading && filtered.length > 0 && (
           <div className="px-5 py-3 border-t border-gray-100 text-xs text-gray-400">
             {filtered.length} employee{filtered.length !== 1 ? "s" : ""}
@@ -410,7 +442,7 @@ export default function EmployeesPage() {
         )}
       </div>
 
-      {/* ── Modals ──────────────────────────────────────────────────── */}
+      {/* ── Modals ──────────────────────────────────────────────────────── */}
       {selectedEmployee && (
         <EmployeeModal
           employee={selectedEmployee}
@@ -425,22 +457,16 @@ export default function EmployeesPage() {
         />
       )}
 
+      {/* Single modal mount — error lives inside modal, not in a separate toast
+          that would disappear when deleteTarget is cleared on success. */}
       {deleteTarget && (
-        <>
-          <DeleteConfirmModal
-            employee={deleteTarget}
-            onConfirm={handleDelete}
-            onCancel={() => { setDeleteTarget(null); setDeleteError(""); }}
-            deleting={deleting}
-          />
-          {/* Inline error toast below modal (only shown on failure) */}
-          {deleteError && (
-            <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-red-600 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-lg flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
-              {deleteError}
-            </div>
-          )}
-        </>
+        <DeleteConfirmModal
+          employee={deleteTarget}
+          onConfirm={handleDelete}
+          onCancel={() => { setDeleteTarget(null); setDeleteError(""); }}
+          deleting={deleting}
+          error={deleteError}
+        />
       )}
     </div>
   );
