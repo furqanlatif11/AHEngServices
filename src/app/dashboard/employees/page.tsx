@@ -1,7 +1,5 @@
 "use client";
 
-// is defined inside the component but never changes identity, so the empty dep
-// array is intentional and safe.
 import { useEffect, useState, useCallback } from "react";
 import { Employee } from "@/types/employee";
 import EmployeeModal from "./components/employeeModal";
