@@ -124,6 +124,8 @@ model Employee {
   documents             EmployeeDocument[]
   leaves                LeaveRequest[]
   payrolls              Payroll[]
+
+  @@index([departmentId])
 }
 
 model EmployeeDocument {
@@ -134,6 +136,8 @@ model EmployeeDocument {
   fileUrl    String
   uploadedAt DateTime @default(now())
   employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId])
 }
 
 model Attendance {
@@ -147,6 +151,7 @@ model Attendance {
   employee   Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
 
   @@unique([employeeId, date])
+  @@index([employeeId])
 }
 
 model Payroll {
@@ -163,6 +168,7 @@ model Payroll {
   employee    Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
 
   @@unique([employeeId, month, year])
+  @@index([employeeId])
 }
 
 model LeaveRequest {
@@ -174,6 +180,8 @@ model LeaveRequest {
   status     String   @default("pending")
   createdAt  DateTime @default(now())
   employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId])
 }
 
 model Department {
