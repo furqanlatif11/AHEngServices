@@ -1,4 +1,5 @@
 // src/app/api/employees/[id]/route.ts
+
 import { NextRequest, NextResponse } from "next/server"
 import { Prisma } from "@prisma/client"
 import { prisma } from "@/lib/prisma"
@@ -9,18 +10,29 @@ interface PrismaError extends Error {
 }
 
 const PATCHABLE_FIELDS = new Set([
-  "firstName","lastName","email","phone","cnic",
-  "address","city","country","designation","departmentId",
-  "employmentType","joiningDate","salary","bankName","bankAccount",
-  "emergencyContactName","emergencyContactPhone","status",
+  "firstName",
+  "lastName",
+  "email",
+  "phone",
+  "cnic",
+  "address",
+  "city",
+  "country",
+  "designation",
+  "departmentId",
+  "employmentType",
+  "joiningDate",
+  "salary",
+  "bankName",
+  "bankAccount",
+  "emergencyContactName",
+  "emergencyContactPhone",
+  "status",
 ])
 
 // ───────────────── GET ─────────────────
-export async function GET(
-  _req: NextRequest,
-  { params }: { params: { id: string } }
-) {
-  const { id } = params
+export async function GET(req: NextRequest, context: any) {
+  const id = context?.params?.id
 
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
@@ -52,7 +64,7 @@ export async function GET(
         createdAt: true,
         departmentId: true,
         department: {
-          select: { id: true, name: true }
+          select: { id: true, name: true },
         },
         documents: {
           select: {
@@ -60,11 +72,11 @@ export async function GET(
             name: true,
             type: true,
             fileUrl: true,
-            uploadedAt: true
+            uploadedAt: true,
           },
-          orderBy: { uploadedAt: "desc" }
-        }
-      }
+          orderBy: { uploadedAt: "desc" },
+        },
+      },
     })
 
     if (!employee) {
@@ -72,28 +84,26 @@ export async function GET(
     }
 
     return NextResponse.json(employee)
-
   } catch (error) {
-    console.error("[GET /api/employees/:id]", error)
+    console.error("GET employee error:", error)
     return NextResponse.json({ error: "Failed to fetch employee" }, { status: 500 })
   }
 }
 
 // ───────────────── DELETE ─────────────────
-export async function DELETE(
-  _req: NextRequest,
-  { params }: { params: { id: string } }
-) {
-  const { id } = params
+export async function DELETE(req: NextRequest, context: any) {
+  const id = context?.params?.id
 
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
   }
 
   try {
-    await prisma.employee.delete({ where: { id } })
-    return NextResponse.json({ success: true })
+    await prisma.employee.delete({
+      where: { id },
+    })
 
+    return NextResponse.json({ success: true })
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === "P2025") {
@@ -101,17 +111,18 @@ export async function DELETE(
       }
     }
 
-    console.error("[DELETE /api/employees/:id]", error)
-    return NextResponse.json({ error: "Failed to delete employee" }, { status: 500 })
+    console.error("DELETE employee error:", error)
+
+    return NextResponse.json(
+      { error: "Failed to delete employee" },
+      { status: 500 }
+    )
   }
 }
 
 // ───────────────── PATCH ─────────────────
-export async function PATCH(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
-  const { id } = params
+export async function PATCH(req: NextRequest, context: any) {
+  const id = context?.params?.id
 
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
@@ -139,22 +150,30 @@ export async function PATCH(
   }
 
   if (Object.keys(safeData).length === 0) {
-    return NextResponse.json({ error: "No valid fields to update" }, { status: 400 })
+    return NextResponse.json(
+      { error: "No valid fields to update" },
+      { status: 400 }
+    )
   }
 
-  // type coercions
+  // convert types
   if (safeData.joiningDate && typeof safeData.joiningDate === "string") {
     safeData.joiningDate = new Date(safeData.joiningDate)
   }
 
   if (safeData.salary !== undefined) {
-    safeData.salary = safeData.salary !== null
-      ? Number(safeData.salary) || null
-      : null
+    safeData.salary =
+      safeData.salary !== null ? Number(safeData.salary) || null : null
   }
 
   // empty string → null
-  for (const field of ["email","cnic","phone","bankAccount","departmentId"] as const) {
+  for (const field of [
+    "email",
+    "cnic",
+    "phone",
+    "bankAccount",
+    "departmentId",
+  ] as const) {
     if (safeData[field] === "") {
       safeData[field] = null
     }
@@ -172,15 +191,13 @@ export async function PATCH(
         designation: true,
         status: true,
         salary: true,
-        updatedAt: true
-      }
+        updatedAt: true,
+      },
     })
 
     return NextResponse.json(updated)
-
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError) {
-
       if (err.code === "P2025") {
         return NextResponse.json({ error: "Employee not found" }, { status: 404 })
       }
@@ -189,9 +206,9 @@ export async function PATCH(
         const prismaErr = err as PrismaError
         const field = prismaErr.meta?.target?.[0] ?? "field"
 
-        const friendly: Record<string,string> = {
+        const friendly: Record<string, string> = {
           email: "Email is already in use",
-          cnic: "CNIC is already registered"
+          cnic: "CNIC is already registered",
         }
 
         return NextResponse.json(
@@ -201,7 +218,11 @@ export async function PATCH(
       }
     }
 
-    console.error("[PATCH /api/employees/:id]", err)
-    return NextResponse.json({ error: "Failed to update employee" }, { status: 500 })
+    console.error("PATCH employee error:", err)
+
+    return NextResponse.json(
+      { error: "Failed to update employee" },
+      { status: 500 }
+    )
   }
 }
