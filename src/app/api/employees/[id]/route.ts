@@ -31,8 +31,9 @@ const PATCHABLE_FIELDS = new Set([
 ])
 
 // ───────────────── GET ─────────────────
-export async function GET(req: NextRequest, context: any) {
-  const id = context?.params?.id
+export async function GET(req: NextRequest, context: unknown) {
+  const { params } = context as { params: { id: string } }
+  const { id } = params
 
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
@@ -91,8 +92,9 @@ export async function GET(req: NextRequest, context: any) {
 }
 
 // ───────────────── DELETE ─────────────────
-export async function DELETE(req: NextRequest, context: any) {
-  const id = context?.params?.id
+export async function DELETE(req: NextRequest, context: unknown) {
+  const { params } = context as { params: { id: string } }
+  const { id } = params
 
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
@@ -121,8 +123,9 @@ export async function DELETE(req: NextRequest, context: any) {
 }
 
 // ───────────────── PATCH ─────────────────
-export async function PATCH(req: NextRequest, context: any) {
-  const id = context?.params?.id
+export async function PATCH(req: NextRequest, context: unknown) {
+  const { params } = context as { params: { id: string } }
+  const { id } = params
 
   if (!id) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 })
