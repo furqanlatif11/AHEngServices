@@ -12,7 +12,13 @@ export async function GET(req: NextRequest, context: RouteContext) {
 
     const quotation = await prisma.quotation.findUnique({
       where: { id },
-      include: { items: true },
+      include: {
+        items: {
+          orderBy: {
+            id: "asc",
+          },
+        },
+      },
     });
 
     if (!quotation) {
@@ -86,7 +92,13 @@ export async function PUT(req: NextRequest, context: RouteContext) {
           })),
         },
       },
-      include: { items: true },
+      include: {
+        items: {
+          orderBy: {
+            id: "asc",
+          },
+        },
+      },
     });
 
     return NextResponse.json(updated);

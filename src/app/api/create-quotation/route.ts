@@ -67,7 +67,11 @@ export async function POST(request: NextRequest) {
         },
       },
       include: {
-        items: true,
+        items: {
+          orderBy: {
+            id: "asc",
+          },
+        },
         client: true, // Include client details if needed
       },
     })
@@ -96,7 +100,11 @@ export async function GET() {
   try {
     const quotations = await prisma.quotation.findMany({
       include: {
-        items: true,
+        items: {
+          orderBy: {
+            id: "asc",
+          },
+        },
       },
       orderBy: {
         createdAt: "desc",
