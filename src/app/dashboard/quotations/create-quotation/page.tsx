@@ -36,6 +36,7 @@ type Product = {
 };
 
 type SelectedItem = {
+  itemId: string;
   productId: string;
   name: string;
   // description can be edited per quotation; default from product
@@ -58,6 +59,13 @@ const currency = new Intl.NumberFormat("en-PK", {
 
 function pk(n: number) {
   return currency.format(n);
+}
+
+function generateItemId() {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return crypto.randomUUID();
+  }
+  return `item-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 type ClientOption = {
@@ -225,38 +233,29 @@ export default function CreateQuotationPage() {
 
   // Add product to selected items
   function handleAddProduct(p: Product) {
-    setItems((prev) => {
-      const exist = prev.find((i) => i.productId === p.id);
-      if (exist) {
-        // preserve serial when just updating quantity
-        return prev.map((i) =>
-          i.productId === p.id ? { ...i, quantity: i.quantity + 1 } : i,
-        );
-      }
-      return [
-        ...prev,
-        {
-          productId: p.id,
-          name: p.name,
-          description: p.description ?? "",
-          unitPrice: Math.round(p.price) || 0,
-          quantity: 1,
-          unit: "Nos",
-          serial: prev.length + 1,
-        },
-      ];
-    });
+    setItems((prev) => [
+      ...prev,
+      {
+        itemId: generateItemId(),
+        productId: p.id,
+        name: p.name,
+        description: p.description ?? "",
+        unitPrice: Math.round(p.price) || 0,
+        quantity: 1,
+        unit: "Nos",
+        serial: prev.length + 1,
+      },
+    ]);
     setBanner({ type: "success", text: `"${p.name}" added to quotation.` });
     setTimeout(() => setBanner(null), 1800);
   }
 
   // Remove item
-  function handleRemoveItem(productId: string) {
-    setItems(
-      (prev) =>
-        prev
-          .filter((i) => i.productId !== productId)
-          .map((i, idx) => ({ ...i, serial: idx + 1 })), // re-index serials after removal
+  function handleRemoveItem(itemId: string) {
+    setItems((prev) =>
+      prev
+        .filter((i) => i.itemId !== itemId)
+        .map((i, idx) => ({ ...i, serial: idx + 1 })), // re-index serials after removal
     );
   }
 
@@ -621,7 +620,7 @@ export default function CreateQuotationPage() {
                   <tbody className="divide-y divide-slate-100">
                     {items.map((i) => (
                       <tr
-                        key={i.productId}
+                        key={i.itemId}
                         className="group hover:bg-blue-50/30 transition-all duration-200"
                       >
                         <td className="px-6 py-5 text-center">
@@ -644,7 +643,7 @@ export default function CreateQuotationPage() {
                                 onChange={(e) =>
                                   setItems((prev) =>
                                     prev.map((x) =>
-                                      x.productId === i.productId
+                                      x.itemId === i.itemId
                                         ? { ...x, description: e.target.value }
                                         : x,
                                     ),
@@ -665,7 +664,7 @@ export default function CreateQuotationPage() {
                               onClick={() =>
                                 setItems((prev) =>
                                   prev.map((x) =>
-                                    x.productId === i.productId
+                                    x.itemId === i.itemId
                                       ? {
                                           ...x,
                                           quantity: Math.max(1, x.quantity - 1),
@@ -697,7 +696,7 @@ export default function CreateQuotationPage() {
                               onChange={(e) =>
                                 setItems((prev) =>
                                   prev.map((x) =>
-                                    x.productId === i.productId
+                                    x.itemId === i.itemId
                                       ? {
                                           ...x,
                                           quantity: Math.max(
@@ -715,7 +714,7 @@ export default function CreateQuotationPage() {
                               onClick={() =>
                                 setItems((prev) =>
                                   prev.map((x) =>
-                                    x.productId === i.productId
+                                    x.itemId === i.itemId
                                       ? { ...x, quantity: x.quantity + 1 }
                                       : x,
                                   ),
@@ -745,7 +744,7 @@ export default function CreateQuotationPage() {
                             onChange={(e) =>
                               setItems((prev) =>
                                 prev.map((x) =>
-                                  x.productId === i.productId
+                                  x.itemId === i.itemId
                                     ? { ...x, unit: e.target.value }
                                     : x,
                                 ),
@@ -770,7 +769,7 @@ export default function CreateQuotationPage() {
                               onChange={(e) =>
                                 setItems((prev) =>
                                   prev.map((x) =>
-                                    x.productId === i.productId
+                                    x.itemId === i.itemId
                                       ? {
                                           ...x,
                                           unitPrice: Math.max(
@@ -798,7 +797,7 @@ export default function CreateQuotationPage() {
                         </td>
                         <td className="px-6 py-5 text-center">
                           <button
-                            onClick={() => handleRemoveItem(i.productId)}
+                            onClick={() => handleRemoveItem(i.itemId)}
                             className="rounded-lg p-2 text-red-600 transition-all hover:bg-red-50 hover:text-red-700"
                             title="Remove item"
                           >
@@ -814,7 +813,7 @@ export default function CreateQuotationPage() {
               {/* Mobile Card View */}
               <div className="lg:hidden divide-y divide-slate-200">
                 {items.map((i) => (
-                  <div key={i.productId} className="p-6 space-y-4">
+                  <div key={i.itemId} className="p-6 space-y-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-start gap-3 min-w-0 flex-1">
                         <div className="rounded-lg bg-blue-100 p-2">
@@ -829,7 +828,7 @@ export default function CreateQuotationPage() {
                             onChange={(e) =>
                               setItems((prev) =>
                                 prev.map((x) =>
-                                  x.productId === i.productId
+                                  x.itemId === i.itemId
                                     ? { ...x, description: e.target.value }
                                     : x,
                                 ),
@@ -858,7 +857,7 @@ export default function CreateQuotationPage() {
                             onClick={() =>
                               setItems((prev) =>
                                 prev.map((x) =>
-                                  x.productId === i.productId
+                                  x.itemId === i.itemId
                                     ? {
                                         ...x,
                                         quantity: Math.max(1, x.quantity - 1),
@@ -890,7 +889,7 @@ export default function CreateQuotationPage() {
                             onChange={(e) =>
                               setItems((prev) =>
                                 prev.map((x) =>
-                                  x.productId === i.productId
+                                  x.itemId === i.itemId
                                     ? {
                                         ...x,
                                         quantity: Math.max(
@@ -908,7 +907,7 @@ export default function CreateQuotationPage() {
                             onClick={() =>
                               setItems((prev) =>
                                 prev.map((x) =>
-                                  x.productId === i.productId
+                                  x.itemId === i.itemId
                                     ? { ...x, quantity: x.quantity + 1 }
                                     : x,
                                 ),
