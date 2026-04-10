@@ -135,11 +135,11 @@ export default function Home() {
           <ProfileSection />
           <Mission />
           <FeaturedProducts />
+          <TopClients />
           <WhatsappPromo />
           <Services />
           <TechnologiesMarquee />
           <IndustriesWeServe />
-          <TopClients />
           <WorkingModel />
           <Testimonial />
           <ConsultationBanner title="WE'RE HERE FOR YOU" subtitle="" backgroundColor={true} />
