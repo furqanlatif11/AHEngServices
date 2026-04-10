@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -20,7 +20,7 @@ interface ProductCategory {
 // Constants
 const SCROLL_THRESHOLD = 50;
 const MOBILE_BREAKPOINT = 768;
-const TABLET_BREAKPOINT = 1024;
+// const TABLET_BREAKPOINT = 1024;
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
