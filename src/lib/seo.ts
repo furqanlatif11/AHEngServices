@@ -10,7 +10,7 @@ export interface SeoOptions {
   noindex?: boolean;
   nofollow?: boolean;
   ogImage?: string;
-  ogType?: "website" | "article" | "business.business";
+  ogType?: "website" | "article";
   twitterHandle?: string;
 }
 
