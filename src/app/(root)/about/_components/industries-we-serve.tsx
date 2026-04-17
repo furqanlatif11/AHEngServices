@@ -190,7 +190,20 @@ const InquiryModal: React.FC<{
 }> = ({ industry, onClose }) => {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [submitting, setSubmitting] = useState(false);
+  const [showResult, setShowResult] = useState(false);
+  const [resultSuccess, setResultSuccess] = useState(false);
   const firstRef = useRef<HTMLInputElement>(null);
+
+  const onResult = (success: boolean) => {
+    setResultSuccess(success);
+    setShowResult(true);
+  };
+
+  const handleResultClose = () => {
+    setShowResult(false);
+    setForm(EMPTY_FORM);
+    onClose();
+  };
 
   useEffect(() => {
     const t = setTimeout(() => firstRef.current?.focus(), 60);
@@ -238,212 +251,272 @@ const InquiryModal: React.FC<{
         body: fd,
       });
       if (res.ok) {
-        alert("✅ Inquiry submitted successfully!");
-        onClose();
+        onResult(true);
       } else {
-        const err = await res.json();
-        alert(err.message ?? "Submission failed.");
+        onResult(false);
       }
-    } catch {
-      alert("Unexpected error. Please try again.");
+    } catch (error) {
+      console.error("Submission error:", error);
+      onResult(false);
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[9999] bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4"
-      onClick={onClose}
-    >
+    <>
       <motion.div
-        initial={{ opacity: 0, scale: 0.97, y: 10 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.97, y: 10 }}
-        transition={{ type: "spring", damping: 32, stiffness: 380 }}
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[460px] bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-[9999] bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4"
+        onClick={onClose}
       >
-        {/* Header */}
-        <div className="flex items-start justify-between px-5 py-4 border-b border-slate-100">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
-              <FiSend size={15} className="text-blue-600" />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97, y: 10 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.97, y: 10 }}
+          transition={{ type: "spring", damping: 32, stiffness: 380 }}
+          onClick={(e) => e.stopPropagation()}
+          className="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+        >
+          {/* Header */}
+          <div className="flex items-start justify-between px-5 py-4 border-b border-slate-100">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
+                <FiSend size={15} className="text-blue-600" />
+              </div>
+              <div>
+                <h2
+                  id="modal-title"
+                  className="text-[15px] font-bold text-slate-900 leading-tight"
+                >
+                  Share Your Inquiry
+                </h2>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  We&apos;ll respond with a tailored automation proposal
+                </p>
+              </div>
             </div>
-            <div>
-              <h2
-                id="modal-title"
-                className="text-[15px] font-bold text-slate-900 leading-tight"
-              >
-                Share Your Inquiry
-              </h2>
-              <p className="text-[11px] text-slate-400 mt-0.5">
-                We'll respond with a tailored automation proposal
-              </p>
-            </div>
+            <button
+              onClick={onClose}
+              aria-label="Close"
+              className="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors mt-0.5 flex-shrink-0"
+            >
+              <FiX size={15} />
+            </button>
           </div>
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            className="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors mt-0.5 flex-shrink-0"
-          >
-            <FiX size={15} />
-          </button>
-        </div>
 
-        {/* Form */}
-        <div className="overflow-y-auto flex-1">
-          <form onSubmit={handleSubmit} className="p-5 space-y-3.5">
-            {/* Name / Email / Phone */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <Field
-                id="f-name"
-                name="name"
-                type="text"
-                label="Full Name"
-                placeholder="John Doe"
-                value={form.name}
-                onChange={handleChange}
-                required
-                autoComplete="name"
-              />
-              <Field
-                id="f-email"
-                name="email"
-                type="email"
-                label="Email"
-                placeholder="john@company.com"
-                value={form.email}
-                onChange={handleChange}
-                required
-                autoComplete="email"
-              />
-              <Field
-                id="f-phone"
-                name="phone"
-                type="tel"
-                label="Phone"
-                placeholder="+92 300 0000000"
-                value={form.phone}
-                onChange={handleChange}
-                required
-                autoComplete="tel"
-              />
-            </div>
+          {/* Form */}
+          <div className="overflow-y-auto flex-1">
+            <form onSubmit={handleSubmit} className="p-5 space-y-3.5">
+              {/* Name / Email / Phone */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <Field
+                  id="f-name"
+                  name="name"
+                  type="text"
+                  label="Full Name"
+                  placeholder="John Doe"
+                  value={form.name}
+                  onChange={handleChange}
+                  required
+                  autoComplete="name"
+                />
+                <Field
+                  id="f-email"
+                  name="email"
+                  type="email"
+                  label="Email"
+                  placeholder="john@company.com"
+                  value={form.email}
+                  onChange={handleChange}
+                  required
+                  autoComplete="email"
+                />
+                <Field
+                  id="f-phone"
+                  name="phone"
+                  type="tel"
+                  label="Phone"
+                  placeholder="+92 300 0000000"
+                  value={form.phone}
+                  onChange={handleChange}
+                  required
+                  autoComplete="tel"
+                />
+              </div>
 
-            {/* Industry chip + File */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {/* Read-only industry */}
-              <div className="flex flex-col gap-1.5">
-                <span className="text-[10px] font-bold tracking-[.09em] uppercase text-slate-400">
-                  Industry
-                </span>
-                <div className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-blue-200 bg-blue-50 text-[13px] font-semibold text-blue-700 min-w-0">
-                  <FiCheck size={12} className="text-blue-500 flex-shrink-0" />
-                  <span className="truncate">{industry}</span>
+              {/* Industry chip + File */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {/* Read-only industry */}
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-[10px] font-bold tracking-[.09em] uppercase text-slate-400">
+                    Industry
+                  </span>
+                  <div className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-blue-200 bg-blue-50 text-[13px] font-semibold text-blue-700 min-w-0">
+                    <FiCheck size={12} className="text-blue-500 flex-shrink-0" />
+                    <span className="truncate">{industry}</span>
+                  </div>
+                </div>
+
+                {/* File upload */}
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-[10px] font-bold tracking-[.09em] uppercase text-slate-400">
+                    Attachment{" "}
+                    <span className="normal-case font-normal tracking-normal text-slate-300">
+                      (optional · max 5 MB)
+                    </span>
+                  </span>
+                  {!form.file ? (
+                    <label
+                      htmlFor="f-file"
+                      className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-dashed border-slate-300 hover:border-blue-400 text-slate-400 hover:text-blue-600 text-[12px] cursor-pointer transition-colors"
+                    >
+                      <FiUpload size={12} />
+                      Choose file
+                      <input
+                        id="f-file"
+                        type="file"
+                        className="hidden"
+                        accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png"
+                        onChange={handleFile}
+                      />
+                    </label>
+                  ) : (
+                    <div className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50">
+                      <span className="text-[12px] text-slate-600 truncate flex-1">
+                        {form.file.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setForm((p) => ({ ...p, file: null }))}
+                        className="flex-shrink-0 text-slate-400 hover:text-red-500 transition-colors"
+                      >
+                        <FiX size={12} />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
 
-              {/* File upload */}
+              {/* Message */}
               <div className="flex flex-col gap-1.5">
-                <span className="text-[10px] font-bold tracking-[.09em] uppercase text-slate-400">
-                  Attachment{" "}
-                  <span className="normal-case font-normal tracking-normal text-slate-300">
-                    (optional · max 5 MB)
-                  </span>
-                </span>
-                {!form.file ? (
-                  <label
-                    htmlFor="f-file"
-                    className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border border-dashed border-slate-300 hover:border-blue-400 text-slate-400 hover:text-blue-600 text-[12px] cursor-pointer transition-colors"
-                  >
-                    <FiUpload size={12} />
-                    Choose file
-                    <input
-                      id="f-file"
-                      type="file"
-                      className="hidden"
-                      accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png"
-                      onChange={handleFile}
-                    />
-                  </label>
-                ) : (
-                  <div className="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50">
-                    <span className="text-[12px] text-slate-600 truncate flex-1">
-                      {form.file.name}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setForm((p) => ({ ...p, file: null }))}
-                      className="flex-shrink-0 text-slate-400 hover:text-red-500 transition-colors"
-                    >
-                      <FiX size={12} />
-                    </button>
-                  </div>
-                )}
+                <label
+                  htmlFor="f-message"
+                  className="text-[10px] font-bold tracking-[.09em] uppercase text-slate-400"
+                >
+                  Message<span className="text-blue-500 ml-0.5">*</span>
+                </label>
+                <textarea
+                  id="f-message"
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  required
+                  rows={3}
+                  placeholder="Describe your automation requirements and project scope…"
+                  className="px-3 py-2.5 rounded-lg border border-slate-200 text-[13px] text-slate-900 placeholder-slate-300 focus:outline-none focus:border-blue-300 focus:ring-3 focus:ring-blue-100 transition-all resize-none"
+                />
               </div>
-            </div>
 
-            {/* Message */}
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="f-message"
-                className="text-[10px] font-bold tracking-[.09em] uppercase text-slate-400"
-              >
-                Message<span className="text-blue-500 ml-0.5">*</span>
-              </label>
-              <textarea
-                id="f-message"
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                required
-                rows={3}
-                placeholder="Describe your automation requirements and project scope…"
-                className="px-3 py-2.5 rounded-lg border border-slate-200 text-[13px] text-slate-900 placeholder-slate-300 focus:outline-none focus:border-blue-300 focus:ring-3 focus:ring-blue-100 transition-all resize-none"
-              />
-            </div>
-
-            {/* Actions */}
-            <div className="flex gap-2.5 pt-0.5">
-              <button
-                type="button"
-                onClick={onClose}
-                className="flex-1 py-2.5 rounded-lg border border-slate-200 text-[13px] font-semibold text-slate-500 hover:bg-slate-50 hover:text-slate-700 transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={submitting}
-                className="flex-1 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-55 text-white text-[13px] font-bold flex items-center justify-center gap-2 transition-colors"
-              >
-                {submitting ? (
-                  <>
-                    <span className="w-3.5 h-3.5 border-2 border-blue-400/40 border-t-white rounded-full animate-spin" />
-                    Submitting…
-                  </>
-                ) : (
-                  <>
-                    <FiSend size={12} />
-                    Submit Inquiry
-                  </>
-                )}
-              </button>
-            </div>
-          </form>
-        </div>
+              {/* Actions */}
+              <div className="flex gap-2.5 pt-0.5">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="flex-1 py-2.5 rounded-lg border border-slate-200 text-[13px] font-semibold text-slate-500 hover:bg-slate-50 hover:text-slate-700 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="flex-1 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-55 text-white text-[13px] font-bold flex items-center justify-center gap-2 transition-colors"
+                >
+                  {submitting ? (
+                    <>
+                      <span className="w-3.5 h-3.5 border-2 border-blue-400/40 border-t-white rounded-full animate-spin" />
+                      Submitting…
+                    </>
+                  ) : (
+                    <>
+                      <FiSend size={12} />
+                      Submit Inquiry
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </motion.div>
       </motion.div>
-    </motion.div>
+
+      {/* Result Modal */}
+      <AnimatePresence>
+        {showResult && (
+          <ResultModal success={resultSuccess} onClose={handleResultClose} />
+        )}
+      </AnimatePresence>
+    </>
   );
 };
+// ─── Result Modal ──────────────────────────────────────
 
+const ResultModal = ({ success, onClose }: { success: boolean; onClose: () => void }) => (
+  <motion.div
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    onClick={onClose}
+    className="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center z-[10000] p-4"
+  >
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9, y: 20 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.9, y: 20 }}
+      transition={{ type: "spring", damping: 25, stiffness: 300 }}
+      onClick={(e) => e.stopPropagation()}
+      className="bg-white rounded-2xl p-8 max-w-sm w-full text-center border border-slate-200 shadow-xl"
+    >
+      {/* Icon */}
+      <div className={`w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 ${success ? "bg-green-100" : "bg-red-100"}`}>
+        {success ? (
+          <FiCheck size={28} className="text-green-600" />
+        ) : (
+          <FiX size={28} className="text-red-600" />
+        )}
+      </div>
+
+      {/* Title */}
+      <h3 className="text-lg font-bold text-slate-900 mb-2">
+        {success ? "Inquiry Sent Successfully!" : "Submission Failed"}
+      </h3>
+
+      {/* Message */}
+      <p className="text-sm text-slate-500 mb-6">
+        {success
+          ? "Thank you for your inquiry. We&apos;ll review your details and contact you within 24 hours with a tailored automation solution."
+          : "We encountered an issue while submitting your inquiry. Please check your connection and try again."}
+      </p>
+
+      {/* Action Button */}
+      <button
+        onClick={onClose}
+        className={`w-full py-2.5 rounded-lg font-semibold text-sm transition-colors ${
+          success
+            ? "bg-green-600 hover:bg-green-700 text-white"
+            : "bg-red-600 hover:bg-red-700 text-white"
+        }`}
+      >
+        {success ? "Close" : "Try Again"}
+      </button>
+    </motion.div>
+  </motion.div>
+);
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 const IndustriesWeServe: React.FC = () => {
@@ -474,7 +547,7 @@ const IndustriesWeServe: React.FC = () => {
               <em className="not-italic text-blue-700">power forward</em>
             </h2>
             <p className="text-slate-500 text-[15px] max-w-md leading-relaxed">
-              Click any sector to share your inquiry — we'll get back with a
+              Click any sector to share your inquiry — we&apos;ll get back with a
               tailored automation solution.
             </p>
           </div>
@@ -495,7 +568,7 @@ const IndustriesWeServe: React.FC = () => {
           <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-slate-200 rounded-2xl px-6 py-5">
             <div>
               <p className="text-[14px] font-bold text-slate-800 mb-0.5">
-                Don't see your sector?
+                Don&apos;t see your sector?
               </p>
               <p className="text-[13px] text-slate-400">
                 We work across many more industries and custom verticals.
