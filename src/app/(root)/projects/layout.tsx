@@ -70,6 +70,7 @@ export default function ProjectsLayout({
   return (
     <>
       <Script
+        id="projects-collection-schema"
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{

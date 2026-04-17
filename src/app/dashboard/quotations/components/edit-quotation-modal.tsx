@@ -32,7 +32,7 @@ interface EditQuotationModalProps {
 const QuotationItemRow = ({ idx, item, onUpdate, onRemove, cellInputCls }: {
   idx: number;
   item: QuotationItem;
-  onUpdate: (index: number, field: keyof QuotationItem, value: any) => void;
+  onUpdate: <K extends keyof QuotationItem>(index: number, field: K, value: QuotationItem[K]) => void;
   onRemove: (index: number) => void;
   cellInputCls: string;
 }) => {
