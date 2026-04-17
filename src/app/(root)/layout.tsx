@@ -8,6 +8,7 @@ import Navbar from "./_components/navbar";
 import Footer from "./_components/footer";
 import BackToTopButton from "./_components/top-button";
 import WhatsappButton from "./_components/whatsapp-btn";
+
 const urbanist = Urbanist({
   subsets: ["latin"],
   display: "swap",
@@ -15,48 +16,76 @@ const urbanist = Urbanist({
 });
 
 export const metadata: Metadata = {
-  title:
-    "A.H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
+  metadataBase: new URL("https://www.ahengineeringservices.com"),
+  title: "A.H. Engineering Services | Industrial Automation & Control Systems Pakistan",
   description:
-    "Providing top-notch industrial solutions with automation and expertise.",
+    "Leading provider of industrial automation solutions including PLC & SCADA systems, control valves, transmitters, and commissioning services for process industries in Pakistan.",
   keywords: [
-    "Industrial Solutions",
-    "Automation",
-    "Engineering Services",
-    "AH Engineering",
-    "SCADA",
-    "PLC",
+    "Industrial Automation Pakistan",
+    "PLC SCADA Systems",
+    "Control Valves Supplier",
+    "Pressure Transmitters",
+    "Industrial Commissioning",
+    "Automation Solutions",
+    "Engineering Services Lahore",
+    "Process Industry Automation",
+    "Instrumentation Equipment",
+    "Plant Automation",
   ],
+  authors: [{ name: "A.H. Engineering Services" }],
+  creator: "A.H. Engineering Services",
+  publisher: "A.H. Engineering Services",
+  formatDetection: {
+    telephone: true,
+    date: true,
+    address: true,
+    email: true,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
   openGraph: {
-    title:
-      "A.H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
+    title: "A.H. Engineering Services | Industrial Automation Solutions Pakistan",
     description:
-      "Providing top-notch industrial solutions with automation and expertise.",
-    url: "https://ahengineeringservices.com/",
+      "Expert industrial automation provider offering PLC, SCADA, control systems, and commissioning services across Pakistan.",
+    url: "https://www.ahengineeringservices.com/",
+    siteName: "A.H. Engineering Services",
+    type: "website",
+    locale: "en_PK",
     images: [
       {
-        url: "/assets/images/ahEngineeringServicesOGImage.webp",
+        url: "/assets/images/ahEngineeringServicesOGImage.jpg",
         width: 1200,
         height: 630,
-        alt: "A. H. Engineering Services",
+        alt: "A.H. Engineering Services - Industrial Automation Solutions",
+        type: "image/webp",
       },
     ],
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "A. H. Engineering Services | Reliable Industrial Automation Solutions Providing Company",
+    site: "@ahengineeringservices",
+    title: "A.H. Engineering Services | Industrial Automation Solutions",
     description:
-      "Providing top-notch industrial solutions with automation and expertise.",
-    images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
+      "Leading provider of PLC, SCADA, and industrial control systems in Pakistan.",
+    creator: "@ahengineeringservices",
+    images: ["/assets/images/ahEngineeringServicesOGImage.jpg"],
   },
   icons: {
     icon: "/assets/images/faviocn_Ahe_svg.svg",
+    apple: "/assets/images/faviocn_Ahe_svg.svg",
   },
   alternates: {
     canonical: "https://www.ahengineeringservices.com/",
   },
+  category: "Technology",
+  classification: "Industrial Automation & Engineering Services",
 };
 
 export default function RootLayout({
@@ -68,6 +97,20 @@ export default function RootLayout({
     <html lang="en" className={urbanist.variable}>
       <head>
         <>
+          <meta name="theme-color" content="#ffffff" />
+          <meta name="mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+          <meta name="apple-mobile-web-app-title" content="AH Engineering" />
+          <meta name="msapplication-TileColor" content="#ffffff" />
+          <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+          
+          {/* Preconnect to external resources */}
+          <link rel="preconnect" href="https://www.googletagmanager.com" />
+          <link rel="preconnect" href="https://cdn.brevo.com" />
+          <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+          <link rel="dns-prefetch" href="https://cdn.brevo.com" />
+
           <link
             rel="icon"
             href="/assets/images/Favicon_AHE.svg"
@@ -117,22 +160,60 @@ export default function RootLayout({
           </Script>
 
           {/* Organization Structured Data for SEO */}
-          <script type="application/ld+json">
-            {JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "A.H. Engineering Services",
-              url: "https://www.ahengineeringservices.com",
-              logo: "https://www.ahengineeringservices.com/assets/images/logo.svg",
-              contactPoint: [
-                {
-                  "@type": "ContactPoint",
-                  telephone: "+92-21-111-244-244",
-                  contactType: "customer service",
+          <script
+            type="application/ld+json"
+            suppressHydrationWarning
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: "A.H. Engineering Services",
+                url: "https://www.ahengineeringservices.com",
+                logo: "https://www.ahengineeringservices.com/assets/images/logo.svg",
+                description: "Leading provider of industrial automation solutions including PLC & SCADA systems, control valves, and commissioning services in Pakistan.",
+                sameAs: [
+                  "https://www.facebook.com/ahengineeringservices",
+                  "https://www.linkedin.com/company/ahengineeringservices",
+                ],
+                contactPoint: [
+                  {
+                    "@type": "ContactPoint",
+                    telephone: "+92-21-111-244-244",
+                    contactType: "customer service",
+                    areaServed: "PK",
+                    availableLanguage: ["en", "ur"],
+                  },
+                ],
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "Lahore, Punjab",
+                  addressCountry: "PK",
                 },
-              ],
-            })}
-          </script>
+              }),
+            }}
+          />
+
+          {/* Company LocalBusiness Schema */}
+          <script
+            type="application/ld+json"
+            suppressHydrationWarning
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                name: "A.H. Engineering Services",
+                image: "https://www.ahengineeringservices.com/assets/images/logo.svg",
+                description: "Industrial automation company providing PLC, SCADA, and control systems.",
+                address: {
+                  "@type": "PostalAddress",
+                  addressCountry: "PK",
+                  addressLocality: "Lahore",
+                },
+                telephone: "+92-21-111-244-244",
+                url: "https://www.ahengineeringservices.com",
+              }),
+            }}
+          />
         </>
       </head>
 

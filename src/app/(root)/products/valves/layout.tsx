@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     url: "https://ahengineeringservices.com/products/valves",
     images: [
       {
-        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.jpg",
         width: 1200,
         height: 630,
         alt: "Industrial Control and Isolation Valves Supplier in Pakistan",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description:
       "Premium control and isolation valves for industrial applications. Get expert consultation and fast quotation.",
     images: [
-      "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
+      "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.jpg",
     ],
   },
   icons: {

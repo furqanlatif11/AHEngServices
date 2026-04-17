@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     url: "https://www.ahengineeringservices.com/dashboard",
     images: [
       {
-        url: "/assets/images/ahEngineeringServicesOGImage.webp",
+        url: "/assets/images/ahEngineeringServicesOGImage.jpg",
         width: 1200,
         height: 630,
         alt: "Dashboard - A. H. Engineering Services",
@@ -36,10 +36,10 @@ export const metadata: Metadata = {
       "Dashboard - A.H. Engineering Services",
     description:
       "Private dashboard area for authenticated users.",
-    images: ["/assets/images/ahEngineeringServicesOGImage.webp"],
+    images: ["/assets/images/ahEngineeringServicesOGImage.jpg"],
   },
   icons: {
-    icon: "/assets/images/faviocn_Ahe_svg.svg",
+    icon: "/assets/images/Favicon_AHE.svg",
   },
   alternates: {
     canonical: "https://www.ahengineeringservices.com/dashboard",

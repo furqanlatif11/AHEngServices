@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
+const BASE_URL = "https://www.ahengineeringservices.com";
+
 interface BreadcrumbsProps {
   customLabels?: Record<string, string>;
   className?: string;
@@ -27,7 +29,7 @@ export default function Breadcrumbs({
     return { href, label };
   });
 
-  // JSON-LD Structured Data
+  // JSON-LD Structured Data for BreadcrumbList - Optimized for Google
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -36,36 +38,38 @@ export default function Breadcrumbs({
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: process.env.NEXT_PUBLIC_SITE_URL || "",
+        item: `${BASE_URL}/`,
       },
       ...breadcrumbs.map((crumb, index) => ({
         "@type": "ListItem",
         position: index + 2,
         name: crumb.label,
-        item: (process.env.NEXT_PUBLIC_SITE_URL || "") + crumb.href,
+        item: `${BASE_URL}${crumb.href}`,
       })),
     ],
   };
-const disabled = true; // or based on condition
+
   return (
     <>
-      {/* Structured Data */}
+      {/* Structured Data for Search Engines */}
       <script
         type="application/ld+json"
+        suppressHydrationWarning
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData),
         }}
       />
 
       <nav
-        aria-label="Breadcrumb "
-        className={`customWidth text-sm ${className} `}
+        aria-label="Breadcrumb navigation"
+        className={`customWidth text-sm ${className}`}
       >
         <ol className="flex flex-wrap items-center gap-2 text-primaryBlue my-6">
           <li>
             <Link
               href="/"
-              className="hover:text-gray-600 transition-colors duration-200"
+              title="Go to home page"
+              className="hover:text-gray-600 transition-colors duration-200 font-medium"
             >
               Home
             </Link>
@@ -76,16 +80,20 @@ const disabled = true; // or based on condition
 
             return (
               <li key={crumb.href} className="flex items-center gap-2">
-                <ChevronRight size={14} />
+                <ChevronRight size={14} aria-hidden="true" />
 
-                {isLast || disabled ? (
-                  <span className="text-gray-400 cursor-default">
+                {isLast ? (
+                  <span
+                    className="text-gray-600 cursor-default"
+                    aria-current="page"
+                  >
                     {crumb.label}
                   </span>
                 ) : (
                   <Link
                     href={crumb.href}
-                    className="hover:text-gray-600 transition-colors duration-200"
+                    title={`Go to ${crumb.label}`}
+                    className="hover:text-gray-600 transition-colors duration-200 font-medium"
                   >
                     {crumb.label}
                   </Link>

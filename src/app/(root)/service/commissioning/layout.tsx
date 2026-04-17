@@ -1,16 +1,19 @@
 import { buildSeoMetadata } from "@/lib/seo";
 
 export const metadata = buildSeoMetadata({
-  title: "Industrial PLC & SCADA Commissioning Services | A. H. Engineering",
-  description: "Expert commissioning of PLC, SCADA, and industrial automation systems for sugar, textile, and flour mills in Pakistan. Ensure safety, precision, and uptime.",
+  title: "PLC & SCADA Commissioning Services Pakistan | A.H. Engineering Services",
+  description:
+    "Expert commissioning of PLC, SCADA, and industrial automation systems for process industries in Pakistan. Ensure system safety, precision, optimal performance, and regulatory compliance.",
   path: "/service/commissioning",
   keywords: [
     "Industrial Commissioning Pakistan",
-    "PLC SCADA Commissioning",
+    "PLC SCADA Commissioning Services",
     "Automation System Testing",
-    "Factory Automation Services",
+    "Factory Automation Commissioning",
     "Industrial Control System Setup",
-    "Plant Safety and Risk Management",
+    "Plant Safety Management",
+    "Commissioning Services Pakistan",
+    "System Integration & Commissioning",
   ],
 });
 

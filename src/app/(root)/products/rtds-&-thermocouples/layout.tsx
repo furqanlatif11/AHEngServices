@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     url: "https://ahengineeringservices.com/products/rtds-&-thermocouples",
     images: [
       {
-        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webpp", // Use .webp if possible for better performance
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.jpgp", // Use .webp if possible for better performance
         width: 1200,
         height: 630,
         alt: "RTDs and Thermocouples - A. H. Engineering Services",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "RTDs & Thermocouples - A. H. Engineering Services",
     description: "Browse industrial-grade RTDs and thermocouples. Trusted temperature sensing solutions. Get a quote now.",
-    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
+    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.jpg"],
   },
   icons: {
     icon: "/assets/images/faviocn_Ahe_svg.svg",

@@ -1,8 +1,30 @@
+# Allow all bots to crawl the website
 User-agent: *
-Disallow: /admin/
+Allow: /
 Disallow: /api/
+Disallow: /admin/
 Disallow: /dashboard/
 Disallow: /auth/
-Allow: /
+Disallow: /private/
+Disallow: /*?*sort=
+Disallow: /*?*filter=
 
+# Specific rules for Google
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /auth/
+Crawl-delay: 0
+
+# Specific rules for Bing
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /auth/
+Crawl-delay: 1
+
+# Sitemap reference
 Sitemap: https://www.ahengineeringservices.com/sitemap.xml

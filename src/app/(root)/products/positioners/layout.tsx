@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     url: "https://ahengineeringservices.com/products/positioners",
     images: [
       {
-        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.jpg",
         width: 1200,
         height: 630,
         alt: "Industrial Valve Positioners Supplier in Pakistan",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description:
       "Precision industrial valve positioners for automation systems. Expert technical support and fast quotations available.",
     images: [
-      "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
+      "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.jpg",
     ],
   },
   icons: {

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     url: "https://ahengineeringservices.com/products/indicators-controllers",
     images: [
       {
-        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.jpg",
         width: 1200,
         height: 630,
         alt: "Industrial Indicators and Controllers by A. H. Engineering Services",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Industrial Indicators & Controllers | A. H. Engineering Services",
     description: "Reliable industrial indicators and controllers for PLC, SCADA, and factory automation. Get a fast quotation today.",
-    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
+    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.jpg"],
   },
   icons: {
     icon: "/assets/images/faviocn_Ahe_svg.svg",

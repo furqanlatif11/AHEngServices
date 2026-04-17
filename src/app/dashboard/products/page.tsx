@@ -111,7 +111,7 @@ function handleAddProduct() {
   }, [products]);
 
   return (
-    <div className="min-h-screen bg-white p-4 rounded-2xl shadow-lg border border-gray-200">
+    <div className="min-h-screen p-4 ">
       <div className=" mx-auto">
         <ProductsHeader
           searchQuery={searchQuery}

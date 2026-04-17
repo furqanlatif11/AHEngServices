@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { Quotation, QuotationItem } from "@/types/quotation";
 import toast from "react-hot-toast";
 import {
@@ -28,6 +28,57 @@ interface EditQuotationModalProps {
   onUpdate: (quotation: Quotation) => void;
 }
 
+// MEMOIZED ITEM ROW - Only re-renders if its own props change
+const QuotationItemRow = ({ idx, item, onUpdate, onRemove, cellInputCls }: {
+  idx: number;
+  item: QuotationItem;
+  onUpdate: (index: number, field: keyof QuotationItem, value: any) => void;
+  onRemove: (index: number) => void;
+  cellInputCls: string;
+}) => {
+  return (
+    <tr className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/60 transition-colors align-top">
+      <td className="py-2 px-3 text-center text-xs text-slate-400 font-medium pt-3">{idx + 1}</td>
+      <td className="py-2 px-3">
+        <textarea
+          className="auto-resize w-full text-sm text-slate-700 bg-transparent border-none outline-none resize-none overflow-hidden leading-relaxed px-1.5 py-1 rounded-md focus:bg-indigo-50/60 transition-colors"
+          rows={1}
+          value={item.description || ""}
+          onChange={(e) => onUpdate(idx, "description", e.target.value)}
+          onInput={(e) => {
+            const t = e.currentTarget;
+            t.style.height = "auto";
+            t.style.height = t.scrollHeight + "px";
+          }}
+        />
+      </td>
+      <td className="py-2 px-3">
+        <input type="text" className={cellInputCls} value={item.unit}
+          onChange={(e) => onUpdate(idx, "unit", e.target.value)} />
+      </td>
+      <td className="py-2 px-3">
+        <input type="number" className={cellInputCls} value={item.quantity}
+          onChange={(e) => onUpdate(idx, "quantity", Number(e.target.value))} />
+      </td>
+      <td className="py-2 px-3">
+        <input type="number" step="0.01" className={cellInputCls} value={item.unitPrice}
+          onChange={(e) => onUpdate(idx, "unitPrice", Number(e.target.value))} />
+      </td>
+      <td className="py-2 px-3 text-right text-sm font-medium text-slate-700 tabular-nums pt-3">
+        {item.totalPrice.toLocaleString("en-PK", { minimumFractionDigits: 2 })}
+      </td>
+      <td className="py-2 px-3 text-center pt-2.5">
+        <button type="button" onClick={() => onRemove(idx)}
+          className="w-7 h-7 flex items-center justify-center mx-auto rounded-lg border border-red-100 bg-red-50 text-red-400 hover:bg-red-100 hover:border-red-200 hover:text-red-600 transition">
+          <Trash2 size={12} />
+        </button>
+      </td>
+    </tr>
+  );
+};
+
+const MemoizedQuotationItemRow = React.memo(QuotationItemRow) as typeof QuotationItemRow;
+
 export default function EditQuotationModal({
   quotation,
   onClose,
@@ -35,6 +86,9 @@ export default function EditQuotationModal({
 }: EditQuotationModalProps) {
   const [editQuotation, setEditQuotation] = useState<Quotation>(quotation);
   const [isSaving, setIsSaving] = useState(false);
+  
+  // Debounce timer for calculations
+  const calcTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [isLoadingProducts, setIsLoadingProducts] = useState(false);
@@ -45,6 +99,7 @@ export default function EditQuotationModal({
   const [page, setPage] = useState<number>(1);
   const pageSize = 20;
 
+  // Products fetching - unchanged
   useEffect(() => {
     let alive = true;
     async function run() {
@@ -104,7 +159,33 @@ export default function EditQuotationModal({
     return filtered.slice(start, start + pageSize);
   }, [filtered, page]);
 
-  const handleAddProduct = (p: Product) => {
+  // DEBOUNCED EFFECT - Only recalculates after 300ms of inactivity
+  useEffect(() => {
+    if (calcTimeoutRef.current) {
+      clearTimeout(calcTimeoutRef.current);
+    }
+    
+    calcTimeoutRef.current = setTimeout(() => {
+      const { subtotal, discountAmount, grandTotal } = calculateQuotationTotals(
+        editQuotation.items,
+        editQuotation.discountPercent || 0
+      );
+      setEditQuotation((prev) => ({ 
+        ...prev, 
+        subtotal, 
+        discountAmount, 
+        grandTotal 
+      }));
+    }, 300);
+
+    return () => {
+      if (calcTimeoutRef.current) {
+        clearTimeout(calcTimeoutRef.current);
+      }
+    };
+  }, [editQuotation.items, editQuotation.discountPercent]);
+
+  const handleAddProduct = useCallback((p: Product) => {
     setEditQuotation((prev) => {
       const exist = prev.items.find((i) => i.productId === p.id);
       if (exist) {
@@ -129,21 +210,32 @@ export default function EditQuotationModal({
     });
     toast.success(`"${p.name}" added`);
     setShowDrawer(false);
-  };
+  }, []);
 
-  useEffect(() => {
+  const handleSubmit = useCallback(async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Ensure calculations are complete before submitting
+    if (calcTimeoutRef.current) {
+      clearTimeout(calcTimeoutRef.current);
+    }
+    
+    // Do a final calculation
     const { subtotal, discountAmount, grandTotal } = calculateQuotationTotals(
       editQuotation.items,
       editQuotation.discountPercent || 0
     );
-    setEditQuotation((prev) => ({ ...prev, subtotal, discountAmount, grandTotal }));
-  }, [editQuotation.items, editQuotation.discountPercent]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    
+    const finalQuotation = { 
+      ...editQuotation,
+      subtotal, 
+      discountAmount, 
+      grandTotal 
+    };
+    
     try {
       setIsSaving(true);
-      await onUpdate(editQuotation);
+      await onUpdate(finalQuotation);
       toast.success("Quotation updated successfully!");
     } catch (error) {
       console.error(error);
@@ -151,31 +243,33 @@ export default function EditQuotationModal({
     } finally {
       setIsSaving(false);
     }
-  };
+  }, [editQuotation, onUpdate]);
 
-  useEffect(() => { setEditQuotation(quotation); }, [quotation]);
+  useEffect(() => { 
+    setEditQuotation(quotation); 
+  }, [quotation]);
 
-  const updateItem = <K extends keyof QuotationItem>(
+  // OPTIMIZED - useCallback prevents recreation on every render
+  const updateItem = useCallback(<K extends keyof QuotationItem>(
     index: number,
     field: K,
     value: QuotationItem[K]
   ) => {
-    const updatedItems = [...editQuotation.items];
-    updatedItems[index] = { ...updatedItems[index], [field]: value };
-    if (field === "quantity" || field === "unitPrice") {
-      updatedItems[index].totalPrice =
-        updatedItems[index].quantity * updatedItems[index].unitPrice;
-    }
-    setEditQuotation((prev) => ({ ...prev, items: updatedItems }));
-  };
+    setEditQuotation((prev) => {
+      const updatedItems = [...prev.items];
+      updatedItems[index] = { ...updatedItems[index], [field]: value };
+      
+      // Calculate totalPrice immediately if quantity or unitPrice changes
+      if (field === "quantity" || field === "unitPrice") {
+        updatedItems[index].totalPrice =
+          updatedItems[index].quantity * updatedItems[index].unitPrice;
+      }
+      
+      return { ...prev, items: updatedItems };
+    });
+  }, []);
 
-  /**
-   * Attempts to delete the given quotation item on the server.
-   * Returns the parsed JSON response if successful or null if any
-   * error occurred.  We avoid throwing so callers can use simple
-   * logic and prevent unhandled promise rejections.
-   */
-  const deleteQuotationItem = async (itemId: string) => {
+  const deleteQuotationItem = useCallback(async (itemId: string) => {
     const res = await fetch(`/api/quotation-item/${itemId}`, { method: "DELETE" });
     if (!res.ok) {
       const text = await res.text().catch(() => "");
@@ -183,32 +277,29 @@ export default function EditQuotationModal({
       return null;
     }
     return res.json();
-  };
+  }, []);
 
-  const removeItem = async (index: number) => {
-    const item = editQuotation.items[index];
-
-    // optimistically update local state
-    const updatedItems = editQuotation.items.filter((_, i) => i !== index);
-    setEditQuotation((prev) => ({ ...prev, items: updatedItems }));
-
-    if (!item.id) {
-      return;
-    }
-
-    const resp = await deleteQuotationItem(item.id);
-    if (resp === null) {
-      toast.error("Unable to delete item on server; please refresh or try again.");
-    }
-  };
-
-  useEffect(() => {
-    const areas = document.querySelectorAll<HTMLTextAreaElement>("textarea.auto-resize");
-    areas.forEach((a) => {
-      a.style.height = "auto";
-      a.style.height = a.scrollHeight + "px";
+  // OPTIMIZED - useCallback prevents recreation on every render
+  const removeItem = useCallback(async (index: number) => {
+    // Get the item before removing it
+    setEditQuotation((prev) => {
+      const item = prev.items[index];
+      
+      // optimistically update local state
+      const newItems = prev.items.filter((_, i) => i !== index);
+      
+      // Delete from server if it has an ID
+      if (item.id) {
+        deleteQuotationItem(item.id).then((resp) => {
+          if (resp === null) {
+            toast.error("Unable to delete item on server; please refresh or try again.");
+          }
+        });
+      }
+      
+      return { ...prev, items: newItems };
     });
-  }, [editQuotation.items]);
+  }, [deleteQuotationItem]);
 
   const inputCls =
     "w-full h-9 px-3 text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 focus:bg-white placeholder:text-slate-400";
@@ -355,43 +446,14 @@ export default function EditQuotationModal({
                       </tr>
                     ) : (
                       editQuotation.items.map((item, idx) => (
-                        <tr key={item.id || idx} className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/60 transition-colors align-top">
-                          <td className="py-2 px-3 text-center text-xs text-slate-400 font-medium pt-3">{idx + 1}</td>
-                          <td className="py-2 px-3">
-                            <textarea
-                              className="auto-resize w-full text-sm text-slate-700 bg-transparent border-none outline-none resize-none overflow-hidden leading-relaxed px-1.5 py-1 rounded-md focus:bg-indigo-50/60 transition-colors"
-                              rows={1}
-                              value={item.description || ""}
-                              onChange={(e) => updateItem(idx, "description", e.target.value)}
-                              onInput={(e) => {
-                                const t = e.currentTarget;
-                                t.style.height = "auto";
-                                t.style.height = t.scrollHeight + "px";
-                              }}
-                            />
-                          </td>
-                          <td className="py-2 px-3">
-                            <input type="text" className={cellInputCls} value={item.unit}
-                              onChange={(e) => updateItem(idx, "unit", e.target.value)} />
-                          </td>
-                          <td className="py-2 px-3">
-                            <input type="number" className={cellInputCls} value={item.quantity}
-                              onChange={(e) => updateItem(idx, "quantity", Number(e.target.value))} />
-                          </td>
-                          <td className="py-2 px-3">
-                            <input type="number" step="0.01" className={cellInputCls} value={item.unitPrice}
-                              onChange={(e) => updateItem(idx, "unitPrice", Number(e.target.value))} />
-                          </td>
-                          <td className="py-2 px-3 text-right text-sm font-medium text-slate-700 tabular-nums pt-3">
-                            {item.totalPrice.toLocaleString("en-PK", { minimumFractionDigits: 2 })}
-                          </td>
-                          <td className="py-2 px-3 text-center pt-2.5">
-                            <button type="button" onClick={() => removeItem(idx)}
-                              className="w-7 h-7 flex items-center justify-center mx-auto rounded-lg border border-red-100 bg-red-50 text-red-400 hover:bg-red-100 hover:border-red-200 hover:text-red-600 transition">
-                              <Trash2 size={12} />
-                            </button>
-                          </td>
-                        </tr>
+                        <MemoizedQuotationItemRow
+                          key={item.id || idx}
+                          idx={idx}
+                          item={item}
+                          onUpdate={updateItem}
+                          onRemove={removeItem}
+                          cellInputCls={cellInputCls}
+                        />
                       ))
                     )}
                   </tbody>

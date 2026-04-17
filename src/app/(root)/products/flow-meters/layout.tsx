@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     url: "https://ahengineeringservices.com/products/flow-meters",
     images: [
       {
-        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp",
+        url: "https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.jpg",
         width: 1200,
         height: 630,
         alt: "Flow Meters by A. H. Engineering Services",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Flow Meters - A. H. Engineering Services",
     description: "Browse industrial flow meters designed for performance and reliability. Get your quote fast.",
-    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.webp"],
+    images: ["https://ahengineeringservices.com/assets/images/ahEngineeringServicesOGImage.jpg"],
   },
   icons: {
     icon: "/assets/images/faviocn_Ahe_svg.svg",
