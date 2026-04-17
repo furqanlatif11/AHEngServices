@@ -39,7 +39,15 @@ export default function ProductsTable({
     <div className="divide-y divide-gray-200">
       {/* TABLE */}
       <div className="overflow-x-auto">
-        <table className="w-full">
+        <table className="w-full border-collapse" style={{ tableLayout: "fixed" }}>
+          <colgroup>
+            <col style={{ width: "80px" }} />
+            <col style={{ width: "auto" }} />
+            <col style={{ width: "140px" }} />
+            <col style={{ width: "130px" }} />
+            <col style={{ width: "140px" }} />
+            <col style={{ width: "130px" }} />
+          </colgroup>
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr>
               <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wide">
@@ -77,19 +85,19 @@ export default function ProductsTable({
                   className="hover:bg-blue-50/50 transition-colors duration-150"
                 >
                   {/* Serial Number */}
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-6 py-4 overflow-hidden">
                     <span className="text-sm font-semibold text-gray-900">
                       {`#${(startIndex + idx + 1).toString().padStart(4, "0")}`}
                     </span>
                   </td>
 
                   {/* Product Details */}
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-3">
+                  <td className="px-6 py-4 overflow-hidden">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
                         <Package className="h-5 w-5 text-white" />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium text-gray-900 truncate">
                           {product.name}
                         </p>
@@ -102,17 +110,17 @@ export default function ProductsTable({
                     </div>
                   </td>
 
-                  {/* Price */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="text-sm font-semibold text-gray-900">
-                      PKR {product.price.toLocaleString()}
+                  {/* Category */}
+                  <td className="px-6 py-4 overflow-hidden">
+                    <span className="text-xs bg-gray-100 px-2.5 py-1 rounded-full text-gray-700 inline-block truncate">
+                      {product.category || "—"}
                     </span>
                   </td>
 
-                  {/* Category */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="text-xs bg-gray-100 px-2.5 py-1 rounded-full text-gray-700">
-                      {product.category || "—"}
+                  {/* Price */}
+                  <td className="px-6 py-4 overflow-hidden">
+                    <span className="text-sm font-semibold text-gray-900">
+                      PKR {product.price.toLocaleString()}
                     </span>
                   </td>
 
@@ -124,18 +132,18 @@ export default function ProductsTable({
                   </td> */}
 
                   {/* Status */}
-                  <td className="px-6 py-4 whitespace-nowrap text-center">
+                  <td className="px-6 py-4 overflow-hidden text-center">
                     {product.inStock ? (
                       <div className="flex items-center justify-center gap-2">
-                        <CheckCircle className="h-4 w-4 text-green-600" />
-                        <span className="text-xs font-medium text-green-700 bg-green-50 px-2.5 py-1 rounded-full">
+                        <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
+                        <span className="text-xs font-medium text-green-700 bg-green-50 px-2.5 py-1 rounded-full truncate">
                           In Stock
                         </span>
                       </div>
                     ) : (
                       <div className="flex items-center justify-center gap-2">
-                        <AlertCircle className="h-4 w-4 text-red-600" />
-                        <span className="text-xs font-medium text-red-700 bg-red-50 px-2.5 py-1 rounded-full">
+                        <AlertCircle className="h-4 w-4 text-red-600 flex-shrink-0" />
+                        <span className="text-xs font-medium text-red-700 bg-red-50 px-2.5 py-1 rounded-full truncate">
                           Out of Stock
                         </span>
                       </div>
@@ -143,25 +151,25 @@ export default function ProductsTable({
                   </td>
 
                   {/* Actions */}
-                  <td className="px-6 py-4 whitespace-nowrap text-center">
+                  <td className="px-6 py-4 overflow-hidden text-center">
                     <div className="flex items-center justify-center gap-2">
                       <button
                         onClick={() => onView(product)}
-                        className="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
+                        className="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors flex-shrink-0"
                         title="View"
                       >
                         <Eye className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => onEdit(product)}
-                        className="p-1.5 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-md transition-colors"
+                        className="p-1.5 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-md transition-colors flex-shrink-0"
                         title="Edit"
                       >
                         <Edit className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => onDelete(product)}
-                        className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
+                        className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors flex-shrink-0"
                         title="Delete"
                       >
                         <Trash2 className="h-4 w-4" />
