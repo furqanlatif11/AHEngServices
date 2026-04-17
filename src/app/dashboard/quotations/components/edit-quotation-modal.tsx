@@ -5,7 +5,7 @@ import { Quotation, QuotationItem } from "@/types/quotation";
 import toast from "react-hot-toast";
 import {
   Plus, Package, X, Search, ChevronLeft, ChevronRight,
-  Trash2, Truck, Calendar, Hash, Percent, User,
+  Trash2, Truck, Calendar, Hash, Percent, User, Edit,
 } from "lucide-react";
 
 interface Product {
@@ -29,51 +29,76 @@ interface EditQuotationModalProps {
 }
 
 // MEMOIZED ITEM ROW - Only re-renders if its own props change
-const QuotationItemRow = ({ idx, item, onUpdate, onRemove, cellInputCls }: {
+const QuotationItemRow = ({ idx, item, onUpdate, onRemove, cellInputCls, isExpanded, onToggleExpand }: {
   idx: number;
   item: QuotationItem;
   onUpdate: <K extends keyof QuotationItem>(index: number, field: K, value: QuotationItem[K]) => void;
   onRemove: (index: number) => void;
   cellInputCls: string;
+  isExpanded: boolean;
+  onToggleExpand: (index: number) => void;
 }) => {
   return (
-    <tr className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/60 transition-colors align-top">
-      <td className="py-2 px-3 text-center text-xs text-slate-400 font-medium pt-3">{idx + 1}</td>
-      <td className="py-2 px-3">
-        <textarea
-          className="auto-resize w-full text-sm text-slate-700 bg-transparent border-none outline-none resize-none overflow-hidden leading-relaxed px-1.5 py-1 rounded-md focus:bg-indigo-50/60 transition-colors"
-          rows={1}
-          value={item.description || ""}
-          onChange={(e) => onUpdate(idx, "description", e.target.value)}
-          onInput={(e) => {
-            const t = e.currentTarget;
-            t.style.height = "auto";
-            t.style.height = t.scrollHeight + "px";
-          }}
-        />
-      </td>
-      <td className="py-2 px-3">
-        <input type="text" className={cellInputCls} value={item.unit}
-          onChange={(e) => onUpdate(idx, "unit", e.target.value)} />
-      </td>
-      <td className="py-2 px-3">
-        <input type="number" className={cellInputCls} value={item.quantity}
-          onChange={(e) => onUpdate(idx, "quantity", Number(e.target.value))} />
-      </td>
-      <td className="py-2 px-3">
-        <input type="number" step="0.01" className={cellInputCls} value={item.unitPrice}
-          onChange={(e) => onUpdate(idx, "unitPrice", Number(e.target.value))} />
-      </td>
-      <td className="py-2 px-3 text-right text-sm font-medium text-slate-700 tabular-nums pt-3">
-        {item.totalPrice.toLocaleString("en-PK", { minimumFractionDigits: 2 })}
-      </td>
-      <td className="py-2 px-3 text-center pt-2.5">
-        <button type="button" onClick={() => onRemove(idx)}
-          className="w-7 h-7 flex items-center justify-center mx-auto rounded-lg border border-red-100 bg-red-50 text-red-400 hover:bg-red-100 hover:border-red-200 hover:text-red-600 transition">
-          <Trash2 size={12} />
-        </button>
-      </td>
-    </tr>
+    <>
+      <tr className={`border-b border-slate-100 last:border-b-0 transition-colors align-top ${isExpanded ? "bg-slate-50/80" : "hover:bg-slate-50/60"}`}>
+        <td className="py-2 px-3 text-center text-xs text-slate-400 font-medium pt-3">{idx + 1}</td>
+        <td className="py-2 px-3">
+          {isExpanded ? (
+            <textarea
+              className="w-full text-sm text-slate-700 bg-transparent border-none outline-none resize-none overflow-hidden leading-relaxed px-1.5 py-1 rounded-md focus:bg-indigo-50/60 transition-colors"
+              rows={3}
+              value={item.description || ""}
+              onChange={(e) => onUpdate(idx, "description", e.target.value)}
+            />
+          ) : (
+            <p className="text-sm text-slate-700 line-clamp-1">{item.description || "—"}</p>
+          )}
+        </td>
+        <td className="py-2 px-3">
+          {isExpanded ? (
+            <input type="text" className={cellInputCls} value={item.unit}
+              onChange={(e) => onUpdate(idx, "unit", e.target.value)} />
+          ) : (
+            <p className="text-sm text-slate-700">{item.unit}</p>
+          )}
+        </td>
+        <td className="py-2 px-3">
+          {isExpanded ? (
+            <input type="number" className={cellInputCls} value={item.quantity}
+              onChange={(e) => onUpdate(idx, "quantity", Number(e.target.value))} />
+          ) : (
+            <p className="text-sm text-slate-700">{item.quantity}</p>
+          )}
+        </td>
+        <td className="py-2 px-3">
+          {isExpanded ? (
+            <input type="number" step="0.01" className={cellInputCls} value={item.unitPrice}
+              onChange={(e) => onUpdate(idx, "unitPrice", Number(e.target.value))} />
+          ) : (
+            <p className="text-sm text-slate-700">{item.unitPrice}</p>
+          )}
+        </td>
+        <td className="py-2 px-3 text-right text-sm font-medium text-slate-700 tabular-nums pt-3">
+          {item.totalPrice.toLocaleString("en-PK", { minimumFractionDigits: 2 })}
+        </td>
+        <td className="py-2 px-3 text-center pt-2.5">
+          <div className="flex items-center justify-center gap-1">
+            <button type="button" onClick={() => onToggleExpand(idx)}
+              className={`w-7 h-7 flex items-center justify-center rounded-lg border transition ${
+                isExpanded
+                  ? "border-blue-200 bg-blue-50 text-blue-600 hover:bg-blue-100 hover:border-blue-300"
+                  : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:border-slate-300"
+              }`}>
+              <Edit size={12} />
+            </button>
+            <button type="button" onClick={() => onRemove(idx)}
+              className="w-7 h-7 flex items-center justify-center rounded-lg border border-red-100 bg-red-50 text-red-400 hover:bg-red-100 hover:border-red-200 hover:text-red-600 transition">
+              <Trash2 size={12} />
+            </button>
+          </div>
+        </td>
+      </tr>
+    </>
   );
 };
 
@@ -86,6 +111,7 @@ export default function EditQuotationModal({
 }: EditQuotationModalProps) {
   const [editQuotation, setEditQuotation] = useState<Quotation>(quotation);
   const [isSaving, setIsSaving] = useState(false);
+  const [expandedRowIndex, setExpandedRowIndex] = useState<number | null>(null);
   
   // Debounce timer for calculations
   const calcTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -297,9 +323,18 @@ export default function EditQuotationModal({
         });
       }
       
+      // Collapse the row if it was expanded
+      if (expandedRowIndex === index) {
+        setExpandedRowIndex(null);
+      }
+      
       return { ...prev, items: newItems };
     });
-  }, [deleteQuotationItem]);
+  }, [deleteQuotationItem, expandedRowIndex]);
+
+  const toggleRowExpansion = useCallback((index: number) => {
+    setExpandedRowIndex((prev) => (prev === index ? null : index));
+  }, []);
 
   const inputCls =
     "w-full h-9 px-3 text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 focus:bg-white placeholder:text-slate-400";
@@ -453,6 +488,8 @@ export default function EditQuotationModal({
                           onUpdate={updateItem}
                           onRemove={removeItem}
                           cellInputCls={cellInputCls}
+                          isExpanded={expandedRowIndex === idx}
+                          onToggleExpand={toggleRowExpansion}
                         />
                       ))
                     )}
