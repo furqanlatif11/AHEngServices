@@ -175,8 +175,8 @@ const DesktopNav: React.FC<{
     const hoverClass = isActive 
       ? "" 
       : isLightTheme 
-        ? "text-black hover:text-primaryBlue" 
-        : "text-black hover:text-primaryBlue";
+        ? "text-white hover:text-primaryBlue" 
+        : "text-dark hover:text-primaryBlue";
 
     return `${baseClasses} ${activeClass} ${hoverClass}`;
   };
@@ -203,8 +203,8 @@ const DesktopNav: React.FC<{
                     isProductActive
                       ? "bg-primaryBlue text-white"
                       : isLightTheme 
-                        ? "text-black hover:text-primaryBlue" 
-                        : "text-black hover:text-primaryBlue"
+                        ? "text-white hover:text-primaryBlue" 
+                        : "text-dark hover:text-primaryBlue"
                   }`}
                   aria-expanded={isMegaMenuOpen}
                 >
