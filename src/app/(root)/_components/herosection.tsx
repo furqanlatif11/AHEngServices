@@ -37,7 +37,7 @@ export default function HeroSection() {
           className="absolute inset-0 w-full h-full object-cover"
           poster="/assets/images/hero-fallback.webp"
         >
-          <source src="/assets/images/aheHeaderVideo.mp4" type="video/mp4" />
+          <source src="/assets/images/aheHeaderVideo.webm" type="video/mp4" />
         </video>
 
         {/* OVERLAY */}
