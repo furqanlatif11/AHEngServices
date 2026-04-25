@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard/
+Allow: /
+
+Sitemap: https://www.ahengineeringservices.com/sitemap.xml

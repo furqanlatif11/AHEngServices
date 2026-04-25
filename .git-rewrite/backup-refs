@@ -1,0 +1,9 @@
+ab0ab79f941131c2309d4f439a3d1d5c86df45f0 commit	refs/heads/emp_manage
+c4483853dc7f91f59940c6b7f462d60b57630da1 commit	refs/heads/furqah/purchase-oorder-init
+bece0e6ca0bf86433f8f7b3bb55ff9742bd65a19 commit	refs/heads/main
+ff05f3bb473a291e6345859a38b70b48cbed0457 commit	refs/remotes/origin/HEAD
+ab0ab79f941131c2309d4f439a3d1d5c86df45f0 commit	refs/remotes/origin/emp_manage
+c4483853dc7f91f59940c6b7f462d60b57630da1 commit	refs/remotes/origin/furqah/purchase-oorder-init
+ff05f3bb473a291e6345859a38b70b48cbed0457 commit	refs/remotes/origin/main
+314b47669c63bb0afa3a531fde39511c58d701ed commit	refs/remotes/origin/vercel/react-server-components-cve-vu-jlanxf
+74d6427359cbfe57fd922795ecd7e768d40d7c6d commit	refs/stash

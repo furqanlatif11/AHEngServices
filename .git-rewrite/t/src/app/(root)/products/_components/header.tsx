@@ -1,0 +1,60 @@
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+
+const Header: React.FC = () => {
+  return (
+    <>
+      <section
+        className="relative  h-[80dvh] md:h-[80dvh] flex flex-col items-center justify-center bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white rounded-b-3xl"
+        style={{
+          backgroundImage: `url('/assets/images/ProductHeader.webp')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        {/* Overlay for better text contrast */}
+        <div className="absolute inset-0 bg-black opacity-50 rounded-b-3xl"></div>
+
+        <div className="relative z-10 text-center px-6 max-w-4xl">
+          {/* Headline Section */}
+          <motion.h1
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1 }}
+          >
+            All Under A Single Roof For All Your Automation Needs
+          </motion.h1>
+          <motion.p
+            className="text-base sm:text-xl md:text-base mb-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2, delay: 0.5 }}
+          >
+            At A. H. Engineering Services, we provide comprehensive commissioning
+            services to ensure your industrial automation systems are installed,
+            tested, and fully operational.
+          </motion.p>
+
+          {/* Action Buttons */}
+          <div className="flex  justify-center">
+            <motion.a
+              href=""
+              className="font-sans flex justify-center items-center px-6 py-2 shadow-xl text-base text-gray-50  backdrop-blur-md lg:font-semibold border-gray-50 relative z-10 overflow-hidden border-2 rounded-full group before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-[#FFFFFF] hover:text-black before:-z-10 before:aspect-square before:hover:scale-200 before:hover:duration-500"
+              type="button"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.4, delay: 1 }}
+            >
+              Contact Us
+            </motion.a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default Header;
