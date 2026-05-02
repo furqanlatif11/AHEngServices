@@ -5,7 +5,7 @@ import { Quotation, QuotationItem } from "@/types/quotation";
 import toast from "react-hot-toast";
 import {
   Plus, Package, X, Search, ChevronLeft, ChevronRight,
-  Trash2, Truck, Calendar, Hash, Percent, User, Edit,
+  GripVertical, Trash2, Truck, Calendar, Hash, Percent, User, Edit,
 } from "lucide-react";
 
 interface Product {
@@ -28,20 +28,48 @@ interface EditQuotationModalProps {
   onUpdate: (quotation: Quotation) => void;
 }
 
+const UNITS = ["Nos.", "No.", "Feet", "Mtr", "Roll"] as const;
+
+type UnitOption = (typeof UNITS)[number];
+
 // MEMOIZED ITEM ROW - Only re-renders if its own props change
-const QuotationItemRow = ({ idx, item, onUpdate, onRemove, cellInputCls, isExpanded, onToggleExpand }: {
+const QuotationItemRow = ({ idx, item, onUpdate, onRemove, onDragStart, onDragOver, onDragLeave, onDrop, onDragEnd, isDragging, isDragOver, cellInputCls, isExpanded, onToggleExpand }: {
   idx: number;
   item: QuotationItem;
   onUpdate: <K extends keyof QuotationItem>(index: number, field: K, value: QuotationItem[K]) => void;
   onRemove: (index: number) => void;
+  onDragStart: (event: React.DragEvent<HTMLTableRowElement>, index: number) => void;
+  onDragOver: (event: React.DragEvent<HTMLTableRowElement>, index: number) => void;
+  onDragLeave: (event: React.DragEvent<HTMLTableRowElement>) => void;
+  onDrop: (event: React.DragEvent<HTMLTableRowElement>, index: number) => void;
+  onDragEnd: (event: React.DragEvent<HTMLTableRowElement>) => void;
+  isDragging: boolean;
+  isDragOver: boolean;
   cellInputCls: string;
   isExpanded: boolean;
   onToggleExpand: (index: number) => void;
 }) => {
   return (
     <>
-      <tr className={`border-b border-slate-100 last:border-b-0 transition-colors align-top ${isExpanded ? "bg-slate-50/80" : "hover:bg-slate-50/60"}`}>
-        <td className="py-2 px-3 text-center text-xs text-slate-400 font-medium pt-3">{idx + 1}</td>
+      <tr
+        draggable
+        onDragStart={(e) => onDragStart(e, idx)}
+        onDragOver={(e) => onDragOver(e, idx)}
+        onDragLeave={onDragLeave}
+        onDrop={(e) => onDrop(e, idx)}
+        onDragEnd={onDragEnd}
+        className={`group cursor-grab border-b border-slate-100 last:border-b-0 transition-all duration-200 ease-out align-top ${isExpanded ? "bg-slate-50/80" : "hover:bg-slate-50/60"} ${isDragging ? "opacity-50" : ""} ${isDragOver ? "bg-indigo-50/90 ring-2 ring-indigo-300/70 shadow-sm" : ""}`}
+      >
+        <td className="relative py-2 px-3 text-center text-xs text-slate-400 font-medium pt-3 w-12">
+          <div className="relative h-8">
+            <span className="absolute inset-0 flex items-center justify-center transition-opacity duration-200 ease-out group-hover:opacity-0">
+              {idx + 1}
+            </span>
+            <span className="absolute inset-0 flex items-center justify-center text-slate-500 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100">
+              <GripVertical size={16} />
+            </span>
+          </div>
+        </td>
         <td className="py-2 px-3">
           {isExpanded ? (
             <textarea
@@ -55,10 +83,24 @@ const QuotationItemRow = ({ idx, item, onUpdate, onRemove, cellInputCls, isExpan
           )}
         </td>
         <td className="py-2 px-3">
-          {isExpanded ? (
-            <input type="text" className={cellInputCls} value={item.unit}
-              onChange={(e) => onUpdate(idx, "unit", e.target.value)} />
-          ) : (
+          {isExpanded ? (() => {
+            const unitOptions = UNITS.includes(item.unit as UnitOption)
+              ? UNITS
+              : [item.unit || UNITS[0], ...UNITS];
+            return (
+              <select
+                className={cellInputCls}
+                value={item.unit || UNITS[0]}
+                onChange={(e) => onUpdate(idx, "unit", e.target.value)}
+              >
+                {unitOptions.map((unit) => (
+                  <option key={unit} value={unit}>
+                    {unit}
+                  </option>
+                ))}
+              </select>
+            );
+          })() : (
             <p className="text-sm text-slate-700">{item.unit}</p>
           )}
         </td>
@@ -228,7 +270,7 @@ export default function EditQuotationModal({
         name: p.name,
         description: p.description ?? "",
         quantity: 1,
-        unit: "Nos",
+        unit: UNITS[0],
         unitPrice: Math.round(p.price) || 0,
         totalPrice: Math.round(p.price) || 0,
       };
@@ -332,8 +374,54 @@ export default function EditQuotationModal({
     });
   }, [deleteQuotationItem, expandedRowIndex]);
 
+  const [draggedItemIndex, setDraggedItemIndex] = useState<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+
   const toggleRowExpansion = useCallback((index: number) => {
     setExpandedRowIndex((prev) => (prev === index ? null : index));
+  }, []);
+
+  const handleDragStart = useCallback((event: React.DragEvent<HTMLTableRowElement>, index: number) => {
+    setDraggedItemIndex(index);
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", String(index));
+  }, []);
+
+  const handleDragOver = useCallback((event: React.DragEvent<HTMLTableRowElement>, index: number) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    if (dragOverIndex !== index) {
+      setDragOverIndex(index);
+    }
+  }, [dragOverIndex]);
+
+  const handleDragLeave = useCallback(() => {
+    setDragOverIndex(null);
+  }, []);
+
+  const handleDrop = useCallback((event: React.DragEvent<HTMLTableRowElement>, index: number) => {
+    event.preventDefault();
+    if (draggedItemIndex === null || draggedItemIndex === index) {
+      setDragOverIndex(null);
+      setDraggedItemIndex(null);
+      return;
+    }
+
+    setEditQuotation((prev) => {
+      const items = [...prev.items];
+      const [moved] = items.splice(draggedItemIndex, 1);
+      items.splice(index, 0, moved);
+      return { ...prev, items };
+    });
+
+    setDragOverIndex(null);
+    setDraggedItemIndex(null);
+    setExpandedRowIndex(null);
+  }, [draggedItemIndex]);
+
+  const handleDragEnd = useCallback(() => {
+    setDragOverIndex(null);
+    setDraggedItemIndex(null);
   }, []);
 
   const inputCls =
@@ -487,6 +575,13 @@ export default function EditQuotationModal({
                           item={item}
                           onUpdate={updateItem}
                           onRemove={removeItem}
+                          onDragStart={handleDragStart}
+                          onDragOver={handleDragOver}
+                          onDragLeave={handleDragLeave}
+                          onDrop={handleDrop}
+                          onDragEnd={handleDragEnd}
+                          isDragging={draggedItemIndex === idx}
+                          isDragOver={dragOverIndex === idx}
                           cellInputCls={cellInputCls}
                           isExpanded={expandedRowIndex === idx}
                           onToggleExpand={toggleRowExpansion}

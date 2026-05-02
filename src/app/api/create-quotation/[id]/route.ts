@@ -85,6 +85,7 @@ export async function PUT(req: NextRequest, context: RouteContext) {
           create: body.items.map((item: QuotationItem) => ({
             productId: item.productId,
             quantity: item.quantity,
+            unit: item.unit,
             unitPrice: item.unitPrice,
             totalPrice: item.totalPrice,
             name: item.name,
