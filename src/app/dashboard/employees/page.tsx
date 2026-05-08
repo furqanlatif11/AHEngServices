@@ -316,7 +316,8 @@ export default function EmployeesPage() {
                 <th className="px-5 py-3 text-left font-semibold">Employee</th>
                 <th className="px-4 py-3 text-left font-semibold">Designation</th>
                 <th className="px-4 py-3 text-left font-semibold">Status</th>
-                <th className="px-4 py-3 text-left font-semibold">Salary</th>
+                <th className="px-4 py-3 text-left font-semibold">Date Joined</th>
+                {/* <th className="px-4 py-3 text-left font-semibold">Salary</th> */}
                 <th className="px-4 py-3 text-right font-semibold">Actions</th>
               </tr>
             </thead>
@@ -386,10 +387,19 @@ export default function EmployeesPage() {
                       </td>
 
                       {/* Salary */}
-                      <td className="px-4 py-3 font-mono text-sm text-gray-700">
+                      {/* <td className="px-4 py-3 font-mono text-sm text-gray-700">
                         {emp.salary
                           ? `PKR ${Number(emp.salary).toLocaleString()}`
                           : <span className="text-gray-300 font-sans">—</span>
+                        }
+                      </td> */}
+                      {/* Date Joined */}
+                      <td className="px-4 py-3 text-gray-600">
+                        {emp.joiningDate
+                          ? new Date(emp.joiningDate).toLocaleDateString(undefined, {
+                              year: "numeric", month: "long", day: "numeric",
+                            })
+                          : <span className="text-gray-300">—</span>
                         }
                       </td>
 
