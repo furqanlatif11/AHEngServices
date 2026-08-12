@@ -3,153 +3,176 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  Wrench,
+  ClipboardCheck,
+  CircuitBoard,
+  Gauge,
+  LayoutPanelTop,
+  LifeBuoy,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
 
 // Define TypeScript type for services
 type Service = {
   title: string;
-  image: string;
-  number: string | number;
-  label: string;
+  icon: LucideIcon;
   description: string;
   link: string;
 };
 
-const Services: React.FC = () => {
-  // Services Data (Risk & Reliability Focused)
-  const services: Service[] = [
-    {
-      title: "SYSTEM INSTALLATION",
-      image: "/assets/images/Installation.png",
-      number: "1.",
-      label: "Built to Run Reliably",
-      description:
-        "Installed with proper loop integrity, grounding, and industrial safety standards to avoid early failures.",
-      link: "/service/installation",
-    },
-    {
-      title: "COMMISSIONING & STARTUP",
-      image: "/assets/images/Commionisng.png",
-      number: "2.",
-      label: "Preventing Trips & Failures",
-      description:
-        "Thorough loop checking, interlock verification, and alarm testing before the system goes live.",
-      link: "/service/commissioning",
-    },
-    {
-      title: "PLC & CONTROL LOGIC",
-      image: "/assets/images/PLC Programming.png",
-      number: "3.",
-      label: "Safe & Tested Automation",
-      description:
-        "Control logic engineered to avoid false trips, unsafe states, and operator confusion during operations.",
-      link: "/service/plc-programming",
-    },
-    {
-      title: "INSTRUMENTS & SYSTEMS",
-      image: "/assets/images/supplier.png",
-      number: "4.",
-      label: "Proven in Plant Conditions",
-      description:
-        "Instruments selected based on temperature, vibration, and real industrial operating environments.",
-      link: "/products",
-    },
-  ];
+const services: Service[] = [
+  {
+    title: "System Installation",
+    icon: Wrench,
+    description:
+      "Installed with proper loop integrity, grounding and industrial safety standards.",
+    link: "/service/installation",
+  },
+  {
+    title: "Commissioning & Startup",
+    icon: ClipboardCheck,
+    description:
+      "Loop checking, interlock verification and alarm testing before going live.",
+    link: "/service/commissioning",
+  },
+  {
+    title: "PLC & SCADA Systems",
+    icon: CircuitBoard,
+    description:
+      "Control logic engineered to avoid false trips and unsafe operating states.",
+    link: "/service/plc-programming",
+  },
+  {
+    title: "Instruments & Systems",
+    icon: Gauge,
+    description:
+      "Instruments selected for real temperature, vibration and plant conditions.",
+    link: "/products",
+  },
+  {
+    title: "Panel Design & Fabrication",
+    icon: LayoutPanelTop,
+    description:
+      "Custom control panels built to international standards for all industries.",
+    link: "/service/panel-design",
+  },
+  {
+    title: "Maintenance & Support",
+    icon: LifeBuoy,
+    description:
+      "Reliable after-sales support and maintenance for uninterrupted operations.",
+    link: "/service/maintenance",
+  },
+];
 
+const Services: React.FC = () => {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-16 md:py-20 bg-[#F7F9FC]">
       <div className="customWidth mx-auto px-6 lg:px-0">
-        {/* Header Section */}
+        {/* Eyebrow */}
         <motion.div
-          className="text-center"
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
+          className="inline-flex items-center gap-2 text-primaryBlue"
         >
-          <h2 className="sectionHeading font-light text-primaryBlue mb-4">
-            Engineering Services for{" "}
-            <span className="font-normal text-gray-700">
-              Stable Plant Operations
-            </span>
+          <span className="text-xs font-semibold tracking-[0.18em] uppercase bg-blue-50 px-4 py-1 rounded-full">
+            What We Do
+          </span>
+        </motion.div>
+
+        {/* Header: heading left, intro right */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.05 }}
+          viewport={{ once: true }}
+          className="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end"
+        >
+          <h2 className="lg:col-span-7 sectionHeading font-bold  leading-tight">
+            Complete Engineering Solutions
+            <br className="hidden sm:block" /> Under One Roof
           </h2>
 
-          <p className="mt-4 max-w-3xl mx-auto text-gray-700 leading-relaxed">
-            Our services are designed for live industrial environments — where
-            downtime, unsafe startups, and poor integration can cost far more
-            than the system itself. We focus on reliability, safety, and
-            long-term operational stability.
+          <p className="lg:col-span-5 paragraph leading-relaxed lg:pb-2">
+            We provide comprehensive solutions that cover every stage of your
+            project lifecycle — with quality, safety and reliability at the
+            core.
           </p>
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
+        <div className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
           {services.map((service, index) => (
-            <ServiceCard key={index} service={service} />
+            <ServiceCard key={service.title} service={service} index={index} />
           ))}
         </div>
+
+        {/* View All */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          viewport={{ once: true }}
+          className="mt-10 flex justify-center"
+        >
+          <Link
+            href="/services"
+            className="group inline-flex items-center gap-3 rounded-full border border-primaryBlue/30 bg-white px-6 py-3 text-sm font-medium text-primaryBlue shadow-sm transition hover:bg-primaryBlue hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2"
+          >
+            View All Services
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
 };
 
 // Service Card Component
-const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
+const ServiceCard: React.FC<{ service: Service; index: number }> = ({
+  service,
+  index,
+}) => {
+  const Icon = service.icon;
+
   return (
     <motion.div
-      className="relative group h-[500px] rounded-xl overflow-hidden cursor-pointer"
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7 }}
+      transition={{ duration: 0.5, delay: index * 0.08 }}
       viewport={{ once: true }}
+      className="h-full"
     >
-      <Link href={service.link}>
-        {/* Background Image */}
-        <Image
-          src={service.image}
-          alt={service.title}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-
-        {/* Default Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
-
-        {/* DEFAULT CONTENT */}
-        <div className="absolute inset-0 flex flex-col text-center justify-center p-6 z-10 transition-opacity duration-300 group-hover:opacity-0">
-          <div>
-            <span className="text-center w-fit text-xs text-white bg-primaryBlue px-3 py-1 rounded-full mb-3">
-              {service.label}
-            </span>
-          </div>
-
-          <h3 className="text-white text-2xl font-bold leading-tight mt-3">
-            {service.title}
-          </h3>
-        </div>
-
-        {/* NUMBER */}
-        <span className="absolute bottom-4 left-4 text-white text-6xl font-medium z-10">
-          {service.number}
+      <Link
+        href={service.link}
+        className="group relative flex h-full flex-col items-center rounded-2xl border border-gray-200 bg-white px-5 py-8 text-center transition duration-300 hover:-translate-y-1 hover:border-primaryBlue/40 hover:shadow-lg hover:shadow-primaryBlue/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2"
+      >
+        {/* Icon */}
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primaryBlue/10 text-primaryBlue transition-colors duration-300 group-hover:bg-primaryBlue group-hover:text-white">
+          <Icon className="h-7 w-7" strokeWidth={1.6} />
         </span>
 
-        {/* HOVER OVERLAY */}
-        <div className="absolute inset-0 bg-black/70 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
-          <div className="absolute bottom-0 w-full p-6 transform translate-y-10 group-hover:translate-y-0 transition-transform duration-500 ease-out">
-            <h3 className="text-white text-xl font-semibold">
-              {service.title}
-            </h3>
+        {/* Title */}
+        <h3 className="mt-6 text-lg font-semibold text-gray-900 leading-snug">
+          {service.title}
+        </h3>
 
-            <p className="mt-3 text-sm text-gray-200 leading-relaxed">
-              {service.description}
-            </p>
+        {/* Description */}
+        <p className="mt-3 text-xs leading-relaxed text-gray-500">
+          {service.description}
+        </p>
 
-            <button className="mt-5 inline-flex items-center gap-2 text-sm font-thin text-white bg-primaryBlue px-4 py-2 rounded-full hover:bg-primaryBlue/90 transition">
-              See How We Reduce Risk <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        {/* Arrow */}
+        <span className="mt-auto pt-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-primaryBlue/30 text-primaryBlue transition-colors duration-300 group-hover:bg-primaryBlue group-hover:text-white">
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </span>
       </Link>
     </motion.div>
   );

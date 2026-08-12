@@ -17,7 +17,8 @@ const urbanist = Urbanist({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ahengineeringservices.com"),
-  title: "A.H. Engineering Services | Industrial Automation & Control Systems Pakistan",
+  title:
+    "A.H. Engineering Services | Industrial Automation & Control Systems Pakistan",
   description:
     "Leading provider of industrial automation solutions including PLC & SCADA systems, control valves, transmitters, and commissioning services for process industries in Pakistan.",
   keywords: [
@@ -51,7 +52,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "A.H. Engineering Services | Industrial Automation Solutions Pakistan",
+    title:
+      "A.H. Engineering Services | Industrial Automation Solutions Pakistan",
     description:
       "Expert industrial automation provider offering PLC, SCADA, control systems, and commissioning services across Pakistan.",
     url: "https://www.ahengineeringservices.com/",
@@ -100,17 +102,23 @@ export default function RootLayout({
           <meta name="theme-color" content="#ffffff" />
           <meta name="mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-capable" content="yes" />
-          <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+          <meta
+            name="apple-mobile-web-app-status-bar-style"
+            content="default"
+          />
           <meta name="apple-mobile-web-app-title" content="AH Engineering" />
           <meta name="msapplication-TileColor" content="#ffffff" />
-          <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-          
+          <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+          />
+
           {/* Preconnect to external resources */}
           <link rel="preconnect" href="https://www.googletagmanager.com" />
           <link rel="preconnect" href="https://cdn.brevo.com" />
           <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
           <link rel="dns-prefetch" href="https://cdn.brevo.com" />
-
+          
           <link
             rel="icon"
             href="/assets/images/Favicon_AHE.svg"
@@ -156,7 +164,7 @@ export default function RootLayout({
           client_key: "kvnyfx1iswjgsy7qfxkibmf2"
         }
       ]);
-    `}  
+    `}
           </Script>
 
           {/* Organization Structured Data for SEO */}
@@ -170,7 +178,8 @@ export default function RootLayout({
                 name: "A.H. Engineering Services",
                 url: "https://www.ahengineeringservices.com",
                 logo: "https://www.ahengineeringservices.com/assets/images/logo.svg",
-                description: "Leading provider of industrial automation solutions including PLC & SCADA systems, control valves, and commissioning services in Pakistan.",
+                description:
+                  "Leading provider of industrial automation solutions including PLC & SCADA systems, control valves, and commissioning services in Pakistan.",
                 sameAs: [
                   "https://www.facebook.com/ahengineeringservices",
                   "https://www.linkedin.com/company/ahengineeringservices",
@@ -202,8 +211,10 @@ export default function RootLayout({
                 "@context": "https://schema.org",
                 "@type": "LocalBusiness",
                 name: "A.H. Engineering Services",
-                image: "https://www.ahengineeringservices.com/assets/images/logo.svg",
-                description: "Industrial automation company providing PLC, SCADA, and control systems.",
+                image:
+                  "https://www.ahengineeringservices.com/assets/images/logo.svg",
+                description:
+                  "Industrial automation company providing PLC, SCADA, and control systems.",
                 address: {
                   "@type": "PostalAddress",
                   addressCountry: "PK",

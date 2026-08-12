@@ -2,188 +2,216 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Users, Award, Clock, ShieldAlert } from "lucide-react";
-import ButtonLink from "@/app/_components/ui/button";
+import Image from "next/image";
+import {
+  Users,
+  Award,
+  Clock,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
 
-const stats = [
+type Stat = {
+  icon: LucideIcon;
+  value: number;
+  suffix: string;
+  label: string;
+};
+
+const stats: Stat[] = [
   {
-    icon: Users,
-    label: "Industrial Clients Supported",
-    value: 100,
+    icon: Clock,
+    value: 25,
     suffix: "+",
-    desc: "Across mills, plants & depots",
+    label: "Years of Experience",
   },
   {
     icon: Award,
-    label: "Automation Projects",
     value: 1200,
     suffix: "+",
-    desc: "Successfully commissioned",
+    label: "Projects Commissioned",
   },
   {
-    icon: Clock,
-    label: "Years Experience",
-    value: 25,
-    suffix: "",
-    desc: "In live plant environments",
+    icon: Users,
+    value: 100,
+    suffix: "+",
+    label: "Industrial Clients",
   },
   {
-    icon: ShieldAlert,
-    label: "Critical Systems Stabilized",
+    icon: ShieldCheck,
     value: 3000,
     suffix: "+",
-    desc: "Downtime prevented",
+    label: "Systems Stabilized",
   },
 ];
 
-const CountUp = ({ end, suffix }: { end: number; suffix: string }) => {
+/* -------------------------------- Count Up -------------------------------- */
+
+const CountUp = ({
+  end,
+  suffix,
+  start,
+  duration = 1600,
+}: {
+  end: number;
+  suffix: string;
+  start: boolean;
+  duration?: number;
+}) => {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    let start = 0;
-    const step = end / 120;
+    if (!start) return;
 
-    const i = setInterval(() => {
-      start += step;
-      if (start >= end) {
-        setCount(end);
-        clearInterval(i);
-      } else {
-        setCount(Math.floor(start));
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion) {
+      setCount(end);
+      return;
+    }
+
+    let frame = 0;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+
+      // Smooth ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      setCount(Math.round(end * eased));
+
+      if (progress < 1) {
+        frame = requestAnimationFrame(tick);
       }
-    }, 16);
+    };
 
-    return () => clearInterval(i);
-  }, [end]);
+    frame = requestAnimationFrame(tick);
+
+    return () => cancelAnimationFrame(frame);
+  }, [start, end, duration]);
 
   return (
-    <span className="text-4xl lg:text-5xl ">
-      {count}
-      {suffix}
+    <span className="block text-[2.75rem] font-light leading-none tracking-[-0.045em] text-white sm:text-[3.25rem] lg:text-[3.5rem]">
+      {count.toLocaleString()}
+      <span className="text-sky-300/90">{suffix}</span>
     </span>
   );
 };
 
+/* ------------------------------ Stats Section ------------------------------ */
+
 const ProfileSection = () => {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => e.isIntersecting && setVisible(true),
-      { threshold: 0.3 },
+    const node = ref.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
     );
 
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
+    observer.observe(node);
+
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <section ref={ref} className="py-24 bg-white">
-      <div className="w-full px-6 lg:px-12 text-center">
-        {/* HEADER */}
+    <section ref={ref} className="bg-white py-16 sm:py-20 lg:py-24">
+      <div className="customWidth mx-auto px-6 lg:px-0">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mx-auto"
+          initial={{ opacity: 0, y: 28 }}
+          animate={visible ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="relative isolate overflow-hidden rounded-[1.75rem] shadow-2xl shadow-slate-900/25 ring-1 ring-white/10"
         >
-          <span className="text-sm font-medium text-primaryBlue uppercase tracking-wide">
-            Engineering-Led Automation
-          </span>
+          {/* Background image */}
+          <Image
+            src="/assets/images/profile_bg.svg"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="(max-width: 1024px) 100vw, 1200px"
+            className="-z-10 object-cover object-center"
+          />
 
-          <h2 className="mt-4 text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-            Built for Plants Where{" "}
-            <span className="text-primaryBlue">Downtime Is Not an Option</span>
-          </h2>
+          {/* Readability scrim — keeps the wave visible but the type crisp */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[#03101F]/20"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 "
+          />
 
-          <p className="mt-6 text-lg text-gray-600 leading-relaxed">
-            We operate inside critical industrial environments — ensuring
-            systems run reliably, safely, and without interruption. From
-            automation to instrumentation, we deliver performance where it
-            matters most.
-          </p>
-        </motion.div>
+          {/* Fine technical grid */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 opacity-1"
+          />
 
-        {/* STATS SECTION */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-10 bg-blue-50 rounded-3xl p-4 lg:p-4"
-        >
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {stats.map((s, i) => {
-              const Icon = s.icon;
-              const isActive = i === 0;
+          {/* Hairline highlight along the top edge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/50 to-transparent"
+          />
+
+          <div className="grid grid-cols-1 gap-y-12 px-8 py-14 sm:grid-cols-2 sm:gap-y-14 sm:px-10 sm:py-8 lg:grid-cols-4 lg:gap-y-0 lg:px-12 lg:py-10">
+            {stats.map((stat, index) => {
+              const Icon = stat.icon;
 
               return (
                 <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={visible ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.3 + i * 0.1 }}
-                  className={`rounded-2xl p-6 text-left transition-all ${
-                    isActive
-                      ? "bg-primaryBlue text-white shadow-lg"
-                      : " text-gray-900"
-                  }`}
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={visible ? { opacity: 1, y: 0 } : undefined}
+                  transition={{
+                    duration: 0.5,
+                    delay: 0.2 + index * 0.09,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group relative flex flex-col items-center px-2 text-center sm:px-6 lg:px-4"
                 >
-                  <div
-                    className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 ${
-                      isActive ? "bg-white/20" : "bg-primaryBlue/10"
-                    }`}
-                  >
-                    <Icon
-                      className={`w-6 h-6 ${
-                        isActive ? "text-white" : "text-primaryBlue"
-                      }`}
-                    />
-                  </div>
+                  {/* Vertical divider — sm: between columns, lg: between all four */}
+                  <span
+                    aria-hidden="true"
+                    className={[
+                      "pointer-events-none absolute left-0 top-1/2 hidden h-24 w-px -translate-y-1/2",
+                      "bg-gradient-to-b from-transparent via-white/20 to-transparent",
+                      index % 2 === 1 ? "sm:block" : "",
+                      index > 0 ? "lg:block" : "lg:hidden",
+                    ].join(" ")}
+                  />
 
-                  <div
-                    className={`${isActive ? "text-white" : "text-gray-900"}`}
-                  >
-                    <CountUp end={s.value} suffix={s.suffix} />
-                  </div>
+                  {/* Icon */}
+                  <span className="mb-7 flex h-14 w-14 items-center justify-center rounded-full border border-sky-300/25 bg-white/[0.04] text-sky-200 backdrop-blur-sm transition-all duration-500 group-hover:border-sky-300/50 group-hover:bg-sky-400/10">
+                    <Icon className="h-6 w-6" strokeWidth={1.25} />
+                  </span>
 
-                  <h3
-                    className={`mt-2 text-xl font-semibold ${
-                      isActive ? "text-white" : "text-gray-800"
-                    }`}
-                  >
-                    {s.label}
-                  </h3>
+                  <CountUp
+                    end={stat.value}
+                    suffix={stat.suffix}
+                    start={visible}
+                  />
 
-                  <p
-                    className={`mt-1 text-base ${
-                      isActive ? "text-white/80" : "text-gray-500"
-                    }`}
-                  >
-                    {s.desc}
+                  <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-300/85">
+                    {stat.label}
                   </p>
                 </motion.div>
               );
             })}
           </div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <ButtonLink
-            label="Discuss Your Plant Challenges"
-            link="/contact"
-            variant="solid"
-          />
-
-          <ButtonLink
-            label="View Our Projects"
-            link="/projects"
-            variant="outline"
-          />
         </motion.div>
       </div>
     </section>

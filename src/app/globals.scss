@@ -33,6 +33,11 @@ p {
   font-family: "Metropolis", sans-serif;
 }
 
+
+li {
+  font-family: "Metropolis", sans-serif;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -70,7 +75,7 @@ p {
 
 .customWidth {
   width: 100%; /* Default width for small devices (mobile-first approach) */
-  max-width: 1100px; /* Limit the width on large screens */
+  max-width: 1320px; /* Limit the width on large screens */
   margin: 0 auto; /* Centers the content horizontally */
 }
 
@@ -89,7 +94,7 @@ p {
 /* Laptop devices (min-width: 1024px) */
 @media screen and (min-width: 1024px) {
   .customWidth {
-    max-width: 1150px; /* Set width to 1100px on laptops */
+    max-width: 1320px; /* Set width to 1100px on laptops */
   }
   // .navText {
   //   font-size: 13px;
@@ -100,7 +105,7 @@ p {
 /* Desktop devices (min-width: 1440px) */
 @media screen and (min-width: 1440px) {
   .customWidth {
-    max-width: 1150px; /* Limit width to 1200px for large screens */
+    max-width: 1320px; /* Limit width to 1200px for large screens */
   }
 
   // .navText {
@@ -168,7 +173,7 @@ p {
 /* Laptop devices (min-width: 1024px) */
 @media screen and (min-width: 1024px) {
   .customWidth {
-    max-width: 1150px; /* Set width to 1100px on laptops */
+    max-width: 1320px; /* Set width to 1100px on laptops */
   }
   // .navText {
   //   font-size: 13px;
@@ -179,7 +184,7 @@ p {
 /* Desktop devices (min-width: 1440px) */
 @media screen and (min-width: 1440px) {
   .customWidth {
-    max-width: 1150px; /* Limit width to 1200px for large screens */
+    max-width: 1320px; /* Limit width to 1200px for large screens */
   }
 
   // .navText {

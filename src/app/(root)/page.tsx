@@ -10,7 +10,7 @@ const ProfileSection = dynamic(() => import("./_components/profile"), { suspense
 // @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const Mission = dynamic(() => import("./_components/mission"), { suspense: true });
 // @ts-expect-error suspense option not yet typed in Next.js dynamic imports
-const FeaturedProducts = dynamic(() => import("./_components/featured-product"), { suspense: true });
+const FeaturedProducts = dynamic(() => import("./_components/featured-products"), { suspense: true });
 // @ts-expect-error suspense option not yet typed in Next.js dynamic imports
 const WhatsappPromo = dynamic(() => import("./_components/whatsapp-channel"), { suspense: true });
 // @ts-expect-error suspense option not yet typed in Next.js dynamic imports
@@ -132,14 +132,14 @@ export default function Home() {
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <Suspense fallback={<SkeletonLoader />}>
-          <ProfileSection />
-          <Mission />
-          <FeaturedProducts />
-          <TopClients />
-          <WhatsappPromo />
           <Services />
-          <TechnologiesMarquee />
+          <ProfileSection />
           <IndustriesWeServe />
+          <Mission />
+          <TopClients />
+          <FeaturedProducts />
+          <WhatsappPromo />
+          <TechnologiesMarquee />
           <WorkingModel />
           <Testimonial />
           <ConsultationBanner title="WE'RE HERE FOR YOU" subtitle="" backgroundColor={true} />
