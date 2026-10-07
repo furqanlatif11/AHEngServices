@@ -10,12 +10,10 @@ import {
   ChevronDown,
   ChevronRight,
   Facebook,
-  Linkedin,
   Mail,
   MapPin,
   Phone,
   X,
-  Youtube,
 } from "lucide-react";
 
 /* ─── Types ──────────────────────────────────────────────────────────────── */

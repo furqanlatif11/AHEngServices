@@ -11,7 +11,6 @@ import {
   Gauge,
   LayoutPanelTop,
   LifeBuoy,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 

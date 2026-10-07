@@ -1,0 +1,29 @@
+[33mcommit 0073eba0ed03e6d4928188d94520e69fcaecaad8[m
+Author: Furqan <furqanlatif615@gmail.com>
+Date:   Wed Aug 12 17:30:21 2026 +0500
+
+    Product section updated
+
+ public/assets/images/CT_navImage.png               |  Bin [31m0[m -> [32m76048[m bytes
+ public/assets/images/CV_navImage.png               |  Bin [31m0[m -> [32m53501[m bytes
+ public/assets/images/FM_navImage.png               |  Bin [31m0[m -> [32m68808[m bytes
+ public/assets/images/GUG_navImage.png              |  Bin [31m0[m -> [32m79430[m bytes
+ public/assets/images/LT_navImage.png               |  Bin [31m0[m -> [32m94487[m bytes
+ public/assets/images/PS_navImage.png               |  Bin [31m0[m -> [32m57459[m bytes
+ public/assets/images/aheHeaderVideowebm.webm       |  Bin [31m0[m -> [32m4961815[m bytes
+ public/assets/images/hero-plant.jfif               |  Bin [31m0[m -> [32m45964[m bytes
+ public/assets/images/hero-plant.webp               |  Bin [31m0[m -> [32m1714684[m bytes
+ public/assets/images/profile_bg.png                |  Bin [31m0[m -> [32m381998[m bytes
+ public/assets/images/profile_bg.svg                |    1 [32m+[m
+ src/app/(root)/_components/featured-products.tsx   |  421 [32m++++++++[m
+ src/app/(root)/_components/herosection.tsx         |  800 [32m++++++++++++[m[31m---[m
+ src/app/(root)/_components/mission.tsx             |  183 [32m++[m[31m--[m
+ src/app/(root)/_components/navbar.scss             |  350 [32m+[m[31m------[m
+ src/app/(root)/_components/navbar.tsx              | 1019 [32m++++++++++++[m[31m--------[m
+ src/app/(root)/_components/profile.tsx             |  294 [32m+++[m[31m---[m
+ src/app/(root)/_components/services.tsx            |  239 [32m++[m[31m---[m
+ .../about/_components/industries-we-serve.tsx      |  782 [32m+++++[m[31m----------[m
+ src/app/(root)/layout.tsx                          |   31 [32m+[m[31m-[m
+ src/app/(root)/page.tsx                            |    8 [32m+[m[31m-[m
+ src/app/globals.scss                               |   15 [32m+[m[31m-[m
+ 22 files changed, 2430 insertions(+), 1713 deletions(-)

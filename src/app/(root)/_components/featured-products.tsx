@@ -8,11 +8,9 @@ import React, {
   useState,
 } from "react";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 
 import { products as allProducts, Product as ProductType } from "./products";
-const ProductModal = dynamic(() => import("../products/_components/product-modal"), { ssr: false });
 // Modal + quote form load on first open, not with the page.
 
 /* ---------------------------------- Types --------------------------------- */
@@ -90,7 +88,7 @@ const FeaturedProducts: React.FC = () => {
 
   const [activeCategory, setActiveCategory] = useState(CATEGORIES[0].name);
   const [modalProduct, setModalProduct] = useState<UIProduct | null>(null);
-  const [modalMode, setModalMode] = useState<"details" | "quote">("details");
+  const [, setModalMode] = useState<"details" | "quote">("details");
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const [progress, setProgress] = useState({ width: 30, offset: 0 });
