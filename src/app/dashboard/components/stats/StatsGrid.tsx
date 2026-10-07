@@ -1,5 +1,6 @@
 import { FileText, Package, Users, ShoppingCart } from "lucide-react";
 import { StatsCard } from "./StatsCard";
+import { KpiSparkline } from "@/components/dashboard/charts/sparkline";
 
 interface MetricsGridProps {
   quotationsCount: number;
@@ -17,13 +18,24 @@ interface MetricsGridProps {
 
 export function StatsGrid(props: MetricsGridProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="stagger grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
       <StatsCard
         title="Total Quotations"
         value={props.quotationsCount}
         icon={FileText}
         variant="primary"
-        subtitle={`${props.approvedQuotes} approved • ${props.pendingQuotes} pending`}
+        topAccent="border-brand"
+        footer={<KpiSparkline series="quotations" />}
+        subtitle={
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-md bg-success-soft px-2 py-1 text-xs font-medium text-success">
+              {props.approvedQuotes} approved
+            </span>
+            <span className="rounded-md bg-warning-soft px-2 py-1 text-xs font-medium text-warning">
+              {props.pendingQuotes} pending
+            </span>
+          </div>
+        }
         quickAction={{
           href: "/dashboard/quotations/create-quotation",
           label: "Create quotation",
@@ -35,7 +47,12 @@ export function StatsGrid(props: MetricsGridProps) {
         value={props.productsCount}
         icon={Package}
         variant="primary"
-        subtitle={`${props.inStockProducts} in stock`}
+        topAccent="border-slate-700"
+        subtitle={
+          <span className="inline-flex rounded-md bg-success-soft px-2 py-1 text-xs font-medium text-success">
+            {props.inStockProducts} in stock
+          </span>
+        }
         quickAction={{
           href: "/dashboard/products",
           label: "Add product",
@@ -47,6 +64,7 @@ export function StatsGrid(props: MetricsGridProps) {
         value={props.clientsCount}
         icon={Users}
         variant="primary"
+        topAccent="border-indigo-500"
         subtitle="Growing customer base"
         loading={props.loadingClients}
         quickAction={{
@@ -60,6 +78,8 @@ export function StatsGrid(props: MetricsGridProps) {
         value={props.purchaseOrdersCount}
         icon={ShoppingCart}
         variant="primary"
+        topAccent="border-amber-500"
+        footer={<KpiSparkline series="purchaseOrders" color="#F59E0B" />}
         subtitle="Active orders"
         loading={props.loadingPurchaseOrders}
         quickAction={{

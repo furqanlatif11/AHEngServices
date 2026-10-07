@@ -5,9 +5,6 @@ import {
   EyeOff,
   Copy,
   CheckCircle,
-  Clock,
-  XCircle,
-  Dot,
 } from "lucide-react";
 
 interface QuotationCardProps {
@@ -35,80 +32,99 @@ export function QuotationCard({
   };
 
   const statusConfig = {
-    approved: { icon: CheckCircle, bg: "bg-green-50", text: "text-green-700" },
-    pending: { icon: Clock, bg: "bg-amber-50", text: "text-amber-700" },
-    rejected: { icon: XCircle, bg: "bg-red-50", text: "text-red-700" },
+    approved: {
+      dot: "bg-success",
+      pill: "bg-success-soft text-success",
+      border: "border-l-success",
+    },
+    pending: {
+      dot: "bg-warning",
+      pill: "bg-warning-soft text-warning",
+      border: "border-l-warning",
+    },
+    rejected: {
+      dot: "bg-red-600",
+      pill: "bg-red-50 text-red-700",
+      border: "border-l-red-600",
+    },
   };
 
   const currentStatus =
     statusConfig[status?.toLowerCase() as keyof typeof statusConfig] ||
     statusConfig.pending;
-  const StatusIcon = currentStatus.icon;
+
+  const actionBtn =
+    "flex h-8 w-8 items-center justify-center rounded-lg text-muted opacity-0 transition hover:bg-line hover:text-text focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100";
 
   return (
-    <div className="flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 rounded-xl transition-colors border border-gray-100">
-      <div className="flex items-center gap-4 flex-1 min-w-0">
-        <div className="flex-shrink-0">
-          <span className="text-sm text-primaryBlue font-bold  p-1 rounded truncate flex ">
-          Quote To  <Dot className="text-primaryBlue" /> {quoteTo}
-          </span>
-          <p className="text-base font-bold text-gray-900">#{quoteNo}</p>
-          <hr />
-          <div className="hidden sm:flex items-center gap-2">
-            {priceHidden ? (
-              <span className="text-sm font-semibold text-gray-400">
-                ••••••
-              </span>
-            ) : (
-              <span className="text-base font-bold text-gray-900">
-                <span className="text-xs">PKR</span>{" "}
-                {grandTotal.toLocaleString()}
-              </span>
-            )}
-            <button
-              onClick={() => setPriceHidden(!priceHidden)}
-              className="p-1 hover:bg-gray-200 rounded"
-            >
-              {priceHidden ? (
-                <Eye size={14} className="text-gray-400" />
-              ) : (
-                <EyeOff size={14} className="text-gray-400" />
-              )}
-            </button>
-          </div>
+    <div
+      className={`group grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4 rounded-lg border-l-2 px-4 py-3.5 transition-colors hover:bg-canvas sm:grid-cols-[minmax(0,1fr)_130px_auto_72px] md:grid-cols-[minmax(0,1fr)_72px_130px_auto_72px] ${currentStatus.border}`}
+    >
+      <div className="flex min-w-0 items-center gap-3">
+        <span
+          className={`h-2 w-2 flex-shrink-0 rounded-full ${currentStatus.dot}`}
+        />
+        <div className="min-w-0">
+          <p className="num text-[13px] text-muted">#{quoteNo}</p>
+          <p
+            className="truncate text-sm font-medium text-text"
+            title={quoteTo}
+          >
+            <span className="sr-only">Quote To: </span>
+            {quoteTo}
+          </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 flex-shrink-0">
-        <div className="hidden md:flex items-center gap-1.5 text-xs text-gray-500">
-          <Calendar size={12} />
-          <span>
-            {new Date(createdAt).toLocaleDateString("en-US", {
-              month: "short",
-              day: "numeric",
-            })}
-          </span>
-        </div>
+      <div className="hidden items-center gap-1.5 text-xs text-muted md:flex">
+        <Calendar size={12} />
+        <span>
+          {new Date(createdAt).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+          })}
+        </span>
+      </div>
 
-        <div
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg ${currentStatus.bg}`}
+      <div className="hidden text-right sm:block">
+        {priceHidden ? (
+          <span className="num text-[15px] font-semibold text-muted">
+            ••••••
+          </span>
+        ) : (
+          <span className="num text-[15px] font-semibold text-text">
+            <span className="mr-1 text-[11px] font-normal text-muted">PKR</span>
+            {grandTotal.toLocaleString()}
+          </span>
+        )}
+      </div>
+
+      <div
+        className={`inline-flex items-center gap-1.5 justify-self-start rounded-full px-2.5 py-1 ${currentStatus.pill}`}
+      >
+        <span className={`h-1.5 w-1.5 rounded-full ${currentStatus.dot}`} />
+        <span className="text-xs font-medium capitalize">
+          {status || "Pending"}
+        </span>
+      </div>
+
+      <div className="flex items-center justify-end gap-1">
+        <button
+          onClick={() => setPriceHidden(!priceHidden)}
+          title="Toggle amount visibility"
+          className={`hidden sm:flex ${actionBtn}`}
         >
-          <StatusIcon size={14} className={currentStatus.text} />
-          <span
-            className={`text-xs font-semibold ${currentStatus.text} capitalize`}
-          >
-            {status || "Pending"}
-          </span>
-        </div>
-
+          {priceHidden ? <Eye size={16} /> : <EyeOff size={16} />}
+        </button>
         <button
           onClick={handleCopy}
-          className="p-1.5 hover:bg-gray-200 rounded transition-colors"
+          title="Copy quote"
+          className={`${actionBtn} ${copied ? "opacity-100" : ""}`}
         >
           {copied ? (
-            <CheckCircle size={16} className="text-green-600" />
+            <CheckCircle size={16} className="text-success" />
           ) : (
-            <Copy size={16} className="text-gray-400" />
+            <Copy size={16} />
           )}
         </button>
       </div>

@@ -60,34 +60,28 @@ export function StatCardSkeleton() {
 
 export function QuotationCardSkeleton() {
   return (
-    <div className="bg-white rounded-2xl p-6 border border-gray-100 animate-pulse">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 bg-gray-200 rounded-xl"></div>
-          <div className="space-y-2">
-            <div className="h-4 bg-gray-200 rounded w-32"></div>
-            <div className="h-3 bg-gray-200 rounded w-24"></div>
-          </div>
+    <div className="flex animate-pulse items-center justify-between gap-4 rounded-lg border-l-2 border-line px-4 py-3.5">
+      <div className="flex items-center gap-3">
+        <div className="h-2 w-2 rounded-full bg-line"></div>
+        <div className="space-y-2">
+          <div className="h-3 w-20 rounded bg-line"></div>
+          <div className="h-4 w-36 rounded bg-line"></div>
         </div>
-        <div className="h-8 w-8 bg-gray-200 rounded-lg"></div>
       </div>
-      <div className="flex items-center justify-between">
-        <div className="h-8 bg-gray-200 rounded-lg w-28"></div>
-        <div className="h-6 bg-gray-200 rounded-full w-20"></div>
-      </div>
+      <div className="hidden h-4 w-16 rounded bg-line md:block"></div>
+      <div className="hidden h-4 w-24 rounded bg-line sm:block"></div>
+      <div className="h-6 w-20 rounded-full bg-line"></div>
     </div>
   );
 }
 
 export function ItemCardSkeleton() {
   return (
-    <div className="bg-white rounded-xl p-5 border border-gray-100 animate-pulse">
-      <div className="flex items-center gap-4">
-        <div className="h-14 w-14 bg-gray-200 rounded-2xl flex-shrink-0"></div>
-        <div className="flex-1 space-y-2">
-          <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-          <div className="h-3 bg-gray-200 rounded w-1/2"></div>
-        </div>
+    <div className="flex animate-pulse items-center gap-3 rounded-lg px-3 py-3">
+      <div className="h-9 w-9 flex-shrink-0 rounded-lg bg-line"></div>
+      <div className="flex-1 space-y-2">
+        <div className="h-4 w-3/4 rounded bg-line"></div>
+        <div className="h-3 w-1/2 rounded bg-line"></div>
       </div>
     </div>
   );

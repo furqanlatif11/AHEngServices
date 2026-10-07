@@ -8,11 +8,12 @@ import {
   FileText,
   ChevronLeft,
   ChevronRight,
-  User,
+  CircleUser ,
   Plus,
   Truck,
   ShoppingCart,
   LogOut,
+  Users 
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -27,8 +28,8 @@ const menuItems = [
     items: [
       { name: "Dashboard", href: ["/dashboard"], icon: LayoutDashboard },
       { name: "Products", href: ["/dashboard/products"], icon: Package },
-      { name: "Clients", href: ["/dashboard/clients"], icon: User },
-      { name: "Employees", href: ["/dashboard/employees"], icon: User },
+      { name: "Clients", href: ["/dashboard/clients"], icon: Users },
+      { name: "Employees", href: ["/dashboard/employees"], icon: CircleUser },
 
     ],
   },
@@ -77,20 +78,20 @@ export default function Sidebar() {
   return (
     <div
       className={clsx(
-        "relative h-screen  border-r border-gray-100 transition-all duration-300 ease-in-out shadow-sm",
+        "relative h-screen border-r border-ink-line bg-ink text-slate-300 shadow-sm transition-[width] duration-200 ease-in-out",
         collapsed ? "w-20" : "w-72"
       )}
     >
       {/* Collapse/Expand button */}
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="absolute  -right-8 top-28 z-20 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 border border-blue-600  hover:shadow-lg hover:scale-110 transition-all duration-200"
+        className="absolute -right-3.5 top-28 z-20 flex h-7 w-7 items-center justify-center rounded-full border border-ink-line bg-ink shadow-sm transition-colors hover:bg-ink-2"
         title="Collapse Menu"
       >
         {collapsed ? (
-          <ChevronRight size={16} className="text-blue-600" />
+          <ChevronRight size={16} className="text-slate-400" />
         ) : (
-          <ChevronLeft size={16} className="text-blue-600" />
+          <ChevronLeft size={16} className="text-slate-400" />
         )}
       </button>
 
@@ -99,15 +100,14 @@ export default function Sidebar() {
         {/* Logo Section */}
 
         {/* Navigation Menu */}
-        <nav className="flex-1 py-2 overflow-y-auto">
+        <nav className="flex-1  py-2">
           {menuItems.map((section, sectionIdx) => (
             <div key={sectionIdx} className="mb-4">
               {!collapsed && (
-                <div className="mb-3">
-                  <h3 className="px-6 text-sm font-bold text-primaryBlue p-2 rounded mx-2 uppercase tracking-widest">
+                <div className="mb-2">
+                  <h3 className="mx-2 rounded px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
                     {section.category}
                   </h3>
-                  <hr />
                 </div>
               )}
               <div className="space-y-1 px-3">
@@ -119,17 +119,19 @@ export default function Sidebar() {
                       key={item.name}
                       href={item.href[0]}
                       className={clsx(
-                        "group relative flex items-center rounded-md px-4 py-3 text-sm font-medium transition-all duration-200",
+                        "group relative flex h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors duration-200",
                         collapsed ? "justify-center" : "gap-3",
                         isQuickAction
-                          ? "bg-gradient-to-r flex  justify-center from-blue-600 to-blue-700 text-white shadow-md shadow-blue-200 hover:shadow-lg hover:shadow-blue-300 hover:scale-[1.02]"
+                          ? item.name === "Create Quotation"
+                            ? "justify-center bg-brand text-white shadow-sm shadow-black/10 hover:bg-brand/90"
+                            : "justify-center border border-ink-line bg-transparent text-slate-200 hover:bg-white/5"
                           : isActive
-                          ? "bg-white text-blue-700 shadow-lg"
-                          : "text-gray-600 hover:bg-white hover:text-blue-600"
+                          ? "bg-white/10 text-white"
+                          : "text-slate-300 hover:bg-white/5 hover:text-white"
                       )}
                     >
                       {isActive && !isQuickAction && (
-                        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-blue-600 rounded-r-full" />
+                        <div className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-brand" />
                       )}
 
                       <item.icon
@@ -137,10 +139,12 @@ export default function Sidebar() {
                           "flex-shrink-0 transition-all duration-200",
                           collapsed ? "h-5 w-5" : "h-[18px] w-[18px]",
                           isQuickAction
-                            ? "text-white"
+                            ? item.name === "Create Quotation"
+                              ? "text-white"
+                              : "text-slate-400"
                             : isActive
-                            ? "text-blue-600"
-                            : "text-gray-400 group-hover:text-blue-600"
+                            ? "text-[#7C9BFF]"
+                            : "text-slate-400 group-hover:text-white"
                         )}
                       />
 
@@ -149,9 +153,9 @@ export default function Sidebar() {
                       )}
 
                       {collapsed && (
-                        <div className="absolute left-full ml-6 px-3 py-2 bg-gray-900 text-white text-xs rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-xl">
+                        <div className="pointer-events-none absolute left-full z-50 ml-6 whitespace-nowrap rounded-lg bg-ink-2 px-3 py-2 text-xs text-white opacity-0 shadow-xl transition-opacity group-hover:opacity-100">
                           {item.name}
-                          <div className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-gray-900" />
+                          <div className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-ink-2" />
                         </div>
                       )}
                     </Link>
@@ -163,17 +167,17 @@ export default function Sidebar() {
         </nav>
         <div
           className={clsx(
-            "h-20 flex items-center border-b border-gray-100",
-            collapsed ? "px-4 justify-center" : "px-6"
+            "flex items-center p-3",
+            collapsed ? "justify-center" : ""
           )}
         >
           {collapsed ? (
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-md">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand shadow-sm">
               <span className="text-white font-bold text-base">AH</span>
             </div>
           ) : (
-            <div className="relative items-center gap-3">
-              <div className=" flex items-center justify-center flex-shrink-0 gap-4">
+            <div className="relative flex w-full items-center justify-between gap-2 rounded-xl bg-ink-2 p-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <Image
                   src="/assets/images/aheWhatsappCover.png"
                   alt="A.H. Engineering"
@@ -181,24 +185,24 @@ export default function Sidebar() {
                   height={50}
                   className="rounded-full"
                 />
-                <div className="">
-                  <p className=" text-gray-800 text-base block leading-tight">
+                <div className="min-w-0">
+                  <p className="block leading-tight text-white">
                     A. H. Engineering Servces
                   </p>
-                  <p className="text-gray-500 text-xs font-medium">
+                  <p className="text-xs font-medium text-slate-500">
                     Management System
                   </p>
                 </div>
               </div>
 
-              <div className="py-2">
+              <div>
                 <button
                   onClick={() => {
                     setIsLoggingOut(true);
                     signOut({ callbackUrl: "/auth/signin" });
                   }}
                   disabled={isLoggingOut}
-                  className={` absolute -right-8 top-0 rounded-md flex gap-3  px-3 py-2.5 text-sm bg-red-600  text-white hover:bg-red-700 transition-colors ${
+                  className={`inline-flex items-center gap-2 rounded-lg p-2 text-slate-400 transition-colors hover:bg-red-500/10 hover:text-red-400 ${
                     isLoggingOut ? "opacity-70 cursor-not-allowed" : ""
                   }`}
                 >

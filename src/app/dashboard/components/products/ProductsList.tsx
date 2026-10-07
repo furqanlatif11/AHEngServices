@@ -1,4 +1,4 @@
-import { Package, ArrowUpRight } from "lucide-react";
+import { Package, ArrowRight } from "lucide-react";
 import { EmptyState } from "../common/EmptyState";
 import { ItemCardSkeleton } from "../common/LoadingSkeletons";
 import Link from "next/link";
@@ -21,28 +21,32 @@ interface ProductsListProps {
 export function ProductsList({ products, loading, maxItems = 5 }: ProductsListProps) {
   const displayProducts = maxItems ? products.slice(0, maxItems) : products;
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-      <div className="flex items-center bg-green-100 justify-between px-6 py-4 border-b border-gray-100">
-        <div className="flex items-center gap-3 ">
-          <div className="p-2 bg-green-50 rounded-lg">
-            <Package size={18} className="text-green-600" />
+    <div className="card overflow-hidden">
+      <div className="flex items-center justify-between border-b border-line px-5 py-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft">
+            <Package size={18} className="text-brand" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-black">Products</h2>
-            <p className="text-xs text-black">{products.length} items</p>
+            <h2 className="text-base font-semibold text-text">Products</h2>
+            <p className="num text-xs text-muted">{products.length} items</p>
           </div>
         </div>
-        <Link 
+        <Link
           href="/dashboard/products"
-          className="flex items-center gap-1 text-sm text-green-600"
+          className="group flex items-center gap-1 text-[13px] font-medium text-brand transition-colors hover:text-brand/80"
         >
-          View all <ArrowUpRight size={12} />
+          View all{" "}
+          <ArrowRight
+            size={14}
+            className="transition-transform group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
 
-      <div className="p-4">
+      <div className="p-2">
         {loading ? (
-          <div className="space-y-3">
+          <div className="space-y-3 p-2">
             {Array.from({ length: 5 }).map((_, i) => (
               <ItemCardSkeleton key={i} />
             ))}
@@ -54,28 +58,42 @@ export function ProductsList({ products, loading, maxItems = 5 }: ProductsListPr
             description="Add products to your inventory."
           />
         ) : (
-          <div className="space-y-2">
+          <div>
             {displayProducts.slice(0, 5).map((p) => (
-              <div key={p.id} className="flex items-center justify-between p-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm ${
-                    p.inStock ? 'bg-green-500' : 'bg-gray-400'
-                  }`}>
+              <div
+                key={p.id}
+                className="flex items-center justify-between gap-3 rounded-lg px-3 py-3 transition-colors hover:bg-canvas"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-brand-soft text-sm font-semibold text-brand">
                     {p.name.charAt(0).toUpperCase()}
                   </div>
-                  <div>
-                    <p className="text-sm font-bold text-gray-900">{p.name}</p>
-                    <p className="text-xs text-gray-500">{p.category || 'Uncategorized'}</p>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-text" title={p.name}>
+                      {p.name}
+                    </p>
+                    <p className="truncate text-xs text-muted">
+                      {p.category || "Uncategorized"}
+                    </p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-sm font-bold text-gray-900">
+                <div className="flex flex-shrink-0 flex-col items-end gap-1">
+                  <p className="num text-sm font-semibold text-text">
                     {p.price.toLocaleString()}
                   </p>
-                  <span className={`text-xs font-medium ${
-                    p.inStock ? 'text-green-600' : 'text-red-600'
-                  }`}>
-                    {p.inStock ? 'In Stock' : 'Out'}
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                      p.inStock
+                        ? "bg-success-soft text-success"
+                        : "bg-warning-soft text-warning"
+                    }`}
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        p.inStock ? "bg-success" : "bg-warning"
+                      }`}
+                    />
+                    {p.inStock ? "In Stock" : "Out"}
                   </span>
                 </div>
               </div>

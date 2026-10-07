@@ -1,4 +1,4 @@
-import { Users, ArrowUpRight } from "lucide-react";
+import { Users, ArrowRight, MapPin } from "lucide-react";
 import { EmptyState } from "../common/EmptyState";
 import { ItemCardSkeleton } from "../common/LoadingSkeletons";
 import Link from "next/link";
@@ -20,28 +20,32 @@ interface ClientsListProps {
 export function ClientsList({ clients, loading, maxItems= 5 }: ClientsListProps) {
   const displayClients = maxItems ? clients.slice(0, maxItems) : clients;
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-      <div className="flex items-center justify-between px-6 py-4 border-b bg-purple-100 border-gray-100">
+    <div className="card overflow-hidden">
+      <div className="flex items-center justify-between border-b border-line px-5 py-4">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-purple-50 rounded-lg">
-            <Users size={18} className="text-purple-600" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft">
+            <Users size={18} className="text-brand" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-black">Clients</h2>
-            <p className="text-xs text-black">{clients.length} clients</p>
+            <h2 className="text-base font-semibold text-text">Clients</h2>
+            <p className="num text-xs text-muted">{clients.length} clients</p>
           </div>
         </div>
-        <Link 
+        <Link
           href="/dashboard/clients"
-          className="flex items-center gap-1 text-sm text-purple-600"
+          className="group flex items-center gap-1 text-[13px] font-medium text-brand transition-colors hover:text-brand/80"
         >
-          View all <ArrowUpRight size={12} />
+          View all{" "}
+          <ArrowRight
+            size={14}
+            className="transition-transform group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
 
-      <div className="p-4">
+      <div className="p-2">
         {loading ? (
-          <div className="space-y-3">
+          <div className="space-y-3 p-2">
             {Array.from({ length: 5 }).map((_, i) => (
               <ItemCardSkeleton key={i} />
             ))}
@@ -53,7 +57,7 @@ export function ClientsList({ clients, loading, maxItems= 5 }: ClientsListProps)
             description="Start adding clients."
           />
         ) : (
-          <div className="space-y-2">
+          <div>
             {displayClients.slice(0, 5).map((c) => {
               const initials = c.clientName
                 .split(" ")
@@ -63,14 +67,24 @@ export function ClientsList({ clients, loading, maxItems= 5 }: ClientsListProps)
                 .slice(0, 2);
 
               return (
-                <div key={c.id} className="flex items-center gap-3 p-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
-                  <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gradient-to-br from-purple-500 to-purple-600 text-white font-bold text-sm flex-shrink-0">
+                <div
+                  key={c.id}
+                  className="flex items-center gap-3 rounded-lg px-3 py-3 transition-colors hover:bg-canvas"
+                >
+                  <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 text-sm font-semibold text-slate-700">
                     {initials}
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-gray-900 truncate">{c.clientName}</p>
-                    <p className="text-xs text-gray-500 truncate">
-                      {c.email || [c.city, c.country].filter(Boolean).join(', ') || 'No details'}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-text" title={c.clientName}>
+                      {c.clientName}
+                    </p>
+                    <p className="flex items-center gap-1 text-xs text-muted">
+                      {!c.email && (
+                        <MapPin size={12} className="flex-shrink-0" />
+                      )}
+                      <span className="truncate">
+                        {c.email || [c.city, c.country].filter(Boolean).join(', ') || 'No details'}
+                      </span>
                     </p>
                   </div>
                 </div>

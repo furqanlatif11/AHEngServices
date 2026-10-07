@@ -24,8 +24,9 @@ interface StatsCardProps {
   value: string | number;
   icon: LucideIcon;
   variant?: Variant;
+  topAccent: string;
   trend?: Trend;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   loading?: boolean;
   density?: Density;
   footer?: React.ReactNode;
@@ -46,8 +47,8 @@ const STATS_VARIANTS: Record<
 > = {
   primary: {
     border: "border-slate-200",
-    accent: "text-blue-600",
-    iconBg: "bg-blue-50",
+    accent: "text-brand",
+    iconBg: "bg-brand-soft",
   },
   success: {
     border: "border-slate-200",
@@ -75,6 +76,7 @@ export function StatsCard({
   value,
   icon: Icon,
   variant = "primary",
+  topAccent,
   trend,
   subtitle,
   loading = false,
@@ -83,7 +85,7 @@ export function StatsCard({
   quickAction,
 }: StatsCardProps) {
   const styles = STATS_VARIANTS[variant];
-  const padding = density === "compact" ? "p-4" : "p-6";
+  const padding = density === "compact" ? "p-4" : "p-5";
 
   const formattedValue =
     typeof value === "number" ? new Intl.NumberFormat().format(value) : value;
@@ -92,28 +94,19 @@ export function StatsCard({
     <div
       role="region"
       aria-label={`${title} statistics`}
-      className={`
-        relative rounded-xl border ${styles.border}
-        bg-white ${padding}
-        shadow-sm transition
-        hover:shadow-md hover:ring-1 hover:ring-slate-200
-        ${loading ? "opacity-60 pointer-events-none" : ""}
-      `}
+      className={`card group relative border-t-[3px] ${topAccent} ${padding} shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(15,23,42,0.08)] ${
+        loading ? "pointer-events-none opacity-60" : ""
+      }`}
     >
       {/* Quick Action */}
 
       {/* Header */}
-      <div className="flex items-start justify-between mb-4">
-        <div className="flex items-center gap-3">
-          <div
-            className={`w-11 h-11 rounded-lg flex items-center justify-center ${styles.iconBg}`}
-          >
-            <Icon size={22} className={styles.accent} />
-          </div>
-
-          <p className="text-sm font-medium text-slate-500 uppercase tracking-wide">
-            {title}
-          </p>
+      <div className="mb-4 flex items-start justify-between">
+        <p className="text-[11px] font-medium uppercase tracking-wider text-muted">
+          {title}
+        </p>
+        <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${styles.iconBg}`}>
+          <Icon size={18} className={styles.accent} />
         </div>
 
         {trend && (
@@ -132,11 +125,11 @@ export function StatsCard({
         )}
       </div>
 
-      <div className="flex gap-4">
+      <div className="flex items-center justify-between">
         {/* Value */}
-        <p className="text-3xl font-semibold text-slate-900">
+        <p className="num text-4xl font-semibold text-text">
           {loading ? (
-            <span className="inline-block w-24 h-8 bg-slate-200 rounded animate-pulse" />
+            <span className="inline-block h-10 w-24 animate-pulse rounded-lg bg-line align-middle" />
           ) : (
             formattedValue
           )}
@@ -145,21 +138,17 @@ export function StatsCard({
           <Link
             href={quickAction.href}
             aria-label={quickAction.label || `Add ${title}`}
-            className="
-            
-            w-8 h-8 rounded-md
-            flex items-center justify-center
-            border border-slate-200
-            bg-blue-100 text-blue-600
-            hover:text-slate-900 hover:bg-slate-50
-            transition
-          "
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-muted opacity-0 transition-colors hover:bg-brand-soft hover:text-brand focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
           >
             <Plus size={16} />
           </Link>
         )}
       </div>
-      {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+      {loading ? (
+        <div className="mt-3 h-5 w-28 animate-pulse rounded bg-line" />
+      ) : (
+        subtitle && <div className="mt-3 text-[13px] text-muted">{subtitle}</div>
+      )}
 
       {footer && <div className="mt-4">{footer}</div>}
     </div>

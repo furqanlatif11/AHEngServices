@@ -1,23 +1,31 @@
-"use client";
+﻿"use client";
 
-import { useState, useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Quotation } from "@/types/quotation";
 
+export const QUOTATIONS_KEY = ["quotations"] as const;
+
+async function loadQuotations(): Promise<Quotation[]> {
+  try {
+    const res = await fetch("/api/create-quotation");
+    if (!res.ok) throw new Error("Failed to fetch quotations");
+    const data = await res.json();
+    return data.quotations || [];
+  } catch (err) {
+    console.error("Error fetching quotations:", err);
+    throw err;
+  }
+}
+
 export function useQuotations() {
-  const [quotations, setQuotations] = useState<Quotation[]>([]);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
+  const query = useQuery({ queryKey: QUOTATIONS_KEY, queryFn: loadQuotations });
 
   const fetchQuotations = async () => {
     try {
-      setLoading(true);
-      const res = await fetch("/api/create-quotation");
-      if (!res.ok) throw new Error("Failed to fetch quotations");
-      const data = await res.json();
-      setQuotations(data.quotations || []);
+      await queryClient.invalidateQueries({ queryKey: QUOTATIONS_KEY });
     } catch (err) {
       console.error("Error fetching quotations:", err);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -49,13 +57,9 @@ export function useQuotations() {
     }
   };
 
-  useEffect(() => {
-    fetchQuotations();
-  }, []);
-
   return {
-    quotations,
-    loading,
+    quotations: query.data ?? [],
+    loading: query.isPending,
     fetchQuotations,
     deleteQuotation,
     updateQuotation,

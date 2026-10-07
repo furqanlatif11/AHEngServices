@@ -10,19 +10,16 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon: Icon, title, description, actionLabel, actionLink }: EmptyStateProps) {
   return (
-    <div className="text-center py-16">
-      <div className="relative inline-block mb-6">
-        <div className="absolute inset-0 bg-gray-200 blur-2xl opacity-50 rounded-full"></div>
-        <div className="relative p-6 bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl">
-          <Icon size={48} className="text-gray-400" />
-        </div>
+    <div className="px-4 py-10 text-center">
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-canvas">
+        <Icon size={22} className="text-muted" />
       </div>
-      <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
-      <p className="text-gray-500 mb-6 max-w-sm mx-auto">{description}</p>
+      <h3 className="mb-1 text-[15px] font-semibold text-text">{title}</h3>
+      <p className="mx-auto mb-5 max-w-sm text-[13px] text-muted">{description}</p>
       {actionLabel && actionLink && (
-        <a 
+        <a
           href={actionLink}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors shadow-lg shadow-blue-500/30"
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand/90"
         >
           {actionLabel}
         </a>
