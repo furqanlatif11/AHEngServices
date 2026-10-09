@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   AlignLeft,
+  ArrowUpRight,
   ArrowRight,
   ChevronDown,
   ChevronRight,
@@ -84,7 +85,7 @@ const PRODUCT_CATEGORIES: NavChild[] = [
   {
     label: "RTDs & Thermocouples",
     href: "/products/rtds-&-thermocouples",
-    image: "/assets/images/products/rtds.jpg",
+    image: "/assets/images/RTD_navImage.png",
     description: "Temperature sensing elements",
   },
   {
@@ -108,25 +109,50 @@ const NAV_ITEMS: NavItem[] = [
     label: "Services",
     href: "/services",
     children: [
-      { label: "Calibration & Testing", href: "/service/calibration" },
-      { label: "Installation & Commissioning", href: "/service/installation" },
-      { label: "Preventive Maintenance", href: "/service/maintenance" },
-      { label: "Automation & Control", href: "/service/automation" },
-      { label: "Spare Parts Supply", href: "/service/spare-parts" },
+      {
+        label: "System Installation",
+        href: "/service/installation",
+        description: "Equipment setup and field connections",
+      },
+      {
+        label: "Commissioning & Startup",
+        href: "/service/commissioning",
+        description: "Testing and startup support",
+      },
+      {
+        label: "PLC & SCADA Systems",
+        href: "/service/plc-programming",
+        description: "Control logic and monitoring",
+      },
+      {
+        label: "Instruments & Systems",
+        href: "/service/instruments-and-systems",
+        description: "Instrumentation and product selection",
+      },
+      {
+        label: "Panel Design & Fabrication",
+        href: "/service/panel-design",
+        description: "Custom industrial control panels",
+      },
+      {
+        label: "Maintenance & Support",
+        href: "/service/maintenance",
+        description: "Troubleshooting and ongoing support",
+      },
     ],
   },
-  {
-    label: "Industries",
-    href: "/industries",
-    children: [
-      { label: "Oil & Gas", href: "/industries/oil-gas" },
-      { label: "Power Generation", href: "/industries/power" },
-      { label: "Chemical & Petrochemical", href: "/industries/chemical" },
-      { label: "Pharmaceutical", href: "/industries/pharmaceutical" },
-      { label: "Food & Beverage", href: "/industries/food-beverage" },
-      { label: "Water & Wastewater", href: "/industries/water" },
-    ],
-  },
+  // {
+  //   label: "Industries",
+  //   href: "/industries",
+  //   children: [
+  //     { label: "Oil & Gas", href: "/industries/oil-gas" },
+  //     { label: "Power Generation", href: "/industries/power" },
+  //     { label: "Chemical & Petrochemical", href: "/industries/chemical" },
+  //     { label: "Pharmaceutical", href: "/industries/pharmaceutical" },
+  //     { label: "Food & Beverage", href: "/industries/food-beverage" },
+  //     { label: "Water & Wastewater", href: "/industries/water" },
+  //   ],
+  // },
   {
     label: "Products",
     href: "/products",
@@ -138,9 +164,7 @@ const NAV_ITEMS: NavItem[] = [
     label: "Contact Us",
     href: "/contact",
     children: [
-      { label: "Request a Quote", href: "/contact#quote" },
-      { label: "Technical Support", href: "/contact#support" },
-      { label: "Our Office", href: "/contact#office" },
+      { label: "Our Office", href: "/contact" },
     ],
   },
 ];
@@ -148,7 +172,7 @@ const NAV_ITEMS: NavItem[] = [
 /* ─── Helpers ────────────────────────────────────────────────────────────── */
 
 const MOBILE_QUERY = "(max-width: 1200px)";
-const HOVER_CLOSE_DELAY = 140;
+const HOVER_CLOSE_DELAY = 260;
 
 const isActive = (pathname: string, item: NavItem) => {
   if (item.href === "/") return pathname === "/";
@@ -226,26 +250,55 @@ const UtilityBar: React.FC<{ collapsed: boolean }> = ({ collapsed }) => (
 
 const panelState = (open: boolean) =>
   open
-    ? "visible opacity-100 translate-y-0"
-    : "invisible opacity-0 -translate-y-1 pointer-events-none";
+    ? "visible pointer-events-auto opacity-100 translate-y-0"
+    : "invisible pointer-events-none opacity-0 -translate-y-1";
 
-const Dropdown: React.FC<{ items: NavChild[]; open: boolean }> = ({ items, open }) => (
+const Dropdown: React.FC<{
+  items: NavChild[];
+  open: boolean;
+  label: string;
+  href: string;
+}> = ({ items, open, label, href }) => (
   <div
-    className={`absolute left-1/2 top-full z-10 w-[268px] -translate-x-1/2  transition-all duration-200 ease-out motion-reduce:transition-none ${panelState(
-      open
-    )}`}
+    className={`absolute left-1/2 top-full z-10 w-[min(590px,calc(100vw-2rem))] -translate-x-1/2 pt-3 transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${panelState(open)}`}
   >
-    <div className="rounded-xl border border-slate-100 bg-white p-2 shadow-[0_18px_44px_-12px_rgba(11,42,74,0.28)]">
-      <ul role="menu" className="list-none m-0 p-0">
-        {items.map((child) => (
+    <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_24px_64px_-18px_rgba(11,42,74,0.3)] ring-1 ring-black/[0.02]">
+      <div className="flex items-center justify-between gap-4 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-white px-5 py-4">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primaryBlue">
+            Explore
+          </p>
+          <p className="mt-1 text-sm font-semibold text-[#10243E]">{label}</p>
+        </div>
+        <Link
+          href={href}
+          className="group inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-primaryBlue transition-colors hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue/40"
+        >
+          View all
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </Link>
+      </div>
+      <ul className="grid list-none grid-cols-1 gap-1.5 p-3 m-0 sm:grid-cols-2">
+        {items.map((child, index) => (
           <li key={child.href}>
             <Link
-              role="menuitem"
               href={child.href}
-              className="flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-[13.5px] font-medium text-slate-600 transition-colors hover:bg-[var(--nav-blue)]/8 hover:text-[var(--nav-blue)] focus-visible:bg-[var(--nav-blue)]/8 focus-visible:text-[var(--nav-blue)] focus-visible:outline-none"
+              className="group flex min-h-[66px] items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-[background-color,border-color,transform] duration-150 hover:translate-x-0.5 hover:border-blue-100 hover:bg-blue-50/70 focus-visible:border-blue-100 focus-visible:bg-blue-50/70 focus-visible:outline-none"
             >
-              {child.label}
-              <ChevronRight size={13} className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 font-mono text-[10px] font-semibold text-slate-500 transition-colors group-hover:bg-primaryBlue group-hover:text-white">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13px] font-semibold text-slate-800 transition-colors group-hover:text-primaryBlue">
+                  {child.label}
+                </span>
+                {child.description && (
+                  <span className="mt-0.5 block truncate text-[11px] text-slate-500">
+                    {child.description}
+                  </span>
+                )}
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-primaryBlue" />
             </Link>
           </li>
         ))}
@@ -273,7 +326,7 @@ const MegaMenu: React.FC<{ items: NavChild[]; open: boolean }> = ({ items, open 
               href={item.href}
               className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-none"
             >
-              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-slate-50 ring-1 ring-slate-100">
+              <span className="relative h-14 w-14 shrink-0 overflow-hidden ">
                 {item.image ? (
                   <Image
                     src={item.image}
@@ -371,7 +424,12 @@ const DesktopNav: React.FC<{
               (item.mega ? (
                 <MegaMenu items={item.children!} open={open} />
               ) : (
-                <Dropdown items={item.children!} open={open} />
+                <Dropdown
+                  items={item.children!}
+                  open={open}
+                  label={item.label}
+                  href={item.href}
+                />
               ))}
           </li>
         );
@@ -389,17 +447,53 @@ const MobileDrawer: React.FC<{
 }> = ({ isOpen, onClose, pathname }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!isOpen) setOpenIndex(null);
-    else closeRef.current?.focus();
+    if (isOpen) {
+      previouslyFocusedRef.current =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      closeRef.current?.focus();
+      return;
+    }
+
+    setOpenIndex(null);
+    previouslyFocusedRef.current?.focus();
   }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const focusable = Array.from(
+        drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter(
+        (element) =>
+          !element.closest("[inert]") && element.getClientRects().length > 0,
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
@@ -421,60 +515,111 @@ const MobileDrawer: React.FC<{
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
-        className={`fixed left-0 top-0 z-[120] flex h-dvh w-[min(340px,88vw)] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        ref={drawerRef}
+        className={`fixed left-0 top-0 z-[120] flex h-dvh w-[min(390px,92vw)] flex-col overflow-hidden border-r border-slate-200 bg-[#F8FAFC] shadow-[24px_0_70px_-24px_rgba(11,42,74,0.42)] transition-transform duration-300 ease-out motion-reduce:transition-none ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4">
-          <Link href="/" onClick={onClose} aria-label="AH Engineering Services — Home">
-            <Image src="/assets/images/logo.svg" alt="AHE" width={120} height={44} className="h-11 w-auto" />
-          </Link>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
-          >
-            <X size={19} />
-          </button>
+        <div className="shrink-0 border-b border-slate-200 bg-white px-5 pb-4 pt-4">
+          <div className="flex items-center justify-between">
+            <Link
+              href="/"
+              onClick={onClose}
+              aria-label="AH Engineering Services — Home"
+              className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2"
+            >
+              <Image
+                src="/assets/images/logo.svg"
+                alt="A. H. Engineering Services"
+                width={132}
+                height={48}
+                className="h-11 w-auto"
+              />
+            </Link>
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Close navigation menu"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2"
+            >
+              <X size={19} />
+            </button>
+          </div>
+          <div className="mt-4 flex items-center justify-between">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primaryBlue">
+                A. H. Engineering Services
+              </p>
+              <p className="mt-1 text-sm font-semibold text-[#10243E]">
+                Explore our website
+              </p>
+            </div>
+            <span className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-primaryBlue">
+              Lahore, Pakistan
+            </span>
+          </div>
         </div>
 
-        <nav aria-label="Mobile navigation" className="flex-1 overflow-y-auto overscroll-contain px-3 py-4">
-          <ul className="flex flex-col gap-0.5 list-none m-0 p-0">
+        <nav
+          aria-label="Mobile navigation"
+          className="flex-1 overflow-y-auto overscroll-contain px-4 py-5"
+        >
+          <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+            Main menu
+          </p>
+          <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
             {NAV_ITEMS.map((item, i) => {
               const active = isActive(pathname, item);
               const hasChildren = !!item.children?.length;
               const expanded = openIndex === i;
+              const listId = `mobile-menu-${item.label
+                .toLowerCase()
+                .replace(/\s+/g, "-")}`;
 
               return (
-                <li key={item.label}>
-                  <div
-                    className={`flex items-center rounded-lg transition-colors ${
-                      active ? "bg-secondaryBlue text-primaryBlue" : "hover:bg-slate-50"
-                    }`}
-                  >
+                <li
+                  key={item.label}
+                  className={`overflow-hidden rounded-xl border transition-colors ${
+                    active || expanded
+                      ? "border-blue-100 bg-white shadow-sm"
+                      : "border-transparent bg-transparent"
+                  }`}
+                >
+                  <div className="flex min-h-12 items-center">
                     <Link
                       href={item.href}
                       onClick={onClose}
                       aria-current={active ? "page" : undefined}
-                      className={`flex-1 px-4 py-3 text-[14.5px] ${
-                        active ? "font-semibold text-[var(--nav-blue)]" : "font-medium text-slate-800"
+                      className={`flex min-h-12 flex-1 items-center px-3.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primaryBlue ${
+                        active
+                          ? "font-semibold text-primaryBlue"
+                          : "font-medium text-slate-700 hover:text-primaryBlue"
                       }`}
                     >
                       {item.label}
+                      {active && (
+                        <span className="ml-2 h-1.5 w-1.5 rounded-full bg-primaryBlue" />
+                      )}
                     </Link>
 
                     {hasChildren && (
                       <button
                         type="button"
                         aria-expanded={expanded}
-                        aria-label={`${expanded ? "Hide" : "Show"} ${item.label} links`}
+                        aria-controls={listId}
+                        aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label} links`}
                         onClick={() => setOpenIndex(expanded ? null : i)}
-                        className="flex h-11 w-11 items-center justify-center rounded-lg text-primaryBlue transition-colors hover:text-[var(--nav-blue)]"
+                        className={`mr-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue ${
+                          expanded
+                            ? "bg-blue-50 text-primaryBlue"
+                            : "text-slate-400 hover:bg-slate-100 hover:text-primaryBlue"
+                        }`}
                       >
                         <ChevronDown
-                          size={16}
+                          size={17}
                           className={`transition-transform duration-200 motion-reduce:transition-none ${
                             expanded ? "rotate-180" : ""
                           }`}
@@ -489,16 +634,44 @@ const MobileDrawer: React.FC<{
                         expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                       }`}
                     >
-                      <ul className="min-h-0 overflow-hidden list-none m-0 p-0">
+                      <ul
+                        id={listId}
+                        aria-hidden={!expanded}
+                        inert={!expanded}
+                        className="m-0 min-h-0 list-none overflow-hidden border-t border-slate-100 px-2 py-1.5 pl-3"
+                      >
                         {item.children!.map((child) => (
                           <li key={child.href}>
                             <Link
                               href={child.href}
                               onClick={onClose}
-                              className="flex items-center gap-2 rounded-lg py-2.5 pl-8 pr-4 text-[13px] text-slate-500 transition-colors hover:bg-slate-50 hover:text-[var(--nav-blue)]"
+                              aria-current={
+                                pathname === child.href ? "page" : undefined
+                              }
+                              className={`group flex min-h-12 items-start gap-2.5 rounded-lg px-2.5 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue ${
+                                pathname === child.href
+                                  ? "bg-blue-50 text-primaryBlue"
+                                  : "text-slate-600 hover:bg-slate-50 hover:text-primaryBlue"
+                              }`}
                             >
-                              <ChevronRight size={11}  className="shrink-0 text-primaryBlue" />
-                              {child.label}
+                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 font-mono text-[9px] font-semibold text-slate-500 transition-colors group-hover:bg-blue-100 group-hover:text-primaryBlue">
+                                {String(
+                                  item.children!.findIndex(
+                                    (entry) => entry.href === child.href,
+                                  ) + 1,
+                                ).padStart(2, "0")}
+                              </span>
+                              <span className="min-w-0">
+                                <span className="block text-[12.5px] font-semibold">
+                                  {child.label}
+                                </span>
+                                {child.description && (
+                                  <span className="mt-0.5 block text-[11px] leading-4 text-slate-400">
+                                    {child.description}
+                                  </span>
+                                )}
+                              </span>
+                              <ChevronRight className="ml-auto mt-1 h-3.5 w-3.5 shrink-0 text-slate-300 transition-colors group-hover:text-primaryBlue" />
                             </Link>
                           </li>
                         ))}
@@ -511,35 +684,42 @@ const MobileDrawer: React.FC<{
           </ul>
         </nav>
 
-        <div className="shrink-0 border-t border-slate-100 p-4">
+        <div className="shrink-0 border-t border-slate-200 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Link
             href="/contact"
             onClick={onClose}
-            className="flex items-center justify-center gap-2 rounded-lg bg-primaryBlue px-4 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-secondaryBlue hover:text-primaryBlue"
+            className="group flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primaryBlue px-4 py-3 text-sm font-semibold text-white shadow-md shadow-primaryBlue/20 transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2"
           >
-            Get a Quote
-            <ArrowRight size={15} />
+            Discuss a project
+            <ArrowRight
+              size={15}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
           </Link>
 
-          <div className="mt-4 space-y-2 text-[12.5px] text-black">
-            <a href={CONTACT.phoneHref} className="flex items-center gap-2 hover:text-[var(--nav-blue)]">
-              <Phone size={13} className="text-primaryBlue" />
-              {CONTACT.phone}
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <a
+              href={CONTACT.phoneHref}
+              className="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-medium text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-primaryBlue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue"
+            >
+              <Phone size={13} className="shrink-0 text-primaryBlue" />
+              Call our team
             </a>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="flex items-center gap-2 break-all hover:text-[var(--nav-blue)]"
+              className="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-medium text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-primaryBlue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue"
             >
               <Mail size={13} className="shrink-0 text-primaryBlue" />
-              {CONTACT.email}
+              Email us
             </a>
-            <p className="flex items-center gap-2">
-              <MapPin size={13} className="text-primaryBlue" />
-              {CONTACT.location}
-            </p>
           </div>
 
-          <div className="mt-4 flex items-center gap-1.5">
+          <div className="mt-3 flex items-center justify-between">
+            <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+              <MapPin size={12} className="shrink-0 text-primaryBlue" />
+              {CONTACT.location}
+            </p>
+            <div className="flex items-center gap-1.5">
             {SOCIALS.map(({ label, href, Icon }) => (
               <a
                 key={label}
@@ -547,11 +727,12 @@ const MobileDrawer: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex h-8 w-8 items-center justify-center rounded-md bg-slate-100 text-slate-500 transition-colors hover:bg-[var(--nav-blue)] hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-primaryBlue hover:bg-primaryBlue hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue"
               >
                 <Icon size={14} />
               </a>
             ))}
+            </div>
           </div>
         </div>
       </div>

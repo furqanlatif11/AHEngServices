@@ -51,7 +51,7 @@ const Header: React.FC = () => {
         <div className="absolute inset-0 bg-black opacity-50 rounded-b-3xl" />
         <div className="relative z-10 text-center px-6 max-w-4xl">
           <motion.h1
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6"
+            className="text-4xl sm:text-5xl md:text-6xl  mb-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}
@@ -87,7 +87,7 @@ const Header: React.FC = () => {
               height={60}
               className="mb-4"
             />
-            <h2 className="text-xl font-semibold mb-2 text-gray-900">
+            <h2 className="text-xl  mb-2 text-gray-900">
               {service.title}
             </h2>
             <p className="text-primaryDark mb-4">{service.description}</p>

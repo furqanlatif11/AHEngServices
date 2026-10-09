@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { ArrowRight, Check, ClipboardList, Settings2 } from "lucide-react";
 import toast from "react-hot-toast";
 
 interface FormData {
@@ -130,58 +131,125 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <section className="py-20 px-6">
+    <section className="sectionSpacing max-sm:px-5">
       <motion.div
-        className="rounded-3xl p-10 max-w-4xl mx-auto border border-primaryBlue bg-white/5 backdrop-blur-md"
-        initial={{ opacity: 0, y: 50 }}
+        className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_70px_-40px_rgba(15,23,42,0.4)] lg:grid-cols-12"
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <div className="text-center mb-10">
-          <h2 className="sectionHeading font-bold text-primaryDark mb-4">
-            Send Us a Message
-          </h2>
-          <p className="text-gray-500 text-lg">
-            Have a question or want to work with us? Drop us a message below.
+        <aside className="relative isolate overflow-hidden bg-primaryBlue px-6 py-8 text-white sm:px-9 sm:py-10 lg:col-span-4 lg:px-8 lg:py-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -right-24 -z-10 h-72 w-72 rounded-full border-[36px] border-white/[0.07]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-10 -right-10 -z-10 h-44 w-44 rounded-full border border-white/10"
+          />
+
+          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-blue-100">
+            <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+            Get in touch
           </p>
+          <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+            Let’s talk about what your operation needs.
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-blue-100 sm:text-base">
+            Share a few details about your requirements. Our team can use them
+            to understand your inquiry and identify a practical next step.
+          </p>
+
+          <div className="mt-8 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm sm:p-5">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-primaryBlue">
+                <ClipboardList className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-white">
+                  Helpful details to include
+                </p>
+                <p className="mt-0.5 text-xs leading-5 text-blue-100">
+                  A little context helps us understand your request.
+                </p>
+              </div>
+            </div>
+            <ul className="mt-4 space-y-3 border-t border-white/15 pt-4">
+              {[
+                "The product, system, or service",
+                "Your application or project requirements",
+                "Any relevant files or specifications",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-xs leading-5 text-blue-50">
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-200" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-7 flex items-center gap-2 text-xs font-medium text-blue-100">
+            <Settings2 className="h-4 w-4" aria-hidden="true" />
+            Automation · Instrumentation · Engineering support
+          </div>
+        </aside>
+
+        <div className="px-5 py-7 sm:px-8 sm:py-9 lg:col-span-8 lg:px-10 lg:py-12">
+          <div className="mb-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primaryBlue">
+              Contact our team
+            </p>
+            <h3 className="sectionHeading mt-2 text-primaryDark">
+              Send us a message
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Complete the form and include any details that will help us
+              understand your request.
+            </p>
+          </div>
+
+          <form
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6"
+            onSubmit={handleSubmit}
+            encType="multipart/form-data"
+          >
+            <InputField label="Full Name" name="name" value={formData.name} required onChange={handleChange} />
+            <InputField label="Email Address" name="email" type="email" value={formData.email} required onChange={handleChange} />
+            <InputField label="Phone Number" name="contact" value={formData.contact} onChange={handleChange} />
+            <InputField label="Subject" name="subject" value={formData.subject} required onChange={handleChange} />
+            <div className="sm:col-span-2">
+              <InputField label="Your Message" name="message" type="textarea" value={formData.message} required onChange={handleChange} rows={5} />
+            </div>
+
+            {/* File Upload */}
+            <div className="sm:col-span-2">
+              <label className="mb-2 block text-sm font-medium text-primaryDark" htmlFor="file">
+                Upload File (optional)
+              </label>
+              <input
+                type="file"
+                id="file"
+                name="file"
+                onChange={handleFileChange}
+                className="block w-full rounded-xl border border-slate-200 bg-slate-50 text-sm text-gray-500 file:mr-4 file:border-0 file:bg-blue-50 file:px-4 file:py-3 file:text-sm file:font-semibold file:text-primaryBlue hover:file:bg-blue-100"
+              />
+            </div>
+
+            {/* Submit */}
+            <div className="sm:col-span-2">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primaryBlue px-5 py-3 font-semibold text-white shadow-md shadow-blue-900/15 transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isSubmitting ? "Sending..." : "Send Message"}
+                {!isSubmitting && (
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </form>
         </div>
-
-        <form
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
-          onSubmit={handleSubmit}
-          encType="multipart/form-data"
-        >
-          <InputField label="Full Name" name="name" value={formData.name} required onChange={handleChange} />
-          <InputField label="Email Address" name="email" type="email" value={formData.email} required onChange={handleChange} />
-          <InputField label="Phone Number" name="contact" value={formData.contact} onChange={handleChange} />
-          <InputField label="Subject" name="subject" value={formData.subject} required onChange={handleChange} />
-          <InputField label="Your Message" name="message" type="textarea" value={formData.message} required onChange={handleChange} rows={5} />
-
-          {/* File Upload */}
-          <div className="md:col-span-2">
-            <label className="block text-primaryDark text-sm mb-2" htmlFor="file">
-              Upload File (optional)
-            </label>
-            <input
-              type="file"
-              id="file"
-              name="file"
-              onChange={handleFileChange}
-              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:text-primaryBlue file:bg-white hover:file:bg-blue-100"
-            />
-          </div>
-
-          {/* Submit */}
-          <div className="md:col-span-2">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-gradient-to-r from-blue-500 to-primaryBlue text-white font-semibold py-3 rounded-xl hover:opacity-90 transition duration-300"
-            >
-              {isSubmitting ? "Sending..." : "Send Message"}
-            </button>
-          </div>
-        </form>
       </motion.div>
     </section>
   );

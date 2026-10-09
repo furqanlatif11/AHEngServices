@@ -45,62 +45,6 @@ const stats: Stat[] = [
   },
 ];
 
-/* -------------------------------- Count Up -------------------------------- */
-
-const CountUp = ({
-  end,
-  suffix,
-  start,
-  duration = 1600,
-}: {
-  end: number;
-  suffix: string;
-  start: boolean;
-  duration?: number;
-}) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!start) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (reduceMotion) {
-      setCount(end);
-      return;
-    }
-
-    let frame = 0;
-    const startTime = performance.now();
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-
-      // Smooth ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-
-      setCount(Math.round(end * eased));
-
-      if (progress < 1) {
-        frame = requestAnimationFrame(tick);
-      }
-    };
-
-    frame = requestAnimationFrame(tick);
-
-    return () => cancelAnimationFrame(frame);
-  }, [start, end, duration]);
-
-  return (
-    <span className="block text-[2.75rem] font-light leading-none tracking-[-0.045em] text-white sm:text-[3.25rem] lg:text-[3.5rem]">
-      {count.toLocaleString()}
-      <span className="text-sky-300/90">{suffix}</span>
-    </span>
-  );
-};
-
 /* ------------------------------ Stats Section ------------------------------ */
 
 const ProfileSection = () => {
@@ -130,7 +74,7 @@ const ProfileSection = () => {
     <section ref={ref} className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="customWidth mx-auto px-6 lg:px-0">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={false}
           animate={visible ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="relative isolate overflow-hidden rounded-[1.75rem] shadow-2xl shadow-slate-900/25 ring-1 ring-white/10"
@@ -174,7 +118,7 @@ const ProfileSection = () => {
               return (
                 <motion.div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={false}
                   animate={visible ? { opacity: 1, y: 0 } : undefined}
                   transition={{
                     duration: 0.5,
@@ -199,11 +143,10 @@ const ProfileSection = () => {
                     <Icon className="h-6 w-6" strokeWidth={1.25} />
                   </span>
 
-                  <CountUp
-                    end={stat.value}
-                    suffix={stat.suffix}
-                    start={visible}
-                  />
+                  <span className="block text-[2.75rem] font-light leading-none tracking-[-0.045em] text-white sm:text-[3.25rem] lg:text-[3.5rem]">
+                    {stat.value.toLocaleString()}
+                    <span className="text-sky-300/90">{stat.suffix}</span>
+                  </span>
 
                   <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-300/85">
                     {stat.label}

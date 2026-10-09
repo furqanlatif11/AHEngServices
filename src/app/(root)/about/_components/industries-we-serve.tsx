@@ -1,307 +1,185 @@
-"use client";
-
-import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Flame,
-  Zap,
+  Cpu,
   Droplets,
+  Factory,
+  Flame,
   FlaskConical,
   Wheat,
-  Cpu,
   type LucideIcon,
 } from "lucide-react";
 
-// Modal + form ship in a separate chunk, loaded only on first click.
-// const InquiryModal = dynamic(() => import("./IndustryInquiryModal"), {
-//   ssr: false,
-// });
-
-/* ---------------------------------- Data ---------------------------------- */
-
 type Industry = {
-  id: string;
   title: string;
   image: string;
+  imageAlt: string;
   icon: LucideIcon;
+  description: string;
+  focus: string;
 };
 
 const INDUSTRIES: Industry[] = [
   {
-    id: "oil-gas-power",
     title: "Oil, Gas & Power",
     image: "/assets/images/powerPlant.png",
+    imageAlt: "Industrial power generation facility",
     icon: Flame,
+    description:
+      "Support critical plant operations with dependable measurement, control, and field service.",
+    focus: "Process control · Instrumentation · Plant reliability",
   },
   {
-    id: "manufacturing",
     title: "Manufacturing",
     image: "/assets/images/manufacturingImg.png",
-    icon: Zap,
+    imageAlt: "Modern manufacturing production line",
+    icon: Factory,
+    description:
+      "Connect equipment and control systems to help keep production consistent and efficient.",
+    focus: "Machine control · Monitoring · System integration",
   },
   {
-    id: "chemicals",
-    title: "Chemical Process",
+    title: "Chemical Processing",
     image: "/assets/images/chemicalsImg.png",
+    imageAlt: "Chemical processing plant and storage vessels",
     icon: FlaskConical,
+    description:
+      "Apply process instrumentation and automation to demanding, closely monitored operations.",
+    focus: "Flow and pressure · Process measurement · Control systems",
   },
   {
-    id: "food-beverage",
     title: "Food & Beverage",
     image: "/assets/images/food&beverage.png",
+    imageAlt: "Food and beverage processing equipment",
     icon: Wheat,
+    description:
+      "Help manage repeatable processing with clear visibility into essential operating conditions.",
+    focus: "Temperature · Batch processes · Production monitoring",
   },
   {
-    id: "smart-manufacturing",
     title: "Smart Manufacturing",
     image: "/assets/images/smartManufacturing.png",
+    imageAlt: "Connected industrial automation and manufacturing systems",
     icon: Cpu,
+    description:
+      "Bring plant-floor equipment and control technologies together for more informed operations.",
+    focus: "PLC and SCADA · Connectivity · Operational visibility",
   },
   {
-    id: "distillery-textiles",
-    title: "Textiles & Distillery",
+    title: "Textiles & Distilleries",
     image: "/assets/images/DistilleryPlant.png",
+    imageAlt: "Industrial processing equipment at a distillery",
     icon: Droplets,
+    description:
+      "Address demanding process conditions with suitable instrumentation and practical engineering support.",
+    focus: "Process measurement · Automation · Commissioning",
   },
 ];
 
-const AUTO_ADVANCE_MS = 3200;
-const CARD_GAP = 16; // matches gap-4
-
-/* -------------------------------- Component ------------------------------- */
-
-const IndustriesWeServe: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  const [modalIndustry, setModalIndustry] = useState<string | null>(null);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const [progress, setProgress] = useState({ width: 30, offset: 0 });
-
-  /* Lock body scroll while the modal is open */
-  useEffect(() => {
-    if (!modalIndustry) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [modalIndustry]);
-
-  /* Only run the timer while the slider is actually on screen */
-  useEffect(() => {
-    const node = sectionRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.25 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  /* Progress bar follows real scroll position (works for drag + swipe too) */
-  const updateProgress = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-
-    const max = el.scrollWidth - el.clientWidth;
-    const visible = el.clientWidth / el.scrollWidth;
-    const width = Math.min(1, visible) * 100;
-    const ratio = max > 0 ? el.scrollLeft / max : 0;
-
-    setProgress({ width, offset: ratio * (100 - width) });
-  }, []);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(updateProgress);
-    };
-
-    updateProgress();
-    el.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      el.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [updateProgress]);
-
-  /* One card forward / back, wrapping at either end */
-  const scrollByCard = useCallback((direction: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-
-    const card = el.firstElementChild as HTMLElement | null;
-    const step = card ? card.offsetWidth + CARD_GAP : 200;
-    const max = el.scrollWidth - el.clientWidth;
-
-    if (direction === 1 && el.scrollLeft >= max - 8) {
-      el.scrollTo({ left: 0, behavior: "smooth" });
-    } else if (direction === -1 && el.scrollLeft <= 8) {
-      el.scrollTo({ left: max, behavior: "smooth" });
-    } else {
-      el.scrollBy({ left: step * direction, behavior: "smooth" });
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!inView || paused || modalIndustry) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reduceMotion) return;
-
-    const id = setInterval(() => scrollByCard(1), AUTO_ADVANCE_MS);
-    return () => clearInterval(id);
-  }, [inView, paused, modalIndustry, scrollByCard]);
+function IndustryCard({ industry }: { industry: Industry }) {
+  const Icon = industry.icon;
 
   return (
-    <>
-      <section ref={sectionRef} className="bg-white py-16 lg:py-20">
-        <div className="customWidth mx-auto px-6 lg:px-0">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            {/* ── Left: copy ── */}
-            <div className="lg:col-span-4">             
-              <h2 className="text-[clamp(30px,3.4vw,44px)] font-extrabold leading-[1.08] tracking-[-0.025em] text-slate-900">
-                Industry Focused.
-                <br />
-                Solution Driven.
-              </h2>
+    <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primaryBlue/30 hover:shadow-xl hover:shadow-slate-900/5">
+      <div className="relative h-48 overflow-hidden bg-slate-100">
+        <Image
+          src={industry.image}
+          alt={industry.imageAlt}
+          fill
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-slate-950/10"
+        />
+        <span className="absolute bottom-4 left-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/95 text-primaryBlue shadow-sm">
+          <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
+        </span>
+      </div>
 
-              <p className="mt-3 max-w-sm paragraph">
-                We provide specialised automation and instrumentation built
-                around the conditions of your plant. Pick a sector to send us
-                your requirement.
-              </p>
+      <div className="flex h-full flex-col p-5 sm:p-6">
+        <h3 className="text-lg font-semibold leading-snug text-slate-900">
+          {industry.title}
+        </h3>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          {industry.description}
+        </p>
+        <div className="mt-5 border-t border-slate-100 pt-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primaryBlue">
+            Engineering focus
+          </p>
+          <p className="mt-1.5 text-xs leading-5 text-slate-500">
+            {industry.focus}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
 
-              <button
-                type="button"
-                onClick={() => setModalIndustry("General Inquiry")}
-                className="mt-7 inline-flex items-center gap-2 rounded-lg border border-primaryBlue/40 px-5 py-3 text-[13px] font-bold text-primaryBlue transition-colors hover:bg-primaryBlue hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2"
-              >
-                Discuss Your Requirement
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* ── Right: slider ── */}
-            <div
-              className="lg:col-span-8"
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
-              onFocusCapture={() => setPaused(true)}
-              onBlurCapture={() => setPaused(false)}
-              onPointerDown={() => setPaused(true)}
+export default function IndustriesWeServe() {
+  return (
+    <section
+      id="industries"
+      aria-labelledby="industries-heading"
+      className="sectionSpacing bg-[#F7F9FC]"
+    >
+      <div className="customWidth mx-auto px-5 sm:px-8 lg:px-0">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
+            <p className="inline-flex rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-primaryBlue">
+              Industries we serve
+            </p>
+            <h2
+              id="industries-heading"
+              className="mt-4 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem]"
             >
-              <div
-                ref={trackRef}
-                role="region"
-                aria-label="Industries we serve"
-                className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
-                {INDUSTRIES.map((industry, index) => {
-                  const Icon = industry.icon;
+              Engineering shaped around your industry
+            </h2>
+          </div>
+          <p className="max-w-2xl text-sm leading-7 text-slate-600 sm:text-base lg:col-span-5 lg:pb-1">
+            Every plant has different processes, equipment, and operating
+            demands. We bring together automation, instrumentation, and
+            engineering support to suit the work your operation needs to do.
+          </p>
+        </div>
 
-                  return (
-                    <button
-                      key={industry.id}
-                      type="button"
-                      onClick={() => setModalIndustry(industry.title)}
-                      aria-label={`Send an inquiry about ${industry.title}`}
-                      className="group relative h-[290px] w-[168px] flex-none snap-start overflow-hidden rounded-2xl bg-slate-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2 sm:h-[310px] sm:w-[190px]"
-                    >
-                      <Image
-                        src={industry.image}
-                        alt=""
-                        fill
-                        sizes="190px"
-                        loading={index < 3 ? "eager" : "lazy"}
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                      />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+          {INDUSTRIES.map((industry) => (
+            <IndustryCard key={industry.title} industry={industry} />
+          ))}
+        </div>
 
-                      {/* Legibility gradient */}
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-slate-950/10"
-                      />
-
-                      <span className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 text-center">
-                        <Icon
-                          className="h-6 w-6 text-sky-400 transition-transform duration-300 group-hover:-translate-y-0.5"
-                          strokeWidth={1.5}
-                        />
-                        <span className="text-[13px] font-semibold leading-snug text-white">
-                          {industry.title}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Progress bar + arrows */}
-              <div className="mt-6 flex items-center justify-between gap-6">
-                <div
-                  className="h-[3px] w-1/2 overflow-hidden rounded-full bg-slate-200"
-                  role="presentation"
-                >
-                  <div
-                    className="h-full rounded-full bg-primaryBlue transition-[margin,width] duration-200 ease-out"
-                    style={{
-                      width: `${progress.width}%`,
-                      marginLeft: `${progress.offset}%`,
-                    }}
-                  />
-                </div>
-
-                <div className="flex shrink-0 items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => scrollByCard(-1)}
-                    aria-label="Previous industries"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-primaryBlue hover:bg-primaryBlue hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => scrollByCard(1)}
-                    aria-label="Next industries"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-primaryBlue hover:bg-primaryBlue hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
+        <div className="mt-9 flex flex-col items-start justify-between gap-5 rounded-2xl border border-blue-100 bg-white p-5 sm:flex-row sm:items-center sm:p-7">
+          <div>
+            <h3 className="text-lg font-semibold text-slate-900">
+              Have a specific process or project in mind?
+            </h3>
+            <p className="mt-1 text-sm leading-6 text-slate-600">
+              Talk with our team about the application, requirements, and next
+              steps.
+            </p>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Link
+              href="/services"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-primaryBlue/40 hover:text-primaryBlue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2"
+            >
+              Explore services
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primaryBlue px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryBlue focus-visible:ring-offset-2"
+            >
+              Discuss your project
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
-      </section>
-
-      {/* {modalIndustry && (
-        <InquiryModal
-          industry={modalIndustry}
-          onClose={() => setModalIndustry(null)}
-        />
-      )} */}
-    </>
+      </div>
+    </section>
   );
-};
-
-export default IndustriesWeServe;
+}

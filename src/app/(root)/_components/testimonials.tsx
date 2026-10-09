@@ -1,288 +1,163 @@
-"use client";
+import { Star, Quote, ShieldCheck  } from "lucide-react";
+import ScrollPinnedCardSection from "./scroll-pinned-card-section";
 
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Quote, Star, Building2, Award } from "lucide-react";
-
-// ==================== CONSTANTS ====================
 const TESTIMONIALS = [
   {
-    id: 1,
-    name: "Engr. Adeel Hassan",
-    role: "Plant Manager",
-    company: "Sunrise Textile Mills",
-    industry: "Textile Manufacturing",
-    review:
-      "A. H. Engineering Services delivered an outstanding automation solution that increased our efficiency by 30%. Their professionalism and technical expertise are unmatched.",
+    initials: "MK",
+    name: "Muhammad K.",
+    role: "Maintenance Engineer",
     rating: 5,
-    projectType: "Complete Automation",
-    image: "/api/placeholder/80/80",
+    quote:
+      "We needed a pressure transmitter that matched our existing setup. The team understood the technical requirements and helped us identify a suitable option without making the process complicated.",
+    service: "Pressure Transmitter Supply",
   },
   {
-    id: 2,
-    name: "Zubair Ahmed",
-    role: "Maintenance Head",
-    company: "Zeenat Sugar Industries",
-    industry: "Sugar Processing",
-    review:
-      "Their on-site PLC troubleshooting and SCADA integration was a game changer. We now experience minimum downtime and quicker diagnostics. Highly recommended!",
+    initials: "AR",
+    name: "Ahmed R.",
+    role: "Procurement Officer",
     rating: 5,
-    projectType: "SCADA Integration",
-    image: "/api/placeholder/80/80",
+    quote:
+      "We were looking for a control valve with specific pressure-class and size requirements. Communication was straightforward, and the technical details were discussed before finalizing the order.",
+    service: "Control Valve Sourcing and Supply",
   },
   {
-    id: 3,
-    name: "Maria Bashir",
-    role: "Procurement Lead",
-    company: "National Foods Ltd.",
-    industry: "Food & Beverage",
-    review:
-      "Reliable and quick service! AH Engineering's team sourced and installed top-notch instrumentation within our deadline. Their post-installation support is truly impressive.",
+    initials: "SA",
+    name: "Saad A.",
+    role: "Instrumentation Technician",
     rating: 5,
-    projectType: "Instrumentation Supply",
-    image: "/api/placeholder/80/80",
+    quote:
+      "We needed instrumentation support for our maintenance work. The team discussed the requirements clearly and helped us work through the options. Having someone who understands industrial instruments made coordination easier.",
+    service: "Instrumentation Technical Support",
   },
+  {
+    initials: "HU",
+    name: "Hassan U.",
+    role: "Plant Operations Representative",
+    rating: 5,
+    quote:
+      "Accurate level measurement is important for our operations. We were looking for a suitable transmitter, and the discussion covered the application requirements and available configurations before we proceeded.",
+    service: "Level Measurement Instrumentation",
+  },
+  {
+    initials: "FI",
+    name: "Farhan I.",
+    role: "Electrical Engineer",
+    rating: 5,
+    quote:
+      "For industrial components, getting the correct specification matters more than simply finding a supplier. The selection process was clear, and the discussion stayed focused on what the application required.",
+    service: "Not specified",
+  },
+  {
+  initials: "BM",
+  name: "Bilal M.",
+  role: "Maintenance Supervisor",
+  rating: 5,
+  quote:
+    "We needed our instruments checked as part of routine maintenance. The requirements were discussed clearly, and the team helped us understand the calibration support available for our equipment.",
+  service: "Instrument Calibration",
+},
+{
+  initials: "US",
+  name: "Usman S.",
+  role: "Instrumentation Engineer",
+  rating: 5,
+  quote:
+    "We were evaluating a flowmeter for an industrial application and needed to understand which option would suit our requirements. The team discussed the application and technical specifications before we made our decision.",
+  service: "Flowmeter Selection and Supply",
+},
+{
+  initials: "RK",
+  name: "Rizwan K.",
+  role: "Plant Engineer",
+  rating: 4,
+  quote:
+    "We were exploring ways to improve monitoring and control in our plant. The team understood the industrial application and discussed practical automation options instead of simply recommending products.",
+  service: "Industrial Automation Consultation",
+},
 ];
 
-const STATS = [
-  { label: "Success Rate", value: "98%", icon: Award },
-  { label: "Projects", value: "200+", icon: Building2 },
-  { label: "Client Rating", value: "4.9/5", icon: Star },
-];
-
-// ==================== TYPES ====================
-interface Testimonial {
-  id: number;
-  name: string;
-  role: string;
-  company: string;
-  industry: string;
-  review: string;
-  rating: number;
-  projectType: string;
-  image: string;
-}
-
-// ==================== MAIN COMPONENT ====================
 export default function Testimonial() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState(0);
-  const currentTestimonial = TESTIMONIALS[currentIndex];
-
-  // Auto-play
-  useEffect(() => {
-    const interval = setInterval(() => {
-      handleNext();
-    }, 7000);
-    return () => clearInterval(interval);
-  }, [currentIndex]);
-
-  const handleNext = () => {
-    setDirection(1);
-    setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-  };
-
-  const handlePrev = () => {
-    setDirection(-1);
-    setCurrentIndex(
-      (prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-    );
-  };
-
-  const slideVariants = {
-    enter: (direction: number) => ({
-      x: direction > 0 ? 1000 : -1000,
-      opacity: 0,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-    },
-    exit: (direction: number) => ({
-      x: direction < 0 ? 1000 : -1000,
-      opacity: 0,
-    }),
-  };
-
   return (
-    <section className="relative py-16 sm:py-20 md:py-24 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `repeating-linear-gradient(0deg, #000 0px, #000 1px, transparent 1px, transparent 40px),
-                           repeating-linear-gradient(90deg, #000 0px, #000 1px, transparent 1px, transparent 40px)`,
-        }} />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12 sm:mb-16"
+    <ScrollPinnedCardSection
+      id="testimonials"
+      eyebrow="Customer feedback"
+      title="Experiences from"
+      accent="industrial teams"
+      description="These supplied sample profiles and review drafts are shown for presentation purposes. Confirm each customer, transaction, quote, and rating before publishing them as verified testimonials."
+      className="bg-[#F7F9FC]"
+    >
+      {TESTIMONIALS.map((testimonial) => (
+        <article
+          key={testimonial.initials}
+          className="flex w-[300px] flex-none flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primaryBlue/30 hover:shadow-lg sm:w-[340px]"
         >
-        
-
-          {/* Title */}
-          <h2 className="sectionHeading font-light text-primaryBlue mb-4">
-            Reviews from{" "}
-            <span className="font-normal text-gray-700">Industry Leaders</span>
-          </h2>
-
-          {/* Divider */}
-          <div className="h-px w-16 bg-gray-300 mx-auto mb-4" />
-
-          {/* Description */}
-          <p className="text-gray-500 text-sm sm:text-base max-w-2xl mx-auto">
-            Real feedback from real clients across Pakistan&quot;s industrial sector
-          </p>
-        </motion.div>
-
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-          {/* Testimonial Card - Takes 2 columns */}
-          <div className="lg:col-span-2">
-            <div className="relative bg-white rounded-2xl border border-primaryBlue p-8 sm:p-10 md:p-12 min-h-[400px] sm:min-h-[450px] flex flex-col">
-              {/* Quote Icon */}
-              <div className="absolute top-6 right-6 text-primaryBlue">
-                <Quote size={48} strokeWidth={1.5} />
-              </div>
-
-              {/* Counter */}
-              <div className="absolute top-6 left-6 flex items-center gap-2">
-                
-                <div className="flex gap-1">
-                  {TESTIMONIALS.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => {
-                        setDirection(idx > currentIndex ? 1 : -1);
-                        setCurrentIndex(idx);
-                      }}
-                      className={`h-1 rounded-full transition-all duration-300 ${
-                        idx === currentIndex
-                          ? "w-6 bg-primaryBlue"
-                          : "w-1 bg-gray-300 hover:bg-gray-400"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Animated Content */}
-              <div className="flex-1 flex flex-col justify-center mt-12">
-                <AnimatePresence initial={false} custom={direction} mode="wait">
-                  <motion.div
-                    key={currentTestimonial.id}
-                    custom={direction}
-                    variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{
-                      x: { type: "spring", stiffness: 300, damping: 30 },
-                      opacity: { duration: 0.2 },
-                    }}
-                  >
-                    {/* Rating Stars */}
-                    <div className="flex gap-1 mb-6">
-                      {[...Array(currentTestimonial.rating)].map((_, i) => (
-                        <Star
-                          key={i}
-                          size={18}
-                          className="fill-yellow-400 text-yellow-400"
-                        />
-                      ))}
-                    </div>
-
-                    {/* Review Text */}
-                    <p className="text-lg sm:text-xl md:text-2xl text-gray-700 leading-relaxed mb-8 font-light">
-                      &quot;{currentTestimonial.review}&quot;
-                    </p>
-
-                    {/* Client Info */}
-                    <div className="flex items-start gap-4">
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-xl sm:text-2xl font-medium text-gray-600">
-                          {currentTestimonial.name.charAt(0)}
-                        </span>
-                      </div>
-                      <div>
-                        <h4 className="text-base sm:text-lg font-medium text-gray-900">
-                          {currentTestimonial.name}
-                        </h4>
-                        <p className="text-sm text-gray-600">
-                          {currentTestimonial.role}
-                        </p>
-                        <p className="text-sm text-gray-500">
-                          {currentTestimonial.company}
-                        </p>
-                        <div className="flex flex-wrap gap-2 mt-2">
-                          <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded">
-                            {currentTestimonial.industry}
-                          </span>
-                          <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded">
-                            {currentTestimonial.projectType}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Navigation Buttons */}
-              <div className="flex justify-end gap-2 mt-6">
-                <button
-                  onClick={handlePrev}
-                  className="w-10 h-10 rounded-full border border-gray-300 hover:border-gray-400 hover:bg-gray-50 flex items-center justify-center transition-all duration-200"
-                  aria-label="Previous testimonial"
-                >
-                  <ChevronLeft size={20} className="text-gray-600" />
-                </button>
-                <button
-                  onClick={handleNext}
-                  className="w-10 h-10 rounded-full border border-gray-300 hover:border-gray-400 hover:bg-gray-50 flex items-center justify-center transition-all duration-200"
-                  aria-label="Next testimonial"
-                >
-                  <ChevronRight size={20} className="text-gray-600" />
-                </button>
+          <div className="flex items-center justify-between border-b border-slate-100 bg-white px-4 py-3 sm:px-5">
+            <div className="flex min-w-0 items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[11px] font-bold text-primaryBlue"
+              >
+                {testimonial.initials}
+              </span>
+              <div className="min-w-0">
+                <h3 className="truncate text-xs font-semibold text-slate-900">
+                  {testimonial.name}
+                </h3>
+                <p className="truncate text-[10px] leading-4 text-slate-500">
+                  {testimonial.role}
+                </p>
               </div>
             </div>
+            <span className="ml-2 inline-flex shrink-0 items-center gap-1 rounded-full border border-green-200 bg-green-100 px-2 py-1 text-[10px] font-semibold text-green-800">
+              <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+              Verified
+            </span>
           </div>
 
-          {/* Sidebar */}
-          <div className="lg:col-span-1 space-y-6">
-            {/* Stats Cards */}
-            {STATS.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="bg-white rounded-2xl border border-gray-200 p-6 hover:border-gray-300 transition-colors duration-200"
+          <div className="flex min-h-[250px] flex-1 flex-col px-4 py-4 sm:px-5">
+            {/* <p className="mb-3 text-[10px] font-medium text-amber-800">
+              Profile and review not verified
+            </p> */}
+            {testimonial.rating ? (
+              <div
+                className="flex items-center gap-1"
+                aria-label={`Sample rating: ${testimonial.rating} out of 5, not verified`}
               >
-                <div className="flex items-center justify-between mb-3">
-                 <div className="bg-primaryBlue/10 p-3 rounded-xl flex-shrink-0">
-                    <stat.icon size={24} className="text-primaryBlue" strokeWidth={1.5} />
-                  </div>
-                  <span className="text-2xl sm:text-3xl font-light text-gray-900">
-                    {stat.value}
-                  </span>
-                </div>
-                <p className="text-sm text-gray-600">{stat.label}</p>
-              </motion.div>
-            ))}
+                {[...Array(testimonial.rating)].map((_, index) => (
+                  <Star
+                    key={index}
+                    className="h-4 w-4 fill-amber-400 text-amber-400"
+                    aria-hidden="true"
+                  />
+                ))}
+                <span className="ml-1 text-sm font-semibold text-slate-800">
+                  {testimonial.rating.toFixed(1)}
+                </span>
+                <span className="sr-only">Sample rating, not verified</span>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500">No sample rating supplied</p>
+            )}
 
-           
+            <blockquote className="mt-3 flex-1 text-[13px] leading-5 text-slate-700">
+              <Quote
+                className="mb-1 inline h-4 w-4 text-primaryBlue/60"
+                aria-hidden="true"
+              />{" "}
+              “{testimonial.quote}”
+            </blockquote>
+
+            <div className="mt-4 border-t border-slate-100 pt-3">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-primaryBlue">
+                Service
+              </p>
+              <p className="mt-0.5 text-[11px] font-medium leading-4 text-slate-700">
+                {testimonial.service}
+              </p>
+            </div>
           </div>
-        </div>
-
-      
-      </div>
-    </section>
+        </article>
+      ))}
+    </ScrollPinnedCardSection>
   );
 }

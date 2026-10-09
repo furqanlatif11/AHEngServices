@@ -199,7 +199,7 @@ const FeaturedProducts: React.FC = () => {
 
   return (
     <>
-      <section ref={sectionRef} className="bg-[#F7F9FC] py-16 lg:py-20">
+      <section ref={sectionRef} className="sectionSpacing bg-[#F7F9FC]">
         <div className="customWidth mx-auto px-6 lg:px-0">
           {/* ── Header ── */}
           <div className="max-w-2xl">
@@ -210,9 +210,9 @@ const FeaturedProducts: React.FC = () => {
               </span>
             </div>
 
-            <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-slate-900">
+            <h2 className="sectionHeading">
               Instruments selected for
-              <span className="text-primaryBlue"> real plant conditions</span>
+              <span className="sectionHeadingAccent"> real plant conditions</span>
             </h2>
 
             <p className="mt-4 text-[15px] leading-relaxed text-slate-500">

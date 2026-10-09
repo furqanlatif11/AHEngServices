@@ -31,7 +31,7 @@ export default {
         hoverRed: "#b91c1c",    // Equivalent to Tailwind's red-700
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "sans-serif"],
+        sans: ["var(--font-urbanist)", "sans-serif"],
         mono: ["var(--font-geist-mono)", "monospace"],
       },
     },

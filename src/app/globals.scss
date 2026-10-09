@@ -1,11 +1,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Metropolis:wght@400;500;700&display=swap");
-
-@import "swiper/swiper-bundle.css";
-@import "slick-carousel/slick/slick.css";
-@import "slick-carousel/slick/slick-theme.css";
 @font-face {
   font-family: "Metropolis";
   src: url("/fonts/Metropolis-Regular.otf") format("opentype");
@@ -26,7 +21,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-urbanist), sans-serif;
 }
 
 p {
@@ -60,6 +55,7 @@ li {
 body {
   background-color: var(--canvas);
   color: var(--text);
+  font-family: var(--font-urbanist), sans-serif;
 }
 
 @layer utilities {
@@ -536,25 +532,27 @@ body {
 }
 
 .sectionHeading {
-  font-size: 3rem;
+  font-size: clamp(1.875rem, 3vw, 2.75rem);
   font-weight: bold;
-  line-height: normal;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
 
-  @media screen and (max-width: 1440px) {
-    font-size: 27.2px;
-  }
+.sectionHeadingAccent {
+  color: #0056d2;
+}
 
-  @media screen and (max-width: 1024px) {
-    font-size: 27.2px;
-  }
+.sectionSpacing {
+  padding-block: clamp(4rem, 6vw, 5rem);
+}
 
-  @media screen and (max-width: 768px) {
-    font-size: 26px;
-  }
+.sectionHeading.text-white {
+  color: #fff;
+}
 
-  @media screen and (max-width: 640px) {
-    font-size: 2rem;
-  }
+.sectionHeading.text-primaryBlue {
+  color: #0056d2;
 }
 
 .heading {

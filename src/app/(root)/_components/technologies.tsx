@@ -1,68 +1,79 @@
 "use client";
-import React from "react";
-import { motion } from "framer-motion";
-import "./technologies.scss";
 
-const technologies = [
-  { name: "Siemens", logo: "/assets/images/siemens.svg" },
-  { name: "Yokogawa", logo: "/assets/images/yokogaw.svg" },
-  { name: "Honeywell", logo: "/assets/images/honeywell.svg" },
-  { name: "Emerson", logo: "/assets/images/emerson.svg" },
-  { name: "ABB", logo: "/assets/images/abb.svg" },
-  { name: "WIKA", logo: "/assets/images/wika.svg" },
-  { name: "YTC", logo: "/assets/images/ytc.svg" },
+import Image from "next/image";
+import ScrollPinnedCardSection from "./scroll-pinned-card-section";
+
+const TECHNOLOGIES = [
+  {
+    name: "Siemens",
+    logo: "/assets/images/siemens.svg",
+    focus: "Automation & control",
+  },
+  {
+    name: "Yokogawa",
+    logo: "/assets/images/yokogaw.svg",
+    focus: "Process instrumentation",
+  },
+  {
+    name: "Honeywell",
+    logo: "/assets/images/honeywell.svg",
+    focus: "Industrial automation",
+  },
+  {
+    name: "Emerson",
+    logo: "/assets/images/emerson.svg",
+    focus: "Process systems",
+  },
+  {
+    name: "ABB",
+    logo: "/assets/images/abb.svg",
+    focus: "Electrification & control",
+  },
+  {
+    name: "WIKA",
+    logo: "/assets/images/wika.svg",
+    focus: "Measurement technology",
+  },
+  {
+    name: "YTC",
+    logo: "/assets/images/ytc.svg",
+    focus: "Valve control equipment",
+  },
 ];
 
-const TechnologiesMarquee: React.FC = () => {
+export default function TechnologiesMarquee() {
   return (
-    <section className="tech-section py-16">
-      {/* Heading */}
-      <div className="tech-header text-center mb-12">
-        <h2 className="sectionHeading ">
-          Technologies{" "}
-          <span className="text-gray-600 font-normal block text-lg mt-1">
-            We Are Expert In
-          </span>
-        </h2>
-        <motion.p
-          className="text-gray-700 max-w-2xl mx-auto mt-4 text-base"
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+    <ScrollPinnedCardSection
+      id="technologies"
+      eyebrow="Technology partners"
+      title="Proven technologies."
+      accent="Integrated with care."
+      description="We work with established automation and instrumentation technologies to build systems that suit each plant and its operating needs."
+      className="bg-[#F7F9FC]"
+    >
+      {TECHNOLOGIES.map((technology) => (
+        <article
+          key={technology.name}
+          className="flex w-[248px] flex-none flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primaryBlue/30 hover:shadow-lg sm:w-[280px]"
         >
-          Leveraging cutting-edge technologies, we deliver innovative solutions
-          to drive operational excellence across industries.
-        </motion.p>
-      </div>
-
-      {/* Marquee / Logo Strip */}
-      <div className="tech-marquee overflow-hidden relative">
-        <motion.div
-          className="tech-marquee-track flex gap-12"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{
-            repeat: Infinity,
-            repeatType: "loop",
-            duration: 25,
-            ease: "linear",
-          }}
-        >
-          {technologies.concat(technologies).map((tech, index) => (
-            <div
-              key={index}
-              className="tech-marquee-item flex items-center justify-center"
-            >
-              <img
-                src={tech.logo}
-                alt={tech.name}
-                className="h-16 w-auto filter grayscale opacity-70 transition-all hover:opacity-100 hover:scale-105"
-              />
-            </div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
+          <div className="flex h-40 items-center justify-center border-b border-slate-100 bg-white px-7 py-6 sm:h-44">
+            <Image
+              src={technology.logo}
+              alt={`${technology.name} logo`}
+              width={200}
+              height={80}
+              sizes="280px"
+              className="h-16 w-full object-contain"
+            />
+          </div>
+          <div className="flex min-h-[88px] flex-col justify-center px-5 py-4">
+            <h3 className="text-sm font-semibold text-slate-900">
+              {technology.name}
+            </h3>
+            <p className="mt-1 text-xs text-slate-500">{technology.focus}</p>
+          </div>
+        </article>
+      ))}
+    </ScrollPinnedCardSection>
   );
-};
-
-export default TechnologiesMarquee;
+}

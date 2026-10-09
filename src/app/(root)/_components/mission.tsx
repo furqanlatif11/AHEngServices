@@ -1,7 +1,3 @@
-"use client";
-
-import React from "react";
-import { motion } from "framer-motion";
 import { Target, Eye, type LucideIcon } from "lucide-react";
 
 type Statement = {
@@ -31,15 +27,11 @@ const STATEMENTS: Statement[] = [
 
 export default function MissionVision() {
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="sectionSpacing bg-white">
       <div className="customWidth mx-auto px-6 lg:px-0">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* ── Left: framing ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            viewport={{ once: true, amount: 0.4 }}
+          <div
             className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start"
           >
             <div className="mb-5 flex items-center gap-2">
@@ -49,9 +41,9 @@ export default function MissionVision() {
               </span>
             </div>
 
-            <h2 className="sectionHeading font-bold leading-[1.12] tracking-[-0.02em] text-slate-900">
+            <h2 className="sectionHeading">
               Driven by purpose.
-              <span className="block text-primaryBlue">
+              <span className="sectionHeadingAccent block">
                 Focused on impact.
               </span>
             </h2>
@@ -60,25 +52,17 @@ export default function MissionVision() {
               Our mission and vision define how we engineer solutions today —
               and how we intend to shape industrial automation tomorrow.
             </p>
-          </motion.div>
+          </div>
 
           {/* ── Right: statements ── */}
           <div className="lg:col-span-7">
             <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200">
-              {STATEMENTS.map((statement, index) => {
+              {STATEMENTS.map((statement) => {
                 const Icon = statement.icon;
 
                 return (
-                  <motion.article
+                  <article
                     key={statement.label}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.55,
-                      delay: index * 0.1,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    viewport={{ once: true, amount: 0.3 }}
                     className="group relative p-8 transition-colors duration-300 hover:bg-slate-50/70 lg:p-10"
                   >
                     {/* Accent rail — grows on hover */}
@@ -107,7 +91,7 @@ export default function MissionVision() {
                     <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-primaryBlue">
                       {statement.note}
                     </p>
-                  </motion.article>
+                  </article>
                 );
               })}
             </div>

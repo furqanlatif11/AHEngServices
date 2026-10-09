@@ -24,7 +24,7 @@ const AboutSection = () => {
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-extrabold text-primaryDark mt-10 mb-6 leading-tight"
+          className="text-4xl md:text-5xl font-semibold text-primaryDark mt-10 mb-6 leading-tight"
         >
           We don&apos;t just automate <span className="text-primaryBlue">industries</span>,<br />
           we engineer <span className="underline decoration-primaryBlue/50 underline-offset-4">possibilities</span>.
