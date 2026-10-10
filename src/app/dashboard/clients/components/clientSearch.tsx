@@ -1,5 +1,7 @@
 "use client";
 
+import { Search } from "lucide-react";
+
 type ClientSearchProps = {
   search: string;
   setSearch: (value: string) => void;
@@ -7,14 +9,19 @@ type ClientSearchProps = {
 
 export default function ClientSearch({ search, setSearch }: ClientSearchProps) {
   return (
-    <div className="px-6">
+    <label className="relative block w-full sm:w-64">
+      <Search
+        aria-hidden="true"
+        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+      />
       <input
         type="text"
         placeholder="Search clients..."
+        aria-label="Search clients"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="min-w-[500px] px-3 py-2 border rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-purple-500"
+        className="h-10 w-full rounded-lg border border-line bg-surface pl-9 pr-3 text-sm text-text placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30"
       />
-    </div>
+    </label>
   );
 }

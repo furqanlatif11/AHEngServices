@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   FileText,
   Plus,
@@ -16,6 +17,16 @@ import {
 } from "lucide-react";
 import POTable from "./_components/POTable";
 import Link from "next/link";
+import {
+  DASHBOARD_QUERY_KEYS,
+  useDashboardPurchaseOrders,
+} from "@/hooks/useDashboardResources";
+import {
+  DashboardPage,
+  DashboardPageHeader,
+  DashboardState,
+  DashboardTableSkeleton,
+} from "../components/common/DashboardPrimitives";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -51,6 +62,7 @@ interface PurchaseOrder {
   description?: string;
   deliveryDate?: string;
 }
+const EMPTY_PURCHASE_ORDERS: PurchaseOrder[] = [];
 type TabType = "overview" | "recent" | "all";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -730,9 +742,10 @@ function EmptyState({ hasFilters }: { hasFilters: boolean }) {
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function PurchaseOrdersPage() {
-  const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([]);
-  const [isLoadingData, setIsLoadingData] = useState(true);
-  const [error, setError] = useState("");
+  const queryClient = useQueryClient();
+  const purchaseOrdersQuery = useDashboardPurchaseOrders<PurchaseOrder>();
+  const purchaseOrders = purchaseOrdersQuery.data ?? EMPTY_PURCHASE_ORDERS;
+  const [mutationError, setMutationError] = useState("");
   const [activeTab, setActiveTab] = useState<TabType>("overview");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedYear, setSelectedYear] = useState("");
@@ -773,65 +786,52 @@ export default function PurchaseOrdersPage() {
       const res = await fetch(`/api/purchase-orders/${id}`, {
         method: "DELETE",
       });
-      if (res.ok)
-        setPurchaseOrders((prev) => prev.filter((po) => po.id !== id));
-    } catch {
-      /* ignore */
+      if (!res.ok) {
+        throw new Error(`Failed to delete purchase order (${res.status})`);
+      }
+      queryClient.setQueryData<PurchaseOrder[]>(
+        DASHBOARD_QUERY_KEYS.purchaseOrders,
+        (current) => current?.filter((po) => po.id !== id),
+      );
+      setMutationError("");
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Failed to delete purchase order";
+      console.error("Error deleting purchase order:", err);
+      setMutationError(message);
     }
   };
 
   const handleUpdatePO = (po: PurchaseOrder) => console.log("Edit PO:", po.id);
 
-  useEffect(() => {
-    (async () => {
-      try {
-        setIsLoadingData(true);
-        const [, poRes] = await Promise.all([
-          fetch("/api/clients", { cache: "no-store" }),
-          fetch("/api/purchase-orders"),
-        ]);
-        if (poRes.ok) setPurchaseOrders(await poRes.json());
-        else setError("Failed to fetch purchase orders");
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load data");
-      } finally {
-        setIsLoadingData(false);
-      }
-    })();
-  }, []);
-
   // ── Loading ──
-  if (isLoadingData)
+  if (purchaseOrdersQuery.isLoading)
     return (
-      <div
-        className="min-h-screen flex items-center justify-center"
-        style={{ background: "#eff6ff" }}
-      >
-        <div className="text-center space-y-4">
-          <div className="relative mx-auto w-11 h-11">
-            <div className="absolute inset-0 rounded-full border-[3px] border-blue-100" />
-            <div className="absolute inset-0 rounded-full border-[3px] border-blue-600 border-t-transparent animate-spin" />
-          </div>
-          <p className="text-sm text-blue-400 font-medium">Loading…</p>
-        </div>
-      </div>
+      <DashboardPage>
+        <DashboardTableSkeleton label="purchase orders" rows={7} columns={6} />
+      </DashboardPage>
     );
 
   // ── Error ──
-  if (error)
+  if (purchaseOrdersQuery.error)
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <AlertCircle className="w-12 h-12 text-rose-400 mx-auto" />
-          <p className="text-blue-900 font-medium">{error}</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="px-5 py-2 bg-blue-600 text-white text-sm rounded-xl hover:bg-blue-700 transition-colors"
-          >
-            Retry
-          </button>
-        </div>
-      </div>
+      <DashboardPage>
+        <DashboardState
+          icon={AlertCircle}
+          title="Unable to load purchase orders"
+          description={purchaseOrdersQuery.error.message}
+          variant="error"
+          action={
+            <button
+              type="button"
+              onClick={() => void purchaseOrdersQuery.refetch()}
+              className="rounded-lg border border-line px-4 py-2 text-sm font-medium text-text hover:bg-canvas"
+            >
+              Retry
+            </button>
+          }
+        />
+      </DashboardPage>
     );
 
   const tabs: { id: TabType; label: string; count?: number }[] = [
@@ -841,26 +841,30 @@ export default function PurchaseOrdersPage() {
   ];
 
   return (
-    <div className="min-h-screen">
-      <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
+    <DashboardPage>
         {/* ── Page Header ── */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <p className="text-[10px] font-bold text-blue-400 uppercase tracking-[0.2em] mb-1">
-              Procurement
-            </p>
-            <h1 className="text-[1.8rem] font-bold text-blue-950 tracking-tight leading-none">
-              Purchase Orders
-            </h1>
-          </div>
-          <Link
-            href="/dashboard/purchase-orders/create"
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-md shadow-blue-300/40 transition-all hover:-translate-y-px hover:shadow-lg hover:shadow-blue-300/50 active:translate-y-0"
+        <DashboardPageHeader
+          title="Purchase orders"
+          description="Track procurement activity, payment status, and order progress."
+          eyebrow="Procurement"
+          actions={
+            <Link
+              href="/dashboard/purchase-orders/create"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand/90"
+            >
+              <Plus className="h-4 w-4" />
+              New purchase order
+            </Link>
+          }
+        />
+        {mutationError && (
+          <div
+            role="alert"
+            className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
           >
-            <Plus className="w-4 h-4" />
-            New Purchase Order
-          </Link>
-        </div>
+            {mutationError}
+          </div>
+        )}
 
         {/* ── Hero ── */}
         <HeroPanel allOrders={purchaseOrders} filteredOrders={filteredOrders} />
@@ -1073,7 +1077,6 @@ export default function PurchaseOrdersPage() {
             )}
           </div>
         )}
-      </div>
-    </div>
+    </DashboardPage>
   );
 }

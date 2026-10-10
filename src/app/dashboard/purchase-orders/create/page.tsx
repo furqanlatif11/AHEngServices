@@ -1,15 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { FileText, Clock } from "lucide-react";
 import POForm from "../_components/POForm";
+import {
+  DASHBOARD_QUERY_KEYS,
+  useDashboardClients,
+  useDashboardPurchaseOrders,
+} from "@/hooks/useDashboardResources";
+import {
+  DashboardPage,
+  DashboardPageHeader,
+  DashboardPanel,
+  DashboardState,
+  DashboardTableSkeleton,
+} from "../../components/common/DashboardPrimitives";
 
 type Client = {
   id: string;
   clientName: string;
-  contactPerson?: string;
-  email?: string;
-  phone?: string;
+  contactPerson?: string | null;
+  email?: string | null;
+  phone?: string | null;
 };
 type Quotation = {
   id: string;
@@ -33,110 +45,91 @@ type PurchaseOrder = {
 };
 
 export default function PurchaseOrdersPage() {
-  const [clients, setClients] = useState<Client[]>([]);
-  const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([]);
-  const [isLoadingData, setIsLoadingData] = useState(true);
-  const [,setError] = useState("");
+  const queryClient = useQueryClient();
+  const clientsQuery = useDashboardClients();
+  const purchaseOrdersQuery = useDashboardPurchaseOrders<PurchaseOrder>();
+  const clients = clientsQuery.data ?? [];
+  const purchaseOrders = purchaseOrdersQuery.data ?? [];
+  const error = clientsQuery.error ?? purchaseOrdersQuery.error;
 
-  useEffect(() => {
-    (async () => {
-      try {
-        setIsLoadingData(true);
-        const [clientsRes, poRes] = await Promise.all([
-          fetch("/api/clients", { cache: "no-store" }),
-          fetch("/api/purchase-orders"),
-        ]);
-
-        if (clientsRes.ok) setClients(await clientsRes.json());
-        else setError("Failed to fetch clients");
-
-        if (poRes.ok) setPurchaseOrders(await poRes.json());
-        else setError((e) => e || "Failed to fetch purchase orders");
-      } catch {
-        setError("Failed to load data");
-      } finally {
-        setIsLoadingData(false);
-      }
-    })();
-  }, []);
-
-  if (isLoadingData) {
+  if (clientsQuery.isLoading || purchaseOrdersQuery.isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent mx-auto"></div>
-          <p className="mt-4 text-slate-600">Loading...</p>
-        </div>
-      </div>
+      <DashboardPage>
+        <DashboardTableSkeleton label="purchase order data" rows={5} columns={4} />
+      </DashboardPage>
+    );
+  }
+
+  if (error) {
+    return (
+      <DashboardPage>
+        <DashboardState
+          icon={FileText}
+          title="Unable to load purchase order data"
+          description={error.message}
+          variant="error"
+          action={
+            <button
+              type="button"
+              onClick={() => {
+                void clientsQuery.refetch();
+                void purchaseOrdersQuery.refetch();
+              }}
+              className="rounded-lg border border-line px-4 py-2 text-sm font-medium text-text hover:bg-canvas"
+            >
+              Retry
+            </button>
+          }
+        />
+      </DashboardPage>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <div className="mx-auto max-w-7xl space-y-4">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-8 text-white shadow-2xl">
-          <div className="relative z-10">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="space-y-2">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-white/20 p-3 backdrop-blur-sm">
-                    <FileText className="h-8 w-8" />
-                  </div>
-                  <div>
-                    <h1 className="text-3xl font-bold">Add Purchase Orders</h1>
-                    <p className="text-blue-100">
-                      Create and manage purchase orders
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <div className="rounded-xl bg-white/10 backdrop-blur-sm px-4 py-2 border border-white/20">
-                  <div className="flex items-center gap-2 text-sm">
-                    <FileText className="h-4 w-4" />
-                    <span>Total: {purchaseOrders.length}</span>
-                  </div>
-                </div>
-                <div className="rounded-xl bg-white/10 backdrop-blur-sm px-4 py-2 border border-white/20">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Clock className="h-4 w-4" />
-                    <span>
-                      Pending:{" "}
-                      {
-                        purchaseOrders.filter((po) => po.status === "PENDING")
-                          .length
-                      }
-                    </span>
-                  </div>
-                </div>
-              </div>
+    <DashboardPage>
+      <DashboardPageHeader
+        title="Create purchase order"
+        description="Create a procurement record and link it to a client or quotation."
+        eyebrow="Procurement"
+        actions={
+          <div className="flex items-center gap-2">
+            <div className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-muted">
+              <FileText className="mr-2 inline h-4 w-4 text-brand" />
+              Total:{" "}
+              <span className="font-semibold text-text">
+                {purchaseOrders.length}
+              </span>
+            </div>
+            <div className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-muted">
+              <Clock className="mr-2 inline h-4 w-4 text-brand" />
+              Pending:{" "}
+              <span className="font-semibold text-text">
+                {purchaseOrders.filter((po) => po.status === "PENDING").length}
+              </span>
             </div>
           </div>
-          <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-white/10 backdrop-blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-indigo-400/20 backdrop-blur-3xl" />
-        </div>
-
-        <div className="w-full gap-8">
-          <div className="lg:col-span-2">
-            <div className="rounded-2xl bg-white p-8 shadow-lg border border-slate-200">
-             
-
-              <POForm
-                clients={clients}
-                onCreated={(po) => {
-                  const client = clients.find(c => c.id === po.clientId);
-                  if (!client) return;
-                  setPurchaseOrders((prev) => [{...po, client, poDate: new Date(po.poDate).toISOString(), createdAt: new Date(po.createdAt).toISOString(), status: po.status as "PENDING" | "APPROVED" | "REJECTED" | "COMPLETED"}, ...prev]);
-                }}
-              />
-            </div>
-          </div>
-
-        
-        </div>
-
-      </div>
-    </div>
+        }
+      />
+      <DashboardPanel contentClassName="p-5 sm:p-8">
+        <POForm
+          clients={clients}
+          onCreated={(po) => {
+            const client = clients.find((c) => c.id === po.clientId);
+            if (!client) return;
+            const createdOrder: PurchaseOrder = {
+              ...po,
+              client,
+              poDate: new Date(po.poDate).toISOString(),
+              createdAt: new Date(po.createdAt).toISOString(),
+              status: po.status as PurchaseOrder["status"],
+            };
+            queryClient.setQueryData<PurchaseOrder[]>(
+              DASHBOARD_QUERY_KEYS.purchaseOrders,
+              (current) => [createdOrder, ...(current ?? [])],
+            );
+          }}
+        />
+      </DashboardPanel>
+    </DashboardPage>
   );
 }
-

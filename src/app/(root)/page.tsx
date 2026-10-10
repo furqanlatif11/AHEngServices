@@ -4,6 +4,16 @@ import Mission from "./_components/mission";
 import Services from "./_components/services";
 import HeroSection from "./_components/herosection";
 
+export const metadata = {
+  title:
+    "Industrial Automation & Control Systems in Pakistan | A.H. Engineering Services",
+  description:
+    "A.H. Engineering Services delivers industrial automation, PLC and SCADA integration, instrumentation, control valves, and commissioning support across Pakistan.",
+  alternates: {
+    canonical: "https://www.ahengineeringservices.com/",
+  },
+};
+
 // ⏳ Lazy-loaded components with proper TS comments
 // const ProfileSection = dynamic(() => import("./_components/profile"), { suspense: true });
 // @ts-expect-error suspense option not yet typed in Next.js dynamic imports

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
   Search,
   Grid,
@@ -10,6 +9,7 @@ import {
   Boxes,
   Tag,
 } from "lucide-react";
+import { DashboardPageHeader } from "../../components/common/DashboardPrimitives";
 
 interface Product {
   id: string;
@@ -63,72 +63,42 @@ export default function ProductsHeader({
   ).size;
 
   return (
-    <div className="space-y-10 mb-10">
+    <div className="space-y-5">
+      <DashboardPageHeader
+        title="Products"
+        description="Manage your product catalog, stock levels, suppliers, and locations."
+        actions={
+          <button
+            onClick={onAddProduct}
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand/90"
+          >
+            <Plus className="h-4 w-4" />
+            Add Product
+          </button>
+        }
+      />
 
-      {/* ================= HERO HEADER ================= */}
-      {/* ================= HERO HEADER ================= */}
-<div className="relative overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 p-8 lg:p-10">
-  
-  <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-8">
-    
-    <div>
-      <h1 className="text-4xl font-semibold tracking-tight text-gray-900">
-        Product Inventory
-      </h1>
-
-      <p className="text-gray-500 mt-3 max-w-2xl leading-relaxed">
-        Centralized control of your product catalog, stock levels, supplier 
-        distribution, and warehouse availability.
-      </p>
-
-      <div className="mt-6 flex items-center gap-6 text-sm text-gray-500">
-        <span>{products.length} total products</span>
-        <span className="h-1 w-1 bg-gray-400 rounded-full" />
-        <span>{products.filter(p => p.inStock).length} in stock</span>
-      </div>
-    </div>
-
-    <button
-      onClick={onAddProduct}
-      className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700
-      text-white px-6 py-3 rounded-2xl font-medium shadow-md transition"
-    >
-      <Plus className="h-4 w-4" />
-      Add Product
-    </button>
-
-  </div>
-</div>
-
-
-      {/* ================= FILTER BAR ================= */}
-      <div className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
-        <div className="flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
-
-          {/* LEFT SIDE CONTROLS */}
-          <div className="flex flex-wrap gap-3">
-
-            {/* Search */}
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+      <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 flex-wrap gap-3">
+            <div className="relative w-full sm:w-64">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
               <input
                 type="text"
                 placeholder="Search products..."
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="pl-10 pr-4 py-2.5 w-72 rounded-full bg-gray-50 
-                border border-gray-200 text-sm focus:outline-none 
-                focus:ring-2 focus:ring-blue-500"
+                aria-label="Search products"
+                className="h-10 w-full rounded-lg border border-line bg-surface pl-9 pr-3 text-sm text-text placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30"
               />
             </div>
 
-            {/* Category Filter */}
             {categoryOptions.length > 0 && onCategoryChange && (
               <select
                 value={categoryFilter}
                 onChange={(e) => onCategoryChange(e.target.value)}
-                className="px-4 py-2.5 rounded-full bg-gray-50 border border-gray-200 
-                text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                aria-label="Filter by category"
+                className="h-10 min-w-40 rounded-lg border border-line bg-surface px-3 text-sm text-text focus:outline-none focus:ring-2 focus:ring-brand/30"
               >
                 <option value="">All categories</option>
                 {categoryOptions.map((c) => (
@@ -137,13 +107,12 @@ export default function ProductsHeader({
               </select>
             )}
 
-            {/* Supplier Filter */}
             {supplierOptions.length > 0 && onSupplierChange && (
               <select
                 value={supplierFilter}
                 onChange={(e) => onSupplierChange(e.target.value)}
-                className="px-4 py-2.5 rounded-full bg-gray-50 border border-gray-200 
-                text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                aria-label="Filter by supplier"
+                className="h-10 min-w-40 rounded-lg border border-line bg-surface px-3 text-sm text-text focus:outline-none focus:ring-2 focus:ring-brand/30"
               >
                 <option value="">All suppliers</option>
                 {supplierOptions.map((s) => (
@@ -152,13 +121,12 @@ export default function ProductsHeader({
               </select>
             )}
 
-            {/* Location Filter */}
             {locationOptions.length > 0 && onLocationChange && (
               <select
                 value={locationFilter}
                 onChange={(e) => onLocationChange(e.target.value)}
-                className="px-4 py-2.5 rounded-full bg-gray-50 border border-gray-200 
-                text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                aria-label="Filter by location"
+                className="h-10 min-w-40 rounded-lg border border-line bg-surface px-3 text-sm text-text focus:outline-none focus:ring-2 focus:ring-brand/30"
               >
                 <option value="">All locations</option>
                 {locationOptions.map((l) => (
@@ -168,34 +136,36 @@ export default function ProductsHeader({
             )}
           </div>
 
-          {/* RIGHT SIDE VIEW TOGGLE */}
-          <div className="bg-gray-100 p-1 rounded-full flex">
+          <div className="flex w-fit rounded-lg border border-line bg-canvas p-1">
             <button
               onClick={() => setViewMode("table")}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition ${
+              aria-label="Show products as a table"
+              aria-pressed={viewMode === "table"}
+              className={`flex h-8 items-center justify-center rounded-md px-3 text-sm font-medium transition ${
                 viewMode === "table"
-                  ? "bg-white shadow text-gray-900"
-                  : "text-gray-500 hover:text-gray-800"
+                  ? "bg-surface text-text shadow-sm"
+                  : "text-muted hover:text-text"
               }`}
             >
-              <List className="h-4 w-4" />
+              <List className="h-4 w-4" aria-hidden="true" />
             </button>
             <button
               onClick={() => setViewMode("cards")}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition ${
+              aria-label="Show products as cards"
+              aria-pressed={viewMode === "cards"}
+              className={`flex h-8 items-center justify-center rounded-md px-3 text-sm font-medium transition ${
                 viewMode === "cards"
-                  ? "bg-white shadow text-gray-900"
-                  : "text-gray-500 hover:text-gray-800"
+                  ? "bg-surface text-text shadow-sm"
+                  : "text-muted hover:text-text"
               }`}
             >
-              <Grid className="h-4 w-4" />
+              <Grid className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* ================= STATS ================= */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <PremiumStat
           label="Total Products"
           value={totalProducts}
@@ -221,8 +191,6 @@ export default function ProductsHeader({
   );
 }
 
-/* ================= PREMIUM STAT CARD ================= */
-
 function PremiumStat({
   icon,
   label,
@@ -233,19 +201,15 @@ function PremiumStat({
   value: number;
 }) {
   return (
-    <motion.div
-      whileHover={{ y: -3 }}
-      transition={{ duration: 0.2 }}
-      className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition"
-    >
-      <div className="flex items-center justify-between mb-4">
-        <div className="p-2 rounded-lg bg-gray-100">
+    <div className="rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+      <div className="mb-3 flex items-center justify-between">
+        <div className="rounded-lg bg-canvas p-2">
           {icon}
         </div>
       </div>
 
-      <p className="text-2xl font-semibold text-gray-900">{value}</p>
-      <p className="text-sm text-gray-500 mt-1">{label}</p>
-    </motion.div>
+      <p className="text-2xl font-semibold tabular-nums text-text">{value}</p>
+      <p className="mt-1 text-sm text-muted">{label}</p>
+    </div>
   );
 }

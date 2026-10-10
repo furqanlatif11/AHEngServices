@@ -7,6 +7,11 @@ import PayrollModal from "./components/payrollModal";
 import AttendanceManager from "./components/attendanecManager";
 import Link from "next/link";
 import { Trash2, AlertTriangle, Loader2 } from "lucide-react";
+import {
+  DashboardPage,
+  DashboardPageHeader,
+  DashboardPanel,
+} from "../components/common/DashboardPrimitives";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 type StatusFilter = "all" | "active" | "inactive" | "on-leave" | "terminated";
@@ -214,32 +219,30 @@ export default function EmployeesPage() {
   }, {});
 
   return (
-    <div className="p-6 space-y-6">
-
-      {/* Page header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Employees</h1>
-          <p className="text-sm text-gray-500 mt-0.5">{stats.total} team members</p>
-        </div>
-        <Link
-          href="/dashboard/employees/create"
-          className="bg-gray-950 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-800 transition-colors"
-        >
-          + Add Employee
-        </Link>
-      </div>
+    <DashboardPage>
+      <DashboardPageHeader
+        title="Employees"
+        description={`${stats.total} team members`}
+        actions={
+          <Link
+            href="/dashboard/employees/create"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand/90"
+          >
+            + Add Employee
+          </Link>
+        }
+      />
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
           { label: "Total Employees", value: stats.total,          color: "text-gray-900"    },
           { label: "Active",          value: stats.active,         color: "text-emerald-600" },
           { label: "Pending Payroll", value: stats.payrollPending, color: "text-amber-600"   },
         ].map((s) => (
-          <div key={s.label} className="bg-white border border-gray-200 rounded-2xl p-5">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{s.label}</p>
-            <p className={`text-3xl font-bold mt-1 ${s.color}`}>{s.value}</p>
+          <div key={s.label} className="rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted">{s.label}</p>
+            <p className={`mt-1 text-2xl font-semibold tabular-nums ${s.color}`}>{s.value}</p>
           </div>
         ))}
       </div>
@@ -248,10 +251,10 @@ export default function EmployeesPage() {
       <AttendanceManager employees={employees} />
 
       {/* Table card */}
-      <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+      <DashboardPanel contentClassName="divide-y divide-line">
 
         {/* Toolbar */}
-        <div className="px-4 py-3 border-b border-gray-100 flex flex-wrap gap-3 items-center">
+        <div className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-5">
 
           {/* Search */}
           <div className="relative flex-1 min-w-[220px]">
@@ -260,7 +263,8 @@ export default function EmployeesPage() {
             </svg>
             <input
               placeholder="Search by name, ID, email, designation..."
-              className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 bg-gray-50"
+              aria-label="Search employees"
+              className="w-full rounded-lg border border-line bg-surface py-2 pl-9 pr-4 text-sm text-text placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/30"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -272,7 +276,7 @@ export default function EmployeesPage() {
           </div>
 
           {/* Status filter pills */}
-          <div className="flex gap-1.5 flex-wrap">
+          <div className="flex flex-wrap gap-1.5">
             {STATUS_FILTERS.map((s) => {
               const count  = s === "all" ? employees.length : (statusCounts[s] ?? 0);
               const cfg    = s !== "all" ? STATUS_CONFIG[s] : null;
@@ -284,9 +288,9 @@ export default function EmployeesPage() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5 ${
                     active
                       ? s === "all"
-                        ? "bg-gray-900 text-white border-gray-900"
+                        ? "bg-brand text-white border-brand"
                         : `${cfg!.bg} ${cfg!.color} border-current`
-                      : "bg-white text-gray-500 border-gray-200 hover:border-gray-300"
+                      : "bg-surface text-muted border-line hover:border-brand/40"
                   }`}
                 >
                   {cfg && active && <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />}
@@ -302,17 +306,17 @@ export default function EmployeesPage() {
 
         {/* Results info */}
         {(search || statusFilter !== "all") && (
-          <div className="px-4 py-2 bg-gray-50 border-b border-gray-100 text-xs text-gray-500">
-            Showing <span className="font-semibold text-gray-700">{filtered.length}</span> of {employees.length} employees
-            {search && <> matching <span className="font-semibold text-gray-700">&quot;{search}&quot;</span></>}
+          <div className="bg-canvas px-4 py-2 text-xs text-muted sm:px-5">
+            Showing <span className="font-semibold text-text">{filtered.length}</span> of {employees.length} employees
+            {search && <> matching <span className="font-semibold text-text">&quot;{search}&quot;</span></>}
           </div>
         )}
 
         {/* Table */}
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[720px] text-sm">
             <thead>
-              <tr className="bg-gray-50 text-gray-400 text-xs uppercase tracking-wider">
+              <tr className="bg-canvas text-xs uppercase tracking-wider text-muted">
                 <th className="px-5 py-3 text-left font-semibold">Employee</th>
                 <th className="px-4 py-3 text-left font-semibold">Designation</th>
                 <th className="px-4 py-3 text-left font-semibold">Status</th>
@@ -321,35 +325,35 @@ export default function EmployeesPage() {
                 <th className="px-4 py-3 text-right font-semibold">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-50">
+            <tbody className="divide-y divide-line">
               {loading ? (
                 Array.from({ length: 5 }).map((_, i) => (
                   <tr key={i}>
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gray-200 animate-pulse" />
+                        <div className="h-8 w-8 animate-pulse rounded-full bg-line motion-reduce:animate-none" />
                         <div className="space-y-1.5">
-                          <div className="h-3 w-28 bg-gray-200 rounded animate-pulse" />
-                          <div className="h-2.5 w-16 bg-gray-100 rounded animate-pulse" />
+                          <div className="h-3 w-28 animate-pulse rounded bg-line motion-reduce:animate-none" />
+                          <div className="h-2.5 w-16 animate-pulse rounded bg-line motion-reduce:animate-none" />
                         </div>
                       </div>
                     </td>
                     {[1, 2, 3, 4].map((j) => (
                       <td key={j} className="px-4 py-3">
-                        <div className="h-3 w-20 bg-gray-100 rounded animate-pulse" />
+                        <div className="h-3 w-20 animate-pulse rounded bg-line motion-reduce:animate-none" />
                       </td>
                     ))}
                   </tr>
                 ))
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="text-center py-14 text-gray-400">
-                    <p className="text-3xl mb-2">🔍</p>
-                    <p className="font-medium text-gray-500">No employees found</p>
+                  <td colSpan={5} className="py-14 text-center text-muted">
+                    <p className="mb-2 text-3xl">⌕</p>
+                    <p className="font-medium text-text">No employees found</p>
                     {search && (
                       <p className="text-xs mt-1">
                         Try a different search or{" "}
-                        <button onClick={() => setSearch("")} className="text-gray-700 underline">clear it</button>
+                        <button onClick={() => setSearch("")} className="text-brand underline underline-offset-2">clear it</button>
                       </p>
                     )}
                   </td>
@@ -358,24 +362,24 @@ export default function EmployeesPage() {
                 filtered.map((emp) => {
                   const cfg = STATUS_CONFIG[emp.status] ?? STATUS_CONFIG["active"];
                   return (
-                    <tr key={emp.id} className="hover:bg-gray-50/80 transition-colors group">
+                    <tr key={emp.id} className="group transition-colors hover:bg-brand-soft/40">
 
                       {/* Employee */}
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-600 shrink-0">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand">
                             {emp.firstName[0]}{emp.lastName[0]}
                           </div>
                           <div>
-                            <p className="font-semibold text-gray-900">{emp.firstName} {emp.lastName}</p>
-                            <p className="text-xs text-gray-400">{emp.employeeId}</p>
+                            <p className="font-semibold text-text">{emp.firstName} {emp.lastName}</p>
+                            <p className="text-xs text-muted">{emp.employeeId}</p>
                           </div>
                         </div>
                       </td>
 
                       {/* Designation */}
-                      <td className="px-4 py-3 text-gray-600">
-                        {emp.designation || <span className="text-gray-300">—</span>}
+                      <td className="px-4 py-3 text-muted">
+                        {emp.designation || <span className="text-line">—</span>}
                       </td>
 
                       {/* Status */}
@@ -394,39 +398,39 @@ export default function EmployeesPage() {
                         }
                       </td> */}
                       {/* Date Joined */}
-                      <td className="px-4 py-3 text-gray-600">
+                      <td className="px-4 py-3 text-muted">
                         {emp.joiningDate
                           ? new Date(emp.joiningDate).toLocaleDateString(undefined, {
                               year: "numeric", month: "long", day: "numeric",
                             })
-                          : <span className="text-gray-300">—</span>
+                          : <span className="text-line">—</span>
                         }
                       </td>
 
                       {/* Actions */}
                       <td className="px-4 py-3">
-                        <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="flex items-center justify-end gap-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
                           <button
                             onClick={() => setSelectedEmployee(emp)}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 text-gray-600 hover:bg-gray-100 transition-colors"
+                            className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:bg-canvas"
                           >
                             View
                           </button>
                           <Link
                             href={`/dashboard/employees/${emp.id}/edit`}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors"
+                            className="rounded-lg border border-brand/20 bg-brand-soft px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand/10"
                           >
                             Edit
                           </Link>
                           <button
                             onClick={() => setPayrollEmployee(emp)}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-purple-200 text-purple-700 bg-purple-50 hover:bg-purple-100 transition-colors"
+                            className="rounded-lg border border-brand/20 px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                           >
                             Payroll
                           </button>
                           <button
                             onClick={() => { setDeleteTarget(emp); setDeleteError(""); }}
-                            className="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-red-200 text-red-600 bg-red-50 hover:bg-red-100 transition-colors flex items-center gap-1"
+                            className="flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-100"
                             title={`Delete ${emp.firstName} ${emp.lastName}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -443,11 +447,11 @@ export default function EmployeesPage() {
 
         {/* Footer */}
         {!loading && filtered.length > 0 && (
-          <div className="px-5 py-3 border-t border-gray-100 text-xs text-gray-400">
+          <div className="px-5 py-3 text-xs text-muted">
             {filtered.length} employee{filtered.length !== 1 ? "s" : ""}
           </div>
         )}
-      </div>
+      </DashboardPanel>
 
       {/* ── Modals ──────────────────────────────────────────────────────── */}
       {selectedEmployee && (
@@ -475,6 +479,6 @@ export default function EmployeesPage() {
           error={deleteError}
         />
       )}
-    </div>
+    </DashboardPage>
   );
 }

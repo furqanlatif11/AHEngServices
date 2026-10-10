@@ -40,6 +40,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/products/rtds-thermocouples",
+        destination: "/products/rtds-&-thermocouples",
+        permanent: true,
+      },
+      {
+        source: "/products/indicators-controllers",
+        destination: "/products/indicators-&-controllers",
+        permanent: true,
+      },
+      {
         source: "/services.html",
         destination: "/services",
         permanent: true,

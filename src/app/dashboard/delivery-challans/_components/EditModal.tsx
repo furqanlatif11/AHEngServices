@@ -3,27 +3,30 @@
 import { useState, useEffect } from 'react'
 import { X, Edit, Save, Plus, Trash2, Calendar, Truck, MapPin, User } from 'lucide-react'
 import { DeliveryChallan, DeliveryChallanItem, Product, PurchaseOrder, EditItem } from '@/types/index'
+import {
+  useDashboardProducts,
+  useDashboardPurchaseOrders,
+} from '@/hooks/useDashboardResources'
 
 interface EditModalProps {
   isOpen: boolean
   challan: DeliveryChallan | null
   onClose: () => void
-  onSave: () => void
 }
 
-export default function EditModal({ isOpen, challan, onClose, onSave }: EditModalProps) {
-  const [products, setProducts] = useState<Product[]>([])
-  const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([])
+export default function EditModal({ isOpen, challan, onClose }: EditModalProps) {
+  const productsQuery = useDashboardProducts<Product>(isOpen && !!challan)
+  const purchaseOrdersQuery = useDashboardPurchaseOrders<PurchaseOrder>(isOpen && !!challan)
+  const products = productsQuery.data ?? []
+  const purchaseOrders = purchaseOrdersQuery.data ?? []
   const [editItems, setEditItems] = useState<EditItem[]>([])
   const [editFormData, setEditFormData] = useState<Partial<DeliveryChallan>>({})
-  const [loadingProducts, setLoadingProducts] = useState(false)
+  const loadingProducts = productsQuery.isLoading
   const [saving, setSaving] = useState(false)
   const [alertMessage, setAlertMessage] = useState<{ type: 'success' | 'error', message: string } | null>(null)
 
   useEffect(() => {
     if (isOpen && challan) {
-      fetchProducts()
-      fetchPurchaseOrders()
       setEditFormData(challan)
       
       if (challan.items) {
@@ -37,33 +40,6 @@ export default function EditModal({ isOpen, challan, onClose, onSave }: EditModa
     }
     setAlertMessage(null)
   }, [isOpen, challan])
-
-  const fetchProducts = async () => {
-    try {
-      setLoadingProducts(true)
-      const response = await fetch('/api/products/create')
-      if (response.ok) {
-        const data = await response.json()
-        setProducts(data.products || data)
-      }
-    } catch (error) {
-      console.error('Error fetching products:', error)
-    } finally {
-      setLoadingProducts(false)
-    }
-  }
-
-  const fetchPurchaseOrders = async () => {
-    try {
-      const response = await fetch('/api/purchase-orders')
-      if (response.ok) {
-        const data = await response.json()
-        setPurchaseOrders(data.purchaseOrders || data)
-      }
-    } catch (error) {
-      console.error('Error fetching purchase orders:', error)
-    }
-  }
 
   const handleAddItem = () => {
     const newItem: EditItem = {
@@ -155,7 +131,6 @@ export default function EditModal({ isOpen, challan, onClose, onSave }: EditModa
         setAlertMessage({ type: 'success', message: 'Delivery challan updated successfully!' })
         
         setTimeout(() => {
-          onSave()
           onClose()
         }, 1500)
       } else {
@@ -181,23 +156,23 @@ export default function EditModal({ isOpen, challan, onClose, onSave }: EditModa
   const totalQuantity = editItems.reduce((sum, item) => sum + (parseFloat(String(item.quantity)) || 0), 0)
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-        <div className="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" onClick={!saving ? onClose : undefined}></div>
-        
-        <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-6xl sm:w-full">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/45 p-3 backdrop-blur-sm sm:p-6">
+      <div className="flex min-h-full items-center justify-center sm:p-0">
+        <div className="fixed inset-0" aria-hidden="true" onClick={!saving ? onClose : undefined}></div>
+
+        <div role="dialog" aria-modal="true" aria-label={`Edit delivery challan ${editFormData.challanNumber || ""}`} className="relative inline-block w-full max-w-6xl overflow-hidden rounded-2xl border border-line bg-surface text-left shadow-2xl">
           {/* Header */}
-          <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+          <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-white bg-opacity-20 rounded-lg">
-                  <Edit className="h-6 w-6 text-white" />
+                <div className="rounded-xl bg-brand-soft p-2.5 text-brand">
+                  <Edit className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-white">
-                    Edit Delivery Challan
+                  <h3 className="text-lg font-semibold text-text">
+                    Edit delivery challan
                   </h3>
-                  <p className="text-blue-100 text-sm mt-1">
+                  <p className="mt-0.5 text-sm text-muted">
                     {editFormData.challanNumber}
                   </p>
                 </div>
@@ -205,9 +180,10 @@ export default function EditModal({ isOpen, challan, onClose, onSave }: EditModa
               <button 
                 onClick={onClose} 
                 disabled={saving}
-                className="text-white hover:bg-white hover:bg-opacity-20 p-2 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                aria-label="Close edit delivery challan"
+                className="rounded-lg p-2 text-muted transition hover:bg-canvas hover:text-text disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <X className="h-6 w-6" />
+                <X className="h-5 w-5" />
               </button>
             </div>
           </div>
@@ -234,10 +210,10 @@ export default function EditModal({ isOpen, challan, onClose, onSave }: EditModa
             </div>
           )}
 
-          <div className="px-6 py-6">
-            <div className="space-y-6 max-h-[65vh] overflow-y-auto pr-2">
+          <div className="px-5 py-5 sm:px-6">
+            <div className="max-h-[65vh] space-y-5 overflow-y-auto pr-2">
               {/* Basic Information */}
-              <div className="bg-gradient-to-br from-gray-50 to-gray-100 p-5 rounded-xl border border-gray-200 shadow-sm">
+              <div className="rounded-xl border border-line bg-surface p-5">
                 <div className="flex items-center gap-2 mb-4">
                   <div className="p-1.5 bg-blue-100 rounded-lg">
                     <Calendar className="h-4 w-4 text-blue-600" />
@@ -584,7 +560,7 @@ export default function EditModal({ isOpen, challan, onClose, onSave }: EditModa
           </div>
 
           {/* Footer */}
-          <div className="bg-gray-50 px-6 py-4 border-t border-gray-200">
+          <div className="border-t border-line bg-canvas px-5 py-4 sm:px-6">
             <div className="flex justify-between items-center">
               <p className="text-sm text-gray-600">
                 {saving ? (
@@ -602,14 +578,14 @@ export default function EditModal({ isOpen, challan, onClose, onSave }: EditModa
                 <button
                   onClick={onClose}
                   disabled={saving}
-                  className="px-5 py-2.5 bg-white border-2 border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-all font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="min-h-10 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-text transition hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSaveEdit}
                   disabled={saving || editItems.length === 0 || loadingProducts}
-                  className="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 font-medium shadow-md hover:shadow-lg min-w-[140px] justify-center"
+                  className="inline-flex min-h-10 min-w-[140px] items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {saving ? (
                     <>

@@ -18,9 +18,5 @@ export const metadata = buildSeoMetadata({
 });
 
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <main>{children}</main>
-    </>
-  );
+  return children;
 }

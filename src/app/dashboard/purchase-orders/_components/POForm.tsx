@@ -9,9 +9,9 @@ import type { PurchaseOrder } from "@prisma/client";
 type Client = {
   id: string;
   clientName: string;
-  contactPerson?: string;
-  email?: string;
-  phone?: string;
+  contactPerson?: string | null;
+  email?: string | null;
+  phone?: string | null;
 };
 
 type Quotation = {
@@ -82,6 +82,7 @@ const paymentModeOptions = [
 
 export default function POFormRedesigned({ clients, onCreated }: Props) {
   const [quotations, setQuotations] = useState<Quotation[]>([]);
+  const [quotationLoadError, setQuotationLoadError] = useState("");
   const [selectedClientId, setSelectedClientId] = useState<string>("");
   const [selectedQuotationId, setSelectedQuotationId] = useState<string>("");
   const [attachments, setAttachments] = useState<File[]>([]);
@@ -118,15 +119,24 @@ export default function POFormRedesigned({ clients, onCreated }: Props) {
 
     const fetchQuotations = async () => {
       try {
+        setQuotationLoadError("");
         const res = await fetch(
           `/api/create-quotation?clientId=${selectedClientId}`
         );
-        if (!res.ok) throw new Error("Failed to fetch quotations");
+        if (!res.ok) {
+          throw new Error(`Failed to fetch quotations (${res.status})`);
+        }
         const data = await res.json();
         const arr = Array.isArray(data) ? data : data.quotations || [];
         setQuotations(arr);
-      } catch {
+      } catch (error) {
         setQuotations([]);
+        const message =
+          error instanceof Error
+            ? error.message
+            : "Unable to load quotations for this client";
+        setQuotationLoadError(message);
+        console.error("Unable to load client quotations:", error);
       }
     };
 
@@ -310,14 +320,14 @@ export default function POFormRedesigned({ clients, onCreated }: Props) {
   };
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <form onSubmit={handleSubmit} className="space-y-8">
+    <div className="w-full">
+      <form onSubmit={handleSubmit} className="space-y-6">
         {/* Main Content Grid */}
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Left Column - Form Sections */}
           <div className="lg:col-span-2 space-y-6">
             {/* PO Details Section */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
               <h2 className="text-lg font-semibold text-slate-900 mb-6 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">
                   1
@@ -358,7 +368,7 @@ export default function POFormRedesigned({ clients, onCreated }: Props) {
             </div>
 
             {/* Client & Reference Section */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
               <h2 className="text-lg font-semibold text-slate-900 mb-6 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">
                   2
@@ -389,6 +399,11 @@ export default function POFormRedesigned({ clients, onCreated }: Props) {
                     </select>
                     <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                   </div>
+                  {quotationLoadError && (
+                    <p role="alert" className="mt-1 text-xs text-rose-700">
+                      {quotationLoadError}
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-semibold text-slate-700">
@@ -426,7 +441,7 @@ export default function POFormRedesigned({ clients, onCreated }: Props) {
             </div>
 
             {/* Financial Details Section */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
               <h2 className="text-lg font-semibold text-slate-900 mb-6 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">
                   3
@@ -469,7 +484,7 @@ export default function POFormRedesigned({ clients, onCreated }: Props) {
             </div>
 
             {/* Payments Section */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">
@@ -623,7 +638,7 @@ export default function POFormRedesigned({ clients, onCreated }: Props) {
             </div>
 
             {/* Attachments Section */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
               <h2 className="text-lg font-semibold text-slate-900 mb-6 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">
                   5
@@ -784,11 +799,10 @@ export default function POFormRedesigned({ clients, onCreated }: Props) {
               <button
                 type="submit"
                 disabled={loading}
-                onClick={handleSubmit}
-                className={`w-full flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold transition-all ${
+                className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold transition ${
                   loading
-                    ? "bg-blue-400 cursor-not-allowed text-white"
-                    : "bg-blue-600 hover:bg-blue-700 text-white hover:shadow-lg active:scale-95"
+                    ? "cursor-not-allowed bg-brand/60 text-white"
+                    : "bg-brand text-white hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                 }`}
               >
                 {loading ? (

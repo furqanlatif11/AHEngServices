@@ -1,24 +1,7 @@
-import { buildSeoMetadata } from "@/lib/seo";
+import { getProductCategoryMetadata } from "../product-category-seo";
 
-export const metadata = buildSeoMetadata({
-  title:
-    "Industrial Gauges Supplier in Pakistan | Pressure, Temperature & Vacuum",
-  description:
-    "Buy industrial gauges in Pakistan including pressure, temperature, vacuum & compound gauges. Trusted supplier for oil, gas, textile & sugar industries.",
-  path: "/products/gauges",
-  keywords: ["Gauges", "Pressure Gauges", "Temperature Gauges", "Vacuum Gauges"],
-});
+export const metadata = getProductCategoryMetadata("gauges");
 
-
-// **Remove <html> and <body> here**
-export default function AboutLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <>
-      <main>{children}</main>
-    </>
-  );
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
 }

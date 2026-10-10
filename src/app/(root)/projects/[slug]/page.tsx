@@ -91,7 +91,7 @@ const ProjectDetailPage: React.FC = () => {
     .join(" ");
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       {/* Sticky Header */}
       <div className="sticky top-0 z-40 bg-white border-b border-gray-200/50 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
@@ -218,7 +218,7 @@ const ProjectDetailPage: React.FC = () => {
           }
         `}</style>
       </section>
-      <Breadcrumbs/>
+      <Breadcrumbs customLabels={project ? { [project.slug]: project.title } : {}} />
 
       {/* 5. Project Specs Section (mobile only, below hero) */}
       <div className="w-full bg-[#05070a] px-6 lg:hidden py-12">
@@ -570,7 +570,7 @@ const ProjectDetailPage: React.FC = () => {
           )}
         </div>
       )}
-    </main>
+    </div>
   );
 };
 

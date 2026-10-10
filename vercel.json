@@ -1,0 +1,55 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ahengineeringservices.com"
+        }
+      ],
+      "destination": "https://www.ahengineeringservices.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/aboutus.html",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/products.html",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/allproducts.html",
+      "destination": "/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/team.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contactus.html",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/rtds-thermocouples",
+      "destination": "/products/rtds-&-thermocouples",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/indicators-controllers",
+      "destination": "/products/indicators-&-controllers",
+      "statusCode": 301
+    }
+  ]
+}

@@ -199,26 +199,32 @@ function Modal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="flex min-h-screen items-center justify-center px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/45 p-3 backdrop-blur-sm sm:p-6">
+      <div className="flex min-h-full items-center justify-center text-center sm:p-0">
         <div
-          className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+          className="fixed inset-0"
+          aria-hidden="true"
           onClick={onClose}
         />
 
         <div
-          className={`inline-block w-full ${sizeClasses[size]} transform overflow-hidden rounded-2xl bg-white text-left align-bottom shadow-xl transition-all sm:my-8 sm:align-middle`}
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
+          className={`relative inline-block w-full ${sizeClasses[size]} transform overflow-hidden rounded-2xl border border-line bg-surface text-left align-bottom shadow-2xl transition-all sm:my-8 sm:align-middle`}
         >
-          <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-            <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+          <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
+            <h3 className="text-base font-semibold text-text">{title}</h3>
             <button
+              type="button"
               onClick={onClose}
-              className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+              aria-label="Close purchase order dialog"
+              className="rounded-lg p-2 text-muted transition hover:bg-canvas hover:text-text"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
-          <div className="px-6 py-4 max-h-[80vh] overflow-y-auto">
+          <div className="max-h-[80vh] overflow-y-auto px-5 py-4 sm:px-6">
             {children}
           </div>
         </div>
@@ -1357,31 +1363,32 @@ export default function POTable({
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-      <div className="p-6 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-blue-50">
-        <div className="flex items-center justify-between">
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+      <div className="border-b border-line px-5 py-4 sm:px-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-blue-100 p-2">
-              <FileText className="h-5 w-5 text-blue-600" />
+            <div className="rounded-lg bg-brand-soft p-2 text-brand">
+              <FileText className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-xl font-semibold text-slate-800">
+              <h2 className="text-base font-semibold text-text">
                 All Purchase Orders
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="mt-1 text-sm text-muted">
                 Manage and track your purchase orders with payment details
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 type="text"
                 placeholder="Search orders..."
-                className="pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-64 bg-white"
+                aria-label="Search purchase orders"
+                className="min-h-10 w-full rounded-lg border border-line bg-surface pl-10 pr-4 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 sm:w-64"
               />
             </div>
           </div>
@@ -1390,40 +1397,40 @@ export default function POTable({
 
       <div className="overflow-x-auto">
         <table className="min-w-full">
-          <thead className="bg-gradient-to-r from-slate-50 to-slate-100">
+          <thead className="border-b border-line bg-canvas">
             <tr>
-              <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 PO Details
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Client
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600">
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Quote Reference
               </th>
-              <th className="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-slate-600">
+              <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-muted">
                 Amount Details
               </th>
-              <th className="px-6 py-4 text-center text-xs font-semibold uppercase tracking-wider text-slate-600">
+              <th className="px-5 py-3 text-center text-xs font-semibold uppercase tracking-wide text-muted">
                 Status
               </th>
-              <th className="px-6 py-4 text-center text-xs font-semibold uppercase tracking-wider text-slate-600">
+              <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-muted">
                 Actions
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-slate-100">
+          <tbody className="divide-y divide-line">
             {filtered.map((po, index) => {
               const paymentSummary = calculatePaymentSummary(po.payments);
 
               return (
                 <tr
                   key={po.id}
-                  className={`hover:bg-blue-50/30 transition-all duration-200 ${
-                    index % 2 === 0 ? "bg-slate-50/30" : ""
+                  className={`transition-colors hover:bg-canvas/70 ${
+                    index % 2 === 0 ? "bg-surface" : "bg-canvas/40"
                   }`}
                 >
-                  <td className="px-6 py-5 whitespace-nowrap">
+                  <td className="px-5 py-4 whitespace-nowrap">
                     <div className="flex items-start gap-3">
                       <div className="rounded-lg bg-blue-100 p-2">
                         <Hash className="h-4 w-4 text-blue-600" />
@@ -1443,7 +1450,7 @@ export default function POTable({
                     </div>
                   </td>
 
-                  <td className="px-6 py-5 whitespace-nowrap">
+                  <td className="px-5 py-4 whitespace-nowrap">
                     <div className="flex items-start gap-3">
                       <div className="rounded-lg bg-slate-100 p-2">
                         <User className="h-4 w-4 text-slate-600" />
@@ -1466,7 +1473,7 @@ export default function POTable({
                     </div>
                   </td>
 
-                  <td className="px-6 py-5 whitespace-nowrap">
+                  <td className="px-5 py-4 whitespace-nowrap">
                     {po.referenceQuote ? (
                       <div className="flex items-center gap-2">
                         <FileText className="h-4 w-4 text-slate-400" />
@@ -1488,7 +1495,7 @@ export default function POTable({
                     )}
                   </td>
 
-                  <td className="px-6 py-5 whitespace-nowrap text-right">
+                  <td className="px-5 py-4 whitespace-nowrap text-right">
                     <div>
                       <div className="text-lg font-bold text-slate-800 ">
                         <div className="flex justify-between items-center">
@@ -1533,7 +1540,7 @@ export default function POTable({
                     </div>
                   </td>
 
-                  <td className="px-6 py-5 whitespace-nowrap text-center">
+                  <td className="px-5 py-4 whitespace-nowrap text-center">
                     <span
                       className={`inline-flex items-center gap-1 px-3 py-2 rounded-full text-sm font-medium border ${getStatusStyle(
                         po.status
@@ -1544,25 +1551,31 @@ export default function POTable({
                     </span>
                   </td>
 
-                  <td className="px-6 py-5 whitespace-nowrap text-center">
-                    <div className="flex items-center justify-center gap-2">
+                  <td className="px-5 py-4 whitespace-nowrap text-right">
+                    <div className="flex items-center justify-end gap-1.5">
                       <button
+                        type="button"
                         onClick={() => openModal("view", po)}
-                        className="p-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg transition-colors"
+                        aria-label={`View purchase order ${po.poNumber}`}
+                        className="rounded-lg border border-line p-2 text-muted transition hover:bg-brand-soft hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         title="View Details"
                       >
                         <Eye className="w-4 h-4" />
                       </button>
                       <button
+                        type="button"
                         onClick={() => openModal("edit", po)}
-                        className="p-2 text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg transition-colors"
+                        aria-label={`Edit purchase order ${po.poNumber}`}
+                        className="rounded-lg border border-line p-2 text-muted transition hover:bg-canvas hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         title="Edit Purchase Order"
                       >
                         <Pencil className="w-4 h-4" />
                       </button>
                       <button
+                        type="button"
                         onClick={() => openModal("delete", po)}
-                        className="p-2 text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg transition-colors"
+                        aria-label={`Delete purchase order ${po.poNumber}`}
+                        className="rounded-lg border border-rose-200 p-2 text-rose-700 transition hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                         title="Delete Purchase Order"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -1610,7 +1623,7 @@ export default function POTable({
         </table>
       </div>
 
-      <div className="px-6 py-4 bg-gradient-to-r from-slate-50 to-blue-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col gap-3 border-t border-line bg-canvas px-5 py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         {/* Left: range info */}
         <div className="text-sm text-slate-600">
           Showing{" "}

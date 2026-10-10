@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { AlertCircle, RotateCw } from "lucide-react";
 import AddProductModal from "./components/product-modal";
 import ViewProductModal from "./components/view-product-modal";
 import DeleteProductModal from "./components/delete-product-modal";
@@ -10,36 +12,31 @@ import { ProductsEmptyState } from "./components/productEmptyState";
 import ProductsTable from "./components/ProductsTable";
 import { ProductsCardGrid } from "./components/productCardGrid";
 import { Product } from "@/types/products";
+import {
+  DashboardPage,
+  DashboardPanel,
+  DashboardState,
+} from "../components/common/DashboardPrimitives";
+import {
+  DASHBOARD_QUERY_KEYS,
+  useDashboardProducts,
+} from "@/hooks/useDashboardResources";
 
+const EMPTY_PRODUCTS: Product[] = [];
 
 export default function ProductsPage() {
-  const [products, setProducts] = useState<Product[]>([]);
+  const queryClient = useQueryClient();
+  const productsQuery = useDashboardProducts();
+  const products = productsQuery.data ?? EMPTY_PRODUCTS;
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("");
   const [supplierFilter, setSupplierFilter] = useState<string>("");
   const [locationFilter, setLocationFilter] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
   const [viewingProduct, setViewingProduct] = useState<Product | null>(null);
   const [deletingProduct, setDeletingProduct] = useState<Product | null>(null);
   const [viewMode, setViewMode] = useState<"table" | "cards">("table");
-
-  const fetchProducts = async () => {
-    setIsLoading(true);
-    try {
-      const res = await fetch("/api/products/create");
-      const data = await res.json();
-      setProducts(data);
-    } catch (err) {
-      console.error("Failed to fetch products:", err);
-    }
-    setIsLoading(false);
-  };
-
-  useEffect(() => {
-    fetchProducts();
-  }, []);
 
 function handleAddProduct() {
   setEditingProduct(null); // ensure fresh add
@@ -53,7 +50,11 @@ function handleAddProduct() {
         method: "DELETE",
       });
       if (res.ok) {
-        setProducts((prev) => prev.filter((p) => p.id !== deletingProduct.id));
+        queryClient.setQueryData<Product[]>(
+          DASHBOARD_QUERY_KEYS.products,
+          (current) =>
+            current?.filter((product) => product.id !== deletingProduct.id),
+        );
         alert("Product deleted successfully");
       } else {
         alert("Failed to delete product");
@@ -111,74 +112,85 @@ function handleAddProduct() {
   }, [products]);
 
   return (
-    <div className="min-h-screen p-4 ">
-      <div className=" mx-auto">
-        <ProductsHeader
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          categoryFilter={categoryFilter}
-          onCategoryChange={setCategoryFilter}
-          categories={categories}
-          supplierFilter={supplierFilter}
-          onSupplierChange={setSupplierFilter}
-          suppliers={suppliers}
-          locationFilter={locationFilter}
-          onLocationChange={setLocationFilter}
-          locations={locations}
-          viewMode={viewMode}
-          setViewMode={setViewMode}
-          onAddProduct={handleAddProduct}
-          products={products}
-        />
+    <DashboardPage>
+      <ProductsHeader
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        categoryFilter={categoryFilter}
+        onCategoryChange={setCategoryFilter}
+        categories={categories}
+        supplierFilter={supplierFilter}
+        onSupplierChange={setSupplierFilter}
+        suppliers={suppliers}
+        locationFilter={locationFilter}
+        onLocationChange={setLocationFilter}
+        locations={locations}
+        viewMode={viewMode}
+        setViewMode={setViewMode}
+        onAddProduct={handleAddProduct}
+        products={products}
+      />
 
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
-          {isLoading ? (
-            <ProductsLoader />
-          ) : filteredProducts.length === 0 ? (
-            <ProductsEmptyState
-              searchQuery={searchQuery}
-              onAddProduct={() => {
-                setEditingProduct(null);
-                setIsModalOpen(true);
-              }}
-            />
-          ) : viewMode === "table" ? (
-            <ProductsTable
-              products={filteredProducts}
-              onView={setViewingProduct}
-              onEdit={(p) => {
-                setEditingProduct(p);
-                setIsModalOpen(true);
-              }}
-              onDelete={setDeletingProduct}
-            />
-          ) : (
-            <ProductsCardGrid
-              products={filteredProducts}
-              onView={setViewingProduct}
-              onEdit={(p) => {
-                setEditingProduct(p);
-                setIsModalOpen(true);
-              }}
-              onDelete={setDeletingProduct}
-            />
-          )}
-        </div>
-
-     
-      </div>
+      <DashboardPanel>
+        {productsQuery.isLoading ? (
+          <ProductsLoader viewMode={viewMode} />
+        ) : productsQuery.error ? (
+          <DashboardState
+            icon={AlertCircle}
+            title="Unable to load products"
+            description={productsQuery.error.message}
+            variant="error"
+            action={
+              <button
+                type="button"
+                onClick={() => void productsQuery.refetch()}
+                className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-medium text-text hover:bg-canvas"
+              >
+                <RotateCw className="h-4 w-4" />
+                Retry
+              </button>
+            }
+          />
+        ) : filteredProducts.length === 0 ? (
+          <ProductsEmptyState
+            searchQuery={searchQuery}
+            onAddProduct={() => {
+              setEditingProduct(null);
+              setIsModalOpen(true);
+            }}
+          />
+        ) : viewMode === "table" ? (
+          <ProductsTable
+            products={filteredProducts}
+            onView={setViewingProduct}
+            onEdit={(p) => {
+              setEditingProduct(p);
+              setIsModalOpen(true);
+            }}
+            onDelete={setDeletingProduct}
+          />
+        ) : (
+          <ProductsCardGrid
+            products={filteredProducts}
+            onView={setViewingProduct}
+            onEdit={(p) => {
+              setEditingProduct(p);
+              setIsModalOpen(true);
+            }}
+            onDelete={setDeletingProduct}
+          />
+        )}
+      </DashboardPanel>
 
       {isModalOpen && (
         <AddProductModal
           onClose={() => setIsModalOpen(false)}
-          onSuccess={fetchProducts}
           product={editingProduct || undefined}
           categories={categories}
           suppliers={suppliers}
           locations={locations}
         />
       )}
-
       {viewingProduct && (
         <ViewProductModal
           product={viewingProduct}
@@ -193,6 +205,6 @@ function handleAddProduct() {
           onClose={() => setDeletingProduct(null)}
         />
       )}
-    </div>
+    </DashboardPage>
   );
 }

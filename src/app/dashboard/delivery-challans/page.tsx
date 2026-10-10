@@ -1,23 +1,32 @@
 // src/app/dashboard/delivery-challans/page.tsx
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import { Plus, Truck } from 'lucide-react'
-import Link from 'next/link'
+import { useState } from "react";
+import { AlertCircle, Plus, RotateCw } from "lucide-react";
+import Link from "next/link";
+import { useQueryClient } from "@tanstack/react-query";
+import { DASHBOARD_QUERY_KEYS, useDashboardDeliveryChallans } from "@/hooks/useDashboardResources";
+import {
+  DashboardPage,
+  DashboardPageHeader,
+  DashboardPanel,
+  DashboardState,
+  DashboardTableSkeleton,
+} from "../components/common/DashboardPrimitives";
 
 // Import types
-import { DeliveryChallan } from '@/types'
+import { DeliveryChallan } from "@/types";
 
 // Import components
-import DeliveryFilters from './_components/DeliveryFilters'
-import DeliveryTable from './_components/DeliveryTable'
-import ViewModal from './_components/ViewModal'
-import EditModal from './_components/EditModal'
+import DeliveryFilters from "./_components/DeliveryFilters";
+import DeliveryTable from "./_components/DeliveryTable";
+import ViewModal from "./_components/ViewModal";
+import EditModal from "./_components/EditModal";
 
 export default function DeliveryChallansPage() {
-  // State management
-  const [challans, setChallans] = useState<DeliveryChallan[]>([])
-  const [loading, setLoading] = useState(true)
+  const queryClient = useQueryClient();
+  const challansQuery = useDashboardDeliveryChallans();
+  const challans = challansQuery.data ?? [];
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [dateFilter, setDateFilter] = useState<string>('all')
@@ -27,27 +36,6 @@ export default function DeliveryChallansPage() {
   const [editModalOpen, setEditModalOpen] = useState(false)
   const [selectedChallan, setSelectedChallan] = useState<DeliveryChallan | null>(null)
   const [modalLoading, setModalLoading] = useState(false)
-
-  // Fetch challans on component mount
-  useEffect(() => {
-    fetchChallans()
-  }, [])
-
-  // API Functions
-  const fetchChallans = async () => {
-    try {
-      setLoading(true)
-      const response = await fetch('/api/delivery-challan')
-      if (response.ok) {
-        const data = await response.json()
-        setChallans(data.challans || data)
-      }
-    } catch (error) {
-      console.error('Error fetching delivery challans:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
 
   const fetchChallanDetails = async (id: string) => {
     try {
@@ -117,7 +105,10 @@ export default function DeliveryChallansPage() {
       })
       
       if (response.ok) {
-        setChallans(challans.filter(challan => challan.id !== id))
+        queryClient.setQueryData<DeliveryChallan[]>(
+          DASHBOARD_QUERY_KEYS.deliveryChallans,
+          (current) => current?.filter((challan) => challan.id !== id),
+        );
       }
     } catch (error) {
       console.error('Error deleting delivery challan:', error)
@@ -128,10 +119,6 @@ export default function DeliveryChallansPage() {
     setViewModalOpen(false)
     setEditModalOpen(false)
     setSelectedChallan(null)
-  }
-
-  const handleSaveSuccess = () => {
-    fetchChallans()
   }
 
   // Filter challans based on search and filters
@@ -164,52 +151,23 @@ export default function DeliveryChallansPage() {
     return matchesSearch && matchesStatus && matchesDate
   })
 
-  // Loading state
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
-      </div>
-    )
-  }
-
   return (
-    <div className="container mx-auto px-4">
-      {/* Header */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-8 text-white shadow-2xl">
-          <div className="relative z-10">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="space-y-2">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-white/20 p-3 backdrop-blur-sm">
-                    <Truck className="h-8 w-8" />
-                  </div>
-                  <div>
-                    <h1 className="text-3xl font-bold">
-                      Delivery Challans
-                    </h1>
-                    <p className="text-blue-100">
-                      Create and manage your delivery challans efficiently
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/dashboard/delivery-challans/create"
-                  className="flex items-center  gap-2 bg-white/10 backdrop-blur-sm w-full px-10 py-2 border border-white/20 rounded-md hover:bg-white/20 transition-colors"
-                >
-                  <Plus className="h-4 w-4" />
-                  New Delivery Challan
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-white/10 backdrop-blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-indigo-400/20 backdrop-blur-3xl" />
-        </div>
+    <DashboardPage>
+      <DashboardPageHeader
+        title="Delivery challans"
+        description="Prepare and track customer deliveries."
+        eyebrow="Fulfillment"
+        actions={
+          <Link
+            href="/dashboard/delivery-challans/create"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand/90"
+          >
+            <Plus className="h-4 w-4" />
+            New delivery challan
+          </Link>
+        }
+      />
 
-      {/* Filters */}
       <DeliveryFilters
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -219,18 +177,44 @@ export default function DeliveryChallansPage() {
         setDateFilter={setDateFilter}
       />
 
-      {/* Stats Cards */}
-
-      {/* Data Table */}
-      <DeliveryTable
-        challans={filteredChallans}
-        onView={handleView}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        searchTerm={searchTerm}
-        statusFilter={statusFilter}
-        dateFilter={dateFilter}
-      />
+      <DashboardPanel
+        title="Delivery register"
+        description={`${filteredChallans.length} ${
+          filteredChallans.length === 1 ? "record" : "records"
+        }`}
+        contentClassName="p-0"
+      >
+        {challansQuery.isLoading ? (
+          <DashboardTableSkeleton label="delivery challans" rows={6} columns={6} />
+        ) : challansQuery.error ? (
+          <DashboardState
+            icon={AlertCircle}
+            title="Unable to load delivery challans"
+            description={challansQuery.error.message}
+            variant="error"
+            action={
+              <button
+                type="button"
+                onClick={() => void challansQuery.refetch()}
+                className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-medium text-text hover:bg-canvas"
+              >
+                <RotateCw className="h-4 w-4" />
+                Retry
+              </button>
+            }
+          />
+        ) : (
+          <DeliveryTable
+            challans={filteredChallans}
+            onView={handleView}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+            searchTerm={searchTerm}
+            statusFilter={statusFilter}
+            dateFilter={dateFilter}
+          />
+        )}
+      </DashboardPanel>
 
       {/* Modals */}
       <ViewModal
@@ -244,8 +228,7 @@ export default function DeliveryChallansPage() {
         isOpen={editModalOpen}
         challan={selectedChallan}
         onClose={closeModals}
-        onSave={handleSaveSuccess}
       />
-    </div>
+    </DashboardPage>
   )
 }

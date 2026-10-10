@@ -8,7 +8,7 @@ import { Product } from "@/types/products"
 
 interface AddProductModalProps {
   onClose: () => void
-  onSuccess: () => void
+  onSuccess?: () => void
   product?: Product
   // list of existing categories derived from current products
   categories?: string[]
@@ -100,7 +100,7 @@ export default function AddProductModal({ onClose, onSuccess, product, categorie
       })
 
       if (res.ok) {
-        onSuccess()
+        onSuccess?.()
         onClose()
       } else {
         alert("Failed to save product")

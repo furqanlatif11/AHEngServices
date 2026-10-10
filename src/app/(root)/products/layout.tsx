@@ -1,4 +1,5 @@
 import { buildSeoMetadata } from "@/lib/seo";
+import Breadcrumbs from "../_components/breadcrumbs";
 
 export const metadata = buildSeoMetadata({
   title: "Industrial Automation Products Supplier Pakistan | Valves & Transmitters",
@@ -20,7 +21,8 @@ export const metadata = buildSeoMetadata({
 export default function ProductsLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <main>{children}</main>
+      <Breadcrumbs />
+      {children}
     </>
   );
 }

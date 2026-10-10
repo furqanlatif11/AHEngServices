@@ -1,4 +1,5 @@
-// components/productEmptyState.tsx
+import { PackageSearch } from "lucide-react";
+import { DashboardState } from "../../components/common/DashboardPrimitives";
 
 interface ProductsEmptyStateProps {
   searchQuery: string
@@ -7,16 +8,24 @@ interface ProductsEmptyStateProps {
 
 export function ProductsEmptyState({ searchQuery, onAddProduct }: ProductsEmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-16">
-      <p className="text-gray-500 mb-4">
-        No products found {searchQuery ? `for "${searchQuery}"` : ""}
-      </p>
-      <button
-        onClick={onAddProduct}
-        className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-      >
-        Add Product
-      </button>
-    </div>
+    <DashboardState
+      icon={PackageSearch}
+      title={searchQuery ? "No matching products" : "No products yet"}
+      description={
+        searchQuery
+          ? `No products match "${searchQuery}". Try adjusting the search or filters.`
+          : "Add a product to start building your inventory."
+      }
+      action={
+        !searchQuery && (
+          <button
+            onClick={onAddProduct}
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand/90"
+          >
+            Add Product
+          </button>
+        )
+      }
+    />
   )
 }

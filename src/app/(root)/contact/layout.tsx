@@ -21,9 +21,5 @@ export default function ContactLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <>
-      <main>{children}</main>
-    </>
-  );
+  return children;
 }

@@ -84,30 +84,40 @@ export default function ClientModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center backdrop-blur bg-black/40 z-50">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90%] flex flex-col overflow-auto">
-        {/* Header */}
-        <div className="flex justify-between items-center bg-primaryBlue text-white px-6 py-4 rounded-t-2xl">
-          <h2 className="text-xl font-semibold">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="client-modal-title"
+        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-xl"
+      >
+        <div className="flex items-center justify-between border-b border-line bg-surface px-5 py-4 sm:px-6">
+          <h2 id="client-modal-title" className="text-lg font-semibold text-text">
             {mode === "view"
               ? "View Client"
               : mode === "edit"
               ? "Edit Client"
               : "Delete Client"}
           </h2>
-          <button onClick={() => setOpen(false)}>✕</button>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close client dialog"
+            className="rounded-lg p-2 text-muted transition-colors hover:bg-canvas hover:text-text"
+          >
+            ✕
+          </button>
         </div>
 
-        {/* Body */}
         {mode === "delete" ? (
-          <div className="p-8 text-center">
-            <p className="text-lg text-gray-700 mb-6">
+          <div className="overflow-y-auto p-6 text-center sm:p-8">
+            <p className="text-base text-text">
               Are you sure you want to delete{" "}
               <span className="font-semibold">{client.clientName}</span> client?
             </p>
           </div>
         ) : (
-          <div className="flex flex-col md:flex-row p-6 gap-6">
+          <div className="grid gap-5 overflow-y-auto p-5 sm:grid-cols-2 sm:p-6">
             <div className="flex-1 space-y-4">
               {(
                 [
@@ -122,19 +132,22 @@ export default function ClientModal({
                 ] as (keyof Client)[]
               ).map((key) => (
                 <div key={key}>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label htmlFor={`client-${key}`} className="mb-1 block text-sm font-medium text-muted">
                     {LABELS[key]}
                   </label>
                   {mode === "view" ? (
-                    <p className="text-gray-900">{form[key] || "-"}</p>
+                    <p className="min-h-10 rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-text">
+                      {form[key] || "—"}
+                    </p>
                   ) : (
                     <input
+                      id={`client-${key}`}
                       type="text"
                       value={form[key] || ""}
                       onChange={(e) =>
                         setForm({ ...form, [key]: e.target.value })
                       }
-                      className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                      className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                     />
                   )}
                 </div>
@@ -151,19 +164,22 @@ export default function ClientModal({
                 ] as (keyof Client)[]
               ).map((key) => (
                 <div key={key}>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label htmlFor={`client-${key}`} className="mb-1 block text-sm font-medium text-muted">
                     {LABELS[key]}
                   </label>
                   {mode === "view" ? (
-                    <p className="text-gray-900">{form[key] || "-"}</p>
+                    <p className="min-h-10 rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-text">
+                      {form[key] || "—"}
+                    </p>
                   ) : (
                     <input
+                      id={`client-${key}`}
                       type="text"
                       value={form[key] || ""}
                       onChange={(e) =>
                         setForm({ ...form, [key]: e.target.value })
                       }
-                      className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                      className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                     />
                   )}
                 </div>
@@ -172,29 +188,31 @@ export default function ClientModal({
           </div>
         )}
 
-        {/* Footer */}
-        <div className="flex justify-end gap-4 p-6 border-t">
+        <div className="flex flex-wrap justify-end gap-3 border-t border-line bg-canvas px-5 py-4 sm:px-6">
           <button
+            type="button"
             onClick={() => setOpen(false)}
             disabled={loading}
-            className="px-4 py-2 border rounded-lg hover:bg-gray-100"
+            className="h-10 rounded-lg border border-line bg-surface px-4 text-sm font-medium text-text transition-colors hover:bg-canvas disabled:opacity-50"
           >
             Cancel
           </button>
           {mode === "edit" && (
             <button
+              type="button"
               onClick={handleUpdate}
               disabled={loading}
-              className="px-5 py-2 bg-blue-600 text-white rounded-lg disabled:opacity-50"
+              className="h-10 rounded-lg bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand/90 disabled:opacity-50"
             >
               {loading ? "Saving..." : "Save"}
             </button>
           )}
           {mode === "delete" && (
             <button
+              type="button"
               onClick={handleDelete}
               disabled={loading}
-              className="px-5 py-2 bg-red-600 text-white rounded-lg disabled:opacity-50"
+              className="h-10 rounded-lg bg-rose-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-rose-700 disabled:opacity-50"
             >
               {loading ? "Deleting..." : "Delete"}
             </button>

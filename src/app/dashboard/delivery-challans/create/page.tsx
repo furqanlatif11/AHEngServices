@@ -18,18 +18,27 @@ import {
   Box,
 } from "lucide-react";
 import Link from "next/link";
+import {
+  DashboardPage,
+  DashboardPageHeader,
+} from "../../components/common/DashboardPrimitives";
+import {
+  useDashboardClients,
+  useDashboardProducts,
+  useDashboardPurchaseOrders,
+} from "@/hooks/useDashboardResources";
 
 interface Client {
   id: string;
   clientName: string;
-  contactPerson?: string;
-  email?: string;
-  phone?: string;
-  address?: string;
-  city?: string;
-  country?: string;
-  siteAddress?: string;
-  sitePersonContact?: string;
+  contactPerson?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  city?: string | null;
+  country?: string | null;
+  siteAddress?: string | null;
+  sitePersonContact?: string | null;
 }
 
 interface Product {
@@ -222,20 +231,22 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
 export default function CreateDeliveryChallanPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [clients, setClients] = useState<Client[]>([]);
-  const [products, setProducts] = useState<Product[]>([]);
-  const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([]);
+  const clientsQuery = useDashboardClients();
+  const productsQuery = useDashboardProducts<Product>();
+  const purchaseOrdersQuery = useDashboardPurchaseOrders<PurchaseOrder>();
+  const clients = clientsQuery.data ?? [];
+  const products = productsQuery.data ?? [];
+  const purchaseOrders = purchaseOrdersQuery.data ?? [];
+  const dataLoading = {
+    clients: clientsQuery.isLoading,
+    products: productsQuery.isLoading,
+    purchaseOrders: purchaseOrdersQuery.isLoading,
+  };
   const [showProductSelector, setShowProductSelector] = useState(false);
   const [productSearch, setProductSearch] = useState("");
   const [referenceType, setReferenceType] = useState<"none" | "po">("none");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [dataLoading, setDataLoading] = useState({
-    clients: true,
-    products: true,
-    purchaseOrders: true,
-  });
-
   const [formData, setFormData] = useState<DeliveryChallanForm>({
     challanNumber: "",
     challanDate: new Date().toISOString().split("T")[0],
@@ -248,111 +259,8 @@ export default function CreateDeliveryChallanPage() {
   });
 
   useEffect(() => {
-    fetchInitialData();
     generateChallanNumber();
   }, []);
-
-  const fetchInitialData = async () => {
-    console.log("Starting to fetch initial data...");
-
-    // Fetch clients
-    setDataLoading((prev) => ({ ...prev, clients: true }));
-    try {
-      const clientsRes = await fetch("/api/clients");
-      console.log("Clients response status:", clientsRes.status);
-      if (clientsRes.ok) {
-        const clientsData = await clientsRes.json();
-        console.log("Clients data:", clientsData.length, "clients found");
-        setClients(clientsData);
-      } else {
-        console.error("Failed to fetch clients - Status:", clientsRes.status);
-        const errorText = await clientsRes.text();
-        if (errorText.includes("<!DOCTYPE html>")) {
-          setErrors((prev) => ({
-            ...prev,
-            clients: "Clients API endpoint not found",
-          }));
-        } else {
-          setErrors((prev) => ({ ...prev, clients: "Failed to load clients" }));
-        }
-      }
-    } catch (error) {
-      console.error("Error fetching clients:", error);
-      setErrors((prev) => ({
-        ...prev,
-        clients: "Network error while loading clients",
-      }));
-    }
-    setDataLoading((prev) => ({ ...prev, clients: false }));
-
-    // Fetch products
-    setDataLoading((prev) => ({ ...prev, products: true }));
-    try {
-      const productsRes = await fetch("/api/products/create");
-      console.log("Products response status:", productsRes.status);
-      if (productsRes.ok) {
-        const productsData = await productsRes.json();
-        console.log("Products data:", productsData.length, "products found");
-        if (productsData.length > 0) {
-          console.log("Sample product:", productsData[0]);
-        }
-        setProducts(productsData);
-      } else {
-        console.error("Failed to fetch products - Status:", productsRes.status);
-        const errorText = await productsRes.text();
-        if (errorText.includes("<!DOCTYPE html>")) {
-          setErrors((prev) => ({
-            ...prev,
-            products:
-              "Products API endpoint not found - Please create /api/products/route.ts",
-          }));
-        } else {
-          setErrors((prev) => ({
-            ...prev,
-            products: "Failed to load products",
-          }));
-        }
-      }
-    } catch (error) {
-      console.error("Error fetching products:", error);
-      setErrors((prev) => ({
-        ...prev,
-        products: "Network error while loading products",
-      }));
-    }
-    setDataLoading((prev) => ({ ...prev, products: false }));
-
-    // Fetch purchase orders (optional)
-    setDataLoading((prev) => ({ ...prev, purchaseOrders: true }));
-    try {
-      const poRes = await fetch("/api/purchase-orders?status=CONFIRMED");
-      console.log("Purchase orders response status:", poRes.status);
-      if (poRes.ok) {
-        const poData = await poRes.json();
-        console.log("Purchase orders data:", poData.length, "POs found");
-        setPurchaseOrders(poData);
-      } else {
-        console.error(
-          "Failed to fetch purchase orders - Status:",
-          poRes.status
-        );
-        const errorText = await poRes.text();
-        if (errorText.includes("<!DOCTYPE html>")) {
-          console.log("Purchase Orders API not found - this is optional");
-          // Don't show error for optional features
-        } else {
-          setErrors((prev) => ({
-            ...prev,
-            purchaseOrders: "Failed to load purchase orders",
-          }));
-        }
-      }
-    } catch (error) {
-      console.error("Error fetching purchase orders:", error);
-      // Don't show error for optional features
-    }
-    setDataLoading((prev) => ({ ...prev, purchaseOrders: false }));
-  };
 
   const generateChallanNumber = async () => {
     try {
@@ -390,7 +298,7 @@ export default function CreateDeliveryChallanPage() {
           orderNumber: po.poNumber,
           clientId: po.client.id,
           clientName: po.client.clientName,
-          clientContact: po.client.phone,
+          clientContact: po.client.phone || undefined,
           clientAddress: po.client.address || "",
           deliveryAddress: po.client.siteAddress || po.client.address || "",
         }));
@@ -412,7 +320,7 @@ export default function CreateDeliveryChallanPage() {
         ...prev,
         clientId: client.id,
         clientName: client.clientName,
-        clientContact: client.phone,
+        clientContact: client.phone || undefined,
         clientAddress: client.address || "",
         deliveryAddress: client.siteAddress || client.address || "",
       }));
@@ -618,24 +526,21 @@ export default function CreateDeliveryChallanPage() {
   // );
 
   return (
-    <div className="container mx-auto px-4 py-4">
-      {/* Header */}
-      <div className="flex items-center gap-4 mb-8">
-        <Link
-          href="/dashboard/delivery-challans"
-          className="p-2 bg-blue-100 text-blue-600  hover:bg-blue-200 rounded-lg transition-colors"
-        >
-          <ArrowLeft className="h-6 w-6" />
-        </Link>
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">
-            Create New Delivery Challan
-          </h1>
-          <p className="text-gray-600 mt-2">
-            Create a new delivery challan for your products
-          </p>
-        </div>
-      </div>
+    <DashboardPage>
+      <DashboardPageHeader
+        title="Create delivery challan"
+        description="Prepare customer and item details for dispatch."
+        eyebrow="Fulfillment"
+        actions={
+          <Link
+            href="/dashboard/delivery-challans"
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-text transition hover:bg-canvas"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to delivery challans
+          </Link>
+        }
+      />
 
       {/* Debug Information (only in development) */}
       {/* {process.env.NODE_ENV === "development" && (
@@ -672,7 +577,7 @@ export default function CreateDeliveryChallanPage() {
               <p className="text-red-600">PO Error: {errors.purchaseOrders}</p>
             )}
             <p>Data loading states: {JSON.stringify(dataLoading)}</p>
-          </div>
+          </DashboardPage>
         </div>
       )} */}
 
@@ -685,14 +590,45 @@ export default function CreateDeliveryChallanPage() {
           </div>
         </div>
       )}
+      {(clientsQuery.error ||
+        productsQuery.error ||
+        purchaseOrdersQuery.error) && (
+        <div
+          role="alert"
+          className="mb-6 flex flex-col gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p>
+            Unable to load required form data:{" "}
+            {[
+              clientsQuery.error && "clients",
+              productsQuery.error && "products",
+              purchaseOrdersQuery.error && "purchase orders",
+            ]
+              .filter(Boolean)
+              .join(", ")}
+            .
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              void clientsQuery.refetch();
+              void productsQuery.refetch();
+              void purchaseOrdersQuery.refetch();
+            }}
+            className="shrink-0 rounded-lg border border-rose-300 px-3 py-2 font-medium transition hover:bg-rose-100"
+          >
+            Retry loading data
+          </button>
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* Basic Information */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
           {/* Basic Information Block */}
-          <div className="bg-blue-100 rounded-xl shadow-md border border-blue-400 p-6 transition hover:shadow-lg">
-            <h2 className="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-blue-600" />
+          <div className="rounded-xl border border-line bg-surface p-5 shadow-sm sm:p-6">
+            <h2 className="mb-6 flex items-center gap-2 text-base font-semibold text-text">
+              <Calendar className="h-5 w-5 text-brand" />
               Basic Information
             </h2>
 
@@ -757,9 +693,9 @@ export default function CreateDeliveryChallanPage() {
           </div>
 
           {/* Reference & Client Information Block */}
-          <div className="bg-blue-100 rounded-xl shadow-md border border-blue-500 p-6 transition hover:shadow-lg">
-            <h2 className="text-xl font-semibold text-gray-900 mb-6 flex items-center gap-2">
-              <User className="h-5 w-5 text-blue-600" />
+          <div className="rounded-xl border border-line bg-surface p-5 shadow-sm sm:p-6">
+            <h2 className="mb-6 flex items-center gap-2 text-base font-semibold text-text">
+              <User className="h-5 w-5 text-brand" />
               Reference & Client Information
             </h2>
 
@@ -1301,8 +1237,10 @@ export default function CreateDeliveryChallanPage() {
                     <p>
                       <strong>Debug:</strong> {products.length} products loaded
                     </p>
-                    {errors.products && (
-                      <p className="text-red-600">Error: {errors.products}</p>
+                    {productsQuery.error && (
+                      <p className="text-red-600">
+                        Error: {productsQuery.error.message}
+                      </p>
                     )}
                   </div>
                 )} */}
@@ -1457,6 +1395,6 @@ export default function CreateDeliveryChallanPage() {
           </div>
         </div>
       )}
-    </div>
+    </DashboardPage>
   );
 }

@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import { PROJECTS } from "../../_components/projects-data";
 
+export const dynamicParams = false;
+
 interface Props {
   params: Promise<{
     slug: string;
@@ -15,15 +17,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: "Project Not Found | AH Engineering Services",
       description: "The project you're looking for could not be found.",
+      robots: { index: false, follow: false },
     };
   }
 
+  const canonicalUrl = `https://www.ahengineeringservices.com/projects/${project.slug}`;
   return {
     title: `${project.title} | AH Engineering Services`,
     description: project.shortDescription,
+    alternates: { canonical: canonicalUrl },
     openGraph: {
       title: project.title,
       description: project.shortDescription,
+      url: canonicalUrl,
       type: "article",
       images: project.images[0]
         ? [
@@ -35,6 +41,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             },
           ]
         : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.shortDescription,
+      images: project.images[0] ? [project.images[0].url] : [],
     },
   };
 }

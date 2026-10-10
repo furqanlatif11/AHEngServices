@@ -14,46 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title:
-    "Dashboard - A.H. Engineering Services | Manage Customers, Projects, and Invoices",
+  title: "A.H. Engineering Services",
   description:
-    "Private dashboard for existing customers. Requires authentication.",
-  keywords: [
-    "Dashboard",
-    "Admin",
-    "Client Portal",
-    "A.H. Engineering Services",
-  ],
-  openGraph: {
-    title:
-      "Dashboard - A.H. Engineering Services",
-    description:
-      "Private dashboard area for authenticated users.",
-    url: "https://www.ahengineeringservices.com/dashboard",
-    images: [
-      {
-        url: "/assets/images/ahEngineeringServicesOGImage.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Dashboard - A. H. Engineering Services",
-      },
-    ],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Dashboard - A.H. Engineering Services",
-    description:
-      "Private dashboard area for authenticated users.",
-    images: ["/assets/images/ahEngineeringServicesOGImage.jpg"],
-  },
-  icons: {
-    icon: "/assets/images/Favicon_AHE.svg",
-  },
-  alternates: {
-    canonical: "https://www.ahengineeringservices.com/dashboard",
-  },
+    "A.H. Engineering Services provides industrial automation and engineering solutions in Pakistan.",
+  robots: { index: false, follow: false },
 };
 export default function RootLayout({
   children,

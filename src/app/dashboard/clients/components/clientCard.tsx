@@ -12,7 +12,6 @@ import {
   MapPin,
   Building2,
 } from "lucide-react";
-import { motion } from "framer-motion";
 
 export default function ClientCard({
   client,
@@ -39,100 +38,95 @@ export default function ClientCard({
 
   return (
     <>
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        whileHover={{ scale: 1.01, y: -2 }}
-        transition={{ duration: 0.25 }}
-        className="w-full bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition-all"
-      >
+      <article className="flex h-full flex-col rounded-xl border border-line bg-surface transition-shadow hover:shadow-md">
         {/* Header */}
-        <div className="flex justify-between items-center px-6 py-4 border-b border-gray-100">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white font-semibold text-lg shadow-sm">
+        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand">
               {getInitials(client.clientName)}
             </div>
-            <div>
-              <h2 className="text-base font-semibold text-gray-900 leading-tight">
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-semibold leading-tight text-text">
                 {client.clientName}
               </h2>
               {client.industry ? (
-                <p className="text-sm text-gray-500 flex items-center gap-1">
-                  <Building2 size={14} />
+                <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-muted">
+                  <Building2 size={13} aria-hidden="true" />
                   {client.industry}
                 </p>
               ) : (
-                <p className="text-sm text-gray-400">No industry specified</p>
+                <p className="mt-1 text-xs text-muted">No industry specified</p>
               )}
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1">
             {[
-              { icon: Eye, mode: "view", color: "text-gray-600" },
-              { icon: Pencil, mode: "edit", color: "text-blue-600" },
-              { icon: Trash2, mode: "delete", color: "text-red-600" },
+              { icon: Eye, mode: "view", color: "text-muted hover:bg-canvas hover:text-text" },
+              { icon: Pencil, mode: "edit", color: "text-brand hover:bg-brand-soft" },
+              { icon: Trash2, mode: "delete", color: "text-rose-600 hover:bg-rose-50" },
             ].map(({ icon: Icon, mode: m, color }) => (
-              <motion.button
+              <button
                 key={m}
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
                 onClick={() => openModal(m as typeof mode)}
-                className={`p-2 rounded-full hover:bg-gray-100 ${color} transition`}
+                className={`rounded-lg p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 ${color}`}
                 title={m.charAt(0).toUpperCase() + m.slice(1)}
+                aria-label={`${m} ${client.clientName}`}
               >
-                <Icon size={18} />
-              </motion.button>
+                <Icon size={16} aria-hidden="true" />
+              </button>
             ))}
           </div>
         </div>
 
         {/* Body: Info Grid */}
-        <div className="px-6 py-4 grid sm:grid-cols-3 gap-4 text-sm text-gray-700">
+        <div className="grid flex-1 gap-3 px-5 py-4 text-sm text-text">
           {client.email ? (
             <p className="flex items-center gap-2 truncate">
-              <Mail size={16} className="text-gray-400" />
-              <span className="truncate">{client.email}</span>
+              <Mail size={15} className="shrink-0 text-muted" aria-hidden="true" />
+              <span className="truncate text-muted">{client.email}</span>
             </p>
           ) : (
-            <p className="text-gray-400 italic">No email provided</p>
+            <p className="text-muted">No email provided</p>
           )}
 
           {client.phone ? (
             <p className="flex items-center gap-2 truncate">
-              <Phone size={16} className="text-gray-400" />
-              {client.phone}
+              <Phone size={15} className="shrink-0 text-muted" aria-hidden="true" />
+              <span className="truncate text-muted">{client.phone}</span>
             </p>
           ) : (
-            <p className="text-gray-400 italic">No phone number</p>
+            <p className="text-muted">No phone number</p>
           )}
 
           {(client.city || client.country) ? (
             <p className="flex items-center gap-2 truncate">
-              <MapPin size={16} className="text-gray-400" />
-              {client.city}
-              {client.city && client.country ? ", " : ""}
-              {client.country}
+              <MapPin size={15} className="shrink-0 text-muted" aria-hidden="true" />
+              <span className="truncate text-muted">
+                {client.city}
+                {client.city && client.country ? ", " : ""}
+                {client.country}
+              </span>
             </p>
           ) : (
-            <p className="text-gray-400 italic">No location added</p>
+            <p className="text-muted">No location added</p>
           )}
         </div>
 
         {/* Footer: Optional Meta Info */}
-        <div className="px-6 py-3 border-t border-gray-100 text-xs text-gray-500 flex justify-between items-center">
-          <span>
+        <div className="flex items-center justify-between gap-2 border-t border-line px-5 py-3 text-xs text-muted">
+          <span className="truncate">
             Added on:{" "}
             {client.createdAt
               ? new Date(client.createdAt).toLocaleDateString()
               : "—"}
           </span>
-          <span className="bg-blue-50 text-blue-600 px-2 py-1 rounded-full font-medium">
+          <span className="shrink-0 rounded-full bg-success-soft px-2.5 py-1 font-medium text-success">
             Active Client
           </span>
         </div>
-      </motion.div>
+      </article>
 
       {/* Modal */}
       <ClientModal

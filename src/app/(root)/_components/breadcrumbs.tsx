@@ -6,6 +6,37 @@ import { ChevronRight } from "lucide-react";
 
 const BASE_URL = "https://www.ahengineeringservices.com";
 
+const ROUTE_LABELS: Record<string, string> = {
+  about: "About",
+  contact: "Contact",
+  products: "Products",
+  projects: "Projects",
+  service: "Services",
+  services: "Services",
+  "control-valves": "Control Valves",
+  controllers: "Controllers",
+  "flow-meters": "Flow Meters",
+  gauges: "Gauges",
+  "indicators-&-controllers": "Indicators & Controllers",
+  indicators: "Indicators",
+  "level-sensors": "Level Sensors",
+  positioners: "Positioners",
+  "pressure-switches": "Pressure Switches",
+  "rtds-&-thermocouples": "RTDs & Thermocouples",
+  rtds: "RTDs",
+  "signal-converters": "Signal Converters",
+  "temperature-sensors": "Temperature Sensors",
+  thermocouples: "Thermocouples",
+  transmitters: "Transmitters",
+  valves: "Valves",
+  installation: "System Installation",
+  commissioning: "Commissioning & Startup",
+  "plc-programming": "PLC & SCADA Systems",
+  "panel-design": "Control Panel Design",
+  maintenance: "Maintenance & Support",
+  "instruments-and-systems": "Instruments & Systems",
+};
+
 interface BreadcrumbsProps {
   customLabels?: Record<string, string>;
   className?: string;
@@ -24,6 +55,7 @@ export default function Breadcrumbs({
 
     const label =
       customLabels[segment] ||
+      ROUTE_LABELS[segment] ||
       segment.replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 
     return { href, label };
@@ -64,7 +96,7 @@ export default function Breadcrumbs({
         aria-label="Breadcrumb navigation"
         className={`customWidth text-sm ${className}`}
       >
-        <ol className="flex flex-wrap items-center gap-2 text-primaryBlue my-6">
+        <ol className="my-6 flex flex-wrap items-center gap-2 text-primaryBlue">
           <li>
             <Link
               href="/"

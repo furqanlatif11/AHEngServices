@@ -75,7 +75,7 @@ const ProjectsPage: React.FC = () => {
   }, [featuredProjects.length, isPaused]);
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       {/* Hero - Big visual, trust badges, quick CTAs */}
       <section
         className="relative w-full h-screen bg-gradient-to-b from-sky-50 via-white to-slate-50 overflow-hidden mb-20"
@@ -257,7 +257,7 @@ const ProjectsPage: React.FC = () => {
         subtitle="Let's discuss how we can help transform your operations with innovative automation solutions."
         backgroundColor={true}
       />
-    </main>
+    </div>
   );
 };
 

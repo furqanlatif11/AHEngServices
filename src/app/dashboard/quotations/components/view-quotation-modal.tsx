@@ -1,6 +1,7 @@
 "use client";
 
-import { Quotation } from "@/types/quotation";
+import { CalendarDays, FileText, Package, UserRound } from "lucide-react";
+import type { Quotation } from "@/types/quotation";
 import Modal from "./modal";
 
 interface ViewQuotationModalProps {
@@ -8,92 +9,131 @@ interface ViewQuotationModalProps {
   onClose: () => void;
 }
 
+const money = (amount: number | undefined) =>
+  `PKR ${(amount ?? 0).toLocaleString("en-PK", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+
 export default function ViewQuotationModal({
   quotation,
   onClose,
 }: ViewQuotationModalProps) {
   return (
-    <Modal
-      title=""
-      onClose={onClose}
-    >
-      <div className="flex flex-col gap-6">
-
-        {/* ===== Header Section ===== */}
-        <div className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 p-6 text-white shadow-md">
-          <div className="flex items-center justify-between flex-wrap gap-3">
+    <Modal title={`Quotation ${quotation.quoteNo}`} onClose={onClose}>
+      <div className="space-y-6">
+        <div className="flex flex-col gap-4 rounded-xl border border-line bg-canvas p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="rounded-xl bg-brand-soft p-3 text-brand">
+              <FileText className="h-5 w-5" aria-hidden="true" />
+            </span>
             <div>
-              <h2 className="text-xl font-semibold">
-                Quotation #{quotation.quoteNo}
-              </h2>
-              <p className="text-sm text-blue-100">
-                Issued on{" "}
-                {new Date(quotation.quoteDate).toLocaleDateString()}
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                Sales quotation
+              </p>
+              <h3 className="mt-1 text-xl font-semibold tracking-tight text-text">
+                {quotation.quoteNo}
+              </h3>
+              <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
+                <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                Issued{" "}
+                {new Date(quotation.quoteDate).toLocaleDateString("en-GB", {
+                  day: "2-digit",
+                  month: "long",
+                  year: "numeric",
+                })}
               </p>
             </div>
+          </div>
+          <span className="inline-flex w-fit items-center rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold capitalize text-text">
+            <span className="mr-2 h-2 w-2 rounded-full bg-brand" />
+            {quotation.status}
+          </span>
+        </div>
 
-            <span className="rounded-full bg-white/20 px-4 py-1 text-sm font-medium backdrop-blur">
-              {quotation.status}
+        <section>
+          <h4 className="mb-3 text-sm font-semibold text-text">
+            Customer and terms
+          </h4>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <InfoCard
+              icon={UserRound}
+              label="Customer"
+              value={quotation.quoteTo || "—"}
+            />
+            <InfoCard
+              icon={CalendarDays}
+              label="Valid for"
+              value={
+                quotation.validityDays
+                  ? `${quotation.validityDays} days`
+                  : "Not specified"
+              }
+            />
+            <InfoCard
+              icon={Package}
+              label="Delivery"
+              value={quotation.deliveryDays || "Not specified"}
+            />
+            <InfoCard
+              icon={FileText}
+              label="Discount"
+              value={`${quotation.discountPercent ?? 0}%`}
+            />
+          </div>
+        </section>
+
+        <section>
+          <div className="mb-3 flex items-center justify-between">
+            <h4 className="text-sm font-semibold text-text">Line items</h4>
+            <span className="rounded-full bg-canvas px-2.5 py-1 text-xs font-medium text-muted">
+              {quotation.items.length}{" "}
+              {quotation.items.length === 1 ? "item" : "items"}
             </span>
           </div>
-        </div>
-
-        {/* ===== Quotation Info Grid ===== */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-
-          <InfoCard label="Client" value={quotation.quoteTo} />
-          <InfoCard label="Validity (Days)" value={quotation.validityDays || "-"} />
-          <InfoCard label="Delivery Time" value={quotation.deliveryDays || "-"} />
-          <InfoCard label="Discount %" value={`${quotation.discountPercent ?? 0}%`} />
-
-        </div>
-
-        {/* ===== Items Section ===== */}
-        <div>
-          <h3 className="text-lg font-semibold mb-3 text-gray-800">
-            Quotation Items
-          </h3>
-
-          <div className="overflow-hidden rounded-xl border border-gray-200 shadow-sm">
-            <div className="max-h-[350px] overflow-y-auto">
-              <table className="w-full text-sm">
-                <thead className="bg-gray-50 text-gray-600 sticky top-0 z-10">
+          <div className="overflow-hidden rounded-xl border border-line">
+            <div className="max-h-[340px] overflow-auto">
+              <table className="min-w-[680px] w-full text-sm">
+                <thead className="sticky top-0 z-10 border-b border-line bg-canvas">
                   <tr>
-                    <th className="px-4 py-3 text-left">#</th>
-                    <th className="px-4 py-3 text-left">Description</th>
-                    <th className="px-4 py-3 text-center">Qty</th>
-                    <th className="px-4 py-3 text-center">Unit</th>
-                    <th className="px-4 py-3 text-right">Unit Price</th>
-                    <th className="px-4 py-3 text-right">Total</th>
+                    {["#", "Description", "Qty", "Unit", "Unit price", "Amount"].map(
+                      (heading, index) => (
+                        <th
+                          key={heading}
+                          scope="col"
+                          className={`px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted ${
+                            index >= 4 ? "text-right" : ""
+                          } ${index === 2 || index === 3 ? "text-center" : ""}`}
+                        >
+                          {heading}
+                        </th>
+                      ),
+                    )}
                   </tr>
                 </thead>
-
-                <tbody className="divide-y divide-gray-100">
-                  {quotation.items.map((item, idx) => (
-                    <tr
-                      key={item.id}
-                      className="hover:bg-gray-50 transition-colors"
-                    >
-                      <td className="px-4 py-3">{idx + 1}</td>
-
-                      <td className="px-4 py-3 text-gray-700">
-                        {item.description || "-"}
+                <tbody className="divide-y divide-line">
+                  {quotation.items.map((item, index) => (
+                    <tr key={item.id} className="hover:bg-canvas/70">
+                      <td className="px-4 py-3.5 text-muted">{index + 1}</td>
+                      <td className="max-w-sm px-4 py-3.5">
+                        <p className="font-medium text-text">{item.name}</p>
+                        {item.description && (
+                          <p className="mt-1 text-xs leading-5 text-muted">
+                            {item.description}
+                          </p>
+                        )}
                       </td>
-
-                      <td className="px-4 py-3 text-center">
+                      <td className="px-4 py-3.5 text-center tabular-nums text-text">
                         {item.quantity}
                       </td>
-
-                      <td className="px-4 py-3 text-center">
+                      <td className="px-4 py-3.5 text-center text-muted">
                         {item.unit}
                       </td>
-
-                      <td className="px-4 py-3 text-right font-medium">
-                        PKR {item.unitPrice.toLocaleString()}
+                      <td className="px-4 py-3.5 text-right tabular-nums text-text">
+                        {money(item.unitPrice)}
                       </td>
-
-                      <td className="px-4 py-3 text-right font-semibold text-gray-800">
-                        PKR {item.totalPrice.toLocaleString()}
+                      <td className="px-4 py-3.5 text-right font-medium tabular-nums text-text">
+                        {money(item.totalPrice)}
                       </td>
                     </tr>
                   ))}
@@ -101,59 +141,72 @@ export default function ViewQuotationModal({
               </table>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* ===== Summary Section ===== */}
+        {quotation.message && (
+          <section className="rounded-xl border border-line bg-canvas p-4">
+            <h4 className="text-sm font-semibold text-text">Notes</h4>
+            <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-muted">
+              {quotation.message}
+            </p>
+          </section>
+        )}
+
         <div className="flex justify-end">
-          <div className="w-full sm:w-[350px] rounded-xl bg-gray-50 p-5 border border-gray-200 shadow-sm">
-
-            <div className="flex justify-between text-sm mb-2">
-              <span className="text-gray-600">Subtotal</span>
-              <span className="font-medium">
-                PKR {quotation.subtotal?.toLocaleString()}
+          <div className="w-full rounded-xl border border-line bg-canvas p-5 sm:max-w-sm">
+            <div className="flex items-center justify-between py-1.5 text-sm">
+              <span className="text-muted">Subtotal</span>
+              <span className="font-medium tabular-nums text-text">
+                {money(quotation.subtotal)}
               </span>
             </div>
-
-            <div className="flex justify-between text-sm mb-2">
-              <span className="text-gray-600">
+            <div className="flex items-center justify-between py-1.5 text-sm">
+              <span className="text-muted">
                 Discount ({quotation.discountPercent ?? 0}%)
               </span>
-              <span className="font-medium text-red-500">
-                - PKR {quotation.discountAmount?.toLocaleString()}
+              <span className="font-medium tabular-nums text-text">
+                − {money(quotation.discountAmount)}
               </span>
             </div>
-
-            <div className="border-t pt-3 mt-3 flex justify-between text-base font-semibold">
-              <span>Grand Total</span>
-              <span className="text-blue-600">
-                PKR {quotation.grandTotal?.toLocaleString()}
+            <div className="mt-2 flex items-center justify-between border-t border-line pt-3">
+              <span className="font-semibold text-text">Grand total</span>
+              <span className="text-lg font-semibold tabular-nums text-brand">
+                {money(quotation.grandTotal)}
               </span>
             </div>
-
           </div>
         </div>
 
-        {/* ===== Footer Actions ===== */}
-        <div className="flex justify-end gap-3 pt-2">
+        <div className="flex justify-end border-t border-line pt-4">
           <button
-            className="px-5 py-2 rounded-lg border border-gray-300 text-sm hover:bg-gray-100 transition"
+            type="button"
             onClick={onClose}
+            className="min-h-10 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-text transition hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             Close
           </button>
         </div>
-
       </div>
     </Modal>
   );
 }
 
-/* Reusable Info Card */
-function InfoCard({ label, value }: { label: string; value: React.ReactNode }) {
+function InfoCard({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: typeof FileText;
+  label: string;
+  value: string;
+}) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm hover:shadow-md transition-shadow">
-      <p className="text-xs text-gray-500 mb-1">{label}</p>
-      <p className="text-sm font-semibold text-gray-800">{value}</p>
+    <div className="rounded-xl border border-line bg-surface p-4">
+      <div className="flex items-center gap-2 text-muted">
+        <Icon className="h-4 w-4" aria-hidden="true" />
+        <p className="text-xs font-medium">{label}</p>
+      </div>
+      <p className="mt-2 truncate text-sm font-semibold text-text">{value}</p>
     </div>
   );
 }

@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import Sidebar from "./components/sidebar";
 import { DashboardQueryProvider } from "./query-provider";
 import { Toaster } from "react-hot-toast";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "../lib/authOptions";
+
+export const metadata: Metadata = {
+  title: "Dashboard | A.H. Engineering Services",
+  robots: { index: false, follow: false },
+};
 
 export default async function DashboardLayout({
   children,

@@ -58,7 +58,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: "A.H. Engineering Services - Industrial Automation Solutions",
-        type: "image/webp",
+        type: "image/jpeg",
       },
     ],
   },
@@ -74,9 +74,6 @@ export const metadata: Metadata = {
   icons: {
     icon: "/assets/images/faviocn_Ahe_svg.svg",
     apple: "/assets/images/faviocn_Ahe_svg.svg",
-  },
-  alternates: {
-    canonical: "https://www.ahengineeringservices.com/",
   },
   category: "Technology",
   classification: "Industrial Automation & Engineering Services",
@@ -139,19 +136,21 @@ export default function RootLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
+            "@id": "https://www.ahengineeringservices.com/#organization",
             name: "A.H. Engineering Services",
             url: "https://www.ahengineeringservices.com",
             logo: "https://www.ahengineeringservices.com/assets/images/logo.svg",
             description:
               "Leading provider of industrial automation solutions including PLC & SCADA systems, control valves, and commissioning services in Pakistan.",
             sameAs: [
-              "https://www.facebook.com/ahengineeringservices",
-              "https://www.linkedin.com/company/ahengineeringservices",
+              "https://www.facebook.com/profile.php?id=61579167981223",
+              "https://www.linkedin.com/company/ah-engineering-services/",
             ],
             contactPoint: [
               {
                 "@type": "ContactPoint",
-                telephone: "+92-21-111-244-244",
+                telephone: "+92-321-8468477",
+                email: "sales@ahengineeringservices.com",
                 contactType: "customer service",
                 areaServed: "PK",
                 availableLanguage: ["en", "ur"],
@@ -159,7 +158,8 @@ export default function RootLayout({
             ],
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Lahore, Punjab",
+              addressLocality: "Lahore",
+              addressRegion: "Punjab",
               addressCountry: "PK",
             },
           }),
@@ -174,6 +174,7 @@ export default function RootLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
+            "@id": "https://www.ahengineeringservices.com/#business",
             name: "A.H. Engineering Services",
             image:
               "https://www.ahengineeringservices.com/assets/images/logo.svg",
@@ -184,8 +185,12 @@ export default function RootLayout({
               addressCountry: "PK",
               addressLocality: "Lahore",
             },
-            telephone: "+92-21-111-244-244",
+            telephone: "+92-321-8468477",
+            email: "sales@ahengineeringservices.com",
             url: "https://www.ahengineeringservices.com",
+            parentOrganization: {
+              "@id": "https://www.ahengineeringservices.com/#organization",
+            },
           }),
         }}
       />

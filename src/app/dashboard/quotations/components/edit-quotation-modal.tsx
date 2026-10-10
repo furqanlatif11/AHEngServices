@@ -7,6 +7,7 @@ import {
   Plus, Package, X, Search, ChevronLeft, ChevronRight,
   GripVertical, Trash2, Truck, Calendar, Hash, Percent, User, Edit,
 } from "lucide-react";
+import { useDashboardProducts } from "@/hooks/useDashboardResources";
 
 interface Product {
   id: string;
@@ -19,6 +20,7 @@ interface Product {
   condition?: string | null;
   inStock: boolean;
 }
+const EMPTY_PRODUCTS: Product[] = [];
 
 import { calculateQuotationTotals } from "@/app/utils/quotationCalculations";
 
@@ -158,39 +160,15 @@ export default function EditQuotationModal({
   // Debounce timer for calculations
   const calcTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [isLoadingProducts, setIsLoadingProducts] = useState(false);
-  const [productLoadError, setProductLoadError] = useState<string | null>(null);
+  const productsQuery = useDashboardProducts<Product>();
+  const allProducts = productsQuery.data ?? EMPTY_PRODUCTS;
+  const isLoadingProducts = productsQuery.isLoading;
+  const productLoadError = productsQuery.error?.message ?? null;
   const [showDrawer, setShowDrawer] = useState(false);
   const [search, setSearch] = useState<string>("");
   const [categoryFilter, setCategoryFilter] = useState<string>("All");
   const [page, setPage] = useState<number>(1);
   const pageSize = 20;
-
-  // Products fetching - unchanged
-  useEffect(() => {
-    let alive = true;
-    async function run() {
-      setIsLoadingProducts(true);
-      setProductLoadError(null);
-      try {
-        const res = await fetch("/api/products/create", { cache: "no-store" });
-        if (!res.ok) {
-          const txt = await res.text();
-          throw new Error(`Failed to load products: ${res.status} ${txt}`);
-        }
-        const data = (await res.json()) as Product[];
-        if (alive) setAllProducts(data);
-      } catch (e: unknown) {
-        if (alive)
-          setProductLoadError(e instanceof Error ? e.message : "Failed to load products");
-      } finally {
-        if (alive) setIsLoadingProducts(false);
-      }
-    }
-    run();
-    return () => { alive = false; };
-  }, []);
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -425,10 +403,10 @@ export default function EditQuotationModal({
   }, []);
 
   const inputCls =
-    "w-full h-9 px-3 text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 focus:bg-white placeholder:text-slate-400";
+    "min-h-10 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text outline-none transition placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/15";
 
   const labelCls =
-    "flex items-center gap-1.5 text-[11px] font-medium text-slate-500 mb-1.5";
+    "mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted";
 
   const cellInputCls =
     "w-full text-sm text-slate-700 bg-transparent border-none outline-none px-1.5 py-1 rounded-md focus:bg-indigo-50/60 transition-colors";
@@ -437,43 +415,49 @@ export default function EditQuotationModal({
     <>
       {/* MODAL OVERLAY */}
       <div
-        className="fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm"
-        onClick={onClose}
+        className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/45 p-3 backdrop-blur-sm sm:p-6"
+        role="presentation"
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget) onClose();
+        }}
       >
         <div
-          className="relative w-full max-w-6xl max-h-[92vh] flex flex-col bg-white rounded-2xl shadow-2xl ring-1 ring-slate-900/5 overflow-hidden"
-          onClick={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Edit quotation ${editQuotation.quoteNo}`}
+          className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
         >
 
           {/* HEADER */}
-          <div className="flex items-center justify-between px-7 py-5 border-b border-slate-100 shrink-0">
+          <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-4 sm:px-7">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-50 border border-slate-200">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                   <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                 </svg>
               </div>
               <div>
-                <p className="text-sm font-semibold text-slate-800 tracking-tight">Edit Quotation</p>
-                <p className="text-xs text-slate-400 mt-0.5">{editQuotation.quoteNo || "—"}</p>
+                <p className="text-sm font-semibold tracking-tight text-text">Edit quotation</p>
+                <p className="mt-0.5 text-xs text-muted">{editQuotation.quoteNo || "—"}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:bg-slate-50 hover:text-slate-700 transition"
+              aria-label="Close edit quotation"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition hover:bg-canvas hover:text-text"
             >
               <X size={14} />
             </button>
           </div>
 
           {/* BODY */}
-          <div className="overflow-y-auto flex-1 px-7 py-6">
+          <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
             <form id="eq-form" onSubmit={handleSubmit}>
 
-              <p className="text-[10.5px] font-semibold uppercase tracking-widest text-slate-400 mb-3">
-                Quotation Details
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">
+                Quotation details
               </p>
 
               <div className="grid grid-cols-2 gap-x-5 gap-y-4 mb-6">
@@ -618,13 +602,13 @@ export default function EditQuotationModal({
           </div>
 
           {/* FOOTER */}
-          <div className="flex items-center justify-end gap-2.5 px-7 py-4 border-t border-slate-100 shrink-0 bg-white">
+          <div className="flex shrink-0 items-center justify-end gap-2.5 border-t border-line bg-surface px-5 py-4 sm:px-7">
             <button type="button" onClick={onClose}
-              className="h-9 px-4 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:text-slate-800 transition">
+              className="min-h-10 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-text transition hover:bg-canvas">
               Cancel
             </button>
             <button type="submit" form="eq-form" disabled={isSaving}
-              className="h-9 px-5 flex items-center gap-2 text-sm font-medium text-white bg-slate-800 rounded-lg hover:bg-slate-900 disabled:opacity-50 disabled:cursor-not-allowed transition">
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-50">
               {isSaving ? (
                 <>
                   <svg className="animate-spin h-3.5 w-3.5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">

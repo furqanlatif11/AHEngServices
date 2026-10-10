@@ -14,58 +14,61 @@ export default function ViewModal({ isOpen, challan, loading, onClose }: ViewMod
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/45 p-3 backdrop-blur-sm sm:p-6">
       <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-        <div className="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" onClick={onClose}></div>
-        
-        <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-5xl sm:w-full">
+        <div
+          className="fixed inset-0"
+          aria-hidden="true"
+          onClick={onClose}
+        />
+
+        <div role="dialog" aria-modal="true" aria-label="Delivery challan details" className="relative inline-block w-full max-w-5xl transform overflow-hidden rounded-2xl border border-line bg-surface text-left align-bottom shadow-2xl sm:my-8 sm:align-middle">
           {loading ? (
-            <div className="flex justify-center items-center p-12">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-              <span className="ml-3 text-gray-600">Loading challan details...</span>
+            <div className="flex items-center justify-center gap-3 p-12" role="status">
+              <div className="h-7 w-7 animate-spin rounded-full border-2 border-brand border-t-transparent motion-reduce:animate-none"></div>
+              <span className="text-sm text-muted">Loading challan details...</span>
             </div>
           ) : !challan ? (
-            <div className="flex justify-center items-center p-12">
+            <div className="flex items-center justify-center p-12">
               <div className="text-center">
-                <X className="mx-auto h-12 w-12 text-gray-400" />
-                <h3 className="mt-2 text-sm font-medium text-gray-900">No Data Available</h3>
-                <p className="mt-1 text-sm text-gray-500">Unable to load challan details.</p>
+                <X className="mx-auto h-10 w-10 text-muted" />
+                <h3 className="mt-3 text-sm font-semibold text-text">No data available</h3>
+                <p className="mt-1 text-sm text-muted">Unable to load challan details.</p>
               </div>
             </div>
           ) : (
             <>
               {/* Header */}
-              <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-5">
+              <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-white bg-opacity-20 rounded-lg">
-                      <Eye className="h-6 w-6 text-white" />
+                    <div className="rounded-xl bg-brand-soft p-2.5 text-brand">
+                      <Eye className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold text-white">
-                        Delivery Challan
-                      </h3>
-                      <p className="text-blue-100 text-sm mt-1">
+                      <h3 className="text-lg font-semibold text-text">Delivery challan</h3>
+                      <p className="mt-0.5 text-sm text-muted">
                         {challan.challanNumber}
                       </p>
                     </div>
                   </div>
                   <button 
                     onClick={onClose} 
-                    className="text-white hover:bg-white hover:bg-opacity-20 p-2 rounded-lg transition-all"
+                    aria-label="Close delivery challan details"
+                    className="rounded-lg p-2 text-muted transition hover:bg-canvas hover:text-text"
                   >
-                    <X className="h-6 w-6" />
+                    <X className="h-5 w-5" />
                   </button>
                 </div>
               </div>
 
-              <div className="px-6 py-6">
+              <div className="max-h-[72vh] overflow-y-auto px-5 py-5 sm:px-6">
                 <div className="space-y-6">
                   {/* Basic Info */}
-                  <div className="bg-gradient-to-br from-gray-50 to-gray-100 p-5 rounded-xl border border-gray-200 shadow-sm">
+                  <div className="rounded-xl border border-line bg-surface p-5">
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="p-1.5 bg-blue-100 rounded-lg">
-                        <Calendar className="h-4 w-4 text-blue-600" />
+                      <div className="rounded-lg bg-brand-soft p-1.5 text-brand">
+                        <Calendar className="h-4 w-4" />
                       </div>
                       <h4 className="text-lg font-semibold text-gray-900">Basic Information</h4>
                     </div>
@@ -108,10 +111,10 @@ export default function ViewModal({ isOpen, challan, loading, onClose }: ViewMod
                   </div>
 
                   {/* Client Info */}
-                  <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-5 rounded-xl border border-blue-200 shadow-sm">
+                  <div className="rounded-xl border border-line bg-canvas p-5">
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="p-1.5 bg-blue-500 rounded-lg">
-                        <User className="h-4 w-4 text-white" />
+                      <div className="rounded-lg bg-brand-soft p-1.5 text-brand">
+                        <User className="h-4 w-4" />
                       </div>
                       <h4 className="text-lg font-semibold text-gray-900">Client Information</h4>
                     </div>
@@ -135,10 +138,10 @@ export default function ViewModal({ isOpen, challan, loading, onClose }: ViewMod
                   </div>
 
                   {/* Delivery Info */}
-                  <div className="bg-gradient-to-br from-green-50 to-emerald-100 p-5 rounded-xl border border-green-200 shadow-sm">
+                  <div className="rounded-xl border border-line bg-surface p-5">
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="p-1.5 bg-green-500 rounded-lg">
-                        <Truck className="h-4 w-4 text-white" />
+                      <div className="rounded-lg bg-brand-soft p-1.5 text-brand">
+                        <Truck className="h-4 w-4" />
                       </div>
                       <h4 className="text-lg font-semibold text-gray-900">Delivery Information</h4>
                     </div>
@@ -165,16 +168,16 @@ export default function ViewModal({ isOpen, challan, loading, onClose }: ViewMod
                   </div>
 
                   {/* Items */}
-                  <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-5 rounded-xl border border-purple-200 shadow-sm">
+                  <div className="rounded-xl border border-line bg-canvas p-5">
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="p-1.5 bg-purple-500 rounded-lg">
-                        <Truck className="h-4 w-4 text-white" />
+                      <div className="rounded-lg bg-brand-soft p-1.5 text-brand">
+                        <Truck className="h-4 w-4" />
                       </div>
                       <h4 className="text-lg font-semibold text-gray-900">Items to Deliver</h4>
                     </div>
-                    <div className="overflow-x-auto bg-white rounded-lg">
+                    <div className="overflow-x-auto rounded-lg border border-line bg-surface">
                       <table className="min-w-full divide-y divide-gray-200">
-                        <thead className="bg-gray-50">
+                        <thead className="bg-canvas">
                           <tr>
                             <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">#</th>
                             <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product</th>
@@ -253,7 +256,7 @@ export default function ViewModal({ isOpen, challan, loading, onClose }: ViewMod
               </div>
 
               {/* Footer */}
-              <div className="bg-gray-50 px-6 py-4 border-t border-gray-200">
+              <div className="flex flex-col gap-3 border-t border-line bg-canvas px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <div className="flex justify-between items-center">
                   <p className="text-sm text-gray-600">
                     Created on {new Date(challan.createdAt || challan.challanDate).toLocaleDateString()}
@@ -269,7 +272,7 @@ export default function ViewModal({ isOpen, challan, loading, onClose }: ViewMod
                           alert('Failed to download PDF')
                         }
                       }}
-                      className="px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all font-medium flex items-center gap-2"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand/90"
                     >
                       <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -278,7 +281,7 @@ export default function ViewModal({ isOpen, challan, loading, onClose }: ViewMod
                     </button>
                     <button
                       onClick={onClose}
-                      className="px-5 py-2.5 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-all font-medium"
+                      className="min-h-10 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-text transition hover:bg-canvas"
                     >
                       Close
                     </button>

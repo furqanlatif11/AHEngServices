@@ -3,6 +3,15 @@ import type { Client } from "@/types/clients";
 import Select from "react-select";
 import { useEffect, useMemo, useState } from "react";
 import {
+  DashboardPage,
+  DashboardPageHeader,
+  DashboardPanel,
+} from "../../components/common/DashboardPrimitives";
+import {
+  useDashboardClients,
+  useDashboardProducts,
+} from "@/hooks/useDashboardResources";
+import {
   X,
   Info,
   Search,
@@ -20,20 +29,7 @@ import {
 } from "lucide-react";
 import type { StylesConfig } from "react-select";
 import toast from "react-hot-toast";
-
-type Product = {
-  id: string;
-  name: string;
-  category?: string | null;
-  price: number;
-  description?: string | null;
-  supplier?: string | null;
-  location?: string | null;
-  condition?: string | null;
-  inStock: boolean;
-  createdAt?: string;
-  updatedAt?: string;
-};
+import type { Product } from "@/types/products";
 
 type SelectedItem = {
   itemId: string;
@@ -73,6 +69,8 @@ type ClientOption = {
   label: string;
   client: Client;
 };
+const EMPTY_CLIENTS: Client[] = [];
+const EMPTY_PRODUCTS: Product[] = [];
 
 function getTodayISO(): string {
   const today = new Date();
@@ -88,20 +86,23 @@ function genQuoteNo(prefix = "QTN") {
 }
 
 export default function CreateQuotationPage() {
+  const clientsQuery = useDashboardClients();
+  const productsQuery = useDashboardProducts<Product>();
   const [quoteDate, setQuoteDate] = useState<string>(getTodayISO());
   const [quoteNo, setQuoteNo] = useState<string>(genQuoteNo());
   const [, setQuoteTo] = useState<string>("");
   const [validityDays, setValidityDays] = useState<number>(15);
   const [deliveryDays, setDeliveryDays] = useState<string>("");
   const [discountPercent, setDiscountPercent] = useState<number>(0);
-  const [clients, setClients] = useState<Client[]>([]);
+  const clients = clientsQuery.data ?? EMPTY_CLIENTS;
   const [selectedClient, setSelectedClient] = useState<ClientOption | null>(
     null,
   );
 
-  const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const allProducts = productsQuery.data ?? EMPTY_PRODUCTS;
+  const isLoading = productsQuery.isLoading || clientsQuery.isLoading;
+  const loadError =
+    productsQuery.error?.message ?? clientsQuery.error?.message ?? null;
 
   const [showDrawer, setShowDrawer] = useState<boolean>(false);
   const [search, setSearch] = useState<string>("");
@@ -117,42 +118,6 @@ export default function CreateQuotationPage() {
     type: "success" | "error" | "info";
     text: string;
   } | null>(null);
-
-  // Fetch products
-  useEffect(() => {
-    let alive = true;
-    async function run() {
-      setIsLoading(true);
-      setLoadError(null);
-      try {
-        const res = await fetch("/api/products/create", { cache: "no-store" });
-        if (!res.ok) {
-          const txt = await res.text();
-          throw new Error(`Failed to fetch products: ${res.status} ${txt}`);
-        }
-        const data = (await res.json()) as Product[];
-        if (alive) setAllProducts(data);
-      } catch (e: unknown) {
-        if (alive)
-          setLoadError(
-            e instanceof Error ? e.message : "Failed to fetch products",
-          );
-      } finally {
-        if (alive) setIsLoading(false);
-      }
-    }
-    run();
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/clients")
-      .then((res) => res.json())
-      .then((data: Client[]) => setClients(data))
-      .catch((err) => console.error("Failed to fetch clients", err));
-  }, []);
 
   const clientOptions = useMemo((): ClientOption[] => {
     return clients.map((client) => ({
@@ -357,54 +322,40 @@ export default function CreateQuotationPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <div className="mx-auto max-w-full space-y-8">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-8 text-white shadow-2xl">
-          <div className="relative z-10">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="space-y-2">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-white/20 p-3 backdrop-blur-sm">
-                    <FileText className="h-8 w-8" />
-                  </div>
-                  <div>
-                    <h1 className="text-3xl font-bold text-balance">
-                      Create New Quotation
-                    </h1>
-                    <p className="text-blue-100">
-                      Build professional quotations with ease
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={() => setShowDrawer(true)}
-                  className="flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 transition-all hover:bg-blue-50 hover:scale-105 shadow-lg"
-                >
-                  <Package className="h-5 w-5" />
-                  Select Products
-                </button>
-                <button
-                  onClick={() => {
-                    setQuoteNo(genQuoteNo());
-                    setBanner({
-                      type: "info",
-                      text: "Generated a new quote number.",
-                    });
-                    setTimeout(() => setBanner(null), 1400);
-                  }}
-                  className="flex items-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-medium text-white transition-all hover:bg-white/10 backdrop-blur-sm"
-                >
-                  <RotateCcw className="h-5 w-5" />
-                  New Quote No
-                </button>
-              </div>
+    <DashboardPage>
+      <div className="space-y-6">
+        <DashboardPageHeader
+          title="Create quotation"
+          description="Build a customer-ready quotation with products, terms, and pricing."
+          eyebrow="Sales"
+          actions={
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setShowDrawer(true)}
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand/90"
+              >
+                <Package className="h-4 w-4" />
+                Add products
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuoteNo(genQuoteNo());
+                  setBanner({
+                    type: "info",
+                    text: "Generated a new quote number.",
+                  });
+                  setTimeout(() => setBanner(null), 1400);
+                }}
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-text transition hover:bg-canvas"
+              >
+                <RotateCcw className="h-4 w-4" />
+                Generate number
+              </button>
             </div>
-          </div>
-          <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-white/10 backdrop-blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-indigo-400/20 backdrop-blur-3xl" />
-        </div>
+          }
+        />
 
         {banner && (
           <div
@@ -421,16 +372,7 @@ export default function CreateQuotationPage() {
           </div>
         )}
 
-        <div className="rounded-2xl bg-white p-8 shadow-lg border border-slate-200">
-          <div className="mb-8 flex items-center gap-3">
-            <div className="rounded-lg bg-blue-100 p-2">
-              <User className="h-5 w-5 text-blue-600" />
-            </div>
-            <h2 className="text-xl font-semibold text-slate-800">
-              Quotation Details
-            </h2>
-          </div>
-
+        <DashboardPanel title="Quotation details" description="Customer, reference number, and commercial terms." contentClassName="p-5 sm:p-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-2">
               <label className="flex items-center gap-2 text-sm font-medium text-slate-600">
@@ -541,46 +483,58 @@ export default function CreateQuotationPage() {
               />
             </div>
           </div>
-        </div>
+        </DashboardPanel>
 
-        <div className="rounded-2xl bg-white shadow-lg border border-slate-200 overflow-hidden">
-          <div className="flex items-center justify-between bg-gradient-to-r from-blue-600 to-blue-700 px-8 py-6 text-white">
+        <DashboardPanel
+          title="Quotation line items"
+          description={`${items.length} ${items.length === 1 ? "item" : "items"} selected`}
+          actions={
+            items.length > 0 ? (
+              <div className="text-right">
+                <p className="text-xs text-muted">Grand total</p>
+                <p className="font-semibold tabular-nums text-text">{pk(grandTotal)}</p>
+              </div>
+            ) : undefined
+          }
+          contentClassName="p-0"
+        >
+          <div className="flex items-center justify-between border-b border-line bg-canvas px-5 py-4 sm:px-6">
             <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-white/20 p-2 backdrop-blur-sm">
-                <Package className="h-5 w-5" />
+              <div className="rounded-lg bg-brand-soft p-2 text-brand">
+                <Package className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold">Selected Products</h2>
-                <p className="text-sm text-blue-100">
-                  {items.length} items selected
-                </p>
+                <h2 className="text-sm font-semibold text-text">Selected products</h2>
+                <p className="text-xs text-muted">Confirm quantity, units, and pricing</p>
               </div>
             </div>
-            {items.length > 0 && (
-              <div className="text-right">
-                <p className="text-sm text-blue-100">Grand Total</p>
-                <p className="text-xl font-bold">{pk(grandTotal)}</p>
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={() => setShowDrawer(true)}
+              className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-text transition hover:bg-brand-soft hover:text-brand"
+            >
+              <Plus className="h-4 w-4" />
+              Add products
+            </button>
           </div>
 
           {items.length === 0 ? (
             <div className="px-8 py-16 text-center">
               <div className="flex flex-col items-center gap-4 text-slate-500">
-                <div className="rounded-full bg-slate-100 p-6">
-                  <Package className="h-12 w-12 opacity-60" />
+                <div className="rounded-xl border border-line bg-canvas p-4 text-muted">
+                  <Package className="h-8 w-8" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xl font-semibold text-slate-700">
+                  <p className="text-base font-semibold text-text">
                     No products selected
                   </p>
-                  <p className="text-sm mt-1">
+                  <p className="mt-1 text-sm text-muted">
                     Add products to start building your quotation
                   </p>
                 </div>
                 <button
                   onClick={() => setShowDrawer(true)}
-                  className="mt-2 flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-medium text-white transition-all hover:bg-blue-700"
+                  className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand/90"
                 >
                   <Plus className="h-4 w-4" />
                   Select Products
@@ -1045,7 +999,7 @@ export default function CreateQuotationPage() {
               </div>
             </>
           )}
-        </div>
+        </DashboardPanel>
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
           <button
@@ -1374,7 +1328,7 @@ export default function CreateQuotationPage() {
           </div>
         </div>
       )}
-    </div>
+    </DashboardPage>
   );
 }
 

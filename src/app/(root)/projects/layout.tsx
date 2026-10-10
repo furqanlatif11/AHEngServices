@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: "Industrial Automation Projects Portfolio",
-        type: "image/webp",
+        type: "image/jpeg",
       },
     ],
   },

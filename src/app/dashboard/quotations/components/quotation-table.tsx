@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Quotation } from "@/types/quotation";
 import { downloadQuotationPDF } from "@/app/utils/pdfUtils";
+import { FileText } from "lucide-react";
+import { DashboardState } from "../../components/common/DashboardPrimitives";
 
 interface QuotationTableProps {
   quotations: Quotation[];
@@ -24,14 +26,15 @@ export default function QuotationTable({
   enablePagination = false,
 }: QuotationTableProps) {
   const [currentPage, setCurrentPage] = useState(1);
+  useEffect(() => setCurrentPage(1), [quotations]);
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-gray-100">
+              <tr className="border-b border-line bg-canvas">
                 <th className="text-left py-4 px-6 font-medium text-sm text-gray-700 bg-gray-50">
                   Quote No
                 </th>
@@ -72,64 +75,12 @@ export default function QuotationTable({
 
   if (quotations.length === 0) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-gray-100">
-                <th className="text-left py-4 px-6 font-medium text-sm text-gray-700 bg-gray-50">
-                  Quote No
-                </th>
-                <th className="text-left py-4 px-6 font-medium text-sm text-gray-700 bg-gray-50">
-                  Date
-                </th>
-                <th className="text-left py-4 px-6 font-medium text-sm text-gray-700 bg-gray-50">
-                  Client
-                </th>
-                <th className="text-left py-4 px-6 font-medium text-sm text-gray-700 bg-gray-50">
-                  Total
-                </th>
-                <th className="text-left py-4 px-6 font-medium text-sm text-gray-700 bg-gray-50">
-                  Status
-                </th>
-                <th className="text-center py-4 px-6 font-medium text-sm text-gray-700 bg-gray-50">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td colSpan={6} className="py-12 text-center">
-                  <div className="flex flex-col items-center space-y-3">
-                    <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
-                      <svg
-                        className="w-8 h-8 text-gray-400"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={1.5}
-                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                        />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-gray-900 font-medium">
-                        No quotations found
-                      </p>
-                      <p className="text-gray-500 text-sm">
-                        Create your first quotation to get started
-                      </p>
-                    </div>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div className="border-t border-line">
+        <DashboardState
+          icon={FileText}
+          title="No quotations found"
+          description="Try another search or create a quotation to get started."
+        />
       </div>
     );
   }
@@ -168,44 +119,44 @@ export default function QuotationTable({
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
             <tr className="border-b border-gray-100">
-              <th className="text-center py-4 px-6 font-medium text-lg  text-white bg-primaryBlue">
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Quote No
               </th>
-              <th className="text-center py-4 px-6 font-medium text-lg  text-white bg-primaryBlue">
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Date
               </th>
-              <th className="text-center py-4 px-6 font-medium text-lg  text-white bg-primaryBlue">
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Client
               </th>
-              <th className="text-center py-4 px-6 font-medium text-lg  text-white bg-primaryBlue">
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Total
               </th>
-              <th className="text-center py-4 px-6 font-medium text-lg  text-white bg-primaryBlue">
+              <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Status
               </th>
-              <th className="text-center py-4 px-6 font-medium text-lg  text-white bg-primaryBlue">
+              <th className="px-5 py-3 text-center text-xs font-semibold uppercase tracking-wide text-muted">
                 Actions
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-line">
             {displayed.map((q, index) => (
               <tr
                 key={q.id}
-                className={`hover:bg-secondaryBlue transition-colors duration-150 ${
-                  index % 2 === 0 ? "bg-white" : "bg-gray-50/30"
+                className={`transition-colors hover:bg-canvas ${
+                  index % 2 === 0 ? "bg-surface" : "bg-canvas/40"
                 }`}
               >
-                <td className="py-4 px-6">
-                  <span className="font-medium text-gray-900">{q.quoteNo}</span>
+                <td className="px-5 py-4">
+                  <span className="font-medium text-text">{q.quoteNo}</span>
                 </td>
-                <td className="py-4 px-6">
-                  <span className="text-gray-600">
+                <td className="px-5 py-4">
+                  <span className="text-sm text-muted">
                     {new Date(q.quoteDate).toLocaleDateString("en-US", {
                       year: "numeric",
                       month: "short",
@@ -213,19 +164,19 @@ export default function QuotationTable({
                     })}
                   </span>
                 </td>
-                <td className="py-4 px-6 text-center">
+                <td className="px-5 py-4">
                   <div className="max-w-[10rem]">
-                    <p className="text-gray-900 truncate" title={q.quoteTo}>
+                    <p className="truncate text-sm text-text" title={q.quoteTo}>
                       {q.quoteTo}
                     </p>
                   </div>
                 </td>
-                <td className="py-4 px-6">
-                  <span className="font-semibold text-gray-900">
+                <td className="px-5 py-4">
+                  <span className="font-semibold text-text">
                     PKR {q.grandTotal?.toLocaleString()}
                   </span>
                 </td>
-                <td className="py-4 px-6">
+                <td className="px-5 py-4">
                   <span
                     className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium border ${getStatusColor(
                       q.status
@@ -243,12 +194,14 @@ export default function QuotationTable({
                     {q.status.charAt(0).toUpperCase() + q.status.slice(1)}
                   </span>
                 </td>
-                <td className="py-4 px-6">
+                <td className="px-5 py-4">
                   <div className="flex items-center justify-center space-x-2">
                     <button
+                      type="button"
                       onClick={() => onView(q)}
-                      className="inline-flex items-center px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 hover:border-blue-300 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
+                      className="inline-flex min-h-9 items-center rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-text transition hover:bg-brand-soft hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                       title="View quotation"
+                      aria-label={`View quotation ${q.quoteNo}`}
                     >
                       <svg
                         className="w-3 h-3 mr-1"
@@ -272,9 +225,11 @@ export default function QuotationTable({
                       View
                     </button>
                     <button
+                      type="button"
                       onClick={() => onEdit(q)}
-                      className="inline-flex items-center px-3 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 hover:border-emerald-300 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1"
+                      className="inline-flex min-h-9 items-center rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-text transition hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                       title="Edit quotation"
+                      aria-label={`Edit quotation ${q.quoteNo}`}
                     >
                       <svg
                         className="w-3 h-3 mr-1"
@@ -292,9 +247,11 @@ export default function QuotationTable({
                       Edit
                     </button>
                     <button
+                      type="button"
                       onClick={() => downloadQuotationPDF(q)}
-                      className="inline-flex items-center px-3 py-1.5 text-xs font-medium text-purple-700 bg-purple-50 border border-purple-200 rounded-lg hover:bg-purple-100 hover:border-purple-300 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-1"
+                      className="inline-flex min-h-9 items-center rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-text transition hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                       title="Download PDF"
+                      aria-label={`Download quotation ${q.quoteNo} PDF`}
                     >
                       <svg
                         className="w-3 h-3 mr-1"
@@ -312,9 +269,11 @@ export default function QuotationTable({
                       PDF
                     </button>
                     <button
+                      type="button"
                       onClick={() => onDelete(q)}
-                      className="inline-flex items-center px-3 py-1.5 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 hover:border-red-300 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1"
+                      className="inline-flex min-h-9 items-center rounded-lg border border-rose-200 bg-surface px-2.5 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                       title="Delete quotation"
+                      aria-label={`Delete quotation ${q.quoteNo}`}
                     >
                       <svg
                         className="w-3 h-3 mr-1"
@@ -341,7 +300,7 @@ export default function QuotationTable({
 
       {/* Footer */}
       {!enablePagination && limit && (
-        <div className="px-6 py-4 bg-gray-50 border-t border-gray-100">
+        <div className="border-t border-line bg-canvas px-5 py-4">
           <div className="flex justify-end">
             <span className="inline-flex items-center px-3 py-1 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 border border-blue-200">
               <svg
@@ -365,7 +324,7 @@ export default function QuotationTable({
       )}
 
       {enablePagination && (
-        <div className="px-6 py-4 bg-gray-50 border-t border-gray-100">
+        <div className="border-t border-line bg-canvas px-5 py-4">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600">

@@ -48,7 +48,15 @@ const PRODUCT_CATEGORY_ROUTES = [
   },
   {
     slug: "/products/rtds-&-thermocouples",
-    keywords: ["rtd", "thermocouple", "temperature sensor"],
+    keywords: ["temperature sensor"],
+  },
+  {
+    slug: "/products/rtds",
+    keywords: ["rtd"],
+  },
+  {
+    slug: "/products/thermocouples",
+    keywords: ["thermocouple"],
   },
   {
     slug: "/products/flow-meters",
@@ -56,7 +64,11 @@ const PRODUCT_CATEGORY_ROUTES = [
   },
   {
     slug: "/products/indicators-&-controllers",
-    keywords: ["indicator", "controller", "pid", "display"],
+    keywords: ["controller", "pid", "display"],
+  },
+  {
+    slug: "/products/indicators",
+    keywords: ["indicator"],
   },
 ] as const;
 

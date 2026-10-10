@@ -25,7 +25,8 @@ export function buildSeoMetadata({
   ogType = "website",
   twitterHandle,
 }: SeoOptions): Metadata {
-  const canonicalUrl = `${BASE_URL}${path}`;
+  const canonicalUrl = new URL(path, BASE_URL).toString();
+  const imageUrl = new URL(ogImage, BASE_URL).toString();
 
   const metadata: Metadata = {
     title,
@@ -48,11 +49,11 @@ export function buildSeoMetadata({
       locale: "en_PK",
       images: [
         {
-          url: `${BASE_URL}${ogImage}`,
+          url: imageUrl,
           width: 1200,
           height: 630,
           alt: title,
-          type: "image/webp",
+          type: imageUrl.endsWith(".png") ? "image/png" : "image/jpeg",
         },
       ],
     },
@@ -60,7 +61,7 @@ export function buildSeoMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`${BASE_URL}${ogImage}`],
+      images: [imageUrl],
       ...(twitterHandle && { creator: twitterHandle }),
     },
     icons: {

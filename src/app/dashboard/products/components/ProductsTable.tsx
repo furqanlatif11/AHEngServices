@@ -11,7 +11,6 @@ import {
   AlertCircle,
   CheckCircle,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Product } from "@/types/products";
 
 interface ProductsTableProps {
@@ -36,10 +35,9 @@ export default function ProductsTable({
   const totalPages = Math.ceil(products.length / pageSize);
 
   return (
-    <div className="divide-y divide-gray-200">
-      {/* TABLE */}
+    <div>
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse" style={{ tableLayout: "fixed" }}>
+        <table className="w-full min-w-[760px] border-collapse" style={{ tableLayout: "fixed" }}>
           <colgroup>
             <col style={{ width: "80px" }} />
             <col style={{ width: "auto" }} />
@@ -48,61 +46,56 @@ export default function ProductsTable({
             <col style={{ width: "140px" }} />
             <col style={{ width: "130px" }} />
           </colgroup>
-          <thead className="bg-gray-50 border-b border-gray-200">
+          <thead className="border-b border-line bg-canvas">
             <tr>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wide">
+              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Serial #
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wide">
+              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Product Details
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wide">
+              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Category
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wide">
+              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wide text-muted">
                 Price
               </th>
               {/* <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wide">
                 Location
               </th> */}
-              <th className="px-6 py-4 text-center text-xs font-semibold text-gray-600 uppercase tracking-wide">
+              <th className="px-5 py-4 text-center text-xs font-semibold uppercase tracking-wide text-muted">
                 Status
               </th>
-              <th className="px-6 py-4 text-center text-xs font-semibold text-gray-600 uppercase tracking-wide">
+              <th className="px-5 py-4 text-center text-xs font-semibold uppercase tracking-wide text-muted">
                 Actions
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200">
-            <AnimatePresence>
+          <tbody className="divide-y divide-line">
               {currentProducts.map((product, idx) => (
-                <motion.tr
+                <tr
                   key={product.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ delay: idx * 0.03 }}
-                  className="hover:bg-blue-50/50 transition-colors duration-150"
+                  className="transition-colors hover:bg-brand-soft/40"
                 >
                   {/* Serial Number */}
-                  <td className="px-6 py-4 overflow-hidden">
-                    <span className="text-sm font-semibold text-gray-900">
+                  <td className="overflow-hidden px-5 py-4">
+                    <span className="text-sm font-semibold text-text">
                       {`#${(startIndex + idx + 1).toString().padStart(4, "0")}`}
                     </span>
                   </td>
 
                   {/* Product Details */}
-                  <td className="px-6 py-4 overflow-hidden">
+                  <td className="overflow-hidden px-5 py-4">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
-                        <Package className="h-5 w-5 text-white" />
+                      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-brand-soft">
+                        <Package className="h-5 w-5 text-brand" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-gray-900 truncate">
+                        <p className="truncate text-sm font-medium text-text">
                           {product.name}
                         </p>
                         {product.description && (
-                          <p className="text-xs text-gray-500 truncate">
+                          <p className="truncate text-xs text-muted">
                             {product.description}
                           </p>
                         )}
@@ -111,15 +104,15 @@ export default function ProductsTable({
                   </td>
 
                   {/* Category */}
-                  <td className="px-6 py-4 overflow-hidden">
-                    <span className="text-xs bg-gray-100 px-2.5 py-1 rounded-full text-gray-700 inline-block truncate">
+                  <td className="overflow-hidden px-5 py-4">
+                    <span className="inline-block truncate rounded-full bg-canvas px-2.5 py-1 text-xs text-muted">
                       {product.category || "—"}
                     </span>
                   </td>
 
                   {/* Price */}
-                  <td className="px-6 py-4 overflow-hidden">
-                    <span className="text-sm font-semibold text-gray-900">
+                  <td className="overflow-hidden px-5 py-4">
+                    <span className="text-sm font-semibold text-text">
                       PKR {product.price.toLocaleString()}
                     </span>
                   </td>
@@ -132,18 +125,18 @@ export default function ProductsTable({
                   </td> */}
 
                   {/* Status */}
-                  <td className="px-6 py-4 overflow-hidden text-center">
+                  <td className="overflow-hidden px-5 py-4 text-center">
                     {product.inStock ? (
                       <div className="flex items-center justify-center gap-2">
-                        <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
-                        <span className="text-xs font-medium text-green-700 bg-green-50 px-2.5 py-1 rounded-full truncate">
+                        <CheckCircle className="h-4 w-4 flex-shrink-0 text-success" />
+                        <span className="truncate rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">
                           In Stock
                         </span>
                       </div>
                     ) : (
                       <div className="flex items-center justify-center gap-2">
-                        <AlertCircle className="h-4 w-4 text-red-600 flex-shrink-0" />
-                        <span className="text-xs font-medium text-red-700 bg-red-50 px-2.5 py-1 rounded-full truncate">
+                        <AlertCircle className="h-4 w-4 flex-shrink-0 text-rose-600" />
+                        <span className="truncate rounded-full bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700">
                           Out of Stock
                         </span>
                       </div>
@@ -151,54 +144,53 @@ export default function ProductsTable({
                   </td>
 
                   {/* Actions */}
-                  <td className="px-6 py-4 overflow-hidden text-center">
+                  <td className="overflow-hidden px-5 py-4 text-center">
                     <div className="flex items-center justify-center gap-2">
                       <button
                         onClick={() => onView(product)}
-                        className="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors flex-shrink-0"
+                        className="flex-shrink-0 rounded-md p-1.5 text-muted transition-colors hover:bg-brand-soft hover:text-brand"
                         title="View"
                       >
                         <Eye className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => onEdit(product)}
-                        className="p-1.5 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-md transition-colors flex-shrink-0"
+                        className="flex-shrink-0 rounded-md p-1.5 text-muted transition-colors hover:bg-brand-soft hover:text-brand"
                         title="Edit"
                       >
                         <Edit className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => onDelete(product)}
-                        className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors flex-shrink-0"
+                        className="flex-shrink-0 rounded-md p-1.5 text-muted transition-colors hover:bg-rose-50 hover:text-rose-600"
                         title="Delete"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                   </td>
-                </motion.tr>
+                </tr>
               ))}
-            </AnimatePresence>
           </tbody>
         </table>
       </div>
 
       {/* PAGINATION */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between px-6 py-4 bg-gray-50">
-          <div className="text-sm text-gray-600">
-            Showing <span className="font-semibold text-gray-900">{startIndex + 1}</span> to{" "}
-            <span className="font-semibold text-gray-900">
+        <div className="flex flex-col gap-3 border-t border-line bg-canvas px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-sm text-muted">
+            Showing <span className="font-semibold text-text">{startIndex + 1}</span> to{" "}
+            <span className="font-semibold text-text">
               {Math.min(startIndex + pageSize, products.length)}
             </span>{" "}
-            of <span className="font-semibold text-gray-900">{products.length}</span> products
+            of <span className="font-semibold text-text">{products.length}</span> products
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
               disabled={currentPage === 1}
-              className="px-3 py-1.5 rounded-lg border border-gray-300 text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-text transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -215,13 +207,13 @@ export default function ProductsTable({
 
                   return (
                     <div key={page} className="flex items-center gap-1">
-                      {showEllipsis && <span className="text-gray-500">...</span>}
+                      {showEllipsis && <span className="text-muted">...</span>}
                       <button
                         onClick={() => setCurrentPage(page)}
                         className={`px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                           currentPage === page
-                            ? "bg-blue-600 text-white"
-                            : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                            ? "bg-brand text-white"
+                            : "border border-line bg-surface text-text hover:bg-canvas"
                         }`}
                       >
                         {page}
@@ -234,7 +226,7 @@ export default function ProductsTable({
             <button
               onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
               disabled={currentPage === totalPages}
-              className="px-3 py-1.5 rounded-lg border border-gray-300 text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-text transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -244,5 +236,4 @@ export default function ProductsTable({
     </div>
   );
 }
-
 

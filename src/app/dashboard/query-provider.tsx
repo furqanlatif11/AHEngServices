@@ -2,8 +2,36 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { DASHBOARD_QUERY_KEYS } from "@/hooks/useDashboardResources";
 
 const STALE_MS = 5 * 60 * 1000;
+
+const ANALYTICS_KEY = ["analytics"] as const;
+
+function getInvalidationKeys(pathname: string): readonly (readonly string[])[] | null {
+  if (pathname.startsWith("/api/create-quotation")) {
+    return [DASHBOARD_QUERY_KEYS.quotations, ANALYTICS_KEY];
+  }
+  if (pathname.startsWith("/api/products")) {
+    return [
+      DASHBOARD_QUERY_KEYS.products,
+      ["analytics", "stock-by-category"],
+    ];
+  }
+  if (pathname.startsWith("/api/clients")) {
+    return [DASHBOARD_QUERY_KEYS.clients, ["analytics", "top-clients"]];
+  }
+  if (pathname.startsWith("/api/purchase-orders")) {
+    return [
+      DASHBOARD_QUERY_KEYS.purchaseOrders,
+      ["analytics", "attention"],
+    ];
+  }
+  if (pathname.startsWith("/api/delivery-challan")) {
+    return [DASHBOARD_QUERY_KEYS.deliveryChallans];
+  }
+  return null;
+}
 
 export function DashboardQueryProvider({ children }: { children: ReactNode }) {
   const [client] = useState(
@@ -19,8 +47,6 @@ export function DashboardQueryProvider({ children }: { children: ReactNode }) {
       }),
   );
 
-  // Any successful write (POST/PUT/PATCH/DELETE) to our API marks cached data
-  // stale, so existing mutation handlers keep working without changes.
   useEffect(() => {
     const originalFetch = window.fetch;
     window.fetch = async (input, init) => {
@@ -28,20 +54,32 @@ export function DashboardQueryProvider({ children }: { children: ReactNode }) {
       const method = (
         init?.method ?? (input instanceof Request ? input.method : "GET")
       ).toUpperCase();
-      const url =
+      const requestUrl =
         typeof input === "string"
           ? input
           : input instanceof URL
-            ? input.pathname
+            ? input.href
             : input.url;
       if (
         res.ok &&
         method !== "GET" &&
         method !== "HEAD" &&
-        url.includes("/api/") &&
-        !url.includes("/api/auth")
+        requestUrl.includes("/api/") &&
+        !requestUrl.includes("/api/auth")
       ) {
-        client.invalidateQueries();
+        const pathname = new URL(requestUrl, window.location.origin).pathname;
+        const keys = getInvalidationKeys(pathname);
+        if (keys) {
+          void Promise.all(
+            keys.map((queryKey) => client.invalidateQueries({ queryKey })),
+          ).catch((error) => {
+            console.error(`Failed to refresh cached data after ${pathname}:`, error);
+          });
+        } else {
+          void client.invalidateQueries().catch((error) => {
+            console.error("Failed to refresh cached dashboard data:", error);
+          });
+        }
       }
       return res;
     };

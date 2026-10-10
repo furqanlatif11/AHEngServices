@@ -25,31 +25,34 @@ export function ProductsCardGrid({ products, onView, onEdit, onDelete }: Product
         {products.map((p) => (
           <div
             key={p.id}
-            className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group"
+            className="rounded-xl border border-line bg-surface transition-shadow hover:shadow-md"
           >
             <div className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">{p.name.charAt(0).toUpperCase()}</span>
+                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-brand-soft">
+                  <span className="text-lg font-semibold text-brand">{p.name.charAt(0).toUpperCase()}</span>
                 </div>
                 <div className="flex gap-1">
                   <button
                     title="View Details"
-                    className="p-2 text-blue-600 hover:bg-blue-100 rounded-lg transition-all opacity-0 group-hover:opacity-100"
+                    aria-label={`View ${p.name}`}
+                    className="rounded-lg p-2 text-muted transition-colors hover:bg-brand-soft hover:text-brand"
                     onClick={() => onView(p)}
                   >
                     <Eye className="h-4 w-4" />
                   </button>
                   <button
                     title="Edit Product"
-                    className="p-2 text-indigo-600 hover:bg-indigo-100 rounded-lg transition-all opacity-0 group-hover:opacity-100"
+                    aria-label={`Edit ${p.name}`}
+                    className="rounded-lg p-2 text-muted transition-colors hover:bg-brand-soft hover:text-brand"
                     onClick={() => onEdit(p)}
                   >
                     <Edit className="h-4 w-4" />
                   </button>
                   <button
                     title="Delete Product"
-                    className="p-2 text-red-600 hover:bg-red-100 rounded-lg transition-all opacity-0 group-hover:opacity-100"
+                    aria-label={`Delete ${p.name}`}
+                    className="rounded-lg p-2 text-muted transition-colors hover:bg-rose-50 hover:text-rose-600"
                     onClick={() => onDelete(p)}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -57,29 +60,29 @@ export function ProductsCardGrid({ products, onView, onEdit, onDelete }: Product
                 </div>
               </div>
 
-              <h3 className="font-semibold text-gray-900 mb-2 truncate" title={p.name}>
+              <h3 className="mb-2 truncate font-semibold text-text" title={p.name}>
                 {p.name}
               </h3>
 
               <div className="space-y-2 mb-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Category:</span>
-                  <span className="text-sm font-medium text-gray-700">{p.category || "Uncategorized"}</span>
+                  <span className="text-sm text-muted">Category:</span>
+                  <span className="text-right text-sm font-medium text-text">{p.category || "Uncategorized"}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Location:</span>
-                  <span className="text-sm font-medium text-gray-700">{p.location || "Not specified"}</span>
+                  <span className="text-sm text-muted">Location:</span>
+                  <span className="text-right text-sm font-medium text-text">{p.location || "Not specified"}</span>
                 </div>
               </div>
 
               <div className="flex justify-between items-center">
-                <span className="text-xl font-bold text-gray-900">PKR {p.price.toLocaleString()}</span>
+                <span className="text-lg font-semibold text-text">PKR {p.price.toLocaleString()}</span>
                 {p.inStock ? (
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                  <span className="inline-flex items-center rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">
                     In Stock
                   </span>
                 ) : (
-                  <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                  <span className="inline-flex items-center rounded-full bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700">
                     Out of Stock
                   </span>
                 )}

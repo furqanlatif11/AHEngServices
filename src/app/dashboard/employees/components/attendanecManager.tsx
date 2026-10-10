@@ -314,21 +314,21 @@ export default function AttendanceManager({ employees }: { employees: Employee[]
 
   // ── Render ────────────────────────────────────────────────────────────
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
 
       {/* ── Header ──────────────────────────────────────────────────── */}
-      <div className="bg-gray-950 px-6 py-5">
+      <div className="flex flex-col gap-4 border-b border-line bg-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-white text-lg font-semibold tracking-tight">Attendance</h2>
-            <p className="text-gray-400 text-sm mt-0.5">
+            <h2 className="text-lg font-semibold tracking-tight text-text">Attendance</h2>
+            <p className="mt-0.5 text-sm text-muted">
               {employees.length} employees
               {view === "mark" && ` · ${fmt(selectedDate)}`}
             </p>
           </div>
 
           {/* View switcher */}
-          <div className="flex gap-1 bg-gray-800/80 rounded-xl p-1">
+          <div className="flex w-fit gap-1 rounded-lg border border-line bg-canvas p-1">
             {([
               { key: "mark",    label: "Mark",    icon: CheckSquare   },
               { key: "records", label: "Records", icon: ClipboardList },
@@ -337,10 +337,10 @@ export default function AttendanceManager({ employees }: { employees: Employee[]
               <button
                 key={key}
                 onClick={() => setView(key)}
-                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                   view === key
-                    ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-400 hover:text-white"
+                    ? "bg-surface text-text shadow-sm"
+                    : "text-muted hover:text-text"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />

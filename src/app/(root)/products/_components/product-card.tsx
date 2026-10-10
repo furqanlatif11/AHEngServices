@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Product } from "@/app/(root)/_components/products";
+import Image from "next/image";
+import React from "react";
+import type { Product } from "@/app/(root)/_components/products";
+import { ArrowUpRight, MessageCircle, ShieldCheck } from "lucide-react";
 
 type DeliveryStatus = "In Stock" | "Urgent Delivery" | "Limited Stock";
 
@@ -14,180 +16,114 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({
   product,
-  index,
   badgeColors,
   onRequestQuote,
 }) => {
-  const [tooltipPosition, setTooltipPosition] = useState<"left" | "right">(
-    "right",
-  );
-
-    const handleWhatsApp = () => {
-    const phoneNumber = "+923218468477"; // 🔁 Replace with your number (without +)
-
-    const message = `
-Hello,
-
-I am interested in the following product:
-
-Product Name: ${product.name}
-Brand: ${product.brand ?? "N/A"}
-Description: ${product.description}
-
-
-Please share pricing, availability, and delivery timeline.
-
-Thank you.
-    `;
-
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-      message
-    )}`;
-
-    window.open(url, "_blank");
+  const handleWhatsApp = () => {
+    const message = `Hello, I am interested in ${product.name} (${product.serial}). Please share pricing, availability, and delivery information.`;
+    window.open(
+      `https://wa.me/923218468477?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   };
 
-  useEffect(() => {
-    const calculateTooltipPosition = () => {
-      const element = document.getElementById(`product-card-${index}`);
-      if (element) {
-        const rect = element.getBoundingClientRect();
-        const isOverflowingRight = rect.right + 340 > window.innerWidth;
-        setTooltipPosition(isOverflowingRight ? "left" : "right");
-      }
-    };
-
-    calculateTooltipPosition();
-    window.addEventListener("resize", calculateTooltipPosition);
-
-    return () => window.removeEventListener("resize", calculateTooltipPosition);
-  }, [index]);
+  const highlights = (product.description ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .slice(0, 2);
 
   return (
-    <div id={`product-card-${index}`} className="relative group">
-      {/* CARD */}
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-        {/* IMAGE SECTION */}
-        <div className="relative h-64 bg-gray-50 p-3 ">
-          <img
-            src={product.imageUrl}
-            alt={product.name}
-            className="object-cover w-full h-full transition-transform rounded-md duration-700 group-hover:scale-105"
-          />
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg">
+      <div className="relative aspect-[4/3] overflow-hidden bg-slate-50 p-5">
+        <Image
+          src={product.imageUrl || product.img || "/assets/images/Transmitters.png"}
+          alt={product.name}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+        <span className="absolute bottom-3 left-3 rounded-md border border-slate-200 bg-white/95 px-2.5 py-1 font-mono text-xs font-semibold text-slate-700 shadow-sm">
+          {product.serial}
+        </span>
+      </div>
 
-          {/* BADGES */}
-          {product.deliveryStatus && (
-            <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-              {product.deliveryStatus.map((status, i) => (
-                <span
-                  key={i}
-                  className={`px-3 py-1 rounded-md text-xs font-semibold shadow-sm ${badgeColors[status as DeliveryStatus]}`}
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-3 flex min-h-7 flex-wrap gap-2">
+          {product.deliveryStatus?.map((status) => (
+            <span
+              key={status}
+              className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                badgeColors[status as DeliveryStatus] ??
+                "bg-slate-100 text-slate-700"
+              }`}
+            >
+              {status}
+            </span>
+          ))}
+        </div>
+
+        <h2 className="text-lg font-semibold leading-snug text-slate-900">
+          {product.name.trim()}
+        </h2>
+        {product.brand && (
+          <p className="mt-1 text-sm text-slate-500">{product.brand}</p>
+        )}
+
+        {highlights.length > 0 && (
+          <ul className="mt-4 flex-1 space-y-2 border-t border-slate-100 pt-4">
+            {highlights.map((line) => {
+              const [label, ...valueParts] = line.split(":");
+              const value = valueParts.join(":").trim();
+              return (
+                <li
+                  key={line}
+                  className="flex gap-2 text-sm leading-5 text-slate-600"
                 >
-                  {status}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
+                  <ShieldCheck
+                    size={16}
+                    className="mt-0.5 shrink-0 text-sky-700"
+                    aria-hidden="true"
+                  />
+                  <span className="line-clamp-2">
+                    {value ? (
+                      <>
+                        <span className="font-medium text-slate-700">
+                          {label}:
+                        </span>{" "}
+                        {value}
+                      </>
+                    ) : (
+                      line
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
 
-        {/* CONTENT */}
-        <div className="p-4">
-          <h2 className="text-lg font-bold text-gray-900 mb-1">
-            {product.name}
-          </h2>
-
-          <p className="text-sm text-gray-600 line-clamp-2 mb-4">
-            {product.description}
-          </p>
-
-          {/* SPEC INFO */}
-          <div className="flex items-center justify-between text-sm text-gray-500 border-t pt-3">
-            {product.brand && (
-              <span className=" flex">
-                <p className="text-gray-800">Brand:</p> {product.brand}
-              </span>
-            )}
-            {product.industry && (
-              <span className="border-l pl-3 flex">
-                <p className="text-gray-800">Industry:</p> {product.industry}
-              </span>
-            )}
-          </div>
-
-          {/* CTA BUTTON */}
-          <div className="flex gap-2">
-            <button
-              onClick={() => onRequestQuote(product)}
-              className="w-full mt-4 py-2 bg-primaryBlue text-white text-sm font-semibold rounded-full hover:bg-blue-600 transition-all"
-            >
-              Request a Quote
-            </button>
-            <button
-              onClick={handleWhatsApp}
-              className="w-full mt-4 py-2 bg-white text-green-600 text-sm font-semibold rounded-full hover:bg-green-50 border border-green-600 transition-all"
-            >
-              Chat via WhatsApp
-            </button>
-          </div>
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => onRequestQuote(product)}
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-[#0b4b78] px-3 text-sm font-semibold text-white transition hover:bg-[#083b60] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+          >
+            Request quote
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={handleWhatsApp}
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+          >
+            <MessageCircle size={15} aria-hidden="true" />
+            WhatsApp
+          </button>
         </div>
       </div>
-
-      {/* TOOLTIP */}
-      <div
-        className={`absolute top-0 ${
-          tooltipPosition === "left" ? "right-full mr-4" : "left-full ml-4"
-        } w-80 z-50 hidden group-hover:block`}
-      >
-        <div className="relative bg-white border border-gray-200 rounded-xl shadow-xl p-4 backdrop-blur-sm animate-fadeIn">
-          {/* ARROW */}
-          <div
-            className={`absolute top-5 w-4 h-4 bg-white rotate-45 border-l border-t border-gray-200 ${
-              tooltipPosition === "left" ? "right-[-8px]" : "left-[-8px]"
-            }`}
-          />
-
-          <h3 className="text-lg font-bold text-gray-900 mb-2">
-            {product.name}
-          </h3>
-
-          <p className="text-sm text-gray-700 whitespace-pre-line mb-3">
-            {product.description}
-          </p>
-
-          <div className="space-y-1 text-sm text-gray-600">
-            {product.brand && (
-              <p>
-                <b className="text-gray-800">Brand:</b> {product.brand}
-              </p>
-            )}
-            {product.industry && (
-              <p>
-                <b className="text-gray-800">Industry:</b> {product.industry}
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* FADE-IN ANIMATION */}
-      <style jsx>
-        {`
-          .animate-fadeIn {
-            animation: fadeIn 0.25s ease-out forwards;
-          }
-          @keyframes fadeIn {
-            from {
-              opacity: 0;
-              transform: translateY(4px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
-          }
-        `}
-      </style>
-    </div>
+    </article>
   );
 };
 

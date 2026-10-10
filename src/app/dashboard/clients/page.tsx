@@ -5,6 +5,13 @@ import ClientForm from "./components/clientForm";
 import { Client } from "@/types/clients";
 import ClientSearch from "./components/clientSearch";
 import { toast } from "react-hot-toast";
+import { Users } from "lucide-react";
+import {
+  DashboardPage,
+  DashboardPageHeader,
+  DashboardPanel,
+  DashboardState,
+} from "../components/common/DashboardPrimitives";
 export default function ClientPage() {
   const [clients, setClients] = useState<Client[]>([]);
   const [open, setOpen] = useState(false);
@@ -67,64 +74,65 @@ export default function ClientPage() {
   );
 
   return (
-    <div className="bg-white p-4 rounded-2xl shadow-lg border border-gray-200 min-h-full">
-      <div className="flex flex-col gap-4 px-6 py-5 border-b border-gray-200">
-  {/* Top Row */}
-  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-    
-    {/* Title */}
-    <div>
-      <h1 className="text-2xl md:text-3xl font-semibold text-gray-900 tracking-tight">
-        Clients
-      </h1>
-      <p className="text-sm text-gray-500">
-        Manage and track your customer relationships
-      </p>
-    </div>
-
-    {/* Actions */}
-    <div className="flex items-center gap-3">
-      <ClientSearch search={search} setSearch={setSearch} />
-
-      <button
-        onClick={() => setOpen(true)}
-        className="
-          flex items-center gap-2
-          px-4 py-2.5
-          bg-primaryBlue text-white
-          rounded-lg font-medium
-          shadow-sm hover:shadow-md
-          hover:bg-primaryBlue/90
-          transition-all
-        "
-      >
-        + Add Client
-      </button>
-    </div>
-  </div>
-</div>
-
-
-      {/* Search */}
-      {/* <ClientSearch search={search} setSearch={setSearch} /> */}
-
-      {/* Loading State */}
-      {loadingClients ? (
-        <div className="grid gap-4 px-6 py-4">
-          {[...Array(4)].map((_, i) => (
-            <div
-              key={i}
-              className="animate-pulse border rounded-lg p-4 shadow-sm"
+    <DashboardPage>
+      <DashboardPageHeader
+        title="Clients"
+        description="Manage and track your customer relationships."
+        actions={
+          <>
+            <ClientSearch search={search} setSearch={setSearch} />
+            <button
+              onClick={() => setOpen(true)}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand/90"
             >
-              <div className="h-4 bg-gray-300 rounded w-1/3 mb-3"></div>
-              <div className="h-3 bg-gray-200 rounded w-2/3 mb-2"></div>
-              <div className="h-3 bg-gray-200 rounded w-1/2"></div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <ClientList clients={filteredClients} />
-      )}
+              + Add Client
+            </button>
+          </>
+        }
+      />
+
+      <DashboardPanel>
+        {loadingClients ? (
+          <div
+            className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6"
+            role="status"
+            aria-label="Loading clients"
+          >
+            {Array.from({ length: 4 }, (_, index) => (
+              <div
+                key={index}
+                className="rounded-xl border border-line p-5"
+                aria-hidden="true"
+              >
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="h-11 w-11 animate-pulse rounded-full bg-line motion-reduce:animate-none" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-4 w-2/3 animate-pulse rounded bg-line motion-reduce:animate-none" />
+                    <div className="h-3 w-1/3 animate-pulse rounded bg-line motion-reduce:animate-none" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="h-3 w-4/5 animate-pulse rounded bg-line motion-reduce:animate-none" />
+                  <div className="h-3 w-3/5 animate-pulse rounded bg-line motion-reduce:animate-none" />
+                </div>
+              </div>
+            ))}
+            <span className="sr-only">Loading clients</span>
+          </div>
+        ) : filteredClients.length === 0 ? (
+          <DashboardState
+            icon={Users}
+            title={clients.length === 0 ? "No clients yet" : "No clients found"}
+            description={
+              clients.length === 0
+                ? "Add a client to keep customer details together."
+                : `No clients match "${search}". Try a different search.`
+            }
+          />
+        ) : (
+          <ClientList clients={filteredClients} />
+        )}
+      </DashboardPanel>
 
       {/* Modal */}
       {open && (
@@ -134,6 +142,6 @@ export default function ClientPage() {
           loading={loading}
         />
       )}
-    </div>
+    </DashboardPage>
   );
 }

@@ -34,56 +34,61 @@ export default function ClientForm({ initialData, onSubmit, onClose, loading }: 
   };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center backdrop-blur bg-opacity-40 z-50">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b px-6 py-4 text-white bg-primaryBlue rounded-t-2xl">
-          <h2 className="text-xl font-semibold ">Client Form</h2>
-          <button onClick={onClose} className="text-white hover:text-gray-300">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="client-form-title"
+        className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-xl"
+      >
+        <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
+          <h2 id="client-form-title" className="text-lg font-semibold text-text">
+            {initialData ? "Edit Client" : "Add Client"}
+          </h2>
+          <button type="button" onClick={onClose} aria-label="Close client form" className="rounded-lg p-2 text-muted transition-colors hover:bg-canvas hover:text-text">
             ✕
           </button>
         </div>
 
-        {/* Form Content */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-6">
-          <div className="grid grid-cols-2 gap-6">
+        <form onSubmit={handleSubmit} className="space-y-6 overflow-y-auto p-5 sm:p-6">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
             {/* Left Column */}
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Client Name <span className="text-red-600">*</span></label>
+                <label className="mb-1 block text-sm font-medium text-muted">Client Name <span className="text-rose-600">*</span></label>
                 <input
                   type="text"
                   value={form.clientName}
                   onChange={(e) => setForm({ ...form, clientName: e.target.value })}
                   required
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Head Office Contact Person Name(Procurement Dept.)</label>
+                <label className="mb-1 block text-sm font-medium text-muted">Head Office Contact Person Name (Procurement Dept.)</label>
                 <input
                   type="text"
                   value={form.contactPerson ?? ""}
                   onChange={(e) => setForm({ ...form, contactPerson: e.target.value })}
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Email</label>
+                <label className="mb-1 block text-sm font-medium text-muted">Email</label>
                 <input
                   type="email"
                   value={form.email ?? ""}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Phone</label>
+                <label className="mb-1 block text-sm font-medium text-muted">Phone</label>
                 <input
                   type="text"
                   value={form.phone ?? ""}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
             </div>
@@ -91,102 +96,101 @@ export default function ClientForm({ initialData, onSubmit, onClose, loading }: 
             {/* Right Column */}
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Head Office Address</label>
+                <label className="mb-1 block text-sm font-medium text-muted">Head Office Address</label>
                 <input
                   type="text"
                   value={form.address ?? ""}
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
-              <div className="flex gap-4">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <input
                   type="text"
                   placeholder="City"
                   value={form.city ?? ""}
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  className="flex-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
                 <input
                   type="text"
                   placeholder="Country"
                   value={form.country ?? ""}
                   onChange={(e) => setForm({ ...form, country: e.target.value })}
-                  className="flex-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
-              <div className="flex gap-4">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <input
                   type="text"
                   placeholder="NTN"
                   value={form.clientNTN ?? ""}
                   onChange={(e) => setForm({ ...form, clientNTN: e.target.value })}
-                  className="flex-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
                 <input
                   type="text"
                   placeholder="GST"
                   value={form.clientGST ?? ""}
                   onChange={(e) => setForm({ ...form, clientGST: e.target.value })}
-                  className="flex-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Industry</label>
+                <label className="mb-1 block text-sm font-medium text-muted">Industry</label>
                 <input
                   type="text"
                   value={form.industry ?? ""}
                   onChange={(e) => setForm({ ...form, industry: e.target.value })}
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
             </div>
           </div>
-          <hr />
-          <div className=" flex gap-4">
+          <div className="grid gap-4 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-3">
               <div className="w-full">
-                <label className="block text-sm font-medium text-gray-700">Site Person Name *</label>
+                <label className="mb-1 block text-sm font-medium text-muted">Site Person Name *</label>
                 <input
                   type="text"
                   value={form.sitePerson ?? ""}
                   onChange={(e) => setForm({ ...form, sitePerson: e.target.value })}
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
               <div className="w-full">
-                <label className="block text-sm font-medium text-gray-700">Site Person Contact Number</label>
+                <label className="mb-1 block text-sm font-medium text-muted">Site Person Contact Number</label>
                 <input
                   type="text"
                   value={form.sitePersonContact ?? ""}
                   onChange={(e) => setForm({ ...form, sitePersonContact: e.target.value })}
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
              
               <div className="w-full">
-                <label className="block text-sm font-medium text-gray-700">Site Address</label>
+                <label className="mb-1 block text-sm font-medium text-muted">Site Address</label>
                 <input
                   type="text"
                   value={form.siteAddress ?? ""}
                   onChange={(e) => setForm({ ...form, siteAddress: e.target.value })}
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-text outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
             </div>
 
           {/* Footer */}
-          <div className="flex justify-end gap-3 border-t pt-4">
+          <div className="flex justify-end gap-3 border-t border-line pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border rounded-lg hover:bg-gray-100"
+              className="h-10 rounded-lg border border-line bg-surface px-4 text-sm font-medium text-text transition-colors hover:bg-canvas"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+              className="h-10 rounded-lg bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand/90 disabled:opacity-50"
             >
               {loading ? "Saving..." : "Save Client"}
             </button>
